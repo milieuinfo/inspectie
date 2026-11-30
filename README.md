@@ -15,6 +15,8 @@ Het model hergebruikt SSN/SOSA 2023, PROV-O, P-PLAN, RIEPR (exploitaties en inst
 Omgevingsvergunning, CPSV-AP en de codelijsten van het beleidsdomein (CSOR, VLAREM-rubrieken,
 gewestelijke handhavingsprioriteiten).
 
+Publicatie: <https://milieuinfo.github.io/inspectie/>.
+
 ## Datavoorbeelden
 
 Nog geen.

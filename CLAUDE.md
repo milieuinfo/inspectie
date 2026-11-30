@@ -53,6 +53,8 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | `src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules` | Jena-inferentieregels voor `validate_file` (`--rules`) |
 | `src/main/cc/prefix/prefix.cc.ttl` | Prefixregister van prefix.cc voor `validate_file` (`getPrefixes.sh` om te vernieuwen) |
 | `documentatie/datamodel/` | Fase 3: `odd-config.yml` en gegenereerde artefacten in `generated/` (§7) |
+| `docs/`, `mkdocs.yml`, `overrides/` | Publicatie op <https://milieuinfo.github.io/inspectie/> (§8) |
+| `Jenkinsfile.groovy` | Jenkins-build van de publicatie naar de branch `gh-pages` (§8) |
 | `oslo-ld-kit/` | Git-subtree van de kit — niet hier wijzigen |
 | `.claude/skills/` | Skills uit de kit, gekopieerd door `oslo-ld-kit/sync.py` (versie in `.oslo-ld-kit.json`) — niet hier wijzigen |
 | `.claude/commands/nieuw-voorbeeld.md` | `/nieuw-voorbeeld`: start `new-example` met dit profiel |
@@ -142,7 +144,26 @@ java -jar tools/oddtoolkit.jar --generator=sql --config-file=documentatie/datamo
 
 ---
 
-## §8 — Gids
+## §8 — Publicatie
+
+MkDocs Material met de huisstijl van OSLOthema-SSNSOSA-VL (`docs/assets/`, `docs/stylesheets/extra.css`,
+`overrides/partials/`), gebouwd door Jenkins zoals SPieGeL (`Jenkinsfile.groovy`: `mkdocs build --strict`
+in een Python-container via Artifactory, daarna push van `site/` naar `gh-pages`, enkel op `main`).
+
+De hook `docs/_hooks/voorbeelden.py` maakt per directory `src/main/input/<casus>/` met een README een
+pagina onder Datavoorbeelden: README, diagrammen (`*.mmd`), bespreking en Turtle. Niets kopiëren naar
+`docs/`; relatieve links in README en bespreking worden links naar GitHub. Lokaal bekijken:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements-docs.txt
+.venv/bin/mkdocs serve        # of: mkdocs build --strict, zoals Jenkins
+```
+
+Jenkins valideert de voorbeelden (nog) niet; valideren gebeurt vóór de commit (§5).
+
+---
+
+## §9 — Gids
 
 @oslo-ld-kit/guide/README.md
 @oslo-ld-kit/guide/linked-data.md

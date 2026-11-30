@@ -27,3 +27,9 @@ tools/
 
 # Python
 __pycache__/
+
+# Publicatie (MkDocs): build-uitvoer en lokale omgeving
+site/
+.venv/
+.gh-pages-deploy/
+.pip-artifactory.conf
