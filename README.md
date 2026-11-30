@@ -12,7 +12,7 @@ Analyse van een nieuwe applicatie voor inspectie binnen het beleidsdomein Omgevi
    [ODDToolkit](https://github.com/milieuinfo/oddtoolkit) (`documentatie/datamodel/`).
 
 Het model hergebruikt SSN/SOSA 2023, PROV-O, P-PLAN, RIEPR (exploitaties en installaties), het AP
-Omgevingsvergunning, CPSV-AP en de codelijsten van het beleidsdomein (CSOR, VLAREM-rubrieken,
+Omgevingsvergunning, CPSV-AP, ELI (regelgeving) en de codelijsten van het beleidsdomein (CSOR, VLAREM-rubrieken,
 gewestelijke handhavingsprioriteiten).
 
 Publicatie: <https://milieuinfo.github.io/inspectie/>.

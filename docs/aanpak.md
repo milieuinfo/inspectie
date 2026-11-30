@@ -55,6 +55,7 @@ databankschema (SQL), Java- en TypeScript-klassen, SHACL en diagrammen.
 | AP Omgevingsvergunning | vergunningen en hun voorwaarden |
 | OSLO Dossier | zaak, dossier, stuk, procedurestap, activiteitcontext |
 | CPSV-AP | publieke dienstverlening |
+| ELI | regelgeving: decreten, besluiten en hun artikels als bron en rechtsgrond |
 | CSOR | parameters en eenheden van het beleidsdomein |
 | VLAREM-rubrieken | ingedeelde inrichtingen en activiteiten |
 | Gewestelijke handhavingsprioriteiten | prioriteiten van het handhavingsbeleid |

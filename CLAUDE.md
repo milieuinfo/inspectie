@@ -46,7 +46,7 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | Eenhedenregister (R3) | CSOR, prefix `csor-eenheid:` (`<https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/>`) |
 | Eigen namespace (voorlopig) | `insp:` = `<https://data.omgeving.vlaanderen.be/ns/inspectie#>`; instanties onder `<https://data.omgeving.vlaanderen.be/id/inspectie/…>`. Definitief vast te leggen in het beslisdocument |
 | Thesaurus (voorlopig) | `conceptscheme:inspectie_thesaurus` (`<https://data.omgeving.vlaanderen.be/id/conceptscheme/inspectie_thesaurus>`), begrippen onder `<https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/<slug>>`, zoals de codelijsten van het departement; per begrip verplicht `skos:prefLabel`@nl, `skos:definition`@nl, `skos:inScheme` en een bron: `dc:source` (DC Elements) als tekst (bv. het artikel), `dct:source` alleen met een IRI (bv. de ELI van een decreet); sjabloon in het bestand |
-| Hergebruikte domeinmodellen | `riepr:` (exploitant, exploitatie, installatie, emissiepunt), `ov:` (AP Omgevingsvergunning), `dossier:` (OSLO Dossier: zaak, dossier, stuk, procedurestap), CPSV-AP, `vlaremrubrieken`, CSOR, gewestelijke handhavingsprioriteiten |
+| Hergebruikte domeinmodellen | `riepr:` (exploitant, exploitatie, installatie, emissiepunt), `ov:` (AP Omgevingsvergunning), `dossier:` (OSLO Dossier: zaak, dossier, stuk, procedurestap), CPSV-AP, `eli:` (ELI: regelgeving), `vlaremrubrieken`, CSOR, gewestelijke handhavingsprioriteiten |
 | Validatie | `mcp__ld-vocab__validate_file` (§5) |
 | Bronbestanden | in `source/`, Turtle als `.trig` (§4); vertrouwelijke bronnen (persoonsgegevens, dossiers) nooit in git |
 
