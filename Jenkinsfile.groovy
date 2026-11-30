@@ -9,7 +9,7 @@ pipeline {
   agent {
     kubernetes {
       inheritFrom 'jenkins-jenkins-agent'
-      yaml podBuilder.from([maven.podSpec(25), dind.podSpec()])
+      yaml podBuilder.from([maven.podSpec(25, 'ubuntu'), dind.podSpec()])
     }
   }
 
