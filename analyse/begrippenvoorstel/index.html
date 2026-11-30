@@ -1,0 +1,2005 @@
+
+<!doctype html>
+<html lang="nl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Analyse van een nieuwe applicatie voor inspectie binnen het beleidsdomein Omgeving: datavoorbeelden als Linked Data, de afgeleide ontologie en de generatie van het datamodel.">
+      
+      
+      
+        <link rel="canonical" href="https://milieuinfo.github.io/inspectie/analyse/begrippenvoorstel/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../regelgeving/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/vlaanderen.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Voorstel van begrippen - Inspectie Omgeving</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#voorstel-van-begrippen-voor-de-thesaurus" class="md-skip">
+          Ga naar inhoud
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Inspectie Omgeving" class="md-header__button md-logo" aria-label="Inspectie Omgeving" data-md-component="logo">
+      
+  <img src="../../assets/vlaanderen.png" alt="Vlaamse overheid">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inspectie Omgeving
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Voorstel van begrippen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Donker thema"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Donker thema" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Licht thema"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Licht thema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Zoeken" placeholder="Zoeken" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Zoeken">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Leegmaken" aria-label="Leegmaken" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Zoeken initialiseren
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/milieuinfo/inspectie" title="Ga naar repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    milieuinfo/inspectie
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Analyse
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../begrippen/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Begrippen
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../datavoorbeelden/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Datavoorbeelden
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ontologie/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ontologie
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatie" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Inspectie Omgeving" class="md-nav__button md-logo" aria-label="Inspectie Omgeving" data-md-component="logo">
+      
+  <img src="../../assets/vlaanderen.png" alt="Vlaamse overheid">
+
+    </a>
+    Inspectie Omgeving
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/milieuinfo/inspectie" title="Ga naar repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    milieuinfo/inspectie
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aanpak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aanpak
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyse
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analyse
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voorstel van begrippen
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voorstel van begrippen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-inspectie-en-handhaving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Inspectie en handhaving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exploitatie-vergunning-en-betrokkenen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Exploitatie, vergunning en betrokkenen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-emissies-en-staalname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Emissies en staalname
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-externe-bronnen-geen-begrippen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Externe bronnen: geen begrippen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vragen-aan-de-business-samengevat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Vragen aan de business, samengevat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-uit-de-regelgeving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Uit de regelgeving
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Uit de regelgeving">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nieuwe-vragen-aan-de-business" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nieuwe vragen aan de business
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regelgeving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regelgeving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../begrippen/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Begrippen
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Begrippen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datavoorbeelden/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datavoorbeelden
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datavoorbeelden
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ontologie/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontologie
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ontologie
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-inspectie-en-handhaving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Inspectie en handhaving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exploitatie-vergunning-en-betrokkenen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Exploitatie, vergunning en betrokkenen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-emissies-en-staalname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Emissies en staalname
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-externe-bronnen-geen-begrippen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Externe bronnen: geen begrippen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vragen-aan-de-business-samengevat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Vragen aan de business, samengevat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-uit-de-regelgeving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Uit de regelgeving
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Uit de regelgeving">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nieuwe-vragen-aan-de-business" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nieuwe vragen aan de business
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="voorstel-van-begrippen-voor-de-thesaurus">Voorstel van begrippen voor de thesaurus<a class="headerlink" href="#voorstel-van-begrippen-voor-de-thesaurus" title="Permanent link">&para;</a></h1>
+<p>Bron: <a href="https://github.com/milieuinfo/inspectie/blob/main/analyse/bronnen/domeinmodel/domeinmodel%20algemeen_versie5OSLO.drawio"><code>bronnen/domeinmodel/domeinmodel algemeen_versie5OSLO.drawio</code></a>
+(één pagina, conceptueel domeinmodel, versie 5).</p>
+<p>Het schema geeft <strong>termen, attributen en waardelijsten, maar geen definities</strong>. Dit voorstel
+verzamelt per kandidaat-begrip wat het schema zegt. De kolom <em>Definitie</em> vult de business in; pas
+dan gaat een begrip naar de thesaurus (<code>inspectie_thesaurus.ttl</code>), want elk begrip daar heeft een
+definitie en een bron.</p>
+<p>De begrippen waarvoor de regelgeving een definitie geeft, staan al in de thesaurus (zie
+§6); in de tabellen staat dan <em>in de thesaurus</em> met het artikel.</p>
+<p>Afspraken voor dit voorstel:</p>
+<ul>
+<li><strong>Voorkeursterm</strong> in het enkelvoud, kleine letter, zoals de business hem gebruikt. Varianten uit
+  het schema (meervoud, tussen haakjes) staan bij <em>Synoniemen / in het schema</em>.</li>
+<li>De <strong>OSLO-klasse</strong> die het schema tussen haakjes vermeldt (bv. <code>controle (Activiteit)</code>), is een
+  modelhint voor later en komt niet in de thesaurus: die blijft businesstaal. Ze staat hier in de
+  kolom <em>Modelhint</em>.</li>
+<li><strong>Waarden van een attribuut</strong> (bv. <em>klacht</em>, <em>melding</em>) worden engere begrippen van het begrip
+  waarover ze gaan, of een eigen begrip als ze een zelfstandige betekenis hebben.</li>
+<li>Kolom <strong>Vraag</strong>: wat het schema open laat of wat uit de notities volgt.</li>
+</ul>
+<hr />
+<h2 id="1-inspectie-en-handhaving">1. Inspectie en handhaving<a class="headerlink" href="#1-inspectie-en-handhaving" title="Permanent link">&para;</a></h2>
+<p>De omkaderde zone met de labels <em>handhaving</em> en <em>VHP</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Voorkeursterm</th>
+<th>Synoniemen / in het schema</th>
+<th>Wat het schema zegt</th>
+<th>Modelhint</th>
+<th>Definitie</th>
+<th>Vraag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inspectiedossier</td>
+<td><code>inspectiedossier (Zaak)</code></td>
+<td>bestaat pas met minstens één aanleiding; kan pas afgesloten worden met minstens één vaststelling</td>
+<td>Zaak</td>
+<td></td>
+<td>Hoe verhoudt het zich tot het <em>stamdossier</em>?</td>
+</tr>
+<tr>
+<td>stamdossier</td>
+<td><code>stamdossier (dossier)</code></td>
+<td>—</td>
+<td>dossier</td>
+<td></td>
+<td>Wat bundelt een stamdossier: één exploitatie, één exploitant? Is er een relatie <em>taak – stamdossier</em> nodig (notitie: overzicht van openstaande taken per dossier)?</td>
+</tr>
+<tr>
+<td>aanleiding</td>
+<td><code>aanleiding (activiteitencontext)</code></td>
+<td>titel, omschrijving, type, reden, status <em>open / afgehandeld / doorgestuurd</em>; kan leiden tot een taak</td>
+<td>Activiteitencontext</td>
+<td></td>
+<td>Notitie: is de activiteitencontext de controle of de aanleiding?</td>
+</tr>
+<tr>
+<td>proactieve aanleiding</td>
+<td>type <em>proactief</em></td>
+<td>waarde van <em>type</em> van aanleiding</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>reactieve aanleiding</td>
+<td>type <em>reactief</em></td>
+<td>waarde van <em>type</em> van aanleiding</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>geplande controle</td>
+<td>reden <em>geplande controle</em></td>
+<td>waarde van <em>reden</em> van aanleiding</td>
+<td></td>
+<td></td>
+<td>Is dit hetzelfde als een <em>controle</em> met status <em>gepland</em>?</td>
+</tr>
+<tr>
+<td>klacht</td>
+<td>reden <em>klacht</em></td>
+<td>waarde van <em>reden</em> van aanleiding</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>melding</td>
+<td>reden <em>melding</em></td>
+<td>waarde van <em>reden</em> van aanleiding</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>incident</td>
+<td>reden <em>incident</em></td>
+<td>waarde van <em>reden</em> van aanleiding</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>controle</td>
+<td><code>controle (Activiteit)</code></td>
+<td>type, chronologie, korte omschrijving, start en eind (tijdstempel), status <em>gepland / open / afgesloten</em>; gebeurt volgens een inspectietype; genereert 0..1 …</td>
+<td>Activiteit</td>
+<td></td>
+<td>Notitie: processtappen <em>voorbereidend, terrein, opvolgend</em>? Wat genereert een controle (de pijl wijst naar een attribuut)?</td>
+</tr>
+<tr>
+<td>administratieve controle</td>
+<td>type <em>administratief</em></td>
+<td>waarde van <em>type</em> van controle</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>terreincontrole</td>
+<td>type <em>terrein</em></td>
+<td>waarde van <em>type</em> van controle</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>zelfcontrole</td>
+<td>type <em>zelfcontrole</em></td>
+<td>waarde van <em>type</em> van controle</td>
+<td></td>
+<td></td>
+<td>Wie voert ze uit: de exploitant?</td>
+</tr>
+<tr>
+<td>aanvankelijke controle</td>
+<td>chronologie <em>aanvankelijk</em></td>
+<td>waarde van <em>chronologie</em> (ook bij actiepunt)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>opvolgende controle</td>
+<td>chronologie <em>opvolgend</em></td>
+<td>idem</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>inspectietype</td>
+<td><code>Inspectietype (Procedure)</code></td>
+<td>code, naam, omschrijving, status <em>actief / niet-actief</em>, einddatum project, link naar formulier/wizard</td>
+<td>Procedure</td>
+<td></td>
+<td>Notitie: <em>= EenheidVanWerk?</em> Wat betekent <em>einddatum project</em>: is een inspectietype soms een inspectiecampagne?</td>
+</tr>
+<tr>
+<td>vastgesteld feit</td>
+<td><code>vastgesteld feit</code>; in de notities ook <em>vaststelling</em></td>
+<td>titel, een attribuut zonder naam met de waarden <em>naleving / dreigende schending / inbreuk / misdrijf</em>, omschrijving, stukken, controle en inspecteur; verwijst naar een rechtsbrononderdeel, een vergunde toestand, een locatie en een perceel</td>
+<td>NormatieveBepaling / Resultaat / VaststellingVergundeToestand</td>
+<td></td>
+<td>Zijn <em>vastgesteld feit</em> en <em>vaststelling</em> synoniemen? Notitie bij <em>VaststellingVergundeToestand</em>: "onderdeel van vaststelling? geen zin om dit apart te houden".</td>
+</tr>
+<tr>
+<td>naleving</td>
+<td>waarde van het attribuut zonder naam van een vastgesteld feit</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>dreigende schending</td>
+<td>idem</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>inbreuk</td>
+<td>idem</td>
+<td></td>
+<td></td>
+<td>in de thesaurus (Kaderdecreet, art. 2, 17°)</td>
+<td>Verschil met <em>milieu-inbreuk</em> uit de regelgeving?</td>
+</tr>
+<tr>
+<td>misdrijf</td>
+<td>idem</td>
+<td></td>
+<td></td>
+<td>in de thesaurus (Kaderdecreet, art. 2, 19°)</td>
+<td>Verschil met <em>milieumisdrijf</em> uit de regelgeving?</td>
+</tr>
+<tr>
+<td>historiek van schendingen</td>
+<td><code>historiek schendingen</code></td>
+<td>titel, omschrijving, beoordeling; hangt aan een perceel</td>
+<td></td>
+<td></td>
+<td>Is dit een eigen begrip, of een overzicht van vroegere vastgestelde feiten?</td>
+</tr>
+<tr>
+<td>maatregel</td>
+<td><code>maatregelen</code></td>
+<td>type, titel, omschrijving, uitvoeringstermijn, verantwoordelijke, datum afsluiting; volgt uit een instrument</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>herstelactie</td>
+<td>type <em>herstelactie</em></td>
+<td>waarde van <em>type</em> van maatregel</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>dwangsom</td>
+<td>type <em>dwangsom</em></td>
+<td>waarde van <em>type</em> van maatregel</td>
+<td></td>
+<td></td>
+<td>Zijn er nog andere soorten maatregelen (bestuurlijke geldboete, …)?</td>
+</tr>
+<tr>
+<td>actiepunt</td>
+<td><code>actiepunten (opvolgingen)</code>; synoniem <em>opvolging</em></td>
+<td>titel, omschrijving, uitvoeringstermijn, chronologie, verantwoordelijke, status <em>open / afgesloten</em>, datum afsluiting; volgt uit een instrument; kan naar een ander actiepunt verwijzen</td>
+<td></td>
+<td></td>
+<td>Notitie: een annex van actiepunten moet aan een instrument (stuk) toegevoegd kunnen worden.</td>
+</tr>
+<tr>
+<td>instrument</td>
+<td><code>Instrument (Stuk/activiteitencontext)</code></td>
+<td>auteur (1..*), datum (1..*), identificator; leidt tot actiepunten en maatregelen</td>
+<td>Stuk / Activiteitencontext</td>
+<td></td>
+<td>Welke instrumenten zijn er (aanmaning, verslag van vaststelling, proces-verbaal, …)? Notities: is het werk om een instrument te maken een activiteit? Is een instrument een soort procedurestap?</td>
+</tr>
+<tr>
+<td>taak</td>
+<td><code>taken (intern)</code></td>
+<td>titel, omschrijving, deadline, prioriteit, bijzondere opdracht/voorwaarden, status <em>open / gepland / afgerond</em>, datum open, datum afgesloten, toezichthouder</td>
+<td></td>
+<td></td>
+<td>Is een relatie <em>aanleiding – taak</em> rechtstreeks nodig? (notitie: ja, zeker als <em>taak – stamdossier</em> wegvalt)</td>
+</tr>
+<tr>
+<td>toezichthouder</td>
+<td><code>toezichthouder (Agent / sensor)</code>; in een attribuut ook <em>inspecteur</em></td>
+<td>naam, status <em>actief / niet-actief / uit dienst</em>, datum indiensttreding en uitdiensttreding, taken, hoedanigheid</td>
+<td>Agent / Sensor</td>
+<td>in de thesaurus (Kaderdecreet, art. 2, 30°)</td>
+<td>Zijn <em>toezichthouder</em> en <em>inspecteur</em> synoniemen?</td>
+</tr>
+<tr>
+<td>hoedanigheid</td>
+<td><code>Hoedanigheid (AgentInRol)</code></td>
+<td>rol</td>
+<td>AgentInRol</td>
+<td></td>
+<td>Welke hoedanigheden zijn er?</td>
+</tr>
+<tr>
+<td>beslissing van het parket</td>
+<td><code>beslissing parket</code></td>
+<td>beslissing, datum kennisgeving, commentaar; hangt aan een vastgesteld feit en aan een taak</td>
+<td></td>
+<td></td>
+<td>Welke beslissingen zijn er (seponering, vervolging, …)?</td>
+</tr>
+<tr>
+<td>stuk</td>
+<td><code>Stukken</code></td>
+<td>auteur, naam, datum, identificator (informatieclassificatie), inhoud, tags, omschrijving</td>
+<td></td>
+<td></td>
+<td>Notitie: <em>inhoud = omschrijving?</em></td>
+</tr>
+<tr>
+<td>stukonderdeel</td>
+<td><code>Stukonderdeel</code></td>
+<td>geen attributen</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>representatie</td>
+<td><code>representatie</code></td>
+<td>bestandsformaat, bestandsgrootte, datum, identificator, naam</td>
+<td></td>
+<td></td>
+<td>Is dit businesstaal of een technisch begrip (het bestand van een stuk)?</td>
+</tr>
+<tr>
+<td>rechtsbrononderdeel</td>
+<td><code>rechtsbrononderdeel (OSLO-wetgeving::Rechtsgrond)</code></td>
+<td>regelgeving (<em>verordening / VLAREM / VLAREM II / VLAREL / VLAREMA</em>), rubrieknummer, artikel, titel, omschrijving</td>
+<td>Rechtsgrond</td>
+<td></td>
+<td>Notitie: er bestaat een werkschema <em>aard van de wetgeving</em>, relevant?</td>
+</tr>
+<tr>
+<td>belanghebbende</td>
+<td><code>Belanghebbende (Rol)</code></td>
+<td>geen attributen; een natuurlijke persoon of rechtspersoon in een rol; hangt aan een vergunning</td>
+<td>Rol</td>
+<td></td>
+<td>Welke rollen: exploitant, vergunninghouder, eigenaar, klager, …?</td>
+</tr>
+<tr>
+<td>agent met zakelijk recht</td>
+<td>label <code>AgentMetZakelijkRecht</code></td>
+<td>label op een relatie</td>
+<td></td>
+<td></td>
+<td>Is dit een rol van een belanghebbende (eigenaar, erfpachter, …)?</td>
+</tr>
+<tr>
+<td>publieke organisatie</td>
+<td><code>OSLO-organisatie::PubliekeOrganisatie</code></td>
+<td>verantwoordelijke van een vaststelling van de vergunde toestand</td>
+<td>PubliekeOrganisatie</td>
+<td></td>
+<td>Welke organisaties: de afdeling Handhaving, de gemeente, de politie, …?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Niet overgenomen als begrip:</strong> <em>VHP</em> (label zonder uitleg in de zone van de inspectie: waar
+staat het voor?), <em>thema-specifieke gegevens (SSN SOSA)</em> (een modelhint, geen businessterm).</p>
+<h2 id="2-exploitatie-vergunning-en-betrokkenen">2. Exploitatie, vergunning en betrokkenen<a class="headerlink" href="#2-exploitatie-vergunning-en-betrokkenen" title="Permanent link">&para;</a></h2>
+<p>De omkaderde zone bovenaan, met gegevens uit het omgevingsloket.</p>
+<table>
+<thead>
+<tr>
+<th>Voorkeursterm</th>
+<th>Synoniemen / in het schema</th>
+<th>Wat het schema zegt</th>
+<th>Modelhint</th>
+<th>Definitie</th>
+<th>Vraag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>natuurlijke persoon</td>
+<td><code>natuurlijke persoon (OSLO-Persoon::Persoon)</code></td>
+<td>rijksregisternummer, voornaam, naam, nationaliteit; gegevens uit MAGDA</td>
+<td>Persoon</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>rechtspersoon</td>
+<td><code>rechtspersoon (OSLO-Organisatie::Organisatie)</code></td>
+<td>ondernemingsnummer, rechtsvorm, naam, status, datum status, nationaliteit; gegevens uit de VKBO</td>
+<td>Organisatie</td>
+<td></td>
+<td>Notitie: nog ontbrekend volgens OSLO Organisatie: veranderingsgebeurtenissen (oprichting, fusie, splitsing, vervanging, stopzetting).</td>
+</tr>
+<tr>
+<td>vestigingseenheid</td>
+<td><code>vestigingseenheden (AdresseerbaarObject)</code></td>
+<td>nummer, naam, adres</td>
+<td>AdresseerbaarObject</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>btw-activiteit</td>
+<td><code>BTW-activiteiten</code></td>
+<td>nummer, naam, adres</td>
+<td></td>
+<td></td>
+<td>Is dit een activiteit (NACE-code) of een btw-eenheid? De attributen zijn die van een vestigingseenheid.</td>
+</tr>
+<tr>
+<td>overname</td>
+<td><code>overnames en dochterbedrijven</code></td>
+<td>start, eind, type relatie</td>
+<td></td>
+<td></td>
+<td>Welke types relatie zijn er?</td>
+</tr>
+<tr>
+<td>dochterbedrijf</td>
+<td>idem</td>
+<td>idem</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>vergunning</td>
+<td><code>Vergunningen</code></td>
+<td>klasse, vergunde toestand, toestandsdatum, start, eind, wijziging, vergunninghouder (met start en eind), exploitant</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>vergunningsklasse</td>
+<td><em>klasse 1/2/3</em></td>
+<td>waarde van een vergunning; gekoppeld aan de inrichting</td>
+<td></td>
+<td></td>
+<td>Is dit de klasse van de vergunning of van de inrichting?</td>
+</tr>
+<tr>
+<td>vergunde toestand</td>
+<td><code>VergundeToestand</code>; waarden <em>vergund / tijdelijk ingetrokken / verlopen / ingetrokken</em></td>
+<td>voorwerp (locatie), toestandsdatum</td>
+<td>VergundeToestand (AP Omgevingsvergunning)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>vergunninghouder</td>
+<td>relatie bij vergunning</td>
+<td>start en eind</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>exploitant</td>
+<td>relatie bij vergunning</td>
+<td>—</td>
+<td></td>
+<td>in de thesaurus (DABM, art. 5.1.1, 4°)</td>
+<td>Verschil met de vergunninghouder?</td>
+</tr>
+<tr>
+<td>ingedeelde inrichting of activiteit</td>
+<td><code>IIOA</code>; afkorting <em>IIOA</em></td>
+<td>inrichtingsnummer, indeling, Seveso-status</td>
+<td></td>
+<td>in de thesaurus (DABM, art. 5.1.1, 8°)</td>
+<td></td>
+</tr>
+<tr>
+<td>Seveso-inrichting</td>
+<td><em>seveso: hogedrempel / lagedrempel</em></td>
+<td>attribuut van de IIOA</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>hogedrempelinrichting</td>
+<td>waarde <em>hogedrempel</em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>lagedrempelinrichting</td>
+<td>waarde <em>lagedrempel</em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>rubriek</td>
+<td><code>rubrieken</code></td>
+<td>rubrieknummer, start, in gebruik (datum)</td>
+<td>VLAREM-rubriek</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>installatie</td>
+<td><code>installaties</code></td>
+<td>GPBV-installatie J/N, status <em>actief / slapend / niet-actief</em>, omschrijving; hoort bij een IIOA</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>terreinobject</td>
+<td><code>terreinobjecten</code></td>
+<td>dezelfde attributen als installatie</td>
+<td></td>
+<td></td>
+<td>Wat onderscheidt een terreinobject van een installatie?</td>
+</tr>
+<tr>
+<td>bijzonder terreinobject</td>
+<td>label in de zone <em>emissies</em></td>
+<td>—</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPBV-installatie</td>
+<td><em>GPBV-installatie J/N</em></td>
+<td>attribuut van installatie</td>
+<td></td>
+<td>in de thesaurus (DABM, art. 5.1.1, 6°)</td>
+<td>(GPBV: geïntegreerde preventie en bestrijding van verontreiniging)</td>
+</tr>
+<tr>
+<td>voorwaarde</td>
+<td><code>voorwaarden</code></td>
+<td>algemene voorwaarden, specifieke voorwaarden, omschrijving; hoort bij een vergunning</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>algemene voorwaarde</td>
+<td>waarde</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Synoniem van <em>sectorale voorwaarde</em>?</td>
+</tr>
+<tr>
+<td>sectorale voorwaarde</td>
+<td>in <code>voorwaarden / gebruikseisen / advies</code>: <em>sectorale voorwaarden ~ algemene gebruikseisen</em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>bijzondere voorwaarde</td>
+<td><em>specifieke voorwaarden ~ bijzondere gebruikseisen</em></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Synoniem van <em>specifieke voorwaarde</em>?</td>
+</tr>
+<tr>
+<td>gebruikseis</td>
+<td><code>voorwaarden / gebruikseisen / advies</code></td>
+<td>algemene en bijzondere gebruikseisen</td>
+<td></td>
+<td></td>
+<td>Bij erkenningen: is een gebruikseis de tegenhanger van een voorwaarde bij een vergunning?</td>
+</tr>
+<tr>
+<td>advies</td>
+<td>idem</td>
+<td>—</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>erkenning</td>
+<td><code>erkenningen (toelating)</code>; synoniem <em>toelating</em></td>
+<td>erkenningsnummer, regelgeving (<em>VLAREL / VLAREMA / Europese richtlijn</em>), type, rubriek, uitgegeven door, eerste of volgend gebruik, start, eind</td>
+<td></td>
+<td></td>
+<td>Notitie: inclusief inzamelregistratie en grondstoffenverklaring.</td>
+</tr>
+<tr>
+<td>discipline</td>
+<td><code>disciplines / activiteiten / categorie / klassen</code></td>
+<td>geen attributen; staat bij de erkenningen</td>
+<td></td>
+<td></td>
+<td>Wat is het verschil tussen discipline, activiteit, categorie en klasse van een erkenning?</td>
+</tr>
+<tr>
+<td>autorisatie (REACH)</td>
+<td><code>Authorisaties (REACH)</code></td>
+<td>stof (bijlage XIV), status <em>expired / withdrawn / valid</em>, upstream/downstream, start, eind</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>aanwezigheid van een stof (REACH)</td>
+<td><code>aanwezigheid stof (REACH)</code></td>
+<td>restrictie / autorisatie / intermediair, stof (bijlage XIV of XVII), datum, voorwaarden</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>risicoklasse</td>
+<td><code>risicoklasse</code></td>
+<td>relaties met de labels <em>RIE</em> (naar GPBV-installatie), <em>seveso</em> (naar vergunningsklasse) en <em>ander</em> (naar rechtspersoon)</td>
+<td></td>
+<td></td>
+<td>Wordt de risicoklasse berekend uit deze gegevens? Hoe?</td>
+</tr>
+<tr>
+<td>kadastraal perceel</td>
+<td><code>KadastraalPatrimoniumperceel (Object)</code>, <code>KadastraalPlanperceel</code></td>
+<td>kadasternummer, datum bijwerking, geometrie</td>
+<td>Object</td>
+<td></td>
+<td>Moet de business het onderscheid tussen patrimonium- en planperceel maken?</td>
+</tr>
+<tr>
+<td>locatie</td>
+<td><code>locatie (OSLO-Adres::Adres)</code>, <code>locatie (duplicaat)</code></td>
+<td>punt, vector; bij IIOA, vestigingseenheid en installatie</td>
+<td>Adres</td>
+<td></td>
+<td>Is locatie een adres, een punt of een vlak?</td>
+</tr>
+<tr>
+<td>ruimtelijke eenheid</td>
+<td><code>RuimtelijkeEenheid</code></td>
+<td>dimensie, geldigheidsperiode, geometrie, identificator, landgebruik, niveau, oppervlakte, type</td>
+<td></td>
+<td></td>
+<td>Businessterm of overgenomen uit een OSLO-model?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-emissies-en-staalname">3. Emissies en staalname<a class="headerlink" href="#3-emissies-en-staalname" title="Permanent link">&para;</a></h2>
+<p>De blauwe zone.</p>
+<table>
+<thead>
+<tr>
+<th>Voorkeursterm</th>
+<th>Synoniemen / in het schema</th>
+<th>Wat het schema zegt</th>
+<th>Modelhint</th>
+<th>Definitie</th>
+<th>Vraag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>emissiepunt</td>
+<td><code>emissiepunten</code></td>
+<td>type <em>lucht / water / afval</em>, X,Y-coördinaat</td>
+<td>(RIEPR)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>lozingsnorm</td>
+<td><code>lozingsnormen</code></td>
+<td>geen attributen</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>analyseopdracht</td>
+<td><code>analyse-opdracht</code></td>
+<td>parameters, staalnummer, recipiënt, labo; hoort bij een emissiepunt</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>staal</td>
+<td><em>staalnummer</em></td>
+<td>attribuut van analyseopdracht</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>recipiënt</td>
+<td>attribuut</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>labo</td>
+<td>attribuut</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-externe-bronnen-geen-begrippen">4. Externe bronnen: geen begrippen<a class="headerlink" href="#4-externe-bronnen-geen-begrippen" title="Permanent link">&para;</a></h2>
+<p>Systemen en registers die de toepassing raadpleegt. Ze worden bronnen van gegevens, geen begrippen
+van de thesaurus:</p>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Bronnen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ondernemingen</td>
+<td>VKBO (rechtspersoon, vestigingseenheden, btw-activiteiten, overnames en dochterbedrijven)</td>
+</tr>
+<tr>
+<td>personen</td>
+<td>MAGDA</td>
+</tr>
+<tr>
+<td>vergunningen</td>
+<td>omgevingsloket</td>
+</tr>
+<tr>
+<td>ruimtelijke ordening</td>
+<td>Datavindplaats, RO-viewer (gewestplan, vogelrichtlijngebied, RUP, overstromingsgebied)</td>
+</tr>
+<tr>
+<td>regelgeving</td>
+<td>codex, EMIS (VITO), EUR-Lex</td>
+</tr>
+<tr>
+<td>overige</td>
+<td>informatie van gemeente, ANB, politie en intercommunale (niet-gestructureerd); Vastgoedinformatieplatform (VIP)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Gewestplan</em>, <em>RUP</em>, <em>vogelrichtlijngebied</em> en <em>overstromingsgebied</em> kunnen toch begrippen worden
+als een vastgesteld feit of een aanleiding ernaar verwijst.</p>
+<h2 id="5-vragen-aan-de-business-samengevat">5. Vragen aan de business, samengevat<a class="headerlink" href="#5-vragen-aan-de-business-samengevat" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Definities voor alle begrippen hierboven: uit welke bron (regelgeving, interne handleiding,
+   workshop)?</li>
+<li><em>Vastgesteld feit</em> en <em>vaststelling</em>: synoniemen?</li>
+<li><em>Toezichthouder</em> en <em>inspecteur</em>: synoniemen?</li>
+<li><em>Inspectiedossier</em> en <em>stamdossier</em>: hoe verhouden ze zich?</li>
+<li><em>Installatie</em> en <em>terreinobject</em>: wat is het verschil?</li>
+<li><em>Vergunninghouder</em> en <em>exploitant</em>: wat is het verschil?</li>
+<li>Welke soorten <em>instrument</em>, <em>maatregel</em>, <em>hoedanigheid</em>, <em>belanghebbende</em> en <em>beslissing van het
+   parket</em> zijn er?</li>
+<li>Waar staat <em>VHP</em> voor?</li>
+</ol>
+<h2 id="6-uit-de-regelgeving">6. Uit de regelgeving<a class="headerlink" href="#6-uit-de-regelgeving" title="Permanent link">&para;</a></h2>
+<p>Op 30/11/2026 zijn 34 begrippen met hun wettelijke definitie in de thesaurus opgenomen, letterlijk
+uit de bronnen in <a href="../regelgeving/"><code>bronnen/regelgeving/</code></a>. Elk begrip verwijst
+naar het artikel en naar de ELI van het decreet:</p>
+<ul>
+<li><strong><a href="https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel">Kaderdecreet Vlaamse Handhaving</a>, art. 2</strong> (28): administratieve regularisatie,
+  beboetingsinstantie, bestuurlijke beveiligingsbeslissing, bestuurlijke herstelbeslissing,
+  bestuurlijke sanctie, bestuurlijk sanctiedossier, bestuurlijk sepot, beveiligingsmaatregel,
+  gedraging, hersteldossier, herstelinstantie, herstelschikking, inbreuk, inperkende maatregel,
+  misdrijf, normschending, onregelmatigheid, opsporing, publieke herstelmaatregel, publieke schade,
+  publiek verlies, referentietoestand, sanctiebeslissing, straf, toezicht, toezichthouder, Vlaamse
+  inspectiedienst, Vlaamse regelgeving.</li>
+<li><strong><a href="https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel">DABM</a></strong> (6): exploitant, GPBV-installatie, indelingslijst, ingedeelde inrichting of activiteit,
+  inrichting (art. 5.1.1); milieuvoorschrift (art. 16.1.2, 7°).</li>
+</ul>
+<p>Niet opgenomen uit art. 2 van het Kaderdecreet: definities zonder band met het domeinmodel
+(algemene verordening gegevensbescherming, beveiligde zending, elektronisch aangetekende zending,
+Handhavingscollege, vervoermiddel, Vlaamse overheid, Vlaamse Toezichtcommissie).</p>
+<p>Bredere en verwante begrippen volgen alleen uit de tekst van de definities: <em>inbreuk</em>, <em>misdrijf</em> en
+<em>normschending</em> zijn "gedragingen" (enger dan <em>gedraging</em>); <em>beveiligingsmaatregelen</em> omvatten
+<em>inperkende maatregelen</em>.</p>
+<h3 id="nieuwe-vragen-aan-de-business">Nieuwe vragen aan de business<a class="headerlink" href="#nieuwe-vragen-aan-de-business" title="Permanent link">&para;</a></h3>
+<ol>
+<li><em>Herstelactie</em> (type van maatregel in het domeinmodel): is dat een <em>publieke herstelmaatregel</em>?</li>
+<li><em>Dwangsom</em>: het Kaderdecreet definieert de dwangsom niet, maar verbindt ze aan een bestuurlijk
+   herstelbevel en een herstelschikking (art. 52 en 60). Is een dwangsom in het domeinmodel een
+   soort maatregel, of hoort ze bij de herstelbeslissing?</li>
+<li><em>Dreigende schending</em> (waarde van een vastgesteld feit): het Kaderdecreet spreekt van "dreigende
+   normschendingen, inbreuken of misdrijven" (art. 10) en kent ook de <em>normschending</em>, die in de
+   waardelijst ontbreekt. Moet <em>normschending</em> erbij?</li>
+<li><em>Controle</em> in het domeinmodel en <em>toezicht</em> in het Kaderdecreet: is een controle één handeling
+   van toezicht?</li>
+<li><em>Installatie</em> in het domeinmodel en <em>inrichting</em> in het DABM (die "installaties" omvat): hoe
+   verhouden ze zich?</li>
+<li>Instrumenten: het Kaderdecreet noemt <em>raadgeving</em>, <em>waarschuwing</em>, <em>proces-verbaal</em>, <em>verslag van
+   vaststelling</em>, <em>controleverslag</em> en <em>administratief verslag</em> (art. 4, 9 en 10), zonder ze te
+   definiëren. Zijn dat de instrumenten uit het domeinmodel?</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Terug naar boven
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Vorige: Analyse">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Vorige
+              </span>
+              <div class="md-ellipsis">
+                Analyse
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../regelgeving/" class="md-footer__link md-footer__link--next" aria-label="Volgende: Regelgeving">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Volgende
+              </span>
+              <div class="md-ellipsis">
+                Regelgeving
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-brand md-grid">
+    <img class="md-footer-brand__logo" src="../../assets/vlaanderen.svg"
+         alt="Vlaanderen verbeelding werkt" width="239" height="95">
+    <p class="md-footer-brand__text">
+      Analyse van het Departement Omgeving, Vlaamse overheid.
+      De datavoorbeelden volgen de modelleergids
+      <a href="https://github.com/milieuinfo/oslo-ld-kit">oslo-ld-kit</a>
+      en <a href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">SSN/SOSA in Vlaanderen</a>;
+      de bronnen staan in <a href="https://github.com/milieuinfo/inspectie">milieuinfo/inspectie</a>.
+    </p>
+  </div>
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Vlaamse overheid, Departement Omgeving
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/milieuinfo/inspectie" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Gekopieerd naar klembord", "clipboard.copy": "Kopi\u00ebren naar klembord", "search.result.more.one": "1 extra overeenkomst op deze pagina", "search.result.more.other": "# extra overeenkomsten op deze pagina", "search.result.none": "Geen overeenkomende documenten", "search.result.one": "1 overeenkomende document", "search.result.other": "# overeenkomende documenten", "search.result.placeholder": "Typ om te beginnen met zoeken", "search.result.term.missing": "Ontbreekt", "select.version": "Selecteer versie"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
