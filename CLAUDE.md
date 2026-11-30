@@ -46,7 +46,7 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | Eenhedenregister (R3) | CSOR, prefix `csor-eenheid:` (`<https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/>`) |
 | Eigen namespace (voorlopig) | `insp:` = `<https://data.omgeving.vlaanderen.be/ns/inspectie#>`; instanties onder `<https://data.omgeving.vlaanderen.be/id/inspectie/…>`. Definitief vast te leggen in het beslisdocument |
 | Thesaurus (voorlopig) | `conceptscheme:inspectie_thesaurus` (`<https://data.omgeving.vlaanderen.be/id/conceptscheme/inspectie_thesaurus>`), begrippen onder `<https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/<slug>>`, zoals de codelijsten van het departement; per begrip verplicht `skos:prefLabel`@nl, `skos:definition`@nl, `dct:source`, `skos:inScheme` (sjabloon in het bestand) |
-| Hergebruikte domeinmodellen | `riepr:` (exploitant, exploitatie, installatie, emissiepunt), `ov:` (AP Omgevingsvergunning), CPSV-AP, `vlaremrubrieken`, CSOR, gewestelijke handhavingsprioriteiten |
+| Hergebruikte domeinmodellen | `riepr:` (exploitant, exploitatie, installatie, emissiepunt), `ov:` (AP Omgevingsvergunning), `dossier:` (OSLO Dossier: zaak, dossier, stuk, procedurestap), CPSV-AP, `vlaremrubrieken`, CSOR, gewestelijke handhavingsprioriteiten |
 | Validatie | `mcp__ld-vocab__validate_file` (§5) |
 | Bronbestanden | in `source/`, Turtle als `.trig` (§4); vertrouwelijke bronnen (persoonsgegevens, dossiers) nooit in git |
 
@@ -57,7 +57,7 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | Pad | Rol |
 |---|---|
 | `src/main/input/<casus>/` | Eén directory per datavoorbeeld |
-| `src/main/resources/` | Thesaurus (`…/id/conceptscheme/inspectie_thesaurus/`), ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten |
+| `src/main/resources/` | Thesaurus (`…/id/conceptscheme/inspectie_thesaurus/`), ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), OSLO Dossier (`be/vlaanderen/data/ns/dossier/`, van <https://data.vlaanderen.be/ns/dossier.ttl>), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten |
 | `src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules` | Jena-inferentieregels voor `validate_file` (`--rules`) |
 | `src/main/cc/prefix/prefix.cc.ttl` | Prefixregister van prefix.cc voor `validate_file` (`getPrefixes.sh` om te vernieuwen) |
 | `documentatie/datamodel/` | Fase 3: `odd-config.yml` en gegenereerde artefacten in `generated/` (§7) |

@@ -53,6 +53,7 @@ databankschema (SQL), Java- en TypeScript-klassen, SHACL en diagrammen.
 | QUDT, OWL-Time, GeoSPARQL | grootheden en eenheden, tijd, plaats |
 | RIEPR | exploitant, exploitatie, installatie, emissiepunt |
 | AP Omgevingsvergunning | vergunningen en hun voorwaarden |
+| OSLO Dossier | zaak, dossier, stuk, procedurestap, activiteitcontext |
 | CPSV-AP | publieke dienstverlening |
 | CSOR | parameters en eenheden van het beleidsdomein |
 | VLAREM-rubrieken | ingedeelde inrichtingen en activiteiten |
