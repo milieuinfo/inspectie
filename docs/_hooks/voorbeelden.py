@@ -15,15 +15,17 @@ voorbeelden. Een nieuw voorbeeld verschijnt zo op de site zodra het gecommit is.
 
 import logging
 import re
+import sys
 from pathlib import Path
 
 from mkdocs.structure.files import File
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from repo import REPO_URL, ROOT, absolute_links  # noqa: E402
+
 log = logging.getLogger("mkdocs.hooks.voorbeelden")
 
-ROOT = Path(__file__).resolve().parents[2]
 INPUT = ROOT / "src" / "main" / "input"
-REPO_URL = "https://github.com/milieuinfo/inspectie"
 SECTION = "Datavoorbeelden"
 MAX_TTL_BYTES = 150_000
 
@@ -50,22 +52,7 @@ def _summary(readme):
 
 
 def _absolute_links(text, folder):
-    """Relatieve links naar bestanden in de repo worden links naar GitHub."""
-    def fix(match):
-        bang, label, target = match.group(1), match.group(2), match.group(3)
-        if re.match(r"^([a-z]+:|#|/)", target):
-            return match.group(0)
-        path, _, anchor = target.partition("#")
-        resolved = (folder / path).resolve()
-        try:
-            repo_path = resolved.relative_to(ROOT).as_posix()
-        except ValueError:
-            return match.group(0)
-        kind = "tree" if resolved.is_dir() else ("raw" if bang else "blob")
-        url = f"{REPO_URL}/{kind}/main/{repo_path}" + (f"#{anchor}" if anchor else "")
-        return f"{bang}[{label}]({url})"
-
-    return re.sub(r"(!?)\[([^\]]*)\]\(([^)\s]+)\)", fix, text)
+    return absolute_links(text, folder)
 
 
 def _demote(text):

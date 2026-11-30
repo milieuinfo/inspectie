@@ -1,8 +1,8 @@
 # Regelgeving
 
 Teksten van regelgeving die bron zijn voor de definities in de thesaurus. Een begrip dat hieruit
-komt, krijgt als `dct:source` de wet en het artikel als tekst, bv. `"DABM, art. 16.1.2, 7°"@nl`, en
-de ELI van het decreet als IRI. Justel heeft geen ankers per artikel; het artikel staat daarom in
+komt, krijgt de wet en het artikel als tekst in `dc:source`, bv. `"DABM, art. 16.1.2, 7°"@nl`, en
+de ELI van het decreet als IRI in `dct:source`. Justel heeft geen ankers per artikel; het artikel staat daarom in
 de tekst.
 
 De Codex geeft telkens de geconsolideerde versie die geldt op de dag van ophalen; de datum staat in

@@ -16,9 +16,15 @@ het applicatieprofiel.
 
     [:octicons-arrow-right-24: Naar de aanpak](aanpak.md)
 
+-   **Analyse**
+
+    De bronnen (domeinmodel, regelgeving) en de werkdocumenten met de open vragen.
+
+    [:octicons-arrow-right-24: Naar de analyse](analyse/index.md)
+
 -   **Begrippen**
 
-    De thesaurus van de domeinterminologie uit de business-analyse: het vertrekpunt.
+    De thesaurus van de domeinterminologie, met definities uit de regelgeving.
 
     [:octicons-arrow-right-24: Naar de begrippen](begrippen/index.md)
 

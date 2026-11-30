@@ -12,3 +12,19 @@ De thesaurus zelf blijft businesstaal: modelkeuzes staan er niet in.
 
 De thesaurus is een SKOS-conceptschema. Per begrip: een voorkeursterm, synoniemen, een definitie,
 de afbakening, een voorbeeld, bredere, engere en verwante begrippen, en de bron.
+
+## Bronnen van de definities
+
+Een definitie wordt nooit verzonnen: ze komt uit de regelgeving of uit het materiaal van de
+business. Elk begrip vermeldt zijn bron op twee manieren:
+
+| Eigenschap | Waarde | Voorbeeld |
+|---|---|---|
+| `dc:source` (DC Elements 1.1) | de bron als tekst, met het artikel | *Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 30°* |
+| `dct:source` (DCTERMS) | de bron als IRI, waar er een is: voor regelgeving de [ELI](https://eur-lex.europa.eu/eli-register/about.html) van het decreet in Justel | <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> |
+
+Justel heeft geen ankers per artikel; het artikel staat daarom in de tekst. De gebruikte
+regelgeving staat onder [Analyse › Regelgeving](../analyse/regelgeving.md), de kandidaat-begrippen
+die nog een definitie nodig hebben onder [Analyse › Voorstel van begrippen](../analyse/begrippenvoorstel.md).
+
+## Begrippen

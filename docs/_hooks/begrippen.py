@@ -7,7 +7,8 @@ anker op de slug van zijn IRI, zodat andere pagina's ernaar kunnen linken
 (`begrippen/index.md#<slug>`).
 
 Controles (een fout breekt `mkdocs build --strict`): elk begrip heeft een voorkeursterm en een
-definitie in het Nederlands en een bron, en elke `skos:broader`/`skos:related` wijst naar een
+definitie in het Nederlands en een bron (`dc:source` als tekst, `dct:source` als IRI; een tekst in
+`dct:source` is een fout), en elke `skos:broader`/`skos:related` wijst naar een
 begrip in de thesaurus.
 """
 
@@ -15,7 +16,7 @@ import logging
 from pathlib import Path
 
 from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS
+from rdflib.namespace import DC, DCTERMS, RDF, SKOS
 
 log = logging.getLogger("mkdocs.hooks.begrippen")
 
@@ -59,8 +60,12 @@ def _check(graph, concepts):
             log.error("Begrip %s heeft meer dan één skos:prefLabel in het Nederlands", c)
         if not _nl(graph, c, SKOS.definition):
             log.error("Begrip '%s' heeft geen skos:definition", label)
-        if not list(graph.objects(c, DCTERMS.source)):
-            log.error("Begrip '%s' heeft geen dct:source", label)
+        if not list(graph.objects(c, DC.source)) and not list(graph.objects(c, DCTERMS.source)):
+            log.error("Begrip '%s' heeft geen bron (dc:source of dct:source)", label)
+        for s in graph.objects(c, DCTERMS.source):
+            if not isinstance(s, URIRef):
+                log.error("Begrip '%s': dct:source '%s' is geen IRI; een bron als tekst hoort in dc:source",
+                          label, s)
         for prop in (SKOS.broader, SKOS.narrower, SKOS.related):
             for target in graph.objects(c, prop):
                 if target not in concepts:
@@ -74,7 +79,7 @@ def _link(concepts, iri):
 
 def _entry(graph, concepts, c):
     label = concepts[c]
-    lines = [f"### {label} {{ #{_slug(c)} }}", ""]
+    lines = [f"#### {label} {{ #{_slug(c)} }}", ""]
     for text in _nl(graph, c, SKOS.definition):
         lines += [text, ""]
     rows = []
@@ -91,11 +96,10 @@ def _entry(graph, concepts, c):
     row("Enger", sorted((_link(concepts, n) for n in narrower), key=str.casefold))
     related = set(graph.objects(c, SKOS.related)) | set(graph.subjects(SKOS.related, c))
     row("Verwant", sorted((_link(concepts, r) for r in related), key=str.casefold))
-    sources = list(graph.objects(c, DCTERMS.source))
-    texts = sorted(str(s) for s in sources if not isinstance(s, URIRef))
+    texts = sorted(str(s) for s in graph.objects(c, DC.source))
     links = sorted(f"[ELI]({s})" if "/eli/" in str(s) else f"<{s}>"
-                   for s in sources if isinstance(s, URIRef))
-    row("Bron", [" ".join(texts + links)] if sources else [])
+                   for s in graph.objects(c, DCTERMS.source) if isinstance(s, URIRef))
+    row("Bron", [" ".join(texts + links)] if texts or links else [])
     row("IRI", [f"`{c}`"])
     if rows:
         lines += ["| | |", "|---|---|", *rows, ""]
@@ -115,7 +119,7 @@ def _render(graph):
         first = concepts[c][:1].upper()
         if first != letter:
             letter = first
-            out.append(f"## {letter}\n")
+            out.append(f"### {letter}\n")
         out.append(_entry(graph, concepts, c))
     return "\n".join(out) + "\n"
 

@@ -64,9 +64,11 @@ extra:
 extra_css:
   - stylesheets/extra.css
 
-# De hooks tonen de bronnen in de repo zonder ze te kopiëren: de thesaurus (SKOS) op de pagina
-# Begrippen, en per directory onder src/main/input/ een pagina onder Datavoorbeelden.
+# De hooks tonen de bronnen in de repo zonder ze te kopiëren: de werkdocumenten uit analyse/
+# onder Analyse, de thesaurus (SKOS) op de pagina Begrippen, en per directory onder
+# src/main/input/ een pagina onder Datavoorbeelden. docs/_hooks/repo.py is gedeelde code.
 hooks:
+  - docs/_hooks/analyse.py
   - docs/_hooks/begrippen.py
   - docs/_hooks/voorbeelden.py
 
@@ -104,6 +106,10 @@ nav:
   - Start:
       - index.md
       - Aanpak: aanpak.md
+  - Analyse:
+      - analyse/index.md
+      - Voorstel van begrippen: analyse/begrippenvoorstel.md
+      - Regelgeving: analyse/regelgeving.md
   - Begrippen:
       - begrippen/index.md
   - Datavoorbeelden:
