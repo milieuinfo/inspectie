@@ -91,7 +91,11 @@ def _entry(graph, concepts, c):
     row("Enger", sorted((_link(concepts, n) for n in narrower), key=str.casefold))
     related = set(graph.objects(c, SKOS.related)) | set(graph.subjects(SKOS.related, c))
     row("Verwant", sorted((_link(concepts, r) for r in related), key=str.casefold))
-    row("Bron", sorted(str(s) for s in graph.objects(c, DCTERMS.source)))
+    sources = list(graph.objects(c, DCTERMS.source))
+    texts = sorted(str(s) for s in sources if not isinstance(s, URIRef))
+    links = sorted(f"[ELI]({s})" if "/eli/" in str(s) else f"<{s}>"
+                   for s in sources if isinstance(s, URIRef))
+    row("Bron", [" ".join(texts + links)] if sources else [])
     row("IRI", [f"`{c}`"])
     if rows:
         lines += ["| | |", "|---|---|", *rows, ""]

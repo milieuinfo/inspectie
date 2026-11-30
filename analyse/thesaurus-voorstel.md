@@ -8,6 +8,9 @@ verzamelt per kandidaat-begrip wat het schema zegt. De kolom *Definitie* vult de
 dan gaat een begrip naar de thesaurus (`inspectie_thesaurus.ttl`), want elk begrip daar heeft een
 definitie en een bron.
 
+De begrippen waarvoor de regelgeving een definitie geeft, staan al in de thesaurus (zie
+§6); in de tabellen staat dan *in de thesaurus* met het artikel.
+
 Afspraken voor dit voorstel:
 
 - **Voorkeursterm** in het enkelvoud, kleine letter, zoals de business hem gebruikt. Varianten uit
@@ -46,8 +49,8 @@ De omkaderde zone met de labels *handhaving* en *VHP*.
 | vastgesteld feit | `vastgesteld feit`; in de notities ook *vaststelling* | titel, een attribuut zonder naam met de waarden *naleving / dreigende schending / inbreuk / misdrijf*, omschrijving, stukken, controle en inspecteur; verwijst naar een rechtsbrononderdeel, een vergunde toestand, een locatie en een perceel | NormatieveBepaling / Resultaat / VaststellingVergundeToestand | | Zijn *vastgesteld feit* en *vaststelling* synoniemen? Notitie bij *VaststellingVergundeToestand*: "onderdeel van vaststelling? geen zin om dit apart te houden". |
 | naleving | waarde van het attribuut zonder naam van een vastgesteld feit | | | | |
 | dreigende schending | idem | | | | |
-| inbreuk | idem | | | | Verschil met *milieu-inbreuk* uit de regelgeving? |
-| misdrijf | idem | | | | Verschil met *milieumisdrijf* uit de regelgeving? |
+| inbreuk | idem | | | in de thesaurus (Kaderdecreet, art. 2, 17°) | Verschil met *milieu-inbreuk* uit de regelgeving? |
+| misdrijf | idem | | | in de thesaurus (Kaderdecreet, art. 2, 19°) | Verschil met *milieumisdrijf* uit de regelgeving? |
 | historiek van schendingen | `historiek schendingen` | titel, omschrijving, beoordeling; hangt aan een perceel | | | Is dit een eigen begrip, of een overzicht van vroegere vastgestelde feiten? |
 | maatregel | `maatregelen` | type, titel, omschrijving, uitvoeringstermijn, verantwoordelijke, datum afsluiting; volgt uit een instrument | | | |
 | herstelactie | type *herstelactie* | waarde van *type* van maatregel | | | |
@@ -55,7 +58,7 @@ De omkaderde zone met de labels *handhaving* en *VHP*.
 | actiepunt | `actiepunten (opvolgingen)`; synoniem *opvolging* | titel, omschrijving, uitvoeringstermijn, chronologie, verantwoordelijke, status *open / afgesloten*, datum afsluiting; volgt uit een instrument; kan naar een ander actiepunt verwijzen | | | Notitie: een annex van actiepunten moet aan een instrument (stuk) toegevoegd kunnen worden. |
 | instrument | `Instrument (Stuk/activiteitencontext)` | auteur (1..\*), datum (1..\*), identificator; leidt tot actiepunten en maatregelen | Stuk / Activiteitencontext | | Welke instrumenten zijn er (aanmaning, verslag van vaststelling, proces-verbaal, …)? Notities: is het werk om een instrument te maken een activiteit? Is een instrument een soort procedurestap? |
 | taak | `taken (intern)` | titel, omschrijving, deadline, prioriteit, bijzondere opdracht/voorwaarden, status *open / gepland / afgerond*, datum open, datum afgesloten, toezichthouder | | | Is een relatie *aanleiding – taak* rechtstreeks nodig? (notitie: ja, zeker als *taak – stamdossier* wegvalt) |
-| toezichthouder | `toezichthouder (Agent / sensor)`; in een attribuut ook *inspecteur* | naam, status *actief / niet-actief / uit dienst*, datum indiensttreding en uitdiensttreding, taken, hoedanigheid | Agent / Sensor | | Zijn *toezichthouder* en *inspecteur* synoniemen? |
+| toezichthouder | `toezichthouder (Agent / sensor)`; in een attribuut ook *inspecteur* | naam, status *actief / niet-actief / uit dienst*, datum indiensttreding en uitdiensttreding, taken, hoedanigheid | Agent / Sensor | in de thesaurus (Kaderdecreet, art. 2, 30°) | Zijn *toezichthouder* en *inspecteur* synoniemen? |
 | hoedanigheid | `Hoedanigheid (AgentInRol)` | rol | AgentInRol | | Welke hoedanigheden zijn er? |
 | beslissing van het parket | `beslissing parket` | beslissing, datum kennisgeving, commentaar; hangt aan een vastgesteld feit en aan een taak | | | Welke beslissingen zijn er (seponering, vervolging, …)? |
 | stuk | `Stukken` | auteur, naam, datum, identificator (informatieclassificatie), inhoud, tags, omschrijving | | | Notitie: *inhoud = omschrijving?* |
@@ -85,8 +88,8 @@ De omkaderde zone bovenaan, met gegevens uit het omgevingsloket.
 | vergunningsklasse | *klasse 1/2/3* | waarde van een vergunning; gekoppeld aan de inrichting | | | Is dit de klasse van de vergunning of van de inrichting? |
 | vergunde toestand | `VergundeToestand`; waarden *vergund / tijdelijk ingetrokken / verlopen / ingetrokken* | voorwerp (locatie), toestandsdatum | VergundeToestand (AP Omgevingsvergunning) | | |
 | vergunninghouder | relatie bij vergunning | start en eind | | | |
-| exploitant | relatie bij vergunning | — | | | Verschil met de vergunninghouder? |
-| ingedeelde inrichting of activiteit | `IIOA`; afkorting *IIOA* | inrichtingsnummer, indeling, Seveso-status | | | |
+| exploitant | relatie bij vergunning | — | | in de thesaurus (DABM, art. 5.1.1, 4°) | Verschil met de vergunninghouder? |
+| ingedeelde inrichting of activiteit | `IIOA`; afkorting *IIOA* | inrichtingsnummer, indeling, Seveso-status | | in de thesaurus (DABM, art. 5.1.1, 8°) | |
 | Seveso-inrichting | *seveso: hogedrempel / lagedrempel* | attribuut van de IIOA | | | |
 | hogedrempelinrichting | waarde *hogedrempel* | | | | |
 | lagedrempelinrichting | waarde *lagedrempel* | | | | |
@@ -94,7 +97,7 @@ De omkaderde zone bovenaan, met gegevens uit het omgevingsloket.
 | installatie | `installaties` | GPBV-installatie J/N, status *actief / slapend / niet-actief*, omschrijving; hoort bij een IIOA | | | |
 | terreinobject | `terreinobjecten` | dezelfde attributen als installatie | | | Wat onderscheidt een terreinobject van een installatie? |
 | bijzonder terreinobject | label in de zone *emissies* | — | | | |
-| GPBV-installatie | *GPBV-installatie J/N* | attribuut van installatie | | | (GPBV: geïntegreerde preventie en bestrijding van verontreiniging) |
+| GPBV-installatie | *GPBV-installatie J/N* | attribuut van installatie | | in de thesaurus (DABM, art. 5.1.1, 6°) | (GPBV: geïntegreerde preventie en bestrijding van verontreiniging) |
 | voorwaarde | `voorwaarden` | algemene voorwaarden, specifieke voorwaarden, omschrijving; hoort bij een vergunning | | | |
 | algemene voorwaarde | waarde | | | | Synoniem van *sectorale voorwaarde*? |
 | sectorale voorwaarde | in `voorwaarden / gebruikseisen / advies`: *sectorale voorwaarden ~ algemene gebruikseisen* | | | | |
@@ -152,3 +155,44 @@ als een vastgesteld feit of een aanleiding ernaar verwijst.
 7. Welke soorten *instrument*, *maatregel*, *hoedanigheid*, *belanghebbende* en *beslissing van het
    parket* zijn er?
 8. Waar staat *VHP* voor?
+
+## 6. Uit de regelgeving
+
+Op 30/11/2026 zijn 34 begrippen met hun wettelijke definitie in de thesaurus opgenomen, letterlijk
+uit de bronnen in [`bronnen/regelgeving/`](bronnen/regelgeving/README.md). Elk begrip verwijst
+naar het artikel en naar de ELI van het decreet:
+
+- **[Kaderdecreet Vlaamse Handhaving](https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel), art. 2** (28): administratieve regularisatie,
+  beboetingsinstantie, bestuurlijke beveiligingsbeslissing, bestuurlijke herstelbeslissing,
+  bestuurlijke sanctie, bestuurlijk sanctiedossier, bestuurlijk sepot, beveiligingsmaatregel,
+  gedraging, hersteldossier, herstelinstantie, herstelschikking, inbreuk, inperkende maatregel,
+  misdrijf, normschending, onregelmatigheid, opsporing, publieke herstelmaatregel, publieke schade,
+  publiek verlies, referentietoestand, sanctiebeslissing, straf, toezicht, toezichthouder, Vlaamse
+  inspectiedienst, Vlaamse regelgeving.
+- **[DABM](https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel)** (6): exploitant, GPBV-installatie, indelingslijst, ingedeelde inrichting of activiteit,
+  inrichting (art. 5.1.1); milieuvoorschrift (art. 16.1.2, 7°).
+
+Niet opgenomen uit art. 2 van het Kaderdecreet: definities zonder band met het domeinmodel
+(algemene verordening gegevensbescherming, beveiligde zending, elektronisch aangetekende zending,
+Handhavingscollege, vervoermiddel, Vlaamse overheid, Vlaamse Toezichtcommissie).
+
+Bredere en verwante begrippen volgen alleen uit de tekst van de definities: *inbreuk*, *misdrijf* en
+*normschending* zijn "gedragingen" (enger dan *gedraging*); *beveiligingsmaatregelen* omvatten
+*inperkende maatregelen*.
+
+### Nieuwe vragen aan de business
+
+1. *Herstelactie* (type van maatregel in het domeinmodel): is dat een *publieke herstelmaatregel*?
+2. *Dwangsom*: het Kaderdecreet definieert de dwangsom niet, maar verbindt ze aan een bestuurlijk
+   herstelbevel en een herstelschikking (art. 52 en 60). Is een dwangsom in het domeinmodel een
+   soort maatregel, of hoort ze bij de herstelbeslissing?
+3. *Dreigende schending* (waarde van een vastgesteld feit): het Kaderdecreet spreekt van "dreigende
+   normschendingen, inbreuken of misdrijven" (art. 10) en kent ook de *normschending*, die in de
+   waardelijst ontbreekt. Moet *normschending* erbij?
+4. *Controle* in het domeinmodel en *toezicht* in het Kaderdecreet: is een controle één handeling
+   van toezicht?
+5. *Installatie* in het domeinmodel en *inrichting* in het DABM (die "installaties" omvat): hoe
+   verhouden ze zich?
+6. Instrumenten: het Kaderdecreet noemt *raadgeving*, *waarschuwing*, *proces-verbaal*, *verslag van
+   vaststelling*, *controleverslag* en *administratief verslag* (art. 4, 9 en 10), zonder ze te
+   definiëren. Zijn dat de instrumenten uit het domeinmodel?

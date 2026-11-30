@@ -26,8 +26,276 @@
 #       skos:inScheme conceptscheme:inspectie_thesaurus .
 
 @prefix skos:          <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:           <http://purl.org/dc/terms/> .
 @prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/> .
+@prefix begrip:        <https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/> .
 
 conceptscheme:inspectie_thesaurus a skos:ConceptScheme ;
     skos:prefLabel "Thesaurus inspectie"@nl ;
     skos:definition "Begrippen uit de business-analyse van de toepassing voor inspectie binnen het beleidsdomein Omgeving: toezicht, vaststellingen en handhaving bij exploitaties, installaties en vergunningen."@nl .
+
+# ---------------------------------------------------------------------------
+# Begrippen met een definitie uit de regelgeving (letterlijk overgenomen; zie
+# analyse/bronnen/regelgeving/). dct:source vermeldt het artikel als tekst en het decreet als ELI
+# (geconsolideerde versie in Justel; Justel heeft geen ankers per artikel):
+#   Kaderdecreet Vlaamse Handhaving  https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel
+#   DABM                             https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel De wet definieert in het meervoud
+# ("beveiligingsmaatregelen"); de voorkeursterm staat in het enkelvoud.
+# ---------------------------------------------------------------------------
+
+begrip:administratieve_regularisatie a skos:Concept ;
+    skos:prefLabel "administratieve regularisatie"@nl ;
+    skos:definition "zich in regel stellen door te voldoen aan een administratieve verplichting."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 1° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beboetingsinstantie a skos:Concept ;
+    skos:prefLabel "beboetingsinstantie"@nl ;
+    skos:definition "de personeelsleden of de entiteiten van de Vlaamse overheid die binnen hetzelfde beleidsdomein of voor dezelfde regelgeving door de Vlaamse Regering belast zijn met de bestuurlijke vervolging en sanctionering van bepaalde misdrijven of inbreuken."@nl ;
+    skos:related begrip:bestuurlijke_sanctie ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 3° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuurlijke_beveiligingsbeslissing a skos:Concept ;
+    skos:prefLabel "bestuurlijke beveiligingsbeslissing"@nl ;
+    skos:definition "het besluit van de toezichthouder of de herstelinstantie waarin wordt beslist over het opleggen van beveiligings-maatregelen."@nl ;
+    skos:related begrip:beveiligingsmaatregel , begrip:toezichthouder , begrip:herstelinstantie ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 4° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuurlijke_herstelbeslissing a skos:Concept ;
+    skos:prefLabel "bestuurlijke herstelbeslissing"@nl ;
+    skos:definition "het besluit van de herstelinstantie, waarin wordt beslist over het opleggen van publieke herstelmaatregelen."@nl ;
+    skos:related begrip:herstelinstantie , begrip:publieke_herstelmaatregel ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 5° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuurlijke_sanctie a skos:Concept ;
+    skos:prefLabel "bestuurlijke sanctie"@nl ;
+    skos:definition "een sanctie, andere dan een tuchtsanctie, die gericht is op leedtoevoeging en die in eerste instantie opgelegd wordt door een bestuur."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 6° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuurlijk_sanctiedossier a skos:Concept ;
+    skos:prefLabel "bestuurlijk sanctiedossier"@nl ;
+    skos:definition "het dossier dat door de beboetingsinstantie wordt samengesteld met het oog op de bestuurlijke vervolging van daartoe geïdentificeerde personen."@nl ;
+    skos:related begrip:beboetingsinstantie ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 7° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuurlijk_sepot a skos:Concept ;
+    skos:prefLabel "bestuurlijk sepot"@nl ;
+    skos:definition "de voorlopige en herroepbare beslissing van de beboetingsinstantie om geen bestuurlijke vervolging in te stellen."@nl ;
+    skos:related begrip:beboetingsinstantie ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 8° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beveiligingsmaatregel a skos:Concept ;
+    skos:prefLabel "beveiligingsmaatregel"@nl ;
+    skos:definition "de inperkende maatregelen of maatregelen die moeten voorkomen dat misdrijven, inbreuken of normschendingen worden gepleegd of voortgezet."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 10° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:gedraging a skos:Concept ;
+    skos:prefLabel "gedraging"@nl ;
+    skos:definition "handelen of nalaten te handelen."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 12° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:hersteldossier a skos:Concept ;
+    skos:prefLabel "hersteldossier"@nl ;
+    skos:definition "het dossier dat door de herstelinstantie wordt samengesteld met het oog op de beoordeling of publieke herstelmaatregelen moeten worden opgelegd aan daartoe geïdentificeerde personen."@nl ;
+    skos:related begrip:herstelinstantie , begrip:publieke_herstelmaatregel ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 14° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:herstelinstantie a skos:Concept ;
+    skos:prefLabel "herstelinstantie"@nl ;
+    skos:definition "de bestuurlijke instantie of personen die voor Vlaamse regelgeving zijn aangewezen om toe te zien op herstel en beveiliging conform dit decreet."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 15° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:herstelschikking a skos:Concept ;
+    skos:prefLabel "herstelschikking"@nl ;
+    skos:definition "de overeenkomst tussen de herstelinstantie en overtreders of andere belanghebbenden die gericht is op het vrijwillig herstel van publieke schade en opgenomen is in een uitvoerbare authentieke akte."@nl ;
+    skos:related begrip:herstelinstantie , begrip:publieke_schade ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 16° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:inbreuk a skos:Concept ;
+    skos:prefLabel "inbreuk"@nl ;
+    skos:definition "de gedragingen die op grond van de geschonden Vlaamse regelgeving uitsluitend met bestuurlijke sancties gesanctioneerd kunnen worden."@nl ;
+    skos:broader begrip:gedraging ;
+    skos:related begrip:bestuurlijke_sanctie ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 17° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:inperkende_maatregel a skos:Concept ;
+    skos:prefLabel "inperkende maatregel"@nl ;
+    skos:definition "de maatregelen die moeten voorkomen dat publieke verliezen optreden of nog verder toenemen."@nl ;
+    skos:broader begrip:beveiligingsmaatregel ;
+    skos:related begrip:publiek_verlies ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 18° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:misdrijf a skos:Concept ;
+    skos:prefLabel "misdrijf"@nl ;
+    skos:definition "de gedragingen die op grond van Vlaamse regelgeving met straffen kunnen worden gesanctioneerd."@nl ;
+    skos:broader begrip:gedraging ;
+    skos:related begrip:straf ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 19° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:normschending a skos:Concept ;
+    skos:prefLabel "normschending"@nl ;
+    skos:definition "de gedragingen die uitdrukkelijk door Vlaamse regelgeving als normschending zijn aangewezen. Die gedragingen zijn verboden, zonder dat ze een misdrijf of een inbreuk uitmaken."@nl ;
+    skos:broader begrip:gedraging ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 20° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:onregelmatigheid a skos:Concept ;
+    skos:prefLabel "onregelmatigheid"@nl ;
+    skos:definition "een toestand, gebeurtenis of gedraging die in strijd met Vlaamse regelgeving tot stand is gebracht."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 21° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:opsporing a skos:Concept ;
+    skos:prefLabel "opsporing"@nl ;
+    skos:definition "de handelingen die ertoe strekken misdrijven of inbreuken, hun daders en de bewijzen ervan op te sporen. Via die handelingen worden gegevens verzameld die dienstig zijn voor de strafrechtelijke of bestuurlijke vervolging en die beslissingen in het kader van herstel of beveiliging kunnen ondersteunen."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 22° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:publieke_herstelmaatregel a skos:Concept ;
+    skos:prefLabel "publieke herstelmaatregel"@nl ;
+    skos:definition "de maatregelen die gericht zijn op het herstel van publieke schade."@nl ;
+    skos:related begrip:publieke_schade ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 23° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:publieke_schade a skos:Concept ;
+    skos:prefLabel "publieke schade"@nl ;
+    skos:definition "de onregelmatigheden die het misdrijf, de inbreuk of de normschending vormen of er het gevolg van zijn, en de publieke verliezen die met die onregelmatigheden gepaard gaan."@nl ;
+    skos:related begrip:onregelmatigheid , begrip:publiek_verlies ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 24° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:publiek_verlies a skos:Concept ;
+    skos:prefLabel "publiek verlies"@nl ;
+    skos:definition "een reële krenking van het algemeen belang dat beschermd wordt door de Vlaamse regelgeving die is geschonden."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 25° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:referentietoestand a skos:Concept ;
+    skos:prefLabel "referentietoestand"@nl ;
+    skos:definition "de toestand zoals die bestond voordat de normschending, de inbreuk of het misdrijf is gepleegd."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 26° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:sanctiebeslissing a skos:Concept ;
+    skos:prefLabel "sanctiebeslissing"@nl ;
+    skos:definition "een beslissing waarin bestuurlijke sancties worden opgelegd."@nl ;
+    skos:related begrip:bestuurlijke_sanctie ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 27° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:straf a skos:Concept ;
+    skos:prefLabel "straf"@nl ;
+    skos:definition "een sanctie die gericht is op leedtoevoeging en die alleen door een rechtbank kan worden opgelegd."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 28° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:toezicht a skos:Concept ;
+    skos:prefLabel "toezicht"@nl ;
+    skos:definition "een handeling die erop gericht is om de naleving van Vlaamse regelgeving te controleren."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 29° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:toezichthouder a skos:Concept ;
+    skos:prefLabel "toezichthouder"@nl ;
+    skos:definition "een persoon die bevoegd is om toezicht en opsporing uit te oefenen."@nl ;
+    skos:related begrip:toezicht , begrip:opsporing ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 30° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vlaamse_inspectiedienst a skos:Concept ;
+    skos:prefLabel "Vlaamse inspectiedienst"@nl ;
+    skos:definition "een entiteit van de Vlaamse overheid die binnen hetzelfde beleidsdomein of voor dezelfde regelgeving belast is met de handhaving van Vlaamse regelgeving."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 31° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vlaamse_regelgeving a skos:Concept ;
+    skos:prefLabel "Vlaamse regelgeving"@nl ;
+    skos:definition "de normen die rechtstreeks op de rechtsonderhorige van toepassing zijn en die een aangelegenheid regelen waarvoor het Vlaamse Gewest of de Vlaamse Gemeenschap bevoegd is."@nl ;
+    dct:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 33° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:exploitant a skos:Concept ;
+    skos:prefLabel "exploitant"@nl ;
+    skos:definition "de natuurlijke persoon of rechtspersoon die een ingedeelde inrichting exploiteert of voor de rekening van wie ze wordt geëxploiteerd."@nl ;
+    skos:related begrip:ingedeelde_inrichting_of_activiteit ;
+    dct:source "DABM, art. 5.1.1, 4° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:gpbv_installatie a skos:Concept ;
+    skos:prefLabel "GPBV-installatie"@nl ;
+    skos:definition "een vaste technische eenheid waarin een of meer van de activiteiten en processen, vermeld in de indelingslijst, en aangeduid met de letter X in de vierde kolom van de indelingslijst, alsook andere op dezelfde locatie ten uitvoer gebrachte en daarmee rechtstreeks samenhangende activiteiten plaatsvinden die technisch in verband staan met de voormelde activiteiten en die gevolgen kunnen hebben voor de emissies en de verontreiniging."@nl ;
+    skos:related begrip:indelingslijst ;
+    dct:source "DABM, art. 5.1.1, 6° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:indelingslijst a skos:Concept ;
+    skos:prefLabel "indelingslijst"@nl ;
+    skos:definition "de lijst, vastgesteld door de Vlaamse Regering bestaande uit rubrieken die een omschrijving omvatten van de inrichtingen en activiteiten die ernstige risico's of hinder voor de mens en het milieu kunnen inhouden."@nl ;
+    dct:source "DABM, art. 5.1.1, 7° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:ingedeelde_inrichting_of_activiteit a skos:Concept ;
+    skos:prefLabel "ingedeelde inrichting of activiteit"@nl ;
+    skos:hiddenLabel "IIOA"@nl ;
+    skos:definition "één inrichting of activiteit en de aanhorigheden ervan op een bepaalde locatie of, in voorkomend geval, meerdere inrichtingen of activiteiten en de aanhorigheden ervan op een bepaalde locatie die voor hun exploitatie als een samenhangend technisch geheel moeten worden beschouwd. Het feit dat verschillende inrichtingen en activiteiten een verschillend eigendomsstatuut hebben belet niet dat ze door hun onderlinge technische samenhang als één ingedeelde inrichting of activiteit kunnen worden beschouwd."@nl ;
+    skos:related begrip:inrichting ;
+    dct:source "DABM, art. 5.1.1, 8° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:inrichting a skos:Concept ;
+    skos:prefLabel "inrichting"@nl ;
+    skos:definition "de bedrijven, werkplaatsen, opslagplaatsen, installaties, machines en toestellen, als omschreven in de indelingslijst."@nl ;
+    skos:related begrip:indelingslijst ;
+    dct:source "DABM, art. 5.1.1, 9° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:milieuvoorschrift a skos:Concept ;
+    skos:prefLabel "milieuvoorschrift"@nl ;
+    skos:definition "alle bepalingen die een verplichting inhouden, ongeacht of het gaat om een algemeen of individueel geldende regeling, op voorwaarde dat de bepaling onder het toepassingsgebied, vermeld in artikel 16.1.1, valt."@nl ;
+    dct:source "DABM, art. 16.1.2, 7° (Codex, versie 30/11/2026)"@nl , <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
