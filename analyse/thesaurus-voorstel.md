@@ -191,8 +191,39 @@ Bredere en verwante begrippen volgen alleen uit de tekst van de definities: *inb
    waardelijst ontbreekt. Moet *normschending* erbij?
 4. *Controle* in het domeinmodel en *toezicht* in het Kaderdecreet: is een controle één handeling
    van toezicht?
-5. *Installatie* in het domeinmodel en *inrichting* in het DABM (die "installaties" omvat): hoe
-   verhouden ze zich?
+5. *Installatie* in het domeinmodel en *inrichting* in het DABM: hoe verhouden ze zich? Een
+   lezing uit de bronnen, te bevestigen of te corrigeren:
+   - het DABM noemt installaties als één soort inrichting: *inrichtingen* zijn "de bedrijven,
+     werkplaatsen, opslagplaatsen, installaties, machines en toestellen, als omschreven in de
+     indelingslijst" (art. 5.1.1, 9°). Een installatie is dan een inrichting zodra de
+     indelingslijst ze omschrijft, en *installatie* is enger dan *inrichting*;
+   - de *ingedeelde inrichting of activiteit* is het samenhangend technisch geheel op één locatie
+     (art. 5.1.1, 8°); in het domeinmodel hoort een installatie bij een IIOA;
+   - RIEPR definieert `riepr:Installatie` als "infrastructuur of een verzameling van infrastructuur
+     op een bepaalde locatie die een specifieke functie vervult" en hangt de rubriek niet aan de
+     installatie maar aan het proces (`riepr:rubriek`, domein `riepr:Proces`).
+
+   Wat is een *terreinobject* (zelfde attributen als installatie in het domeinmodel)? Geen van de
+   bronnen vermeldt het.
 6. Instrumenten: het Kaderdecreet noemt *raadgeving*, *waarschuwing*, *proces-verbaal*, *verslag van
    vaststelling*, *controleverslag* en *administratief verslag* (art. 4, 9 en 10), zonder ze te
    definiëren. Zijn dat de instrumenten uit het domeinmodel?
+7. **Waarvoor wordt een vergunning verleend: voor een activiteit, of voor een installatie of
+   inrichting?** Het AP Omgevingsvergunning kent geen installatie of inrichting: het voorwerp van
+   een vergunning is een *Activiteit*, "geheel van handelingen die een of meerdere Rechtssubjecten
+   binnen een welbepaald tijdsbestek en op een welbepaalde locatie ten uitvoer (willen) (laten)
+   brengen […]", getypeerd met een *Juridische Categorie* (de rubriek). De analist van dat model
+   leest "een vergunning voor een installatie of inrichting" als "een vergunning voor het uitbaten
+   ervan". Het DABM formuleert het zo:
+   - "Voor de **exploitatie** van een ingedeelde inrichting of activiteit van de eerste of de tweede
+     klasse of voor de verandering ervan is een omgevingsvergunning vereist" (art. 5.2.1; derde
+     klasse: een meldingsakte);
+   - *exploiteren*: "het installeren, in werking stellen, gebruiken of in stand houden van
+     ingedeelde inrichtingen of het aanvangen en uitvoeren van ingedeelde activiteiten"
+     (art. 5.1.1, 5°).
+
+   De wet verbindt de vergunning dus met de exploitatie, een handeling, van een inrichting of
+   activiteit. Vragen aan de business: klopt die lezing ook in de praktijk van de inspectie? Toetst
+   een toezichthouder een vaststelling aan de vergunde *exploitatie* (wat er gebeurt) of aan de
+   vergunde *inrichting* (wat er staat)? En is *vergund* dan een eigenschap van de installatie, van
+   de IIOA of van de exploitatie?
