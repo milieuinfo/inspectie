@@ -1,16 +1,29 @@
 # Aanpak
 
-Het project verloopt in drie fasen, in deze volgorde. Een fase begint pas als de vorige haar vragen
-beantwoordt.
+De analyse vertrekt van een thesaurus van de domeinterminologie en verloopt daarna in drie fasen, in
+deze volgorde. Een fase begint pas als de vorige haar vragen beantwoordt.
 
 ```mermaid
 flowchart LR
-    A["1. Datavoorbeelden<br/>casussen als Linked Data"] --> B["2. Ontologie<br/>inspectie.ttl"]
+    T["Thesaurus<br/>businesstaal"] --> A["1. Datavoorbeelden<br/>casussen als Linked Data"]
+    A --> B["2. Ontologie<br/>inspectie.ttl"]
     B --> C["3. Generatie<br/>SQL, Java, TypeScript,<br/>SHACL, diagrammen"]
+    T -. "plaats van elk begrip" .-> B
+    style T fill:#fe7130,stroke:#2E5C8A,color:#000
     style A fill:#60c4e4,stroke:#2E5C8A,color:#000
     style B fill:#7f59ae,stroke:#2E5C8A,color:#fff
     style C fill:#f8b622,stroke:#2E5C8A,color:#000
 ```
+
+## Thesaurus
+
+De [begrippen](begrippen/index.md) uit de business-analyse, in businesstaal: voorkeursterm,
+synoniemen, definitie, afbakening en bron. Er staan nog geen modelkeuzes in.
+
+Het modelleren gebeurt daarna in twee stappen: eerst met de geladen, abstracte modellen, daarna
+ingevuld met de businesstaal. Elk begrip krijgt dan een plaats in het model, als eigen subklasse of
+als begrip in een codelijst
+([R18](https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/linked-data.md#r18--type-with-a-concept-or-with-a-class)).
 
 ## 1. Datavoorbeelden
 

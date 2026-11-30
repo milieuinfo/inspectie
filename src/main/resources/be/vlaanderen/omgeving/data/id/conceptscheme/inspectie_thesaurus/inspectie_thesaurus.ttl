@@ -1,0 +1,33 @@
+# Thesaurus van de domeinterminologie voor inspectie (beleidsdomein Omgeving)
+#
+# Businesstaal uit de business-analyse, zonder modelkeuzes: welke term de business gebruikt,
+# wat hij betekent en waar hij vandaan komt. Waar een begrip in het model terechtkomt (als
+# subklasse of als begrip in een codelijst, R18) wordt later beslist, op basis van de
+# datavoorbeelden.
+#
+# IRI's volgen het patroon van de codelijsten van het departement en zijn VOORLOPIG
+# (vast te leggen in het beslisdocument):
+#   conceptschema  https://data.omgeving.vlaanderen.be/id/conceptscheme/inspectie_thesaurus
+#   begrip         https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/<slug>
+#   <slug>: de voorkeursterm in kleine letters, woorden gescheiden door "_".
+#
+# Sjabloon voor een begrip (alleen prefLabel, definition, inScheme en source zijn verplicht):
+#
+#   begrip:<slug> a skos:Concept ;
+#       skos:prefLabel "<voorkeursterm>"@nl ;
+#       skos:altLabel "<synoniem>"@nl ;                  # nul of meer
+#       skos:hiddenLabel "<afkorting of oude term>"@nl ;  # vindbaar, niet getoond
+#       skos:definition "<definitie in één zin>"@nl ;
+#       skos:scopeNote "<afbakening, wat er niet onder valt>"@nl ;
+#       skos:example "<voorbeeld uit de praktijk>"@nl ;
+#       skos:broader begrip:<bredere term> ;             # of skos:topConceptOf
+#       skos:related begrip:<verwante term> ;
+#       dct:source "<bron: workshop, document, artikel van de regelgeving>"@nl ;
+#       skos:inScheme conceptscheme:inspectie_thesaurus .
+
+@prefix skos:          <http://www.w3.org/2004/02/skos/core#> .
+@prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/> .
+
+conceptscheme:inspectie_thesaurus a skos:ConceptScheme ;
+    skos:prefLabel "Thesaurus inspectie"@nl ;
+    skos:definition "Begrippen uit de business-analyse van de toepassing voor inspectie binnen het beleidsdomein Omgeving: toezicht, vaststellingen en handhaving bij exploitaties, installaties en vergunningen."@nl .

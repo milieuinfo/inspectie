@@ -16,6 +16,12 @@ het applicatieprofiel.
 
     [:octicons-arrow-right-24: Naar de aanpak](aanpak.md)
 
+-   **Begrippen**
+
+    De thesaurus van de domeinterminologie uit de business-analyse: het vertrekpunt.
+
+    [:octicons-arrow-right-24: Naar de begrippen](begrippen/index.md)
+
 -   **Datavoorbeelden**
 
     Concrete inspectiecasussen in Turtle, met diagram en bespreking van de modelleerkeuzes.

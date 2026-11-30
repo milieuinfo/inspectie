@@ -64,8 +64,10 @@ extra:
 extra_css:
   - stylesheets/extra.css
 
-# Maakt per directory onder src/main/input/ een pagina onder Datavoorbeelden (zie de hook).
+# De hooks tonen de bronnen in de repo zonder ze te kopiëren: de thesaurus (SKOS) op de pagina
+# Begrippen, en per directory onder src/main/input/ een pagina onder Datavoorbeelden.
 hooks:
+  - docs/_hooks/begrippen.py
   - docs/_hooks/voorbeelden.py
 
 plugins:
@@ -102,6 +104,8 @@ nav:
   - Start:
       - index.md
       - Aanpak: aanpak.md
+  - Begrippen:
+      - begrippen/index.md
   - Datavoorbeelden:
       - datavoorbeelden/index.md
   - Ontologie:

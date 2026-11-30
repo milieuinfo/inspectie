@@ -5,7 +5,14 @@
 Analyse van een nieuwe applicatie voor **inspectie binnen het beleidsdomein Omgeving** (Vlaanderen):
 toezicht, vaststellingen en handhaving bij exploitaties, installaties en vergunningen.
 
-Het project verloopt in drie fasen, in deze volgorde:
+**Eerst de thesaurus.** De analyse vertrekt van een thesaurus van de termen uit de business-analyse
+(SKOS, `src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/inspectie_thesaurus/`):
+businesstaal met definitie en bron, zonder modelkeuzes. Termen en definities komen uit het
+materiaal van de business-analyse, nooit verzonnen. Modelleren gebeurt in twee stappen: eerst met
+de geladen, abstracte ontologieën (SSN/SOSA, PROV-O, P-PLAN, RIEPR, …), daarna ingevuld met de
+businesstaal: elk begrip krijgt een plaats als subklasse of als codelijstbegrip (R18).
+
+Daarna verloopt het project in drie fasen, in deze volgorde:
 
 1. **Datavoorbeelden** — concrete inspectiecasussen als Linked Data, gemodelleerd met de kit
    [`oslo-ld-kit`](https://github.com/milieuinfo/oslo-ld-kit) en gevalideerd met
@@ -38,6 +45,7 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | Tijdzone (R12) | `Europe/Brussels`: `+01:00` in de winter, `+02:00` tijdens de zomertijd |
 | Eenhedenregister (R3) | CSOR, prefix `csor-eenheid:` (`<https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/>`) |
 | Eigen namespace (voorlopig) | `insp:` = `<https://data.omgeving.vlaanderen.be/ns/inspectie#>`; instanties onder `<https://data.omgeving.vlaanderen.be/id/inspectie/…>`. Definitief vast te leggen in het beslisdocument |
+| Thesaurus (voorlopig) | `conceptscheme:inspectie_thesaurus` (`<https://data.omgeving.vlaanderen.be/id/conceptscheme/inspectie_thesaurus>`), begrippen onder `<https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/<slug>>`, zoals de codelijsten van het departement; per begrip verplicht `skos:prefLabel`@nl, `skos:definition`@nl, `dct:source`, `skos:inScheme` (sjabloon in het bestand) |
 | Hergebruikte domeinmodellen | `riepr:` (exploitant, exploitatie, installatie, emissiepunt), `ov:` (AP Omgevingsvergunning), CPSV-AP, `vlaremrubrieken`, CSOR, gewestelijke handhavingsprioriteiten |
 | Validatie | `mcp__ld-vocab__validate_file` (§5) |
 | Bronbestanden | in `source/`, Turtle als `.trig` (§4); vertrouwelijke bronnen (persoonsgegevens, dossiers) nooit in git |
@@ -49,7 +57,7 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | Pad | Rol |
 |---|---|
 | `src/main/input/<casus>/` | Eén directory per datavoorbeeld |
-| `src/main/resources/` | Ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten |
+| `src/main/resources/` | Thesaurus (`…/id/conceptscheme/inspectie_thesaurus/`), ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten |
 | `src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules` | Jena-inferentieregels voor `validate_file` (`--rules`) |
 | `src/main/cc/prefix/prefix.cc.ttl` | Prefixregister van prefix.cc voor `validate_file` (`getPrefixes.sh` om te vernieuwen) |
 | `documentatie/datamodel/` | Fase 3: `odd-config.yml` en gegenereerde artefacten in `generated/` (§7) |
@@ -150,7 +158,9 @@ MkDocs Material met de huisstijl van OSLOthema-SSNSOSA-VL (`docs/assets/`, `docs
 `overrides/partials/`), gebouwd door Jenkins zoals SPieGeL (`Jenkinsfile.groovy`: `mkdocs build --strict`
 in een Python-container via Artifactory, daarna push van `site/` naar `gh-pages`, enkel op `main`).
 
-De hook `docs/_hooks/voorbeelden.py` maakt per directory `src/main/input/<casus>/` met een README een
+De hook `docs/_hooks/begrippen.py` toont de thesaurus op de pagina Begrippen (alfabetisch, anker per
+slug) en breekt de build bij een begrip zonder definitie of bron, of met een `skos:broader`/`related`
+naar een onbekend begrip. De hook `docs/_hooks/voorbeelden.py` maakt per directory `src/main/input/<casus>/` met een README een
 pagina onder Datavoorbeelden: README, diagrammen (`*.mmd`), bespreking en Turtle. Niets kopiëren naar
 `docs/`; relatieve links in README en bespreking worden links naar GitHub. Lokaal bekijken:
 
