@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "ld-vocab": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "${LD_MCP_JAR:-tools/ld-mcp-vocab.jar}",
+        "--ontologies",
+        "src/main/resources",
+        "--rules",
+        "src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules",
+        "--generate-shapes",
+        "--shapes",
+        "oslo-ld-kit/rules/ssn-sosa-rules.ttl",
+        "--prefix-registry",
+        "src/main/cc/prefix/prefix.cc.ttl",
+        "--alignments",
+        "oslo-ld-kit/registers/alignments.ttl"
+      ]
+    }
+  }
+}

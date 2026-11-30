@@ -1,0 +1,153 @@
+# CLAUDE.md — inspectie
+
+## §1 — Projectidentiteit
+
+Analyse van een nieuwe applicatie voor **inspectie binnen het beleidsdomein Omgeving** (Vlaanderen):
+toezicht, vaststellingen en handhaving bij exploitaties, installaties en vergunningen.
+
+Het project verloopt in drie fasen, in deze volgorde:
+
+1. **Datavoorbeelden** — concrete inspectiecasussen als Linked Data, gemodelleerd met de kit
+   [`oslo-ld-kit`](https://github.com/milieuinfo/oslo-ld-kit) en gevalideerd met
+   [`ld-mcp`](https://github.com/milieuinfo/ld-mcp), zoals in OSLOthema-SSNSOSA-VL.
+2. **Ontologie** — pas daarna wordt uit de voorbeelden een domeinontologie `inspectie.ttl`
+   afgeleid (skill `design-ontology`). Ze is tegelijk de bron van het applicatieprofiel (SHACL).
+3. **Generatie** — uit de ontologie worden met [ODDToolkit](https://github.com/milieuinfo/oddtoolkit)
+   het databankschema (SQL), Java- en TypeScript-klassen, SHACL en diagrammen gegenereerd, zoals in
+   RIE-IEPR.
+
+Begin geen ontologie of generatie zolang de datavoorbeelden de domeinvragen niet beantwoorden.
+
+**Modelleerregels, patronen en werkwijzen** staan in de kit (Engelstalig), als git-subtree in
+`oslo-ld-kit/`: de gids (`guide/`, regels R1–R18, onderaan geïmporteerd) en de skills, gekopieerd
+naar `.claude/skills/` (`new-example`, `map-source-data`, `revise-mapping`, `alternative-mapping`,
+`decision-document`, `design-ontology`, `align-ontologies`). Dit bestand bevat enkel wat eigen is
+aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de repo van de kit.
+
+---
+
+## §2 — Projectprofiel
+
+| Instelling | Waarde |
+|---|---|
+| Voorbeelden | `src/main/input/<casus>/` |
+| Ontologieën | `src/main/resources/` (geladen door `ld-vocab`) |
+| Documenttaal | Nederlands (README, bespreking, opdracht, beslisdocumenten) |
+| Bestandsnamen | bespreking `bespreking.md`, oefening `opdracht.md`, herziening `<naam>_herzien.ttl`, vergelijking `<naam>_vergelijking.mmd`, alternatief `alternatief/`, beslisdocument `beslisdocument.md` |
+| Sectietitels bespreking | de Nederlandse titels uit `guide/discussion-document.md` (`## 1. Wat stelt dit voorbeeld voor?` …) |
+| Tijdzone (R12) | `Europe/Brussels`: `+01:00` in de winter, `+02:00` tijdens de zomertijd |
+| Eenhedenregister (R3) | CSOR, prefix `csor-eenheid:` (`<https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/>`) |
+| Eigen namespace (voorlopig) | `insp:` = `<https://data.omgeving.vlaanderen.be/ns/inspectie#>`; instanties onder `<https://data.omgeving.vlaanderen.be/id/inspectie/…>`. Definitief vast te leggen in het beslisdocument |
+| Hergebruikte domeinmodellen | `riepr:` (exploitant, exploitatie, installatie, emissiepunt), `ov:` (AP Omgevingsvergunning), CPSV-AP, `vlaremrubrieken`, CSOR, gewestelijke handhavingsprioriteiten |
+| Validatie | `mcp__ld-vocab__validate_file` (§5) |
+| Bronbestanden | in `source/`, Turtle als `.trig` (§4); vertrouwelijke bronnen (persoonsgegevens, dossiers) nooit in git |
+
+---
+
+## §3 — Repository-structuur
+
+| Pad | Rol |
+|---|---|
+| `src/main/input/<casus>/` | Eén directory per datavoorbeeld |
+| `src/main/resources/` | Ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten |
+| `src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules` | Jena-inferentieregels voor `validate_file` (`--rules`) |
+| `src/main/cc/prefix/prefix.cc.ttl` | Prefixregister van prefix.cc voor `validate_file` (`getPrefixes.sh` om te vernieuwen) |
+| `documentatie/datamodel/` | Fase 3: `odd-config.yml` en gegenereerde artefacten in `generated/` (§7) |
+| `oslo-ld-kit/` | Git-subtree van de kit — niet hier wijzigen |
+| `.claude/skills/` | Skills uit de kit, gekopieerd door `oslo-ld-kit/sync.py` (versie in `.oslo-ld-kit.json`) — niet hier wijzigen |
+| `.claude/commands/nieuw-voorbeeld.md` | `/nieuw-voorbeeld`: start `new-example` met dit profiel |
+| `.mcp.json` | MCP-server `ld-vocab`; jar in `tools/` (gitignored) |
+
+Kopieën uit andere repo's (RIEPR, codelijsten) worden bijgewerkt door opnieuw te kopiëren uit de
+bronrepo; noteer de herkomst in de commitboodschap.
+
+Bestaande datavoorbeelden: nog geen.
+
+---
+
+## §4 — Bestandsset per voorbeeld
+
+```
+<naam>.ttl of .trig          primaire RDF-data
+<naam>.mmd                   Mermaid-diagram (guide/diagrams.md)
+README.md                    intent, bron, transformatie
+bespreking.md                negen secties (guide/discussion-document.md)
+opdracht.md                  optioneel: oefening (guide/exercise.md)
+scripts/                     optioneel: transformatiescripts
+source/                      optioneel: ontvangen brondata
+alternatief/                 optioneel: tweede verdedigbare lezing (skill alternative-mapping)
+```
+
+De bulkvalidatie verwerkt alle `.ttl`-bestanden onder `src/main/input/` en slaat `.trig` over: een
+ontvangen bronbestand in Turtle staat als `source/<naam>.trig`, een grote dataset als `.trig` met een
+kleine `.ttl` als validatiesubset.
+
+---
+
+## §5 — Van voorbeelden naar ontologie
+
+Elke `bespreking.md` vermeldt onder de modelleerkeuzes welke **nieuwe termen** (`insp:`) het
+voorbeeld nodig had en waarom geen bestaande term volstond. Die lijst is de invoer voor fase 2. De
+keuzes die een werkgroep of de business moet maken, gaan naar `beslisdocument.md` (skill
+`decision-document`).
+
+**Valideren** — één bestand: `mcp__ld-vocab__validate_file`. Alle voorbeelden in één keer:
+
+```bash
+java -jar tools/ld-mcp-vocab.jar validate --ontologies src/main/resources \
+    --rules src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules \
+    --generate-shapes --shapes oslo-ld-kit/rules/ssn-sosa-rules.ttl \
+    --prefix-registry src/main/cc/prefix/prefix.cc.ttl --extensions ttl src/main/input
+```
+
+Alle `[error]`-meldingen worden opgelost vóór een commit; `[suspect]`-meldingen en SHACL-warnings
+worden nagekeken en, als ze bewust blijven staan, vermeld in de bespreking. Na een nieuwe jar:
+`/mcp` → `ld-vocab` → Reconnect.
+
+---
+
+## §6 — Opzet voor een nieuwe gebruiker
+
+1. **Java 21 of later** (`java -version`).
+2. `git clone` van dit project; kit en skills zitten erin.
+3. **Validatieserver**: [`ld-mcp-vocab.jar`](https://github.com/milieuinfo/ld-mcp/releases/latest/download/ld-mcp-vocab.jar)
+   opslaan als `tools/ld-mcp-vocab.jar`. Wie ld-mcp zelf bouwt, zet `LD_MCP_JAR` op
+   `ld-mcp-vocab/target/ld-mcp-vocab.jar` of kopieert die jar naar `tools/`.
+
+**De kit bijwerken** (werkboom zonder openstaande wijzigingen):
+
+```bash
+git subtree pull --prefix oslo-ld-kit https://github.com/milieuinfo/oslo-ld-kit.git main --squash
+python3 oslo-ld-kit/sync.py      # vereist Python ≥ 3.10
+git add .claude/skills && git commit -m "oslo-ld-kit <versie>"
+```
+
+---
+
+## §7 — Generatie met ODDToolkit (fase 3)
+
+```
+inspectie.ttl ──► ODDToolkit ──► schema.sql, Java, TypeScript, SHACL, diagrammen
+```
+
+Alles in `documentatie/datamodel/generated/` is een **gegenereerd artefact**: nooit met de hand
+bewerken; wijzig de ontologie en genereer opnieuw. Configuratie in `documentatie/datamodel/odd-config.yml`
+(op te stellen naar het model van RIE-IEPR), met de OWL-reasoner **uitgeschakeld**
+(`adapters.ontology-reasoner.enabled: false`), anders hangt de generatie.
+
+```bash
+# bouwen (in de clone van oddtoolkit): ./mvnw package -DskipTests -q
+java -jar tools/oddtoolkit.jar --generator=sql --config-file=documentatie/datamodel/odd-config.yml
+```
+
+---
+
+## §8 — Gids
+
+@oslo-ld-kit/guide/README.md
+@oslo-ld-kit/guide/linked-data.md
+@oslo-ld-kit/guide/ssn-sosa.md
+@oslo-ld-kit/guide/patterns.md
+@oslo-ld-kit/guide/discussion-document.md
+@oslo-ld-kit/guide/diagrams.md
+@oslo-ld-kit/guide/exercise.md
