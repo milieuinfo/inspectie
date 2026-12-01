@@ -57,7 +57,7 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | Pad | Rol |
 |---|---|
 | `src/main/input/<casus>/` | Eén directory per datavoorbeeld |
-| `src/main/resources/` | Thesaurus (`…/id/conceptscheme/inspectie_thesaurus/`), ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, DC Elements 1.1, ELI 1.5 (`eu/europa/data/eli/ontology/`, van <http://data.europa.eu/eli/ontology>), CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), OSLO Dossier (`be/vlaanderen/data/ns/dossier/`, van <https://data.vlaanderen.be/ns/dossier.ttl>), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten |
+| `src/main/resources/` | Thesaurus (`…/id/conceptscheme/inspectie_thesaurus/`), ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, DC Elements 1.1, ELI 1.5 (`eu/europa/data/eli/ontology/`, van <http://data.europa.eu/eli/ontology>), CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), OSLO Dossier (`be/vlaanderen/data/ns/dossier/`, van <https://data.vlaanderen.be/ns/dossier.ttl>), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten; `ontologies/qudt-unit-register.ttl` (versoepeling van `qudt:Unit` voor CSOR-eenheden, R3; gaat op in `inspectie.ttl`) |
 | `src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules` | Jena-inferentieregels voor `validate_file` (`--rules`) |
 | `src/main/cc/prefix/prefix.cc.ttl` | Prefixregister van prefix.cc voor `validate_file` (`getPrefixes.sh` om te vernieuwen) |
 | `documentatie/datamodel/` | Fase 3: `odd-config.yml` en gegenereerde artefacten in `generated/` (§7) |
@@ -71,7 +71,7 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 Kopieën uit andere repo's (RIEPR, codelijsten) worden bijgewerkt door opnieuw te kopiëren uit de
 bronrepo; noteer de herkomst in de commitboodschap.
 
-Bestaande datavoorbeelden: nog geen.
+Bestaande datavoorbeelden: `use_case_1` (geplande milieu-inspectie bij een galvanisatiebedrijf; drie lagen).
 
 ---
 
