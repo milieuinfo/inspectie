@@ -1,0 +1,52 @@
+# Uittreksel uit het CSOR-register van parameteraspecten: alleen wat de datavoorbeelden gebruiken.
+# Gegenereerd door scripts/csor_parameteraspect_uittreksel.py; niet met de hand bewerken.
+# Bron: https://raw.githubusercontent.com/milieuinfo/codelijst-csor-parameteraspect/fa5e334183a37e01def43e64592a63aaf69cfc66/src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/csor/parameteraspect/parameteraspect.nt
+# Parameteraspecten (6): PAS_1838 PAS_2113 PAS_2117 PAS_800 PAS_802 PAS_861
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_1838> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_1838> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.omgeving.vlaanderen.be/ns/csor#ParameterAspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_1838> <http://www.w3.org/2002/07/owl#deprecated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_1838> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_1838> <http://www.w3.org/2004/02/skos/core#prefLabel> "Q (standaard in water): debiet"@nl .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_1838> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_1838> <https://data.omgeving.vlaanderen.be/ns/csor#heeftAspect> <https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_4> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_1838> <https://data.omgeving.vlaanderen.be/ns/csor#heeftParameter> <https://data.omgeving.vlaanderen.be/id/concept/csor/parameter/P_1043> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2113> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2113> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.omgeving.vlaanderen.be/ns/csor#ParameterAspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2113> <http://www.w3.org/2002/07/owl#deprecated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2113> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2113> <http://www.w3.org/2004/02/skos/core#prefLabel> "T (standaard in water): temperatuur"@nl .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2113> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2113> <https://data.omgeving.vlaanderen.be/ns/csor#heeftAspect> <https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_13> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2113> <https://data.omgeving.vlaanderen.be/ns/csor#heeftParameter> <https://data.omgeving.vlaanderen.be/id/concept/csor/parameter/P_1200> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2117> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2117> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.omgeving.vlaanderen.be/ns/csor#ParameterAspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2117> <http://www.w3.org/2002/07/owl#deprecated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2117> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2117> <http://www.w3.org/2004/02/skos/core#prefLabel> "pH (standaard in water): geen"@nl .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2117> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2117> <https://data.omgeving.vlaanderen.be/ns/csor#heeftAspect> <https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_15> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_2117> <https://data.omgeving.vlaanderen.be/ns/csor#heeftParameter> <https://data.omgeving.vlaanderen.be/id/concept/csor/parameter/P_1204> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_800> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_800> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.omgeving.vlaanderen.be/ns/csor#ParameterAspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_800> <http://www.w3.org/2002/07/owl#deprecated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_800> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_800> <http://www.w3.org/2004/02/skos/core#prefLabel> "Ni t (totaal in water): massaconcentratie"@nl .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_800> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_800> <https://data.omgeving.vlaanderen.be/ns/csor#heeftAspect> <https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_1> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_800> <https://data.omgeving.vlaanderen.be/ns/csor#heeftParameter> <https://data.omgeving.vlaanderen.be/id/concept/csor/parameter/P_454> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_802> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_802> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.omgeving.vlaanderen.be/ns/csor#ParameterAspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_802> <http://www.w3.org/2002/07/owl#deprecated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_802> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_802> <http://www.w3.org/2004/02/skos/core#prefLabel> "Ni t (totaal in water): vracht per tijd"@nl .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_802> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_802> <https://data.omgeving.vlaanderen.be/ns/csor#heeftAspect> <https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_2> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_802> <https://data.omgeving.vlaanderen.be/ns/csor#heeftParameter> <https://data.omgeving.vlaanderen.be/id/concept/csor/parameter/P_454> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_861> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_861> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.omgeving.vlaanderen.be/ns/csor#ParameterAspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_861> <http://www.w3.org/2002/07/owl#deprecated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_861> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_861> <http://www.w3.org/2004/02/skos/core#prefLabel> "Zn t (totaal in water): massaconcentratie"@nl .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_861> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_861> <https://data.omgeving.vlaanderen.be/ns/csor#heeftAspect> <https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_1> .
+<https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/PAS_861> <https://data.omgeving.vlaanderen.be/ns/csor#heeftParameter> <https://data.omgeving.vlaanderen.be/id/concept/csor/parameter/P_485> .

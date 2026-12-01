@@ -399,26 +399,19 @@ dep:inzet-toezicht-2026-03-10 a sosa:Deployment ;
 
 ###############################################################################
 ### PROCEDURE EN PROPERTIES
-# Parameters als CSOR-parameteraspect; eenheden uit CSOR (R3).
+# Parameters als CSOR-parameteraspect: alleen gerefereerd; het register beschrijft ze (uittreksel in
+# src/main/resources/…/csor/parameteraspect/, scripts/csor_parameteraspect_uittreksel.py).
+# Eenheden uit CSOR (R3).
 ###############################################################################
 
-csor-parameteraspect:PAS_800 a sosa:Property ;
-    rdfs:label "Ni t (totaal in water): massaconcentratie"@nl .
-
-csor-parameteraspect:PAS_802 a sosa:Property ;
-    rdfs:label "Ni t (totaal in water): vracht per tijd"@nl .
-
-csor-parameteraspect:PAS_861 a sosa:Property ;
-    rdfs:label "Zn t (totaal in water): massaconcentratie"@nl .
-
-csor-parameteraspect:PAS_2117 a sosa:Property ;
-    rdfs:label "pH (standaard in water): geen"@nl .
-
-csor-parameteraspect:PAS_2113 a sosa:Property ;
-    rdfs:label "T (standaard in water): temperatuur"@nl .
-
-csor-parameteraspect:PAS_1838 a sosa:Property ;
-    rdfs:label "Q (standaard in water): debiet"@nl .
+# De CSOR-ontologie lijnt csor:ParameterAspect niet uit met sosa:Property; de data typeert de
+# gebruikte parameteraspecten daarom zelf (bereik van sosa:observedProperty, observes, hasProperty).
+csor-parameteraspect:PAS_800 a sosa:Property .    # Ni t (totaal in water): massaconcentratie
+csor-parameteraspect:PAS_802 a sosa:Property .    # Ni t (totaal in water): vracht per tijd
+csor-parameteraspect:PAS_861 a sosa:Property .    # Zn t (totaal in water): massaconcentratie
+csor-parameteraspect:PAS_2117 a sosa:Property .   # pH (standaard in water): geen
+csor-parameteraspect:PAS_2113 a sosa:Property .   # T (standaard in water): temperatuur
+csor-parameteraspect:PAS_1838 a sosa:Property .   # Q (standaard in water): debiet
 
 prop:stand-bypass a sosa:Property ;
     rdfs:label "stand van de bypass (open of gesloten)"@nl .

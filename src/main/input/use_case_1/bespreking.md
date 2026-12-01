@@ -115,7 +115,13 @@ concrete waarden met `p-plan:correspondsToVariable`.
 
 **Properties.** De parameters zijn CSOR-parameteraspecten: PAS_800 (Ni t, massaconcentratie),
 PAS_802 (Ni t, vracht per tijd), PAS_861 (Zn t, massaconcentratie), PAS_2117 (pH), PAS_2113
-(temperatuur), PAS_1838 (debiet). Eigen properties (`prop:`) voor wat geen parameter is: de stand
+(temperatuur), PAS_1838 (debiet). Ze komen uit het register
+[codelijst-csor-parameteraspect](https://github.com/milieuinfo/codelijst-csor-parameteraspect); de
+validatie kent ze via een
+[uittreksel](../../resources/be/vlaanderen/omgeving/data/id/conceptscheme/csor/parameteraspect/parameteraspect-uittreksel.nt)
+dat [`scripts/csor_parameteraspect_uittreksel.py`](../../../../scripts/csor_parameteraspect_uittreksel.py)
+uit de voorbeelden afleidt. De CSOR-ontologie maakt een parameteraspect geen `sosa:Property`; de data
+typeert ze daarom zelf zo. Eigen properties (`prop:`) voor wat geen parameter is: de stand
 van de bypass, het aantal maanden zonder zelfcontrole, de overschrijding van een grenswaarde en de
 overschrijdingsfactor.
 
@@ -128,7 +134,7 @@ herleidbaar zijn naar de stap van het plan.
 
 **Waarom de lozing als feature of interest?**
 Verworpen alternatief: het lozingspunt of het controleputje als feature of interest. Gekozen: patroon
-*Emission as feature of interest* (`patterns.md`): `ent:lozing-LP1` is een `prov:Entity`, gegenereerd
+*Emission as feature of interest* ([`patterns.md`](../../../../oslo-ld-kit/guide/patterns.md#emission-as-feature-of-interest)): `ent:lozing-LP1` is een `prov:Entity`, gegenereerd
 door de exploitatie; het staal is er een `sosa:Sample` van, met `sosa:hasUltimateFeatureOfInterest`
 op de analyses (R8). Motivering: de vragen gaan over wat het bedrijf loost (concentratie, vracht,
 naleving), niet over de toestand van een plaats. De lozing is ook een `riepr:Emissie`, met
@@ -136,7 +142,8 @@ naleving), niet over de toestand van een plaats. De lozing is ook een `riepr:Emi
 
 **Waarom de vaststelling als toets (afgeleide observatie)?**
 Verworpen alternatief: een eigen klasse `Vaststelling` met een relatie naar meetwaarde en voorschrift.
-Gekozen: zoals de drempeltoets in OSLOthema-SSNSOSA-VL (`drempelwaarden/toetsing.ttl`): een
+Gekozen: zoals de drempeltoets in OSLOthema-SSNSOSA-VL
+([`drempelwaarden/toetsing.ttl`](https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/drempelwaarden/toetsing.ttl)): een
 `sosa:Observation` met de meetwaarde én de grenswaarde als `sosa:hasInputValue` en een booleaans
 resultaat (R7, R13). Motivering: de vergelijking is een waarneming over de lozing; de grenswaarde
 blijft herleidbaar. De vaststelling ter plaatse (open bypass) en de inzage van het meetregister zijn
@@ -171,12 +178,13 @@ met `ov:inhoud` de bijzondere voorwaarden; de vergunde toestand (`ov:VergundeToe
 lozingsnormen zijn één voorwaarde; de use case splitst ze niet.
 
 **Waarom de exploitatie niet als `riepr:Exploitatie`?**
-De kopie van RIEPR in dit project (gelijk aan de bron in RIE-IEPR) legt de restricties van
+De [kopie van RIEPR](../../resources/be/vlaanderen/omgeving/data/ns/riepr/riepr.ttl) in dit project
+(gelijk aan [de bron in RIE-IEPR](https://github.com/milieuinfo/RIE-IEPR/blob/main/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl)) legt de restricties van
 `riepr:Exploitatie` op `ssn:deployedOnPlatform` en `ssn:implements`, termen die SSN/SOSA 2023 niet meer
 kent (R14; `sosa:deployedOnPlatform`, `sosa:implements`). Getypeerd als `riepr:Exploitatie` geeft de
 data dus SHACL-fouten die ze niet kan oplossen zonder onbestaande termen te gebruiken. De exploitatie
-is hier `sosa:Deployment` en `ov:Activiteit`. OSLOthema-SSNSOSA-VL heeft een herwerkte kopie met
-`sosa:`. Hetzelfde geldt voor `adms:status`: de RIEPR-restrictie vraagt een `adms:Status`, en dat zijn
+is hier `sosa:Deployment` en `ov:Activiteit`. OSLOthema-SSNSOSA-VL heeft een
+[herwerkte kopie](https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/be/vlaanderen/omgeving/data/ns/riepr/riepr.ttl) met `sosa:`. Hetzelfde geldt voor `adms:status`: de RIEPR-restrictie vraagt een `adms:Status`, en dat zijn
 alleen de individuen in de RIEPR-ontologie (`riepr:inGebruik`), niet de concepten van de codelijst
 `status-type`.
 <!-- TODO: RIE-IEPR: de ssn:-termen in riepr.ttl vervangen door sosa: (zoals in OSLOthema-SSNSOSA-VL) en daarna opnieuw kopiëren; dan krijgt dep:exploitatie-fictief ook riepr:Exploitatie. -->
@@ -197,7 +205,7 @@ Geen `dossier:Procedurestap`: de uitlijning van OSLO Dossier met P-PLAN/PROV lig
 
 **Waarom de toezichthouder als sensor?**
 Verworpen alternatief: een "rekenblad" of toepassing als sensor voor vrachtschatting en toetsen
-(zoals in `drempelwaarden/toetsing.ttl`). Gekozen: de toezichthouder, want de bron noemt geen
+(zoals in [`drempelwaarden/toetsing.ttl`](https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/drempelwaarden/toetsing.ttl)). Gekozen: de toezichthouder, want de bron noemt geen
 toepassing. R1 laat een persoon toe als sensor. Gevolg: hij is `prov:Person` (agent) en `sosa:Sensor`
 (entiteit); PROV-O verklaart die niet disjunct.
 
@@ -211,8 +219,9 @@ g/dag → `unit:GM-PER-DAY`, E_12 kg/jaar → `unit:KiloGM-PER-YR`, E_45 m³/dag
 °C → `unit:DEG_C`, E_74 "Geen" → `unit:UNITLESS` (voor pH en de overschrijdingsfactor). CSOR heeft
 geen euro: de geldboete gebruikt `unit:CCY_EUR` (QUDT), de enige uitzondering. De data typeert de
 gebruikte CSOR-eenheden als `qudt:Unit`; de versoepeling van `qudt:hasQuantityKind` en
-`qudt:hasDimensionVector` staat in `src/main/resources/ontologies/qudt-unit-register.ttl` (overgenomen
-uit OSLOthema-SSNSOSA-VL) en gaat op in `inspectie.ttl` in fase 2.
+`qudt:hasDimensionVector` staat in [`ontologies/qudt-unit-register.ttl`](../../resources/ontologies/qudt-unit-register.ttl)
+(overgenomen uit [`waterkwaliteit.ttl`](https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/be/vlaanderen/data/ns/waterkwaliteit/waterkwaliteit.ttl)
+van OSLOthema-SSNSOSA-VL) en gaat op in `inspectie.ttl` in fase 2.
 
 **Bewust behouden SHACL-warnings (R2).**
 - `exec:analyse-nikkel-S-2026-0311-01T` en `exec:analyse-nikkel-S-2026-0506-01`: geen
@@ -292,7 +301,7 @@ tijdstippen, hebben een IRI.
   observaties, staalnames en de inzet die ze als feature of interest hebben: SSN/SOSA 2023 vereist
   er minstens één (gegenereerde shape), en de volledige lijst houdt de inverse consistent.
 - `sosa:hosts` (exploitatielocatie → installaties) en `sosa:isHostedBy` (installaties →
-  exploitatielocatie) beide, zoals in het RIEPR-voorbeeld van OSLOthema-SSNSOSA-VL.
+  exploitatielocatie) beide, zoals in het [RIEPR-voorbeeld](https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/riepr/riepr_herzien.ttl) van OSLOthema-SSNSOSA-VL.
 - Niet opgenomen: `sosa:isSampleOf` ↔ `sosa:hasSample`, `sosa:madeObservation`,
   `prov:generated` ↔ `prov:wasGeneratedBy` voor de stukken. Ze volgen uit de inferentie en dienen geen
   vraag van de use case.
