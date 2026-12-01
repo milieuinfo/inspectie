@@ -1,0 +1,29 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix qudt:    <http://qudt.org/schema/qudt/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Versoepeling van QUDT voor eenheden uit een register (CSOR), R3 in oslo-ld-kit/guide/ssn-sosa.md.
+#
+# Een eenheid uit CSOR is een qudt:Unit: dat volgt uit het bereik van qudt:hasUnit, en de data typeert
+# ze ook zo. QUDT vereist op elke qudt:Unit een qudt:hasQuantityKind en een qudt:hasDimensionVector;
+# CSOR beschrijft de dimensie met een eigen model (csor:heeftNatuurkundigeDimensie,
+# csor:heeftKwantificeerbaarAspect). Die eigenschappen horen in het register, niet in de data.
+#
+# De versoepeling staat op de hergebruikte klasse zelf (op een subklasse heft ze niets op) en geldt
+# dus voor elke eenheid in de data van dit project. Ze voegt geen beperking toe. Overgenomen uit
+# OSLOthema-SSNSOSA-VL:
+# https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/be/vlaanderen/data/ns/waterkwaliteit/waterkwaliteit.ttl
+# Gaat op in de ontologie inspectie.ttl zodra die er is (fase 2).
+
+<https://data.omgeving.vlaanderen.be/ns/inspectie/qudt-unit-register>
+    a owl:Ontology ;
+    dcterms:title "Versoepeling van qudt:Unit voor registereenheden (inspectie)"@nl ;
+    dcterms:created "2026-12-01"^^xsd:date .
+
+qudt:Unit rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty qudt:hasQuantityKind ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ] ,
+    [ a owl:Restriction ; owl:onProperty qudt:hasDimensionVector ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ] .

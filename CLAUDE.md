@@ -59,6 +59,8 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | `src/main/input/<casus>/` | Eén directory per datavoorbeeld |
 | `src/main/resources/` | Thesaurus (`…/id/conceptscheme/inspectie_thesaurus/`), ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, DC Elements 1.1, ELI 1.5 (`eu/europa/data/eli/ontology/`, van <http://data.europa.eu/eli/ontology>), CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), OSLO Dossier (`be/vlaanderen/data/ns/dossier/`, van <https://data.vlaanderen.be/ns/dossier.ttl>), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten; `ontologies/qudt-unit-register.ttl` (versoepeling van `qudt:Unit` voor CSOR-eenheden, R3; gaat op in `inspectie.ttl`) |
 | `src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules` | Jena-inferentieregels voor `validate_file` (`--rules`) |
+| `src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/csor/parameteraspect/parameteraspect-uittreksel.nt` | Uittreksel uit het CSOR-register van parameteraspecten ([codelijst-csor-parameteraspect](https://github.com/milieuinfo/codelijst-csor-parameteraspect), vaste commit): alleen de parameteraspecten die de voorbeelden gebruiken; ontstaat zodra een voorbeeld er een gebruikt. Gegenereerd, niet met de hand bewerken (§5) |
+| `scripts/csor_parameteraspect_uittreksel.py` | Maakt dat uittreksel opnieuw uit de voorbeelden (Python ≥ 3.9, geen extra pakketten) |
 | `src/main/cc/prefix/prefix.cc.ttl` | Prefixregister van prefix.cc voor `validate_file` (`getPrefixes.sh` om te vernieuwen) |
 | `documentatie/datamodel/` | Fase 3: `odd-config.yml` en gegenereerde artefacten in `generated/` (§7) |
 | `docs/`, `mkdocs.yml`, `overrides/` | Publicatie op <https://milieuinfo.github.io/inspectie/> (§8) |
@@ -109,6 +111,14 @@ java -jar tools/ld-mcp-vocab.jar validate --ontologies src/main/resources \
     --generate-shapes --shapes oslo-ld-kit/rules/ssn-sosa-rules.ttl \
     --prefix-registry src/main/cc/prefix/prefix.cc.ttl --extensions ttl src/main/input
 ```
+
+**Parameteraspecten (CSOR).** Het volledige register is te groot om te laden; de validatie kent alleen
+de parameteraspecten in het uittreksel. Gebruikt een voorbeeld een nieuw parameteraspect, draai dan
+vóór de validatie `python3 scripts/csor_parameteraspect_uittreksel.py` en commit het uittreksel mee.
+Het script haalt het register bij de commit in `REF` (herhaalbaar); `--ref main` neemt de recentste
+versie, waarna `REF` wordt bijgewerkt. Een onbekend parameteraspect geeft een fout in het script en
+een `[error] Unknown resource` in de validatie. Zoek parameteraspecten op in het register
+(`skos:prefLabel`, bv. "Ni t (totaal in water): massaconcentratie"), niet in een lokale clone.
 
 Alle `[error]`-meldingen worden opgelost vóór een commit; `[suspect]`-meldingen en SHACL-warnings
 worden nagekeken en, als ze bewust blijven staan, vermeld in de bespreking. Na een nieuwe jar:
