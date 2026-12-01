@@ -1,0 +1,168 @@
+flowchart RL
+    subgraph PLANNING["PLANNING"]
+        plan["plan:geplande-controle-lozing<br/>p-plan:Plan"]
+        stRondgang["step:rondgang<br/>p-plan:Step"]
+        stDebiet["step:debiet-aflezen<br/>p-plan:Step"]
+        stMeting["step:meting-ter-plaatse<br/>p-plan:Step"]
+        stStaal["step:staalname<br/>p-plan:Step, SamplingProcedure"]
+        stLabo["step:labo-analyse<br/>p-plan:Step"]
+        stVracht["step:vrachtschatting<br/>p-plan:Step"]
+        stToets["step:normtoets<br/>p-plan:Step"]
+        varMeet["var:meetwaarde<br/>p-plan:Variable"]
+        varGrens["var:grenswaarde<br/>p-plan:Variable"]
+    end
+
+    subgraph DEPLOYMENT["DEPLOYMENT"]
+        exploitant["agent:exploitant-fictief<br/>riepr:Exploitant"]
+        locatie["inst:exploitatielocatie-fictief<br/>riepr:Exploitatielocatie, Platform"]
+        exploitatie["dep:exploitatie-fictief<br/>sosa:Deployment, ov:Activiteit"]
+        awzi["inst:waterzuivering-AWZI1<br/>riepr:Installatie"]
+        bypass["inst:bypass-AWZI1<br/>sosa:System, FOI"]
+        lp1["inst:lozingspunt-LP1<br/>riepr:Emissiepunt"]
+        dm["inst:debietmeter-DM-LP1<br/>sosa:Sensor"]
+        inzet["dep:inzet-toezicht-2026-03-10<br/>sosa:Deployment"]
+        t1["agent:toezichthouder-T1<br/>prov:Person, sosa:Sensor"]
+        ph12["inst:ph-meter-PH-12<br/>sosa:Sensor"]
+        icp["inst:icp-oes-labo-fictief<br/>sosa:Sensor"]
+        voorwaarde["ent:voorwaarde-lozingsnormen-LP1<br/>ov:Verbintenis (milieuvoorschrift)"]
+        grensNi["ent:grenswaarde-nikkel-LP1<br/>upperBound 0.5 mg/L"]
+    end
+
+    subgraph EXECUTION["EXECUTION"]
+        controle["exec:controle-2026-03-10<br/>prov:Activity (toezicht)"]
+        lozing["ent:lozing-LP1<br/>riepr:Emissie, FOI"]
+        rondgang["exec:rondgang-bypass<br/>Observation: open"]
+        debiet["exec:debiet-LP1<br/>Observation"]
+        rDebiet["exec:result-debiet-LP1<br/>34.8 m³/dag"]
+        ph["exec:ph-LP1<br/>Observation"]
+        rPh["exec:result-ph-LP1<br/>8.2"]
+        staalname["exec:staalname-S-2026-0311-01<br/>sosa:Sampling"]
+        staal["ent:staal-S-2026-0311-01<br/>sosa:Sample"]
+        tegenstaal["ent:tegenstaal-S-2026-0311-01T<br/>sosa:Sample"]
+        anaNi["exec:analyse-nikkel-S-2026-0311-01<br/>Observation"]
+        rNi["exec:result-nikkel-S-2026-0311-01<br/>1.84 mg/L"]
+        gedraging["exec:gedraging-lozing-bypass<br/>prov:Activity, kwalificatie misdrijf"]
+        pv["ent:proces-verbaal-PV-2026-0042-01<br/>dossier:Stuk"]
+        subgraph DERIVATION["DERIVATION"]
+            vracht["exec:dagvracht-nikkel-LP1<br/>Observation: 64 g/dag"]
+            toets["exec:normtoets-nikkel-LP1<br/>Observation: true"]
+        end
+    end
+
+    %% planning
+    stRondgang -->|isStepOfPlan| plan
+    stDebiet -->|isStepOfPlan| plan
+    stMeting -->|isStepOfPlan| plan
+    stStaal -->|isStepOfPlan| plan
+    stLabo -->|isStepOfPlan| plan
+    stVracht -->|isStepOfPlan| plan
+    stToets -->|isStepOfPlan| plan
+    stLabo -.->|isPrecededBy| stStaal
+    stToets -.->|isPrecededBy| stLabo
+    stToets -->|hasInputVar| varMeet
+    stToets -->|hasInputVar| varGrens
+
+    %% deployment
+    locatie -->|prov:wasAttributedTo| exploitant
+    exploitatie -->|sosa:deployedOnPlatform| locatie
+    exploitatie -->|sosa:deployedSystem| awzi
+    exploitatie -->|prov:wasAssociatedWith| exploitant
+    awzi -->|sosa:hasSubSystem| bypass
+    awzi -->|sosa:hasSubSystem| lp1
+    lp1 -->|sosa:hasSubSystem| dm
+    inzet -->|sosa:deployedSystem| ph12
+    inzet -->|sosa:deployedSystem| t1
+    voorwaarde -->|ov:voorwerp| exploitatie
+    grensNi -->|dct:source| voorwaarde
+
+    %% execution
+    controle -->|qualifiedAssociation / hadPlan| plan
+    controle -->|prov:wasAssociatedWith| t1
+    controle -->|prov:atLocation| locatie
+    lozing -->|prov:wasGeneratedBy| exploitatie
+    inzet -->|sosa:hasFeatureOfInterest| lozing
+    rondgang -->|hasFeatureOfInterest| bypass
+    rondgang -->|madeBySensor| t1
+    rondgang -->|correspondsToStep| stRondgang
+    debiet -->|hasFeatureOfInterest| lozing
+    debiet -->|madeBySensor| dm
+    debiet -->|hasResult| rDebiet
+    debiet -->|correspondsToStep| stDebiet
+    ph -->|hasFeatureOfInterest| lozing
+    ph -->|madeBySensor| ph12
+    ph -->|hasResult| rPh
+    ph -->|correspondsToStep| stMeting
+    staalname -->|hasFeatureOfInterest| lozing
+    staalname -->|hasResult| staal
+    staalname -->|hasResult| tegenstaal
+    staalname -->|correspondsToStep| stStaal
+    staal -->|isSampleOf| lozing
+    tegenstaal -->|isSampleOf| lozing
+    anaNi -->|hasFeatureOfInterest| staal
+    anaNi -->|hasUltimateFeatureOfInterest| lozing
+    anaNi -->|madeBySensor| icp
+    anaNi -->|hasResult| rNi
+    anaNi -->|correspondsToStep| stLabo
+    vracht -->|hasInputValue| rDebiet
+    vracht -->|hasInputValue| rNi
+    vracht -->|relatedObservation| debiet
+    vracht -->|correspondsToStep| stVracht
+    toets -->|hasInputValue| rNi
+    toets -->|hasInputValue| grensNi
+    toets -->|relatedObservation| anaNi
+    toets -->|correspondsToStep| stToets
+    toets -->|hasFeatureOfInterest| lozing
+    rNi -->|correspondsToVariable| varMeet
+    grensNi -->|correspondsToVariable| varGrens
+    gedraging -->|prov:used| bypass
+    gedraging -->|prov:wasAssociatedWith| exploitant
+    pv -->|dossier:beschrijft| gedraging
+    pv -->|dossier:beschrijft| toets
+    pv -->|dossier:auteur| t1
+
+    style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style DEPLOYMENT fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+    style plan fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style stRondgang fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style stDebiet fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style stMeting fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style stStaal fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style stLabo fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style stVracht fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style stToets fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style varMeet fill:#fe7130,stroke:#2E5C8A,color:#000
+    style varGrens fill:#fe7130,stroke:#2E5C8A,color:#000
+
+    style exploitant fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style locatie fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style exploitatie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style awzi fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style bypass fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style lp1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style dm fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style inzet fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style t1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style ph12 fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style icp fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style voorwaarde fill:#f8b622,stroke:#2E5C8A,color:#000
+    style grensNi fill:#f8b622,stroke:#2E5C8A,color:#000
+
+    style controle fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style lozing fill:#f8b622,stroke:#2E5C8A,color:#000
+    style rondgang fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style debiet fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style rDebiet fill:#f8b622,stroke:#2E5C8A,color:#000
+    style ph fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style rPh fill:#f8b622,stroke:#2E5C8A,color:#000
+    style staalname fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style staal fill:#f8b622,stroke:#2E5C8A,color:#000
+    style tegenstaal fill:#f8b622,stroke:#2E5C8A,color:#000
+    style anaNi fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style rNi fill:#f8b622,stroke:#2E5C8A,color:#000
+    style gedraging fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style pv fill:#f8b622,stroke:#2E5C8A,color:#000
+    style vracht fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style toets fill:#e54b89,stroke:#2E5C8A,color:#fff

@@ -1,0 +1,1141 @@
+# use_case_1.ttl — geplande milieu-inspectie bij een galvanisatiebedrijf (use case 1)
+#
+# Bron: source/use_case_1.md (geconstrueerd; bedrijf, personen, nummers, meetwaarden en
+# vergunningsvoorwaarden zijn fictief). Drie lagen (R4): PLANNING, DEPLOYMENT, EXECUTION.
+# IRI's onder https://example.org/inspectie/ zijn illustratief (R10). IRI's van registers
+# (CSOR, RIEPR-codelijsten, thesaurus inspectie) en van de regelgeving (ELI) zijn echt.
+# Tijden: Europe/Brussels, op 10 maart 2026 +01:00 (R12).
+
+@prefix adms:                   <http://www.w3.org/ns/adms#> .
+@prefix begrip:                 <https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/> .
+@prefix csor:                   <https://data.omgeving.vlaanderen.be/ns/csor#> .
+@prefix csor-eenheid:           <https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/> .
+@prefix csor-parameteraspect:   <https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/> .
+@prefix dbo:                    <http://dbpedia.org/ontology/> .
+@prefix dct:                    <http://purl.org/dc/terms/> .
+@prefix dossier:                <https://data.vlaanderen.be/ns/dossier#> .
+@prefix eli:                    <http://data.europa.eu/eli/ontology#> .
+@prefix org:                    <http://www.w3.org/ns/org#> .
+@prefix ov:                     <https://data.vlaanderen.be/ns/omgevingsvergunning#> .
+@prefix p-plan:                 <http://purl.org/net/p-plan#> .
+@prefix prov:                   <http://www.w3.org/ns/prov#> .
+@prefix qudt:                   <http://qudt.org/schema/qudt/> .
+@prefix rdfs:                   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix riepr:                  <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#> .
+@prefix riepr-emissie:          <https://data.omgeving.vlaanderen.be/id/concept/riepr/emissie-type/> .
+@prefix riepr-emissiepunt:      <https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunt-type/> .
+@prefix riepr-installatie:      <https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-type/> .
+@prefix sosa:                   <http://www.w3.org/ns/sosa/> .
+@prefix time:                   <http://www.w3.org/2006/time#> .
+@prefix unit:                   <http://qudt.org/vocab/unit/> .
+@prefix xsd:                    <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix plan:        <https://example.org/inspectie/plan/> .
+@prefix step:        <https://example.org/inspectie/step/> .
+@prefix var:         <https://example.org/inspectie/var/> .
+@prefix dep:         <https://example.org/inspectie/deployment/> .
+@prefix exec:        <https://example.org/inspectie/exec/> .
+@prefix ent:         <https://example.org/inspectie/ent/> .
+@prefix inst:        <https://example.org/inspectie/inst/> .
+@prefix prop:        <https://example.org/inspectie/prop/> .
+@prefix agent:       <https://example.org/inspectie/agent/> .
+@prefix rechtsgrond: <https://example.org/inspectie/rechtsgrond/> .
+
+###############################################################################
+### PLANNING
+# Het inspectietype als plan; elke stap is via pplan-sosa.ttl ook een sosa:Procedure.
+###############################################################################
+
+plan:geplande-controle-lozing a p-plan:Plan , sosa:Procedure ;
+    rdfs:label "Geplande controle van een lozing van bedrijfsafvalwater"@nl ;
+    rdfs:comment "Inspectietype: proactieve, geplande controle van een exploitatie met een lozing van bedrijfsafvalwater, uit een handhavingsprogramma. Voorbereiding, terreincontrole, labo-analyse, vrachtschatting en normtoets."@nl .
+
+step:voorbereiding a p-plan:Step , sosa:Procedure ;
+    rdfs:label "Voorbereiding (administratieve controle)"@nl ;
+    rdfs:comment "V1-V5: dossier openen, vergunde toestand, gerapporteerde emissies en zelfcontroles, historiek, staalname plannen."@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:hasInputVar var:vergunde-toestand .
+
+step:betreding a p-plan:Step , sosa:Procedure ;
+    rdfs:label "Betreding van de bedrijfsruimten (T1)"@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:voorbereiding .
+
+step:rondgang a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label "Rondgang langs de installaties (T3)"@nl ;
+    rdfs:comment "Visuele vaststelling van de toestand van de installaties, met foto's en een verklaring van de vertegenwoordiger."@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:betreding .
+
+step:debiet-aflezen a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label "Stand van de debietmeter aflezen (T4)"@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:rondgang ;
+    p-plan:hasInputVar var:lozing ;
+    p-plan:hasOutputVar var:meetwaarde .
+
+step:meting-ter-plaatse a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label "Meting van pH en temperatuur in het controleputje (T5)"@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:debiet-aflezen ;
+    p-plan:hasInputVar var:lozing ;
+    p-plan:hasOutputVar var:meetwaarde .
+
+step:staalname a p-plan:Step , sosa:SamplingProcedure , sosa:Procedure ;
+    rdfs:label "Steekmonster van het afvalwater, met tegenstaal (T6)"@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:meting-ter-plaatse ;
+    p-plan:hasInputVar var:lozing ;
+    p-plan:hasOutputVar var:staal .
+
+step:inzage-meetregister a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label "Meetregister en zelfcontroleresultaten inzien (T7)"@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:staalname ;
+    p-plan:hasInputVar var:meetregister .
+
+step:raadgeving a p-plan:Step , sosa:Procedure ;
+    rdfs:label "Raadgeving (T8)"@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:inzage-meetregister .
+
+step:waarschuwing a p-plan:Step , sosa:Procedure ;
+    rdfs:label "Waarschuwing (T9)"@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:raadgeving .
+
+step:labo-analyse a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label "Labo-analyse van het staal"@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:staalname ;
+    p-plan:hasInputVar var:staal ;
+    p-plan:hasOutputVar var:meetwaarde .
+
+step:vrachtschatting a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label "Schatting van de dagvracht"@nl ;
+    rdfs:comment "Dagvracht = debiet over 24 uur × concentratie in het steekmonster (m³/dag × g/m³ = g/dag; 1 mg/L = 1 g/m³). Een schatting: het steekmonster wordt representatief verondersteld voor de hele dag."@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:labo-analyse , step:debiet-aflezen ;
+    p-plan:hasInputVar var:meetwaarde ;
+    p-plan:hasOutputVar var:vracht .
+
+step:normtoets a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label "Toets van een meetwaarde aan de grenswaarde uit de vergunning"@nl ;
+    rdfs:comment "Het resultaat is waar als de meetwaarde buiten het interval [qudt:lowerBound, qudt:upperBound] van de grenswaarde valt (grenzen inbegrepen in het toegelaten interval). Voor de overschrijdingsfactor: meetwaarde gedeeld door de bovengrens."@nl ;
+    p-plan:isStepOfPlan plan:geplande-controle-lozing ;
+    p-plan:isPrecededBy step:labo-analyse , step:meting-ter-plaatse , step:debiet-aflezen ;
+    p-plan:hasInputVar var:meetwaarde , var:grenswaarde ;
+    p-plan:hasOutputVar var:toetsresultaat .
+
+var:vergunde-toestand a p-plan:Variable ;
+    rdfs:label "vergunde toestand"@nl ;
+    p-plan:isVariableOfPlan plan:geplande-controle-lozing .
+
+var:lozing a p-plan:Variable ;
+    rdfs:label "lozing (het geloosde afvalwater)"@nl ;
+    p-plan:isVariableOfPlan plan:geplande-controle-lozing .
+
+var:staal a p-plan:Variable ;
+    rdfs:label "staal"@nl ;
+    p-plan:isVariableOfPlan plan:geplande-controle-lozing .
+
+var:meetwaarde a p-plan:Variable ;
+    rdfs:label "meetwaarde"@nl ;
+    p-plan:isVariableOfPlan plan:geplande-controle-lozing .
+
+var:meetregister a p-plan:Variable ;
+    rdfs:label "meetregister van de exploitant"@nl ;
+    p-plan:isVariableOfPlan plan:geplande-controle-lozing .
+
+var:vracht a p-plan:Variable ;
+    rdfs:label "vracht"@nl ;
+    p-plan:isVariableOfPlan plan:geplande-controle-lozing .
+
+var:grenswaarde a p-plan:Variable ;
+    rdfs:label "grenswaarde"@nl ;
+    p-plan:isVariableOfPlan plan:geplande-controle-lozing .
+
+var:toetsresultaat a p-plan:Variable ;
+    rdfs:label "toetsresultaat"@nl ;
+    p-plan:isVariableOfPlan plan:geplande-controle-lozing .
+
+###############################################################################
+### INFRASTRUCTUUR
+# Exploitatie volgens RIEPR (registergegevens fictief), toestellen van de toezichthouder en van
+# het labo, en de betrokken agenten.
+###############################################################################
+
+# --- agenten ---
+
+agent:exploitant-fictief a riepr:Exploitant , prov:Organization , prov:Agent ;
+    rdfs:label "Oppervlaktebehandeling Fictief NV"@nl ;
+    prov:hadPrimarySource agent:vkbo-organisatie-fictief .
+
+agent:vkbo-organisatie-fictief a org:Organization ;
+    rdfs:label "Oppervlaktebehandeling Fictief NV (VKBO, ondernemingsnummer fictief)"@nl .
+
+agent:vertegenwoordiger-fictief a prov:Person , prov:Agent ;
+    rdfs:label "Milieucoördinator van de exploitant (fictief)"@nl ;
+    prov:actedOnBehalfOf agent:exploitant-fictief .
+
+agent:inspectiedienst a org:Organization , prov:Organization , prov:Agent ;
+    rdfs:label "Vlaamse inspectiedienst bevoegd voor milieuhandhaving"@nl ;
+    dct:type begrip:vlaamse_inspectiedienst .
+
+# De toezichthouder doet zelf waarnemingen (aflezen, vaststellen, schatten, toetsen): sosa:Sensor (R1).
+agent:toezichthouder-T1 a prov:Person , prov:Agent , sosa:Sensor ;
+    rdfs:label "Toezichthouder T1"@nl ;
+    dct:type begrip:toezichthouder ;
+    prov:actedOnBehalfOf agent:inspectiedienst ;
+    sosa:implements step:rondgang , step:debiet-aflezen , step:inzage-meetregister ,
+        step:vrachtschatting , step:normtoets .
+
+agent:labo-fictief a org:Organization , prov:Organization , prov:Agent ;
+    rdfs:label "Labo Fictief (erkend laboratorium)"@nl .
+
+agent:labo-exploitant a org:Organization , prov:Organization , prov:Agent ;
+    rdfs:label "Erkend laboratorium van de exploitant"@nl .
+
+agent:herstelinstantie a prov:Agent ;
+    rdfs:label "Herstelinstantie (aangewezen personeelslid van het departement)"@nl ;
+    dct:type begrip:herstelinstantie .
+
+agent:beboetingsinstantie a prov:Agent ;
+    rdfs:label "Beboetingsinstantie (aangewezen personeelsleden van de Vlaamse overheid)"@nl ;
+    dct:type begrip:beboetingsinstantie .
+
+agent:openbaar-ministerie a org:Organization , prov:Organization , prov:Agent ;
+    rdfs:label "Procureur des Konings van het arrondissement"@nl .
+
+# --- exploitatielocatie en installaties (RIEPR) ---
+
+inst:exploitatielocatie-fictief a riepr:Exploitatielocatie , sosa:Platform , prov:Entity ;
+    rdfs:label "Oppervlaktebehandeling Fictief NV, vestigingseenheid in een industriezone"@nl ;
+    dct:created "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:issued "2021-06-01"^^xsd:date ;
+    prov:wasAttributedTo agent:exploitant-fictief ;
+    sosa:hosts inst:galvanisatielijn-GL1 , inst:waterzuivering-AWZI1 , inst:lozingspunt-LP1 .
+
+inst:galvanisatielijn-GL1 a riepr:Installatie , sosa:System ;
+    rdfs:label "Galvanisatielijn GL1"@nl ;
+    dct:created "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:modified "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:issued "2021-06-01"^^xsd:date ;
+    riepr:inGebruikVanaf "2021-06-01"^^xsd:date ;
+    dct:type riepr-installatie:productie_installatie ;
+    adms:status riepr:inGebruik ;
+    sosa:isHostedBy inst:exploitatielocatie-fictief ;
+    sosa:hasDeployment dep:exploitatie-fictief .
+
+inst:waterzuivering-AWZI1 a riepr:Installatie , sosa:System ;
+    rdfs:label "Afvalwaterzuiveringsinstallatie AWZI1 (neutralisatie, bezinking, ionenwisselaar)"@nl ;
+    dct:created "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:modified "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:issued "2021-06-01"^^xsd:date ;
+    riepr:inGebruikVanaf "2021-06-01"^^xsd:date ;
+    dct:type riepr-installatie:waterzuivering ;
+    adms:status riepr:inGebruik ;
+    sosa:isHostedBy inst:exploitatielocatie-fictief ;
+    sosa:hasDeployment dep:exploitatie-fictief ;
+    sosa:hasSubSystem inst:ionenwisselaar-AWZI1 , inst:bypass-AWZI1 , inst:lozingspunt-LP1 .
+
+inst:ionenwisselaar-AWZI1 a sosa:System ;
+    rdfs:label "Ionenwisselaar van AWZI1"@nl .
+
+# De bypassleiding is ook studieobject: de toezichthouder stelt haar stand vast (T3).
+inst:bypass-AWZI1 a sosa:System , sosa:FeatureOfInterest ;
+    rdfs:label "Bypassleiding rond de ionenwisselaar van AWZI1"@nl ;
+    sosa:isFeatureOfInterestOf exec:rondgang-bypass ;
+    sosa:hasProperty prop:stand-bypass .
+
+inst:lozingspunt-LP1 a riepr:Emissiepunt , sosa:System ;
+    rdfs:label "Lozingspunt LP1, bedrijfsafvalwater naar een waterloop"@nl ;
+    dct:created "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:modified "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:issued "2021-06-01"^^xsd:date ;
+    riepr:inGebruikVanaf "2021-06-01"^^xsd:date ;
+    dct:type riepr-emissiepunt:lozingspunt ;
+    adms:status riepr:inGebruik ;
+    sosa:isHostedBy inst:exploitatielocatie-fictief ;
+    sosa:hasDeployment dep:exploitatie-fictief ;
+    sosa:hasSubSystem inst:debietmeter-DM-LP1 .
+
+# Het controleputje net vóór de lozing: de plaats van meting en staalname.
+inst:controleputje-LP1 a sosa:Platform ;
+    rdfs:label "Controleputje van LP1"@nl .
+
+inst:debietmeter-DM-LP1 a sosa:Sensor , sosa:System ;
+    rdfs:label "Debietmeter DM-LP1 van de exploitant"@nl ;
+    prov:wasAttributedTo agent:exploitant-fictief ;
+    sosa:observes csor-parameteraspect:PAS_1838 ;
+    sosa:implements step:debiet-aflezen .
+
+# --- toestellen van de toezichthouder en van het labo ---
+
+inst:ph-meter-PH-12 a sosa:Sensor , sosa:System ;
+    rdfs:label "Draagbare pH-meter PH-12, met temperatuursonde"@nl ;
+    prov:wasAttributedTo agent:inspectiedienst ;
+    sosa:observes csor-parameteraspect:PAS_2117 , csor-parameteraspect:PAS_2113 ;
+    sosa:implements step:meting-ter-plaatse .
+
+inst:camera-CAM-07 a sosa:Sensor , sosa:System ;
+    rdfs:label "Camera CAM-07"@nl ;
+    prov:wasAttributedTo agent:inspectiedienst ;
+    sosa:implements step:rondgang .
+
+inst:icp-oes-labo-fictief a sosa:Sensor , sosa:System ;
+    rdfs:label "ICP-OES van Labo Fictief"@nl ;
+    prov:wasAttributedTo agent:labo-fictief ;
+    sosa:observes csor-parameteraspect:PAS_800 , csor-parameteraspect:PAS_861 ;
+    sosa:implements step:labo-analyse .
+
+###############################################################################
+### VERGUNDE TOESTAND
+# De vergunning, haar bijzondere voorwaarden (milieuvoorschriften) en de grenswaarden.
+###############################################################################
+
+# ov:Vergunning is volgens AP Omgevingsvergunning een rechtshandeling én een zaakhandeling
+# (via ov-pplan-prov.ttl een prov:Activity).
+ent:vergunning-OMV_2021000000 a ov:Vergunning ;
+    rdfs:label "Omgevingsvergunning OMV_2021000000 (fictief)"@nl ;
+    dct:identifier "OMV_2021000000" ;
+    ov:ingangsdatum "2021-06-01"^^xsd:date ;
+    ov:inhoud ent:voorwaarde-lozingsnormen-LP1 , ent:voorwaarde-zelfcontrole .
+
+ent:vergunde-toestand-2026-03-10 a ov:VergundeToestand , prov:Entity ;
+    p-plan:correspondsToVariable var:vergunde-toestand ;
+    rdfs:label "Vergunde toestand van de exploitatie op 10 maart 2026"@nl ;
+    ov:toestandDatum "2026-03-10"^^xsd:date ;
+    ov:normatieveBepaling ent:voorwaarde-lozingsnormen-LP1 , ent:voorwaarde-zelfcontrole .
+
+ent:voorwaarde-lozingsnormen-LP1 a ov:Verbintenis ;
+    rdfs:label "Bijzondere voorwaarde: lozingsnormen voor LP1 (fictief)"@nl ;
+    rdfs:comment "Nikkel ≤ 0,5 mg/L; zink ≤ 2 mg/L; pH tussen 6,5 en 9,5; temperatuur ≤ 30 °C; debiet ≤ 50 m³/dag."@nl ;
+    dct:type begrip:milieuvoorschrift ;
+    ov:voorwerp dep:exploitatie-fictief .
+
+ent:voorwaarde-zelfcontrole a ov:Verbintenis ;
+    rdfs:label "Bijzondere voorwaarde: maandelijkse zelfcontrole van nikkel en zink door een erkend labo, meetregister ter plaatse (fictief)"@nl ;
+    dct:type begrip:milieuvoorschrift ;
+    ov:voorwerp dep:exploitatie-fictief .
+
+# Grenswaarden: het toegelaten interval van de parameter (grenzen inbegrepen).
+ent:grenswaarde-nikkel-LP1 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:grenswaarde ;
+    rdfs:label "Grenswaarde nikkel (totaal) LP1: ≤ 0,5 mg/L"@nl ;
+    csor:voorParameterAspect csor-parameteraspect:PAS_800 ;
+    qudt:upperBound 0.5 ;
+    qudt:hasUnit csor-eenheid:E_1 ;
+    dct:source ent:voorwaarde-lozingsnormen-LP1 .
+
+ent:grenswaarde-zink-LP1 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:grenswaarde ;
+    rdfs:label "Grenswaarde zink (totaal) LP1: ≤ 2 mg/L"@nl ;
+    csor:voorParameterAspect csor-parameteraspect:PAS_861 ;
+    qudt:upperBound 2.0 ;
+    qudt:hasUnit csor-eenheid:E_1 ;
+    dct:source ent:voorwaarde-lozingsnormen-LP1 .
+
+ent:grenswaarde-ph-LP1 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:grenswaarde ;
+    rdfs:label "Grenswaarde pH LP1: tussen 6,5 en 9,5"@nl ;
+    csor:voorParameterAspect csor-parameteraspect:PAS_2117 ;
+    qudt:lowerBound 6.5 ;
+    qudt:upperBound 9.5 ;
+    qudt:hasUnit csor-eenheid:E_74 ;
+    dct:source ent:voorwaarde-lozingsnormen-LP1 .
+
+ent:grenswaarde-temperatuur-LP1 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:grenswaarde ;
+    rdfs:label "Grenswaarde temperatuur LP1: ≤ 30 °C"@nl ;
+    csor:voorParameterAspect csor-parameteraspect:PAS_2113 ;
+    qudt:upperBound 30.0 ;
+    qudt:hasUnit csor-eenheid:E_62 ;
+    dct:source ent:voorwaarde-lozingsnormen-LP1 .
+
+ent:grenswaarde-debiet-LP1 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:grenswaarde ;
+    rdfs:label "Grenswaarde debiet LP1: ≤ 50 m³/dag"@nl ;
+    csor:voorParameterAspect csor-parameteraspect:PAS_1838 ;
+    qudt:upperBound 50.0 ;
+    qudt:hasUnit csor-eenheid:E_45 ;
+    dct:source ent:voorwaarde-lozingsnormen-LP1 .
+
+###############################################################################
+### DEPLOYMENT
+###############################################################################
+
+# De exploitatie: de exploitant zet de installaties in op de exploitatielocatie volgens zijn proces.
+# Ze is ook het voorwerp van de vergunningsvoorwaarden (ov:Activiteit). Niet getypeerd als
+# riepr:Exploitatie: de restricties van die klasse gebruiken nog ssn:deployedOnPlatform en
+# ssn:implements, die SSN/SOSA 2023 niet kent (zie bespreking §6).
+dep:exploitatie-fictief a sosa:Deployment , ov:Activiteit ;
+    rdfs:label "Exploitatie Oppervlaktebehandeling Fictief NV: oppervlaktebehandeling van metalen met lozing van bedrijfsafvalwater (klasse 1)"@nl ;
+    dct:created "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:modified "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:issued "2021-06-01"^^xsd:date ;
+    adms:status riepr:inGebruik ;
+    sosa:deployedOnPlatform inst:exploitatielocatie-fictief ;
+    sosa:deployedSystem inst:galvanisatielijn-GL1 , inst:waterzuivering-AWZI1 , inst:lozingspunt-LP1 ,
+        inst:debietmeter-DM-LP1 ;
+    prov:wasAssociatedWith agent:exploitant-fictief ;
+    prov:qualifiedAssociation [ a prov:Association ;
+        prov:agent agent:exploitant-fictief ;
+        prov:hadPlan inst:proces-oppervlaktebehandeling
+    ] .
+
+inst:proces-oppervlaktebehandeling a riepr:Proces , p-plan:Plan , sosa:Procedure ;
+    rdfs:label "Oppervlaktebehandeling van metalen met zuivering en lozing van het afvalwater"@nl ;
+    dct:created "2021-06-01T00:00:00+02:00"^^xsd:dateTime ;
+    dct:modified "2021-06-01T00:00:00+02:00"^^xsd:dateTime .
+
+# De inzet van de toezichthouder met zijn toestellen bij de lozing.
+dep:inzet-toezicht-2026-03-10 a sosa:Deployment ;
+    rdfs:label "Inzet van toezichthouder T1 met pH-meter en camera bij de controle van 10 maart 2026"@nl ;
+    sosa:deployedSystem inst:ph-meter-PH-12 , inst:camera-CAM-07 , agent:toezichthouder-T1 ;
+    sosa:deployedOnPlatform inst:controleputje-LP1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 .
+
+###############################################################################
+### PROCEDURE EN PROPERTIES
+# Parameters als CSOR-parameteraspect; eenheden uit CSOR (R3).
+###############################################################################
+
+csor-parameteraspect:PAS_800 a sosa:Property ;
+    rdfs:label "Ni t (totaal in water): massaconcentratie"@nl .
+
+csor-parameteraspect:PAS_802 a sosa:Property ;
+    rdfs:label "Ni t (totaal in water): vracht per tijd"@nl .
+
+csor-parameteraspect:PAS_861 a sosa:Property ;
+    rdfs:label "Zn t (totaal in water): massaconcentratie"@nl .
+
+csor-parameteraspect:PAS_2117 a sosa:Property ;
+    rdfs:label "pH (standaard in water): geen"@nl .
+
+csor-parameteraspect:PAS_2113 a sosa:Property ;
+    rdfs:label "T (standaard in water): temperatuur"@nl .
+
+csor-parameteraspect:PAS_1838 a sosa:Property ;
+    rdfs:label "Q (standaard in water): debiet"@nl .
+
+prop:stand-bypass a sosa:Property ;
+    rdfs:label "stand van de bypass (open of gesloten)"@nl .
+
+prop:ontbrekende-zelfcontroles a sosa:Property ;
+    rdfs:label "aantal maanden zonder zelfcontrole"@nl .
+
+prop:overschrijding-grenswaarde a sosa:Property ;
+    rdfs:label "overschrijding van de grenswaarde"@nl ;
+    rdfs:comment "Of een meetwaarde buiten het toegelaten interval van een grenswaarde valt (waar of onwaar). Welke grenswaarde, volgt uit de inputwaarde van de toets."@nl .
+
+prop:overschrijdingsfactor a sosa:Property ;
+    rdfs:label "overschrijdingsfactor"@nl ;
+    rdfs:comment "Meetwaarde gedeeld door de bovengrens van de grenswaarde."@nl .
+
+# CSOR-eenheden: qudt:hasUnit vraagt een qudt:Unit (R3). Het register typeert ze als csor:Eenheid en
+# geeft de mapping naar QUDT; de versoepeling van qudt:Unit staat in ontologies/qudt-unit-register.ttl.
+csor-eenheid:E_1 a qudt:Unit .    # milligram per liter
+csor-eenheid:E_10 a qudt:Unit .   # gram per dag
+csor-eenheid:E_12 a qudt:Unit .   # kilogram per jaar
+csor-eenheid:E_45 a qudt:Unit .   # kubieke meter per dag
+csor-eenheid:E_62 a qudt:Unit .   # graden celsius
+csor-eenheid:E_74 a qudt:Unit .   # Geen (pH, overschrijdingsfactor)
+
+###############################################################################
+### EXECUTION
+###############################################################################
+
+# --- zaak en inspectiedossier ---
+
+exec:zaak-INSP-2026-0042 a dbo:Case ;
+    rdfs:label "Inspectiezaak INSP-2026-0042 (fictief)"@nl ;
+    dossier:openingsdatum "2026-02-16"^^xsd:date ;
+    dossier:behandelt dep:exploitatie-fictief .
+
+ent:inspectiedossier-INSP-2026-0042 a dossier:Dossier , prov:Collection , prov:Entity ;
+    rdfs:label "Inspectiedossier INSP-2026-0042 (fictief)"@nl ;
+    dct:identifier "INSP-2026-0042" ;
+    dossier:Dossier.isNeerslagVan exec:zaak-INSP-2026-0042 ;
+    dossier:Dossier.bestaatUit ent:analyseopdracht-A-2026-0311 , ent:fotos-CAM-07 ,
+        ent:verklaring-vertegenwoordiger , ent:bewijs-staalname , ent:kopie-meetregister ,
+        ent:raadgeving , ent:waarschuwing , ent:analyserapport-labo-fictief ,
+        ent:analyserapport-tegenstaal , ent:beveiligingsbeslissing , ent:bekrachtigingsbeslissing ,
+        ent:regularisatie-zelfcontroles , ent:proces-verbaal-PV-2026-0042-01 ,
+        ent:melding-uitvoering , ent:controleverslag-2026-05-06 , ent:attest-uitvoering .
+
+# Aanleiding: proactief, geplande controle uit het handhavingsprogramma 2026.
+ent:handhavingsprogramma-2026 a prov:Entity ;
+    rdfs:label "Handhavingsprogramma 2026 voor bedrijven met lozingen van zware metalen"@nl .
+
+# --- voorbereiding (V1-V5) ---
+
+exec:voorbereiding a p-plan:Activity , prov:Activity ;
+    rdfs:label "Voorbereiding van de controle, 16 februari tot 9 maart 2026"@nl ;
+    p-plan:correspondsToStep step:voorbereiding ;
+    dossier:vindtPlaatsTijdens exec:zaak-INSP-2026-0042 ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    prov:used ent:vergunde-toestand-2026-03-10 , ent:integraal-milieujaarverslag-2024 ,
+        ent:zelfcontroleresultaten-tem-2025-09 ;
+    prov:generated ent:analyseopdracht-A-2026-0311 .
+
+ent:integraal-milieujaarverslag-2024 a dossier:Stuk , prov:Entity ;
+    rdfs:label "Integraal milieujaarverslag 2024 van de exploitant"@nl ;
+    dossier:auteur agent:exploitant-fictief ;
+    dossier:beschrijft exec:imjv-2024-vracht-nikkel .
+
+ent:zelfcontroleresultaten-tem-2025-09 a dossier:Stuk , prov:Entity ;
+    rdfs:label "Zelfcontroleresultaten van de exploitant tot en met september 2025"@nl ;
+    dossier:auteur agent:exploitant-fictief .
+
+# Gerapporteerde jaarvracht (IMJV): een observatie van de exploitant, door de toezichthouder gebruikt.
+exec:imjv-2024-vracht-nikkel a sosa:Observation ;
+    rdfs:label "Gerapporteerde jaarvracht nikkel 2024 via LP1"@nl ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_802 ;
+    sosa:phenomenonTime [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2024-01-01T00:00:00+01:00"^^xsd:dateTimeStamp ] ;
+        time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2025-01-01T00:00:00+01:00"^^xsd:dateTimeStamp ]
+    ] ;
+    prov:wasAssociatedWith agent:exploitant-fictief ;
+    sosa:hasResult [ a qudt:QuantityValue ;
+        qudt:numericValue 3.9 ;
+        qudt:hasUnit csor-eenheid:E_12
+    ] .
+
+ent:analyseopdracht-A-2026-0311 a dossier:Stuk , prov:Entity ;
+    rdfs:label "Analyseopdracht A-2026-0311 aan Labo Fictief (fictief)"@nl ;
+    dct:identifier "A-2026-0311" ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    eli:based_on rechtsgrond:kvh-art-11 .
+
+# --- de lozing: feature of interest (patroon Emission as feature of interest) ---
+
+ent:lozing-LP1 a riepr:Emissie , prov:Entity , sosa:FeatureOfInterest ;
+    p-plan:correspondsToVariable var:lozing ;
+    rdfs:label "Lozing van bedrijfsafvalwater via LP1"@nl ;
+    sosa:isFeatureOfInterestOf dep:inzet-toezicht-2026-03-10 , exec:imjv-2024-vracht-nikkel , exec:debiet-LP1 ,
+        exec:ph-LP1 , exec:temperatuur-LP1 , exec:staalname-S-2026-0311-01 , exec:staalname-S-2026-0506-01 ,
+        exec:dagvracht-nikkel-LP1 , exec:normtoets-nikkel-LP1 , exec:overschrijdingsfactor-nikkel-LP1 ,
+        exec:normtoets-zink-LP1 , exec:normtoets-ph-LP1 , exec:normtoets-temperatuur-LP1 ,
+        exec:normtoets-debiet-LP1 ;
+    dct:type riepr-emissie:geleide ;
+    prov:wasGeneratedBy dep:exploitatie-fictief ;
+    prov:wasDerivedFrom inst:proces-oppervlaktebehandeling ;
+    prov:atLocation inst:controleputje-LP1 ;
+    sosa:hasProperty csor-parameteraspect:PAS_800 , csor-parameteraspect:PAS_802 ,
+        csor-parameteraspect:PAS_861 , csor-parameteraspect:PAS_2117 ,
+        csor-parameteraspect:PAS_2113 , csor-parameteraspect:PAS_1838 ,
+        prop:overschrijding-grenswaarde , prop:overschrijdingsfactor .
+
+# --- de controle van 10 maart 2026 ---
+
+exec:controle-2026-03-10 a prov:Activity ;
+    rdfs:label "Geplande terreincontrole bij Oppervlaktebehandeling Fictief NV, 10 maart 2026"@nl ;
+    dct:type begrip:toezicht ;
+    prov:startedAtTime "2026-03-10T09:05:00+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-03-10T11:20:00+01:00"^^xsd:dateTime ;
+    prov:atLocation inst:exploitatielocatie-fictief ;
+    prov:wasInfluencedBy ent:handhavingsprogramma-2026 ;
+    dossier:vindtPlaatsTijdens exec:zaak-INSP-2026-0042 ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 , agent:vertegenwoordiger-fictief ;
+    prov:qualifiedAssociation [ a prov:Association ;
+        prov:agent agent:toezichthouder-T1 ;
+        prov:hadPlan plan:geplande-controle-lozing
+    ] .
+
+exec:betreding a p-plan:Activity , prov:Activity ;
+    rdfs:label "Onaangekondigde betreding, legitimatiebewijs getoond (T1)"@nl ;
+    p-plan:correspondsToStep step:betreding ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    prov:startedAtTime "2026-03-10T09:05:00+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 .
+
+# T3: vaststelling ter plaatse van de open bypass (deel van vaststelling 1).
+exec:rondgang-bypass a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Rondgang langs GL1 en AWZI1: de bypassleiding rond de ionenwisselaar staat open (T3)"@nl ;
+    p-plan:correspondsToStep step:rondgang ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    sosa:usedProcedure step:rondgang ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest inst:bypass-AWZI1 ;
+    sosa:observedProperty prop:stand-bypass ;
+    sosa:phenomenonTime [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-10T09:20:00+01:00"^^xsd:dateTimeStamp ] ;
+        time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-10T10:00:00+01:00"^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:hasSimpleResult "open"@nl ;
+    prov:used inst:camera-CAM-07 ;
+    prov:generated ent:fotos-CAM-07 , ent:verklaring-vertegenwoordiger .
+
+ent:fotos-CAM-07 a dossier:Stuk , prov:Entity ;
+    rdfs:label "Zes foto's van AWZI1 en de bypassleiding, camera CAM-07, 09:32-09:41"@nl ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    dossier:beschrijft inst:bypass-AWZI1 ;
+    dct:issued "2026-03-10"^^xsd:date .
+
+ent:verklaring-vertegenwoordiger a dossier:Stuk , prov:Entity ;
+    rdfs:label "Verklaring van de vertegenwoordiger: de ionenwisselaar is sinds eind december 2025 defect"@nl ;
+    dossier:auteur agent:vertegenwoordiger-fictief ;
+    dossier:beschrijft inst:ionenwisselaar-AWZI1 ;
+    dct:issued "2026-03-10"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-11 .
+
+# T4: debiet van de laatste 24 uur, afgelezen op de debietmeter van de exploitant.
+exec:debiet-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Debiet LP1 over de laatste 24 uur, afgelezen op DM-LP1 (T4)"@nl ;
+    p-plan:correspondsToStep step:debiet-aflezen ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    sosa:usedProcedure step:debiet-aflezen ;
+    sosa:madeBySensor inst:debietmeter-DM-LP1 ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1838 ;
+    sosa:phenomenonTime exec:interval-debiet-LP1 ;
+    sosa:resultTime "2026-03-10T10:05:00+01:00"^^xsd:dateTime ;
+    sosa:hasResult exec:result-debiet-LP1 .
+
+exec:interval-debiet-LP1 a time:Interval ;
+    time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-09T10:05:00+01:00"^^xsd:dateTimeStamp ] ;
+    time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-10T10:05:00+01:00"^^xsd:dateTimeStamp ] .
+
+exec:result-debiet-LP1 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:meetwaarde ;
+    qudt:numericValue 34.8 ;
+    qudt:hasUnit csor-eenheid:E_45 .
+
+# T5: metingen ter plaatse in het controleputje.
+exec:ph-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "pH in het controleputje van LP1 (T5)"@nl ;
+    p-plan:correspondsToStep step:meting-ter-plaatse ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    sosa:usedProcedure step:meting-ter-plaatse ;
+    sosa:madeBySensor inst:ph-meter-PH-12 ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_2117 ;
+    sosa:phenomenonTime exec:tijdstip-meting-ter-plaatse ;
+    sosa:hasResult exec:result-ph-LP1 .
+
+exec:result-ph-LP1 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:meetwaarde ;
+    qudt:numericValue 8.2 ;
+    qudt:hasUnit csor-eenheid:E_74 .
+
+exec:temperatuur-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Temperatuur in het controleputje van LP1 (T5)"@nl ;
+    p-plan:correspondsToStep step:meting-ter-plaatse ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    sosa:usedProcedure step:meting-ter-plaatse ;
+    sosa:madeBySensor inst:ph-meter-PH-12 ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_2113 ;
+    sosa:phenomenonTime exec:tijdstip-meting-ter-plaatse ;
+    sosa:hasResult exec:result-temperatuur-LP1 .
+
+exec:result-temperatuur-LP1 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:meetwaarde ;
+    qudt:numericValue 21.4 ;
+    qudt:hasUnit csor-eenheid:E_62 .
+
+exec:tijdstip-meting-ter-plaatse a time:Instant ;
+    time:inXSDDateTimeStamp "2026-03-10T10:15:00+01:00"^^xsd:dateTimeStamp .
+
+# T6: staalname, met een tegenstaal voor de exploitant.
+exec:staalname-S-2026-0311-01 a sosa:Sampling , p-plan:Activity ;
+    rdfs:label "Steekmonster van het afvalwater in het controleputje van LP1 (T6)"@nl ;
+    p-plan:correspondsToStep step:staalname ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    sosa:usedProcedure step:staalname ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    prov:startedAtTime "2026-03-10T10:20:00+01:00"^^xsd:dateTime ;
+    sosa:hasResult ent:staal-S-2026-0311-01 , ent:tegenstaal-S-2026-0311-01T ;
+    prov:generated ent:bewijs-staalname .
+
+exec:tijdstip-staalname a time:Instant ;
+    time:inXSDDateTimeStamp "2026-03-10T10:20:00+01:00"^^xsd:dateTimeStamp .
+
+ent:staal-S-2026-0311-01 a riepr:Monster , sosa:Sample , sosa:FeatureOfInterest , prov:Entity ;
+    p-plan:correspondsToVariable var:staal ;
+    rdfs:label "Staal S-2026-0311-01 (steekmonster)"@nl ;
+    sosa:isFeatureOfInterestOf exec:analyse-nikkel-S-2026-0311-01 , exec:analyse-zink-S-2026-0311-01 ;
+    dct:identifier "S-2026-0311-01" ;
+    sosa:isSampleOf ent:lozing-LP1 .
+
+ent:tegenstaal-S-2026-0311-01T a riepr:Monster , sosa:Sample , sosa:FeatureOfInterest , prov:Entity ;
+    p-plan:correspondsToVariable var:staal ;
+    rdfs:label "Tegenstaal S-2026-0311-01T, aan de exploitant gegeven"@nl ;
+    sosa:isFeatureOfInterestOf exec:analyse-nikkel-S-2026-0311-01T ;
+    dct:identifier "S-2026-0311-01T" ;
+    sosa:isSampleOf ent:lozing-LP1 .
+
+ent:bewijs-staalname a dossier:Stuk , prov:Entity ;
+    rdfs:label "Schriftelijk bewijs van staalname, aan de exploitant afgegeven"@nl ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    dossier:beschrijft ent:staal-S-2026-0311-01 , ent:tegenstaal-S-2026-0311-01T ;
+    dct:issued "2026-03-10"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-15-1 .
+
+# T7: inzage van het meetregister (vaststelling 2).
+exec:inzage-meetregister a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Inzage van het meetregister: geen zelfcontrole in december 2025, januari en februari 2026 (T7)"@nl ;
+    p-plan:correspondsToStep step:inzage-meetregister ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    sosa:usedProcedure step:inzage-meetregister ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:meetregister-LP1 ;
+    sosa:observedProperty prop:ontbrekende-zelfcontroles ;
+    sosa:phenomenonTime [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2025-12-01T00:00:00+01:00"^^xsd:dateTimeStamp ] ;
+        time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-01T00:00:00+01:00"^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime "2026-03-10T10:40:00+01:00"^^xsd:dateTime ;
+    sosa:hasSimpleResult 3 ;
+    prov:generated ent:kopie-meetregister .
+
+ent:meetregister-LP1 a prov:Entity , sosa:FeatureOfInterest ;
+    p-plan:correspondsToVariable var:meetregister ;
+    rdfs:label "Meetregister van de exploitant ter plaatse (zelfcontroles 2025-2026)"@nl ;
+    sosa:isFeatureOfInterestOf exec:inzage-meetregister ;
+    prov:wasAttributedTo agent:exploitant-fictief ;
+    sosa:hasProperty prop:ontbrekende-zelfcontroles .
+
+ent:kopie-meetregister a dossier:Stuk , prov:Entity ;
+    rdfs:label "Kopie van het meetregister"@nl ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    prov:wasDerivedFrom ent:meetregister-LP1 ;
+    dct:issued "2026-03-10"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-14 .
+
+# T8 en T9: raadgeving en waarschuwing.
+exec:raadgeving a p-plan:Activity , prov:Activity ;
+    rdfs:label "Raadgeving (T8)"@nl ;
+    p-plan:correspondsToStep step:raadgeving ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    prov:startedAtTime "2026-03-10T11:00:00+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    prov:generated ent:raadgeving .
+
+ent:raadgeving a dossier:Stuk , prov:Entity ;
+    rdfs:label "Raadgeving: het spoelwater opvangen in de buffertank tot de ionenwisselaar hersteld is"@nl ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    dossier:beschrijft exec:gedraging-lozing-bypass ;
+    dct:issued "2026-03-10"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-10-1 .
+
+exec:waarschuwing a p-plan:Activity , prov:Activity ;
+    rdfs:label "Waarschuwing voor vaststelling 2 (T9)"@nl ;
+    p-plan:correspondsToStep step:waarschuwing ;
+    dct:isPartOf exec:controle-2026-03-10 ;
+    prov:startedAtTime "2026-03-10T11:10:00+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    prov:generated ent:waarschuwing .
+
+ent:waarschuwing a dossier:Stuk , prov:Entity ;
+    rdfs:label "Waarschuwing: de ontbrekende zelfcontroles binnen 30 dagen laten uitvoeren en de resultaten bezorgen (tot 9 april 2026)"@nl ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    dossier:beschrijft exec:gedraging-zelfcontrole ;
+    dct:issued "2026-03-10"^^xsd:date ;
+    ov:termijn [ a time:Duration ; time:numericDuration 30 ; time:unitType time:unitDay ] ;
+    eli:based_on rechtsgrond:kvh-art-10-2 .
+
+# --- analyses van staal en tegenstaal ---
+
+exec:analyse-nikkel-S-2026-0311-01 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Nikkel (totaal) in staal S-2026-0311-01, Labo Fictief, ICP-OES"@nl ;
+    p-plan:correspondsToStep step:labo-analyse ;
+    sosa:usedProcedure step:labo-analyse ;
+    sosa:madeBySensor inst:icp-oes-labo-fictief ;
+    prov:wasAssociatedWith agent:labo-fictief ;
+    sosa:hasFeatureOfInterest ent:staal-S-2026-0311-01 ;
+    sosa:hasUltimateFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_800 ;
+    sosa:phenomenonTime exec:tijdstip-staalname ;
+    sosa:hasResult exec:result-nikkel-S-2026-0311-01 .
+
+exec:result-nikkel-S-2026-0311-01 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:meetwaarde ;
+    qudt:numericValue 1.84 ;
+    qudt:hasUnit csor-eenheid:E_1 .
+
+exec:analyse-zink-S-2026-0311-01 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Zink (totaal) in staal S-2026-0311-01, Labo Fictief, ICP-OES"@nl ;
+    p-plan:correspondsToStep step:labo-analyse ;
+    sosa:usedProcedure step:labo-analyse ;
+    sosa:madeBySensor inst:icp-oes-labo-fictief ;
+    prov:wasAssociatedWith agent:labo-fictief ;
+    sosa:hasFeatureOfInterest ent:staal-S-2026-0311-01 ;
+    sosa:hasUltimateFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_861 ;
+    sosa:phenomenonTime exec:tijdstip-staalname ;
+    sosa:hasResult exec:result-zink-S-2026-0311-01 .
+
+exec:result-zink-S-2026-0311-01 a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:meetwaarde ;
+    qudt:numericValue 1.12 ;
+    qudt:hasUnit csor-eenheid:E_1 .
+
+# Het labo van de exploitant: toestel en methode niet gegeven (geen sosa:madeBySensor).
+exec:analyse-nikkel-S-2026-0311-01T a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Nikkel (totaal) in tegenstaal S-2026-0311-01T, labo van de exploitant"@nl ;
+    p-plan:correspondsToStep step:labo-analyse ;
+    sosa:usedProcedure step:labo-analyse ;
+    prov:wasAssociatedWith agent:labo-exploitant ;
+    sosa:hasFeatureOfInterest ent:tegenstaal-S-2026-0311-01T ;
+    sosa:hasUltimateFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_800 ;
+    sosa:phenomenonTime exec:tijdstip-staalname ;
+    sosa:hasResult exec:result-nikkel-S-2026-0311-01T .
+
+exec:result-nikkel-S-2026-0311-01T a qudt:QuantityValue ;
+    p-plan:correspondsToVariable var:meetwaarde ;
+    qudt:numericValue 1.79 ;
+    qudt:hasUnit csor-eenheid:E_1 .
+
+ent:analyserapport-labo-fictief a dossier:Stuk , prov:Entity ;
+    rdfs:label "Analyserapport van Labo Fictief voor staal S-2026-0311-01"@nl ;
+    dossier:auteur agent:labo-fictief ;
+    dossier:beschrijft exec:analyse-nikkel-S-2026-0311-01 , exec:analyse-zink-S-2026-0311-01 ;
+    dct:issued "2026-03-24"^^xsd:date .
+
+ent:analyserapport-tegenstaal a dossier:Stuk , prov:Entity ;
+    rdfs:label "Analyserapport van het labo van de exploitant voor tegenstaal S-2026-0311-01T"@nl ;
+    dossier:auteur agent:labo-exploitant ;
+    dossier:beschrijft exec:analyse-nikkel-S-2026-0311-01T ;
+    dct:issued "2026-03-27"^^xsd:date .
+
+### DERIVATION
+# Afgeleide observaties (R7, R13): inputwaarden zijn resultaten, de bronobservaties staan in
+# sosa:relatedObservation; alle verplichte eigenschappen expliciet.
+
+exec:dagvracht-nikkel-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Geschatte dagvracht nikkel via LP1"@nl ;
+    p-plan:correspondsToStep step:vrachtschatting ;
+    sosa:usedProcedure step:vrachtschatting ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_802 ;
+    sosa:phenomenonTime exec:interval-debiet-LP1 ;
+    sosa:hasInputValue exec:result-debiet-LP1 , exec:result-nikkel-S-2026-0311-01 ;
+    sosa:relatedObservation exec:debiet-LP1 , exec:analyse-nikkel-S-2026-0311-01 ;
+    sosa:hasResult [ a qudt:QuantityValue ;
+        qudt:numericValue 64 ;
+        qudt:hasUnit csor-eenheid:E_10
+    ] .
+
+# Normtoetsen: de grenswaarde is een inputwaarde, zoals de meetwaarde.
+exec:normtoets-nikkel-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Toets nikkel (1,84 mg/L) aan de grenswaarde (≤ 0,5 mg/L): overschreden (vaststelling 1)"@nl ;
+    p-plan:correspondsToStep step:normtoets ;
+    sosa:usedProcedure step:normtoets ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty prop:overschrijding-grenswaarde ;
+    sosa:phenomenonTime exec:tijdstip-staalname ;
+    sosa:hasInputValue exec:result-nikkel-S-2026-0311-01 , ent:grenswaarde-nikkel-LP1 ;
+    sosa:relatedObservation exec:analyse-nikkel-S-2026-0311-01 ;
+    sosa:hasSimpleResult true .
+
+exec:overschrijdingsfactor-nikkel-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Overschrijdingsfactor nikkel: 1,84 / 0,5 (de use case rondt af op 3,7)"@nl ;
+    p-plan:correspondsToStep step:normtoets ;
+    sosa:usedProcedure step:normtoets ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty prop:overschrijdingsfactor ;
+    sosa:phenomenonTime exec:tijdstip-staalname ;
+    sosa:hasInputValue exec:result-nikkel-S-2026-0311-01 , ent:grenswaarde-nikkel-LP1 ;
+    sosa:relatedObservation exec:analyse-nikkel-S-2026-0311-01 ;
+    sosa:hasResult [ a qudt:QuantityValue ;
+        qudt:numericValue 3.68 ;
+        qudt:hasUnit csor-eenheid:E_74
+    ] .
+
+exec:normtoets-zink-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Toets zink (1,12 mg/L) aan de grenswaarde (≤ 2 mg/L): nageleefd (vaststelling 3)"@nl ;
+    p-plan:correspondsToStep step:normtoets ;
+    sosa:usedProcedure step:normtoets ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty prop:overschrijding-grenswaarde ;
+    sosa:phenomenonTime exec:tijdstip-staalname ;
+    sosa:hasInputValue exec:result-zink-S-2026-0311-01 , ent:grenswaarde-zink-LP1 ;
+    sosa:relatedObservation exec:analyse-zink-S-2026-0311-01 ;
+    sosa:hasSimpleResult false .
+
+exec:normtoets-ph-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Toets pH (8,2) aan de grenswaarde (6,5-9,5): nageleefd (vaststelling 3)"@nl ;
+    p-plan:correspondsToStep step:normtoets ;
+    sosa:usedProcedure step:normtoets ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty prop:overschrijding-grenswaarde ;
+    sosa:phenomenonTime exec:tijdstip-meting-ter-plaatse ;
+    sosa:hasInputValue exec:result-ph-LP1 , ent:grenswaarde-ph-LP1 ;
+    sosa:relatedObservation exec:ph-LP1 ;
+    sosa:hasSimpleResult false .
+
+exec:normtoets-temperatuur-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Toets temperatuur (21,4 °C) aan de grenswaarde (≤ 30 °C): nageleefd (vaststelling 3)"@nl ;
+    p-plan:correspondsToStep step:normtoets ;
+    sosa:usedProcedure step:normtoets ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty prop:overschrijding-grenswaarde ;
+    sosa:phenomenonTime exec:tijdstip-meting-ter-plaatse ;
+    sosa:hasInputValue exec:result-temperatuur-LP1 , ent:grenswaarde-temperatuur-LP1 ;
+    sosa:relatedObservation exec:temperatuur-LP1 ;
+    sosa:hasSimpleResult false .
+
+exec:normtoets-debiet-LP1 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Toets debiet (34,8 m³/dag) aan de grenswaarde (≤ 50 m³/dag): nageleefd (vaststelling 3)"@nl ;
+    p-plan:correspondsToStep step:normtoets ;
+    sosa:usedProcedure step:normtoets ;
+    sosa:madeBySensor agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty prop:overschrijding-grenswaarde ;
+    sosa:phenomenonTime exec:interval-debiet-LP1 ;
+    sosa:hasInputValue exec:result-debiet-LP1 , ent:grenswaarde-debiet-LP1 ;
+    sosa:relatedObservation exec:debiet-LP1 ;
+    sosa:hasSimpleResult false .
+
+# --- gedragingen en hun juridische kwalificatie ---
+
+exec:gedraging-lozing-bypass a prov:Activity ;
+    rdfs:label "Lozing van bedrijfsafvalwater met nikkel boven de grenswaarde door een open bypass rond de ionenwisselaar (vaststelling 1)"@nl ;
+    rdfs:comment "Vermoedelijk misdrijf: emissie in strijd met een milieuvoorschrift (DABM art. 16.6.2). Begin volgens de verklaring eind december 2025; einde bij het sluiten van de bypass (melding van 20 april 2026)."@nl ;
+    ov:juridischeKwalificatie begrip:misdrijf ;
+    dct:isPartOf dep:exploitatie-fictief ;
+    prov:wasAssociatedWith agent:exploitant-fictief ;
+    prov:used inst:bypass-AWZI1 .
+
+exec:gedraging-zelfcontrole a prov:Activity ;
+    rdfs:label "Geen zelfcontrole van december 2025 tot en met februari 2026 (vaststelling 2)"@nl ;
+    rdfs:comment "Schending van een milieuvoorschrift; administratief geregulariseerd op 3 april 2026."@nl ;
+    dct:isPartOf dep:exploitatie-fictief ;
+    prov:wasAssociatedWith agent:exploitant-fictief .
+
+# --- opvolging ---
+
+ent:beveiligingsbeslissing a dossier:Stuk , prov:Entity ;
+    rdfs:label "Bestuurlijke beveiligingsbeslissing: de bypass sluiten en verzegelen en het spoelwater opvangen in de buffertank; dwangsom 500 euro per dag vertraging"@nl ;
+    dct:type begrip:bestuurlijke_beveiligingsbeslissing ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    dossier:beschrijft exec:gedraging-lozing-bypass ;
+    dct:issued "2026-03-25"^^xsd:date ;
+    ov:termijn [ a time:Duration ; time:numericDuration 2 ; time:unitType time:unitDay ] ;
+    eli:based_on rechtsgrond:kvh-art-63-2 , rechtsgrond:kvh-art-67-1 .
+
+ent:bekrachtigingsbeslissing a dossier:Stuk , prov:Entity ;
+    rdfs:label "Bekrachtiging van de beveiligingsbeslissing door de herstelinstantie"@nl ;
+    dossier:auteur agent:herstelinstantie ;
+    dossier:beschrijft ent:beveiligingsbeslissing ;
+    dct:issued "2026-04-02"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-67-2 .
+
+exec:regularisatie-zelfcontroles a prov:Activity ;
+    rdfs:label "Administratieve regularisatie: ontbrekende zelfcontroles laten uitvoeren en bezorgen"@nl ;
+    dct:type begrip:administratieve_regularisatie ;
+    dossier:vindtPlaatsTijdens exec:zaak-INSP-2026-0042 ;
+    prov:wasAssociatedWith agent:exploitant-fictief ;
+    prov:wasInformedBy exec:waarschuwing ;
+    prov:generated ent:regularisatie-zelfcontroles .
+
+ent:regularisatie-zelfcontroles a dossier:Stuk , prov:Entity ;
+    rdfs:label "Resultaten van de ontbrekende zelfcontroles, binnen de termijn bezorgd"@nl ;
+    dossier:auteur agent:exploitant-fictief ;
+    dossier:beschrijft exec:gedraging-zelfcontrole ;
+    dct:issued "2026-04-03"^^xsd:date .
+
+ent:proces-verbaal-PV-2026-0042-01 a dossier:Stuk , prov:Entity ;
+    rdfs:label "Proces-verbaal PV-2026-0042-01 voor vaststelling 1 (fictief), aan het openbaar ministerie, afschrift aan beboetingsinstantie en herstelinstantie"@nl ;
+    dct:identifier "PV-2026-0042-01" ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    dossier:beschrijft exec:gedraging-lozing-bypass , exec:rondgang-bypass , exec:normtoets-nikkel-LP1 ,
+        exec:dagvracht-nikkel-LP1 , exec:normtoets-zink-LP1 , exec:normtoets-ph-LP1 ,
+        exec:normtoets-temperatuur-LP1 , exec:normtoets-debiet-LP1 ;
+    dct:references ent:fotos-CAM-07 , ent:verklaring-vertegenwoordiger , ent:bewijs-staalname ,
+        ent:analyserapport-labo-fictief , ent:analyserapport-tegenstaal ;
+    dct:issued "2026-04-08"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-9-2 .
+
+ent:melding-uitvoering a dossier:Stuk , prov:Entity ;
+    rdfs:label "Melding van uitvoering: ionenwisselaar hersteld, bypass gesloten (met factuur en foto's)"@nl ;
+    dossier:auteur agent:exploitant-fictief ;
+    dossier:beschrijft ent:beveiligingsbeslissing ;
+    dct:issued "2026-04-20"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-72 .
+
+exec:opvolgende-controle-2026-05-06 a prov:Activity ;
+    rdfs:label "Opvolgende controle, 6 mei 2026: bypass gesloten"@nl ;
+    dct:type begrip:toezicht ;
+    prov:atLocation inst:exploitatielocatie-fictief ;
+    dossier:vindtPlaatsTijdens exec:zaak-INSP-2026-0042 ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    prov:wasInformedBy exec:controle-2026-03-10 ;
+    prov:generated ent:controleverslag-2026-05-06 , ent:attest-uitvoering .
+
+exec:staalname-S-2026-0506-01 a sosa:Sampling , p-plan:Activity ;
+    rdfs:label "Steekmonster bij de opvolgende controle"@nl ;
+    p-plan:correspondsToStep step:staalname ;
+    dct:isPartOf exec:opvolgende-controle-2026-05-06 ;
+    sosa:usedProcedure step:staalname ;
+    prov:wasAssociatedWith agent:toezichthouder-T1 ;
+    sosa:hasFeatureOfInterest ent:lozing-LP1 ;
+    sosa:hasResult ent:staal-S-2026-0506-01 .
+
+ent:staal-S-2026-0506-01 a riepr:Monster , sosa:Sample , sosa:FeatureOfInterest , prov:Entity ;
+    p-plan:correspondsToVariable var:staal ;
+    rdfs:label "Staal S-2026-0506-01 (steekmonster)"@nl ;
+    sosa:isFeatureOfInterestOf exec:analyse-nikkel-S-2026-0506-01 ;
+    dct:identifier "S-2026-0506-01" ;
+    sosa:isSampleOf ent:lozing-LP1 .
+
+# Labo en toestel niet gegeven in de bron (geen sosa:madeBySensor).
+exec:analyse-nikkel-S-2026-0506-01 a sosa:Observation , p-plan:Activity ;
+    rdfs:label "Nikkel (totaal) in staal S-2026-0506-01"@nl ;
+    p-plan:correspondsToStep step:labo-analyse ;
+    sosa:usedProcedure step:labo-analyse ;
+    sosa:hasFeatureOfInterest ent:staal-S-2026-0506-01 ;
+    sosa:hasUltimateFeatureOfInterest ent:lozing-LP1 ;
+    sosa:observedProperty csor-parameteraspect:PAS_800 ;
+    sosa:phenomenonTime [ a time:Instant ; time:inXSDDate "2026-05-06"^^xsd:date ] ;
+    sosa:hasResult [ a qudt:QuantityValue ;
+        qudt:numericValue 0.21 ;
+        qudt:hasUnit csor-eenheid:E_1
+    ] .
+
+ent:controleverslag-2026-05-06 a dossier:Stuk , prov:Entity ;
+    rdfs:label "Controleverslag van de opvolgende controle: geen nieuwe schending"@nl ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    dossier:beschrijft exec:opvolgende-controle-2026-05-06 , exec:analyse-nikkel-S-2026-0506-01 ;
+    dct:issued "2026-05-06"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-9-2 .
+
+ent:attest-uitvoering a dossier:Stuk , prov:Entity ;
+    rdfs:label "Attest van uitvoering van de beveiligingsbeslissing"@nl ;
+    dossier:auteur agent:toezichthouder-T1 ;
+    dossier:beschrijft ent:beveiligingsbeslissing ;
+    dct:issued "2026-05-06"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-72 .
+
+# --- bestuurlijke vervolging (bestuurlijk sanctiedossier van de beboetingsinstantie) ---
+
+exec:zaak-bestuurlijke-vervolging a dbo:Case ;
+    rdfs:label "Bestuurlijke vervolging van vaststelling 1"@nl ;
+    dossier:openingsdatum "2026-07-20"^^xsd:date ;
+    dossier:behandelt exec:gedraging-lozing-bypass .
+
+ent:bestuurlijk-sanctiedossier a dossier:Dossier , prov:Collection , prov:Entity ;
+    rdfs:label "Bestuurlijk sanctiedossier bij vaststelling 1"@nl ;
+    dct:type begrip:bestuurlijk_sanctiedossier ;
+    dossier:Dossier.isNeerslagVan exec:zaak-bestuurlijke-vervolging ;
+    dossier:Dossier.bestaatUit ent:proces-verbaal-PV-2026-0042-01 , ent:beslissing-bestuurlijke-vervolging ,
+        ent:kennisgeving , ent:verweer , ent:sanctiebeslissing .
+
+ent:beslissing-bestuurlijke-vervolging a dossier:Stuk , prov:Entity ;
+    rdfs:label "Beslissing tot bestuurlijke vervolging (het openbaar ministerie meldde binnen 3 maanden geen strafrechtelijke afhandeling)"@nl ;
+    dossier:auteur agent:beboetingsinstantie ;
+    dossier:beschrijft exec:gedraging-lozing-bypass ;
+    dct:issued "2026-07-20"^^xsd:date ;
+    eli:based_on rechtsgrond:kvh-art-38-2 .
+
+ent:kennisgeving a dossier:Stuk , prov:Entity ;
+    rdfs:label "Kennisgeving aan de exploitant: feiten, juridische grondslag, termijn voor schriftelijk verweer"@nl ;
+    dossier:auteur agent:beboetingsinstantie ;
+    dossier:beschrijft exec:gedraging-lozing-bypass ;
+    dct:issued "2026-07-21"^^xsd:date ;
+    ov:termijn [ a time:Duration ; time:numericDuration 30 ; time:unitType time:unitDay ] ;
+    eli:based_on rechtsgrond:kvh-art-40 .
+
+ent:verweer a dossier:Stuk , prov:Entity ;
+    rdfs:label "Schriftelijk verweer: defect toestel, snelle herstelling, geen eerdere feiten"@nl ;
+    dossier:auteur agent:exploitant-fictief ;
+    dossier:beschrijft exec:gedraging-lozing-bypass ;
+    dct:issued "2026-08-14"^^xsd:date .
+
+ent:sanctiebeslissing a dossier:Stuk , prov:Entity ;
+    rdfs:label "Sanctiebeslissing: alternatieve bestuurlijke geldboete van 12 000 euro, verzachtende omstandigheden gemotiveerd"@nl ;
+    dct:type begrip:sanctiebeslissing ;
+    dossier:auteur agent:beboetingsinstantie ;
+    dossier:beschrijft exec:gedraging-lozing-bypass , ent:geldboete ;
+    dct:issued "2026-10-15"^^xsd:date ;
+    ov:termijn [ a time:Duration ; time:numericDuration 2 ; time:unitType time:unitMonth ] ;
+    eli:based_on rechtsgrond:kvh-art-41 , rechtsgrond:kvh-art-28 .
+
+ent:geldboete a prov:Entity ;
+    rdfs:label "Alternatieve bestuurlijke geldboete"@nl ;
+    dct:type begrip:bestuurlijke_sanctie ;
+    prov:wasAttributedTo agent:exploitant-fictief ;
+    qudt:quantityValue [ a qudt:QuantityValue ;
+        qudt:numericValue 12000 ;
+        qudt:hasUnit unit:CCY_EUR
+    ] .
+
+###############################################################################
+### RECHTSGROND
+# Artikels als ELI-onderverdelingen van het decreet. De IRI's van de artikels zijn illustratief;
+# de decreten zelf hebben een ELI op het Belgisch Staatsblad.
+###############################################################################
+
+<https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> a eli:LegalResource ;
+    rdfs:label "Kaderdecreet Vlaamse Handhaving van 14 juli 2023"@nl .
+
+rechtsgrond:kvh-art-9-2 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 9, §2 (proces-verbaal, verslag van vaststelling, controleverslag)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-10-1 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 10, §1 (raadgeving)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-10-2 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 10, §2 (waarschuwing)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-11 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 11 (medewerking, bijstand van deskundigen)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-14 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 14 (inzage en kopie van documenten)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-15-1 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 15, §1 (monsters en metingen; bewijs van staalname)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-28 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 28 (alternatieve bestuurlijke geldboete)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-38-2 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 38, §2 (beslissing tot bestuurlijke vervolging)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-40 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 40 (kennisgeving en verweer)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-41 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 41 (sanctiebeslissing)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-63-2 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 63, §2 (bestuurlijke beveiligingsmaatregelen)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-67-1 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 67, §1 (beveiligingsbevel van de toezichthouder)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-67-2 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 67, §2 (bekrachtiging)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
+
+rechtsgrond:kvh-art-72 a eli:LegalResourceSubdivision ;
+    rdfs:label "KVH art. 72 (melding en attest van uitvoering)"@nl ;
+    eli:is_part_of <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> .
