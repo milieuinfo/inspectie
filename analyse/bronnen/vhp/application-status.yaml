@@ -1,0 +1,65 @@
+openapi: 3.0.0
+info:
+  title: Applicatie status
+  version: R115
+servers:
+- description: Lokale omgeving
+  url: http://localhost:8080/api
+- description: Test omgeving
+  url: https://handhaving.api.test-vlaanderen.be/api
+- description: Integratie omgeving
+  url: https://integration.handhaving.api.tni-vlaanderen.be/api
+- description: Acceptatie omgeving
+  url: https://handhaving.api.tni-vlaanderen.be/api
+- description: Productie omgeving
+  url: https://handhaving.api.vlaanderen.be/api
+tags:
+- description: Alle API calls met betrekking tot de status van de applicatie
+  name: Applicatie status
+paths:
+  /applicatie-status/v1/health:
+    get:
+      description: v1.0.0
+      operationId: health
+      responses:
+        "200":
+          description: De handhavingsservice applicatie is bereikbaar.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag of de handhavingsservice applicatie bereikbaar is
+      tags:
+      - Applicatie status
+components:
+  responses:
+    "500":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onverwachte fout.
+  schemas:
+    StandardErrorPayloadDto:
+      properties:
+        timestamp:
+          format: date-time
+          type: string
+        errorId:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+      required:
+      - instance
+      - status
+      - timestamp
+      - title
+      type: object

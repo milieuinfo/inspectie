@@ -25,13 +25,25 @@
 #       skos:related begrip:<verwante term> ;
 #       dc:source "<bron als tekst: workshop, document, artikel van de regelgeving>"@nl ;
 #       dct:source <IRI van de bron, bv. de ELI van een decreet> ;   # waar er een is
+#       skos:exactMatch <begrip in een codelijst van het VHP> ;  # of closeMatch / narrowMatch
 #       skos:inScheme conceptscheme:inspectie_thesaurus .
+#
+# Afstemming met het Vlaams Handhavingsplatform (VHP): een begrip dat ook een waarde is in de API
+# van het VHP, wijst daarnaar met skos:exactMatch (zelfde betekenis), skos:closeMatch (bijna, bv.
+# een rol of documenttype naast de instantie of beslissing zelf) of skos:narrowMatch (de VHP-waarde
+# is enger). De codelijsten van het VHP staan in ../vhp/vhp.ttl (gegenereerd); de afstemming in
+# analyse/vhp-afstemming.md.
 
 @prefix skos:          <http://www.w3.org/2004/02/skos/core#> .
 @prefix dc:            <http://purl.org/dc/elements/1.1/> .
 @prefix dct:           <http://purl.org/dc/terms/> .
 @prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/> .
 @prefix begrip:        <https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/> .
+@prefix vhp-feitsoort:      <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/> .
+@prefix vhp-betrokkene:     <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/> .
+@prefix vhp-beslissing:     <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/> .
+@prefix vhp-bestuursdocument: <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/> .
+@prefix vhp-maatregel:      <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/> .
 
 conceptscheme:inspectie_thesaurus a skos:ConceptScheme ;
     skos:prefLabel "Thesaurus inspectie"@nl ;
@@ -59,6 +71,7 @@ begrip:beboetingsinstantie a skos:Concept ;
     skos:prefLabel "beboetingsinstantie"@nl ;
     skos:definition "de personeelsleden of de entiteiten van de Vlaamse overheid die binnen hetzelfde beleidsdomein of voor dezelfde regelgeving door de Vlaamse Regering belast zijn met de bestuurlijke vervolging en sanctionering van bepaalde misdrijven of inbreuken."@nl ;
     skos:related begrip:bestuurlijke_sanctie ;
+    skos:closeMatch vhp-betrokkene:beboetingsinstanties ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 3° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -68,6 +81,7 @@ begrip:bestuurlijke_beveiligingsbeslissing a skos:Concept ;
     skos:prefLabel "bestuurlijke beveiligingsbeslissing"@nl ;
     skos:definition "het besluit van de toezichthouder of de herstelinstantie waarin wordt beslist over het opleggen van beveiligings-maatregelen."@nl ;
     skos:related begrip:beveiligingsmaatregel , begrip:toezichthouder , begrip:herstelinstantie ;
+    skos:exactMatch vhp-beslissing:bestuurlijkeBeveiligingsbeslissing ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 4° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -77,6 +91,7 @@ begrip:bestuurlijke_herstelbeslissing a skos:Concept ;
     skos:prefLabel "bestuurlijke herstelbeslissing"@nl ;
     skos:definition "het besluit van de herstelinstantie, waarin wordt beslist over het opleggen van publieke herstelmaatregelen."@nl ;
     skos:related begrip:herstelinstantie , begrip:publieke_herstelmaatregel ;
+    skos:closeMatch vhp-bestuursdocument:BESTUURLIJKE_HERSTELBESLISSING ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 5° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -136,6 +151,7 @@ begrip:hersteldossier a skos:Concept ;
 begrip:herstelinstantie a skos:Concept ;
     skos:prefLabel "herstelinstantie"@nl ;
     skos:definition "de bestuurlijke instantie of personen die voor Vlaamse regelgeving zijn aangewezen om toe te zien op herstel en beveiliging conform dit decreet."@nl ;
+    skos:closeMatch vhp-betrokkene:herstelinstanties ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 15° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -145,6 +161,7 @@ begrip:herstelschikking a skos:Concept ;
     skos:prefLabel "herstelschikking"@nl ;
     skos:definition "de overeenkomst tussen de herstelinstantie en overtreders of andere belanghebbenden die gericht is op het vrijwillig herstel van publieke schade en opgenomen is in een uitvoerbare authentieke akte."@nl ;
     skos:related begrip:herstelinstantie , begrip:publieke_schade ;
+    skos:exactMatch vhp-beslissing:herstelschikking ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 16° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -155,6 +172,7 @@ begrip:inbreuk a skos:Concept ;
     skos:definition "de gedragingen die op grond van de geschonden Vlaamse regelgeving uitsluitend met bestuurlijke sancties gesanctioneerd kunnen worden."@nl ;
     skos:broader begrip:gedraging ;
     skos:related begrip:bestuurlijke_sanctie ;
+    skos:exactMatch vhp-feitsoort:INBREUK ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 17° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -164,6 +182,7 @@ begrip:inperkende_maatregel a skos:Concept ;
     skos:definition "de maatregelen die moeten voorkomen dat publieke verliezen optreden of nog verder toenemen."@nl ;
     skos:broader begrip:beveiligingsmaatregel ;
     skos:related begrip:publiek_verlies ;
+    skos:closeMatch vhp-maatregel:INPERKEND ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 18° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -173,6 +192,7 @@ begrip:misdrijf a skos:Concept ;
     skos:definition "de gedragingen die op grond van Vlaamse regelgeving met straffen kunnen worden gesanctioneerd."@nl ;
     skos:broader begrip:gedraging ;
     skos:related begrip:straf ;
+    skos:exactMatch vhp-feitsoort:MISDRIJF ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 19° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -181,6 +201,7 @@ begrip:normschending a skos:Concept ;
     skos:prefLabel "normschending"@nl ;
     skos:definition "de gedragingen die uitdrukkelijk door Vlaamse regelgeving als normschending zijn aangewezen. Die gedragingen zijn verboden, zonder dat ze een misdrijf of een inbreuk uitmaken."@nl ;
     skos:broader begrip:gedraging ;
+    skos:exactMatch vhp-feitsoort:NORMSCHENDING ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 20° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -205,6 +226,8 @@ begrip:publieke_herstelmaatregel a skos:Concept ;
     skos:prefLabel "publieke herstelmaatregel"@nl ;
     skos:definition "de maatregelen die gericht zijn op het herstel van publieke schade."@nl ;
     skos:related begrip:publieke_schade ;
+    skos:narrowMatch vhp-maatregel:FEITELIJK_HERSTEL_VOLLEDIG , vhp-maatregel:FEITELIJK_HERSTEL_GELIJKWAARDIG ,
+        vhp-maatregel:FEITELIJK_HERSTEL_GEDEELTELIJK , vhp-maatregel:FINANCIEEL_HERSTEL ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 23° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -272,6 +295,7 @@ begrip:toezichthouder a skos:Concept ;
 begrip:vlaamse_inspectiedienst a skos:Concept ;
     skos:prefLabel "Vlaamse inspectiedienst"@nl ;
     skos:definition "een entiteit van de Vlaamse overheid die binnen hetzelfde beleidsdomein of voor dezelfde regelgeving belast is met de handhaving van Vlaamse regelgeving."@nl ;
+    skos:closeMatch vhp-betrokkene:inspectiediensten ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 31° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;

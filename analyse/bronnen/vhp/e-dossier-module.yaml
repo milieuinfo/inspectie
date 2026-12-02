@@ -1,0 +1,607 @@
+openapi: 3.0.0
+info:
+  title: eDossier module
+  version: R115
+servers:
+- description: Lokale omgeving
+  url: http://localhost:8080/api
+- description: Test omgeving
+  url: https://handhaving.api.test-vlaanderen.be/api
+- description: Integratie omgeving
+  url: https://integration.handhaving.api.tni-vlaanderen.be/api
+- description: Acceptatie omgeving
+  url: https://handhaving.api.tni-vlaanderen.be/api
+- description: Productie omgeving
+  url: https://handhaving.api.vlaanderen.be/api
+tags:
+- description: Alle API calls met betrekking tot eDossiers.
+  name: EDossiers
+paths:
+  /aansluiter/v0/e-dossiers:
+    post:
+      description: v0.4.0
+      operationId: postEDossier
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          description: De Idempotency-Key header is een unieke key per POST request
+            per aansluiter
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostEDossierDto"
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetEDossierDto"
+          description: Er werd een eDossier toegevoegd.
+          headers:
+            location:
+              $ref: "#/components/headers/Location"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens foute structuur van de aanvraag.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorPayloadDto"
+          description: De aanvraag is mislukt wegens validatiefouten.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Voeg een eDossier toe
+      tags:
+      - EDossiers
+  /aansluiter/v0/e-dossiers/{eDossierId}:
+    get:
+      description: v0.3.0
+      operationId: getEDossierById
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De id van een eDossier
+        in: path
+        name: eDossierId
+        required: true
+        schema:
+          format: uuid
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetEDossierDto"
+          description: De details van het eDossier werden opgevraagd.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag een eDossier op
+      tags:
+      - EDossiers
+    patch:
+      description: v0.0.0
+      operationId: patchEDossierStatus
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De id van een eDossier
+        in: path
+        name: eDossierId
+        required: true
+        schema:
+          format: uuid
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchEDossierStatusDto"
+      responses:
+        "200":
+          description: De status van het eDossier is aangepast.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorPayloadDto"
+          description: De aanvraag is mislukt wegens validatiefouten.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Wijzig de eDossier status
+      tags:
+      - EDossiers
+components:
+  headers:
+    Location:
+      description: De URI naar de aangemaakte resource
+      schema:
+        format: uri
+        type: string
+  parameters:
+    CorrelationId:
+      in: header
+      name: X-Correlation-Id
+      required: false
+      schema:
+        description: De X-Correlation-Id header is een unieke id over meerdere requests
+          die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+          te identificeren
+        type: string
+    RequestId:
+      in: header
+      name: X-Request-Id
+      required: false
+      schema:
+        description: De X-Request-Id header is een unieke id per request
+        type: string
+    IdempotencyKey:
+      in: header
+      name: Idempotency-Key
+      required: true
+      schema:
+        description: De Idempotency-Key header is een unieke key per POST request
+          per aansluiter
+        type: string
+    EDossierIdPath:
+      description: De id van een eDossier
+      in: path
+      name: eDossierId
+      required: true
+      schema:
+        format: uuid
+        type: string
+  responses:
+    "400":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens foute structuur van de aanvraag.
+    "401":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+    "403":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens ontoereikende machtiging.
+    "422":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ValidationErrorPayloadDto"
+      description: De aanvraag is mislukt wegens validatiefouten.
+    "500":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onverwachte fout.
+    "404":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onbestaande resource.
+  schemas:
+    PostEDossierDto:
+      example:
+        nacebelCode2008: nacebelCode2008
+        vastgesteldFeitId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vermoedelijkeOvertredersInformatie:
+          aantalBelgischeRechtspersoon: 1
+          aantalBuitenlandseNatuurlijkPersoon: 6
+          aantalBelgischeNatuurlijkPersoon: 0
+          aantalBuitenlandseRechtspersoon: 5
+        pvStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        nacebelCode2003: nacebelCode2003
+        nacebelCode2025: nacebelCode2025
+        inspectienummer: inspectienummer
+        proJustitiaShortID: proJustitiaShortID
+        betrokkenWerknemersInformatie:
+          aantalBetrokkenNationaliteiten: 2
+          aantalBetrokkenWerknemers: 5
+        vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        parketInformatie:
+          dienstParket: dienstParket
+          afdelingParket: afdelingParket
+        federaleRechtsbrononderdelen:
+        - level: level
+          sectorCode: sectorCode
+          artikelCode: artikelCode
+          decreetCode: decreetCode
+        - level: level
+          sectorCode: sectorCode
+          artikelCode: artikelCode
+          decreetCode: decreetCode
+      properties:
+        vastgesteldFeitId:
+          format: uuid
+          type: string
+        pvStukId:
+          format: uuid
+          type: string
+        vermoedelijkeOvertrederId:
+          format: uuid
+          type: string
+        nacebelCode2003:
+          type: string
+        nacebelCode2008:
+          type: string
+        nacebelCode2025:
+          type: string
+        proJustitiaShortID:
+          type: string
+        inspectienummer:
+          type: string
+        vermoedelijkeOvertredersInformatie:
+          $ref: "#/components/schemas/VermoedelijkeOvertredersInformatieDto"
+        betrokkenWerknemersInformatie:
+          $ref: "#/components/schemas/BetrokkenWerknemersInformatieDto"
+        parketInformatie:
+          $ref: "#/components/schemas/ParketInformatieDto"
+        federaleRechtsbrononderdelen:
+          items:
+            $ref: "#/components/schemas/FederaleRechtsbrononderdeelDto"
+          type: array
+      required:
+      - betrokkenWerknemersInformatie
+      - federaleRechtsbrononderdelen
+      - parketInformatie
+      - proJustitiaShortID
+      - pvStukId
+      - vastgesteldFeitId
+      - vermoedelijkeOvertrederId
+      - vermoedelijkeOvertredersInformatie
+      type: object
+    GetEDossierDto:
+      example:
+        nacebelCode2008: nacebelCode2008
+        vastgesteldFeitId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vermoedelijkeOvertredersInformatie:
+          aantalBelgischeRechtspersoon: 1
+          aantalBuitenlandseNatuurlijkPersoon: 6
+          aantalBelgischeNatuurlijkPersoon: 0
+          aantalBuitenlandseRechtspersoon: 5
+        pvStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        tijdstipCreatie: 2000-01-23T04:56:07.000+00:00
+        nacebelCode2003: nacebelCode2003
+        nacebelCode2025: nacebelCode2025
+        inspectienummer: inspectienummer
+        eDossierStatus: null
+        tijdstipLaatsteWijziging: 2000-01-23T04:56:07.000+00:00
+        eDossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        proJustitiaShortID: proJustitiaShortID
+        betrokkenWerknemersInformatie:
+          aantalBetrokkenNationaliteiten: 2
+          aantalBetrokkenWerknemers: 5
+        parketInformatie:
+          dienstParket: dienstParket
+          afdelingParket: afdelingParket
+        federaleRechtsbrononderdelen:
+        - level: level
+          sectorCode: sectorCode
+          artikelCode: artikelCode
+          decreetCode: decreetCode
+        - level: level
+          sectorCode: sectorCode
+          artikelCode: artikelCode
+          decreetCode: decreetCode
+        entiteitCreatie: entiteitCreatie
+      properties:
+        eDossierId:
+          format: uuid
+          type: string
+        vastgesteldFeitId:
+          format: uuid
+          type: string
+        pvStukId:
+          format: uuid
+          type: string
+        vermoedelijkeOvertrederId:
+          format: uuid
+          type: string
+        nacebelCode2003:
+          type: string
+        nacebelCode2008:
+          type: string
+        nacebelCode2025:
+          type: string
+        proJustitiaShortID:
+          type: string
+        inspectienummer:
+          type: string
+        vermoedelijkeOvertredersInformatie:
+          $ref: "#/components/schemas/VermoedelijkeOvertredersInformatieDto"
+        betrokkenWerknemersInformatie:
+          $ref: "#/components/schemas/BetrokkenWerknemersInformatieDto"
+        parketInformatie:
+          $ref: "#/components/schemas/ParketInformatieDto"
+        federaleRechtsbrononderdelen:
+          items:
+            $ref: "#/components/schemas/FederaleRechtsbrononderdeelDto"
+          type: array
+        eDossierStatus:
+          $ref: "#/components/schemas/EDossierStatusEnum"
+        entiteitCreatie:
+          type: string
+        tijdstipLaatsteWijziging:
+          format: date-time
+          type: string
+        tijdstipCreatie:
+          format: date-time
+          type: string
+      required:
+      - betrokkenWerknemersInformatie
+      - eDossierId
+      - entiteitCreatie
+      - federaleRechtsbrononderdelen
+      - parketInformatie
+      - proJustitiaShortID
+      - pvStukId
+      - tijdstipCreatie
+      - tijdstipLaatsteWijziging
+      - vastgesteldFeitId
+      - vermoedelijkeOvertrederId
+      - vermoedelijkeOvertredersInformatie
+      type: object
+    StandardErrorPayloadDto:
+      properties:
+        timestamp:
+          format: date-time
+          type: string
+        errorId:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+      required:
+      - instance
+      - status
+      - timestamp
+      - title
+      type: object
+    ValidationErrorPayloadDto:
+      properties:
+        timestamp:
+          format: date-time
+          type: string
+        errorId:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        instance:
+          type: string
+        errors:
+          items:
+            $ref: "#/components/schemas/ValidationErrorMessageDto"
+          type: array
+      required:
+      - errors
+      - instance
+      - status
+      - timestamp
+      - title
+      type: object
+    PatchEDossierStatusDto:
+      example:
+        klaarVoorPublicatie: true
+      properties:
+        klaarVoorPublicatie:
+          type: boolean
+      required:
+      - klaarVoorPublicatie
+      type: object
+    VermoedelijkeOvertredersInformatieDto:
+      example:
+        aantalBelgischeRechtspersoon: 1
+        aantalBuitenlandseNatuurlijkPersoon: 6
+        aantalBelgischeNatuurlijkPersoon: 0
+        aantalBuitenlandseRechtspersoon: 5
+      properties:
+        aantalBelgischeNatuurlijkPersoon:
+          type: integer
+        aantalBuitenlandseNatuurlijkPersoon:
+          type: integer
+        aantalBelgischeRechtspersoon:
+          type: integer
+        aantalBuitenlandseRechtspersoon:
+          type: integer
+      required:
+      - aantalBelgischeNatuurlijkPersoon
+      - aantalBelgischeRechtspersoon
+      - aantalBuitenlandseNatuurlijkPersoon
+      - aantalBuitenlandseRechtspersoon
+      type: object
+    BetrokkenWerknemersInformatieDto:
+      example:
+        aantalBetrokkenNationaliteiten: 2
+        aantalBetrokkenWerknemers: 5
+      properties:
+        aantalBetrokkenWerknemers:
+          type: integer
+        aantalBetrokkenNationaliteiten:
+          type: integer
+      required:
+      - aantalBetrokkenNationaliteiten
+      - aantalBetrokkenWerknemers
+      type: object
+    ParketInformatieDto:
+      example:
+        dienstParket: dienstParket
+        afdelingParket: afdelingParket
+      properties:
+        afdelingParket:
+          type: string
+        dienstParket:
+          type: string
+      required:
+      - afdelingParket
+      - dienstParket
+      type: object
+    FederaleRechtsbrononderdeelDto:
+      example:
+        level: level
+        sectorCode: sectorCode
+        artikelCode: artikelCode
+        decreetCode: decreetCode
+      properties:
+        artikelCode:
+          type: string
+        decreetCode:
+          type: string
+        sectorCode:
+          type: string
+        level:
+          type: string
+      required:
+      - artikelCode
+      - decreetCode
+      - level
+      - sectorCode
+      type: object
+    EDossierStatusEnum:
+      enum:
+      - ONGEPUBLICEERD
+      - TE_PUBLICEREN
+      type: string
+    ValidationErrorMessageDto:
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        detail:
+          type: string
+        field:
+          type: string
+        rejectedValue:
+          type: string
+        min:
+          type: integer
+        max:
+          type: integer
+      required:
+      - detail
+      - title
+      - type
+      type: object

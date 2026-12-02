@@ -1,0 +1,1156 @@
+openapi: 3.0.0
+info:
+  title: Notificatie module
+  version: R115
+servers:
+- description: Lokale omgeving
+  url: http://localhost:8080/api
+- description: Test omgeving
+  url: https://handhaving.api.test-vlaanderen.be/api
+- description: Integratie omgeving
+  url: https://integration.handhaving.api.tni-vlaanderen.be/api
+- description: Acceptatie omgeving
+  url: https://handhaving.api.tni-vlaanderen.be/api
+- description: Productie omgeving
+  url: https://handhaving.api.vlaanderen.be/api
+tags:
+- description: Alle API calls met betrekking tot notificaties
+  name: Notificaties
+paths:
+  /aansluiter/v2/notificaties:
+    get:
+      description: v2.3.0
+      operationId: getNotificatiesV2
+      parameters:
+      - description: De types van notificaties die worden opgehaald
+        in: query
+        name: typeNotificaties
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/TypeNotificatieEnum"
+          type: array
+      - description: Een gelinkt dossiernummer waarvoor de notificaties worden opgehaald
+        in: query
+        name: dossiernummer
+        required: false
+        schema:
+          type: string
+      - description: Een begindatum van de tijdspanne waarvoor notificaties worden
+          opgehaald
+        in: query
+        name: begindatum
+        required: false
+        schema:
+          format: date
+          type: string
+      - description: Een einddatum van de tijdspanne waarvoor notificaties worden
+          opgehaald
+        in: query
+        name: einddatum
+        required: false
+        schema:
+          format: date
+          type: string
+      - description: De type bestuursdocumenten van gelinkte stukken waarvoor notificaties
+          worden opgehaald
+        in: query
+        name: typeBestuursdocumentenV2
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+          type: array
+      - description: Neem bij het ophalen van de feed ook de behandelde notificaties
+          op
+        in: query
+        name: behandeld
+        required: false
+        schema:
+          type: boolean
+      - description: Volgnummer van het eerstvolgend resultaat
+        in: query
+        name: offset
+        required: false
+        schema:
+          default: 0
+          type: integer
+      - description: Aantal resultaten om weer te geven
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          type: integer
+      - description: Sorteerveld van een notificatie
+        in: query
+        name: sort
+        required: false
+        schema:
+          $ref: "#/components/schemas/NotificatieSorteerveldEnum"
+      - description: Sorteerrichting
+        in: query
+        name: order
+        required: false
+        schema:
+          $ref: "#/components/schemas/SorteerrichtingEnum"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetNotificatiesDtoV2"
+          description: Alle notificaties werden opgevraagd.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag alle notificaties op
+      tags:
+      - Notificaties
+  /aansluiter/v2/notificaties/{notificatieId}:
+    get:
+      description: v2.2.0
+      operationId: getNotificatieByIdV2
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De id van een notificatie
+        in: path
+        name: notificatieId
+        required: true
+        schema:
+          format: uuid
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetNotificatieDtoV2"
+          description: De details van de notificatie werden opgevraagd.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt omdat resource gearchiveerd werd.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag details op van een notificatie aan de hand van notificatieId
+      tags:
+      - Notificaties
+  /aansluiter/v1/notificaties/behandeld:
+    post:
+      description: v1.0.0
+      operationId: markeerNotificatiesAlsBehandeld
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NotificatieIdsDto"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificatieIdsDto"
+          description: De notificaties werden gemarkeerd als behandeld.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Markeer notificaties als behandeld
+      tags:
+      - Notificaties
+  /aansluiter/v1/notificaties/onbehandeld:
+    post:
+      description: v1.0.0
+      operationId: markeerNotificatiesAlsOnbehandeld
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NotificatieIdsDto"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificatieIdsDto"
+          description: De notificaties werden gemarkeerd als onbehandeld.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Markeer notificaties als onbehandeld
+      tags:
+      - Notificaties
+components:
+  parameters:
+    TypeNotificatiesQuery:
+      description: De types van notificaties die worden opgehaald
+      in: query
+      name: typeNotificaties
+      required: false
+      schema:
+        items:
+          $ref: "#/components/schemas/TypeNotificatieEnum"
+        type: array
+    NotificatieDossiernummerQuery:
+      description: Een gelinkt dossiernummer waarvoor de notificaties worden opgehaald
+      in: query
+      name: dossiernummer
+      required: false
+      schema:
+        type: string
+    NotificatieBegindatumQuery:
+      description: Een begindatum van de tijdspanne waarvoor notificaties worden opgehaald
+      in: query
+      name: begindatum
+      required: false
+      schema:
+        format: date
+        type: string
+    NotificatieEinddatumQuery:
+      description: Een einddatum van de tijdspanne waarvoor notificaties worden opgehaald
+      in: query
+      name: einddatum
+      required: false
+      schema:
+        format: date
+        type: string
+    NotificatieTypeBestuursdocumentenQueryV2:
+      description: De type bestuursdocumenten van gelinkte stukken waarvoor notificaties
+        worden opgehaald
+      in: query
+      name: typeBestuursdocumentenV2
+      required: false
+      schema:
+        items:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        type: array
+    NotificatieBehandeldQuery:
+      description: Neem bij het ophalen van de feed ook de behandelde notificaties
+        op
+      in: query
+      name: behandeld
+      required: false
+      schema:
+        type: boolean
+    PaginatieOffsetQuery:
+      description: Volgnummer van het eerstvolgend resultaat
+      in: query
+      name: offset
+      required: false
+      schema:
+        default: 0
+        type: integer
+    PaginatieLimitQuery:
+      description: Aantal resultaten om weer te geven
+      in: query
+      name: limit
+      required: false
+      schema:
+        default: 10
+        type: integer
+    NotificatieSorteerveldQuery:
+      description: Sorteerveld van een notificatie
+      in: query
+      name: sort
+      required: false
+      schema:
+        $ref: "#/components/schemas/NotificatieSorteerveldEnum"
+    SorteerrichtingQuery:
+      description: Sorteerrichting
+      in: query
+      name: order
+      required: false
+      schema:
+        $ref: "#/components/schemas/SorteerrichtingEnum"
+    CorrelationId:
+      in: header
+      name: X-Correlation-Id
+      required: false
+      schema:
+        description: De X-Correlation-Id header is een unieke id over meerdere requests
+          die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+          te identificeren
+        type: string
+    RequestId:
+      in: header
+      name: X-Request-Id
+      required: false
+      schema:
+        description: De X-Request-Id header is een unieke id per request
+        type: string
+    NotificatieIdPath:
+      description: De id van een notificatie
+      in: path
+      name: notificatieId
+      required: true
+      schema:
+        format: uuid
+        type: string
+  responses:
+    "401":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+    "403":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens ontoereikende machtiging.
+    "500":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onverwachte fout.
+    "404":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onbestaande resource.
+    "410":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt omdat resource gearchiveerd werd.
+  schemas:
+    TypeNotificatieEnum:
+      enum:
+      - STUK_TOEGEVOEGD_AAN_VASTGESTELD_FEIT
+      - STUK_TOEGEVOEGD_AAN_HANDHAVINGSBESLISSING
+      - STUK_TOEGEVOEGD_AAN_SANCTIEBESLISSING
+      - STUK_TOEGEVOEGD_AAN_VOORSTEL_TOT_BETALING_GELDSOM
+      - STUK_TOEGEVOEGD_AAN_PUBLIEKE_SCHADE_BESLISSING
+      - STUK_TOEGEVOEGD_AAN_SANCTIEDOSSIER
+      - STUK_TOEGEVOEGD_AAN_HERSTELDOSSIER
+      - KENNISGEVING_GEFAALD
+      - OVERDRACHT_TOEGEVOEGD
+      - OVERDRACHT_GEANNULEERD
+      - OVERDRACHT_GEACCEPTEERD
+      - OVERDRACHT_GEWEIGERD
+      - SANCTIEDOSSIER_HOORZITTING_AANGEVRAAGD_VIA_LOKET
+      - SANCTIEDOSSIER_SCHRIFTELIJK_VERWEER_INGEDIEND_VIA_LOKET
+      - HERSTELDOSSIER_HOORZITTING_AANGEVRAAGD_VIA_LOKET
+      - HERSTELDOSSIER_SCHRIFTELIJK_VERWEER_INGEDIEND_VIA_LOKET
+      type: string
+    TypeBestuursdocumentEnumAllUpToV3:
+      enum:
+      - PROCES_VERBAAL
+      - VERSLAG_VAN_VASTSTELLING
+      - ADMINISTRATIEF_VERSLAG
+      - BESLISSING_BEBOETINGSINSTANTIE
+      - KENNISGEVING_BEBOETINGSINSTANTIE
+      - GEINTEGREERDE_BESLISSING
+      - BESTUURSDOCUMENT
+      - SCHRIFTELIJK_VERWEER
+      - WAARSCHUWING
+      - SCHRIFTELIJKE_RAADGEVING
+      - CONTROLEVERSLAG
+      - GERECHTELIJK_BEROEP
+      - GERECHTELIJKE_BEROEPSBESLISSING
+      - ADMINISTRATIEF_BEROEP
+      - ADMINISTRATIEVE_BEROEPSBESLISSING
+      - AANMANING
+      - HERSTELVORDERING
+      - KENNISGEVING_HERSTELINSTANTIE
+      - HERSTELBESLISSING
+      - BEVEILIGINGSBESLISSING
+      - BEKRACHTIGINGSBESLISSING
+      - HERSTELSCHIKKING
+      - ATTEST_VAN_UITVOERING_OF_DOORHALING
+      - OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING
+      - HANDHAVINGSVERZOEK
+      - BESLISSING_OP_HANDHAVINGSVERZOEK
+      - AFZONDERLIJKE_NOTARIELE_AKTE
+      - BESLISSINGSFICHE_PARKET
+      - UITVOERBAAR_GEWAARMERKTE_BESLISSING
+      - HERROEPING_BESLISSING
+      - BESTUURLIJKE_HERSTELBESLISSING
+      - GERECHTELIJKE_HERSTELBESLISSING
+      - BESTUURLIJKE_BEVEILIGINGSBESLISSING
+      - GERECHTELIJKE_BEVEILIGINGSBESLISSING
+      - BURGERLIJKE_DAGVAARDING
+      - STRAFRECHTELIJKE_DAGVAARDING
+      - ATTEST_VAN_NIET_UITVOERING
+      - MELDING_VAN_UITVOERING
+      - VERLENGING_UITVOERINGSTERMIJN
+      - VERSLAG_HOORZITTING
+      - OPNAME_HOORZITTING_OF_VERHOOR
+      - PV_VAN_VERHOOR
+      - VLAAMSE_HERSTELRAAD_POSITIEF_ADVIES
+      - VLAAMSE_HERSTELRAAD_NEGATIEF_ADVIES
+      type: string
+    NotificatieSorteerveldEnum:
+      default: TIJDSTIP_CREATIE
+      enum:
+      - TIJDSTIP_CREATIE
+      type: string
+    SorteerrichtingEnum:
+      default: DESC
+      enum:
+      - ASC
+      - DESC
+      type: string
+    GetNotificatiesDtoV2:
+      example:
+        metadata:
+          retrievedElements: 1.4658129805029452
+          offset: 0
+          limit: 6
+          totalElements: 5.962133916683182
+        data:
+        - null
+        - null
+      properties:
+        metadata:
+          $ref: "#/components/schemas/PaginatieMetadataDto"
+        data:
+          items:
+            $ref: "#/components/schemas/GetNotificatieDtoV2"
+          type: array
+      required:
+      - data
+      - metadata
+      type: object
+    StandardErrorPayloadDto:
+      properties:
+        timestamp:
+          format: date-time
+          type: string
+        errorId:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+      required:
+      - instance
+      - status
+      - timestamp
+      - title
+      type: object
+    GetNotificatieDtoV2:
+      discriminator:
+        mapping:
+          STUK_TOEGEVOEGD_AAN_VASTGESTELD_FEIT: "#/components/schemas/NotificatieStukToegevoegdAanVastgesteldFeitDtoV2"
+          STUK_TOEGEVOEGD_AAN_HANDHAVINGSBESLISSING: "#/components/schemas/NotificatieStukToegevoegdAanHandhavingsbeslissingDtoV2"
+          STUK_TOEGEVOEGD_AAN_SANCTIEBESLISSING: "#/components/schemas/NotificatieStukToegevoegdAanSanctiebeslissingDtoV2"
+          STUK_TOEGEVOEGD_AAN_VOORSTEL_TOT_BETALING_GELDSOM: "#/components/schemas/NotificatieStukToegevoegdAanVoorstelTotBetalingGeldsomDtoV2"
+          STUK_TOEGEVOEGD_AAN_SANCTIEDOSSIER: "#/components/schemas/NotificatieStukToegevoegdAanSanctiedossierDtoV2"
+          STUK_TOEGEVOEGD_AAN_PUBLIEKE_SCHADE_BESLISSING: "#/components/schemas/NotificatieStukToegevoegdAanPubliekeSchadeBeslissingDtoV2"
+          STUK_TOEGEVOEGD_AAN_HERSTELDOSSIER: "#/components/schemas/NotificatieStukToegevoegdAanHersteldossierDtoV2"
+          KENNISGEVING_GEFAALD: "#/components/schemas/NotificatieKennisgevingGefaaldDto"
+          OVERDRACHT_TOEGEVOEGD: "#/components/schemas/NotificatieOverdrachtToegevoegdDto"
+          OVERDRACHT_GEANNULEERD: "#/components/schemas/NotificatieOverdrachtGeannuleerdDto"
+          OVERDRACHT_GEACCEPTEERD: "#/components/schemas/NotificatieOverdrachtGeaccepteerdDto"
+          OVERDRACHT_GEWEIGERD: "#/components/schemas/NotificatieOverdrachtGeweigerdDto"
+          SANCTIEDOSSIER_HOORZITTING_AANGEVRAAGD_VIA_LOKET: "#/components/schemas/NotificatieSanctiedossierHoorzittingAangevraagdViaLoketDto"
+          SANCTIEDOSSIER_SCHRIFTELIJK_VERWEER_INGEDIEND_VIA_LOKET: "#/components/schemas/NotificatieSanctiedossierSchriftelijkVerweerIngediendViaLoketDto"
+          HERSTELDOSSIER_HOORZITTING_AANGEVRAAGD_VIA_LOKET: "#/components/schemas/NotificatieHersteldossierHoorzittingAangevraagdViaLoketDto"
+          HERSTELDOSSIER_SCHRIFTELIJK_VERWEER_INGEDIEND_VIA_LOKET: "#/components/schemas/NotificatieHersteldossierSchriftelijkVerweerIngediendViaLoketDto"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/NotificatieStukToegevoegdAanVastgesteldFeitDtoV2"
+      - $ref: "#/components/schemas/NotificatieStukToegevoegdAanHandhavingsbeslissingDtoV2"
+      - $ref: "#/components/schemas/NotificatieStukToegevoegdAanSanctiebeslissingDtoV2"
+      - $ref: "#/components/schemas/NotificatieStukToegevoegdAanVoorstelTotBetalingGeldsomDtoV2"
+      - $ref: "#/components/schemas/NotificatieStukToegevoegdAanSanctiedossierDtoV2"
+      - $ref: "#/components/schemas/NotificatieStukToegevoegdAanPubliekeSchadeBeslissingDtoV2"
+      - $ref: "#/components/schemas/NotificatieStukToegevoegdAanHersteldossierDtoV2"
+      - $ref: "#/components/schemas/NotificatieKennisgevingGefaaldDto"
+      - $ref: "#/components/schemas/NotificatieOverdrachtToegevoegdDto"
+      - $ref: "#/components/schemas/NotificatieOverdrachtGeannuleerdDto"
+      - $ref: "#/components/schemas/NotificatieOverdrachtGeaccepteerdDto"
+      - $ref: "#/components/schemas/NotificatieOverdrachtGeweigerdDto"
+      - $ref: "#/components/schemas/NotificatieSanctiedossierHoorzittingAangevraagdViaLoketDto"
+      - $ref: "#/components/schemas/NotificatieSanctiedossierSchriftelijkVerweerIngediendViaLoketDto"
+      - $ref: "#/components/schemas/NotificatieHersteldossierHoorzittingAangevraagdViaLoketDto"
+      - $ref: "#/components/schemas/NotificatieHersteldossierSchriftelijkVerweerIngediendViaLoketDto"
+    NotificatieIdsDto:
+      example:
+        notificatieIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        notificatieIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+      required:
+      - notificatieIds
+      type: object
+    PaginatieMetadataDto:
+      example:
+        retrievedElements: 1.4658129805029452
+        offset: 0
+        limit: 6
+        totalElements: 5.962133916683182
+      properties:
+        offset:
+          type: integer
+        limit:
+          type: integer
+        retrievedElements:
+          type: number
+        totalElements:
+          type: number
+      required:
+      - limit
+      - offset
+      - retrievedElements
+      - totalElements
+      type: object
+    NotificatieStukToegevoegdAanVastgesteldFeitDtoV2:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieStukToegevoegdAanVastgesteldFeitDataDtoV2"
+        type: object
+      required:
+      - data
+    NotificatieStukToegevoegdAanHandhavingsbeslissingDtoV2:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieStukToegevoegdAanHandhavingsbeslissingDataDtoV2"
+        type: object
+      required:
+      - data
+    NotificatieStukToegevoegdAanSanctiebeslissingDtoV2:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieStukToegevoegdAanSanctiebeslissingDataDtoV2"
+        type: object
+      required:
+      - data
+    NotificatieStukToegevoegdAanVoorstelTotBetalingGeldsomDtoV2:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieStukToegevoegdAanVoorstelTotBetalingGeldsomDataDtoV2"
+        type: object
+      required:
+      - data
+    NotificatieStukToegevoegdAanSanctiedossierDtoV2:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieStukToegevoegdAanSanctiedossierDataDtoV2"
+        type: object
+      required:
+      - data
+    NotificatieStukToegevoegdAanPubliekeSchadeBeslissingDtoV2:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieStukToegevoegdAanPubliekeSchadeBeslissingDataDtoV2"
+        type: object
+      required:
+      - data
+    NotificatieStukToegevoegdAanHersteldossierDtoV2:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieStukToegevoegdAanHersteldossierDataDtoV2"
+        type: object
+      required:
+      - data
+    NotificatieKennisgevingGefaaldDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieKennisgevingGefaaldDataDto"
+        type: object
+      required:
+      - data
+    NotificatieOverdrachtToegevoegdDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieOverdrachtToegevoegdDataDto"
+        type: object
+      required:
+      - data
+    NotificatieOverdrachtGeannuleerdDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieOverdrachtGeannuleerdDataDto"
+        type: object
+      required:
+      - data
+    NotificatieOverdrachtGeaccepteerdDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieOverdrachtGeaccepteerdDataDto"
+        type: object
+      required:
+      - data
+    NotificatieOverdrachtGeweigerdDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieOverdrachtGeweigerdDataDto"
+        type: object
+      required:
+      - data
+    NotificatieSanctiedossierHoorzittingAangevraagdViaLoketDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieSanctiedossierHoorzittingAangevraagdViaLoketDataDto"
+        type: object
+      required:
+      - data
+    NotificatieSanctiedossierSchriftelijkVerweerIngediendViaLoketDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieSanctiedossierSchriftelijkVerweerIngediendViaLoketDataDto"
+        type: object
+      required:
+      - data
+    NotificatieHersteldossierHoorzittingAangevraagdViaLoketDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieHersteldossierHoorzittingAangevraagdViaLoketDataDto"
+        type: object
+      required:
+      - data
+    NotificatieHersteldossierSchriftelijkVerweerIngediendViaLoketDto:
+      allOf:
+      - $ref: "#/components/schemas/NotificatieBaseDto"
+      - properties:
+          data:
+            $ref: "#/components/schemas/NotificatieHersteldossierSchriftelijkVerweerIngediendViaLoketDataDto"
+        type: object
+      required:
+      - data
+    NotificatieBaseDto:
+      properties:
+        notificatieId:
+          format: uuid
+          type: string
+        type:
+          type: string
+        metadata:
+          $ref: "#/components/schemas/NotificatieMetadataDto"
+        titel:
+          type: string
+        handhavingsdossiers:
+          items:
+            $ref: "#/components/schemas/NotificatieHandhavingsdossierDto"
+          type: array
+        sanctiedossiers:
+          items:
+            $ref: "#/components/schemas/NotificatieSanctiedossierDto"
+          type: array
+        maatregelendossiers:
+          items:
+            $ref: "#/components/schemas/NotificatieMaatregelendossierDto"
+          type: array
+        hersteldossiers:
+          items:
+            $ref: "#/components/schemas/NotificatieHersteldossierDto"
+          type: array
+        behandeld:
+          type: boolean
+      required:
+      - behandeld
+      - handhavingsdossiers
+      - hersteldossiers
+      - maatregelendossiers
+      - metadata
+      - notificatieId
+      - sanctiedossiers
+      - titel
+      - type
+      type: object
+    NotificatieStukToegevoegdAanVastgesteldFeitDataDtoV2:
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        typeBestuursdocument:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        typePv:
+          $ref: "#/components/schemas/TypePvEnum"
+        vastgesteldFeitId:
+          format: uuid
+          type: string
+      required:
+      - stukId
+      - stukType
+      - vastgesteldFeitId
+      type: object
+    NotificatieStukToegevoegdAanHandhavingsbeslissingDataDtoV2:
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        typeBestuursdocument:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        typePv:
+          $ref: "#/components/schemas/TypePvEnum"
+        handhavingsbeslissingId:
+          format: uuid
+          type: string
+      required:
+      - handhavingsbeslissingId
+      - stukId
+      - typeBestuursdocument
+      type: object
+    NotificatieStukToegevoegdAanSanctiebeslissingDataDtoV2:
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        typeBestuursdocument:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        typePv:
+          $ref: "#/components/schemas/TypePvEnum"
+        sanctiebeslissingId:
+          format: uuid
+          type: string
+      required:
+      - sanctiebeslissingId
+      - stukId
+      - typeBestuursdocument
+      type: object
+    NotificatieStukToegevoegdAanVoorstelTotBetalingGeldsomDataDtoV2:
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        typeBestuursdocument:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        typePv:
+          $ref: "#/components/schemas/TypePvEnum"
+        voorstelTotBetalingGeldsomId:
+          format: uuid
+          type: string
+      required:
+      - stukId
+      - typeBestuursdocument
+      - voorstelTotBetalingGeldsomId
+      type: object
+    NotificatieStukToegevoegdAanSanctiedossierDataDtoV2:
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        typeBestuursdocument:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        typePv:
+          $ref: "#/components/schemas/TypePvEnum"
+        sanctiedossierId:
+          format: uuid
+          type: string
+      required:
+      - sanctiedossierId
+      - stukId
+      - typeBestuursdocument
+      type: object
+    NotificatieStukToegevoegdAanPubliekeSchadeBeslissingDataDtoV2:
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        typeBestuursdocument:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        typePv:
+          $ref: "#/components/schemas/TypePvEnum"
+        publiekeSchadeBeslissingId:
+          format: uuid
+          type: string
+      required:
+      - publiekeSchadeBeslissingId
+      - stukId
+      - typeBestuursdocument
+      type: object
+    NotificatieStukToegevoegdAanHersteldossierDataDtoV2:
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        typeBestuursdocument:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        typePv:
+          $ref: "#/components/schemas/TypePvEnum"
+        hersteldossierId:
+          format: uuid
+          type: string
+        hersteldossierBeslissingId:
+          format: uuid
+          type: string
+      required:
+      - hersteldossierId
+      - stukId
+      - typeBestuursdocument
+      type: object
+    NotificatieKennisgevingGefaaldDataDto:
+      properties:
+        kennisgevingId:
+          format: uuid
+          type: string
+        belanghebbendeId:
+          format: uuid
+          type: string
+        failedStatus:
+          $ref: "#/components/schemas/KennisgevingFailedStatusEnum"
+        redenenKennisgevingFunctioneelGefaald:
+          items:
+            $ref: "#/components/schemas/RedenKennisgevingFunctioneelGefaaldEnum"
+          type: array
+      required:
+      - belanghebbendeId
+      - failedStatus
+      - kennisgevingId
+      - redenenKennisgevingFunctioneelGefaald
+      type: object
+    NotificatieOverdrachtToegevoegdDataDto:
+      properties:
+        maatregelendossierId:
+          format: uuid
+          type: string
+        overdrachtId:
+          format: uuid
+          type: string
+        entiteitCreatie:
+          type: string
+        tijdstipCreatie:
+          format: date-time
+          type: string
+      required:
+      - entiteitCreatie
+      - maatregelendossierId
+      - overdrachtId
+      - tijdstipCreatie
+      type: object
+    NotificatieOverdrachtGeannuleerdDataDto:
+      properties:
+        maatregelendossierId:
+          format: uuid
+          type: string
+        overdrachtId:
+          format: uuid
+          type: string
+        entiteitCreatie:
+          type: string
+      required:
+      - entiteitCreatie
+      - maatregelendossierId
+      - overdrachtId
+      type: object
+    NotificatieOverdrachtGeaccepteerdDataDto:
+      properties:
+        maatregelendossierId:
+          format: uuid
+          type: string
+        overdrachtId:
+          format: uuid
+          type: string
+      required:
+      - entiteitCreatie
+      - maatregelendossierId
+      - overdrachtId
+      type: object
+    NotificatieOverdrachtGeweigerdDataDto:
+      properties:
+        maatregelendossierId:
+          format: uuid
+          type: string
+        overdrachtId:
+          format: uuid
+          type: string
+      required:
+      - entiteitCreatie
+      - maatregelendossierId
+      - overdrachtId
+      type: object
+    NotificatieSanctiedossierHoorzittingAangevraagdViaLoketDataDto:
+      properties:
+        sanctiedossierId:
+          format: uuid
+          type: string
+        hoorzittingId:
+          format: uuid
+          type: string
+        stukId:
+          format: uuid
+          type: string
+      required:
+      - hoorzittingId
+      - sanctiedossierId
+      - stukId
+      type: object
+    NotificatieSanctiedossierSchriftelijkVerweerIngediendViaLoketDataDto:
+      properties:
+        sanctiedossierId:
+          format: uuid
+          type: string
+        schriftelijkVerweerId:
+          format: uuid
+          type: string
+        stukId:
+          format: uuid
+          type: string
+      required:
+      - sanctiedossierId
+      - schriftelijkVerweerId
+      - stukId
+      type: object
+    NotificatieHersteldossierHoorzittingAangevraagdViaLoketDataDto:
+      properties:
+        hersteldossierId:
+          format: uuid
+          type: string
+        hoorzittingId:
+          format: uuid
+          type: string
+        stukId:
+          format: uuid
+          type: string
+      required:
+      - hersteldossierId
+      - hoorzittingId
+      - stukId
+      type: object
+    NotificatieHersteldossierSchriftelijkVerweerIngediendViaLoketDataDto:
+      properties:
+        hersteldossierId:
+          format: uuid
+          type: string
+        schriftelijkVerweerId:
+          format: uuid
+          type: string
+        stukId:
+          format: uuid
+          type: string
+      required:
+      - hersteldossierId
+      - schriftelijkVerweerId
+      - stukId
+      type: object
+    NotificatieMetadataDto:
+      properties:
+        tijdstip:
+          format: date-time
+          type: string
+        entiteit:
+          type: string
+        typeInstanties:
+          items:
+            type: string
+          type: array
+      required:
+      - entiteit
+      - tijdstip
+      - typeInstanties
+      type: object
+    NotificatieHandhavingsdossierDto:
+      properties:
+        handhavingsdossierId:
+          format: uuid
+          type: string
+        handhavingsdossiernummer:
+          type: string
+      required:
+      - handhavingsdossierId
+      - handhavingsdossiernummer
+      type: object
+    NotificatieSanctiedossierDto:
+      properties:
+        sanctiedossierId:
+          format: uuid
+          type: string
+        sanctiedossiernummer:
+          type: string
+      required:
+      - sanctiedossierId
+      - sanctiedossiernummer
+      type: object
+    NotificatieMaatregelendossierDto:
+      properties:
+        maatregelendossierId:
+          format: uuid
+          type: string
+        maatregelendossiernummer:
+          type: string
+      required:
+      - maatregelendossierId
+      - maatregelendossiernummer
+      type: object
+    NotificatieHersteldossierDto:
+      properties:
+        hersteldossierId:
+          format: uuid
+          type: string
+        hersteldossiernummer:
+          type: string
+      required:
+      - hersteldossierId
+      - hersteldossiernummer
+      type: object
+    TypePvEnum:
+      enum:
+      - AANVANKELIJK
+      - NAVOLGEND
+      - NAVOLGEND_BESLOTEN_COMMUNICATIE_OM
+      type: string
+    KennisgevingFailedStatusEnum:
+      enum:
+      - FAILED_WITH_FUNCTIONAL_ERROR
+      - FAILED_WITH_TECHNICAL_ERROR
+      type: string
+    RedenKennisgevingFunctioneelGefaaldEnum:
+      enum:
+      - FOUT_MAGDA_DOCUMENTENDIENST
+      - AFGELEID_DOCUMENT_GEFAALD
+      - AFGELEID_DOCUMENT_GECOMBINEERDE_GROOTTE_BOVEN_LIMIET
+      - AANTAL_STUKKEN_BOVEN_LIMIET
+      - BELANGHEBBENDE_SYNCHRONISATIE_GEFAALD
+      - ADRES_ONVOLLEDIG
+      - ADRES_ONBEKEND
+      - VERWIJSDOCUMENT_GEFAALD
+      - UNKNOWN
+      type: string

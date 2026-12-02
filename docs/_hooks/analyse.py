@@ -17,6 +17,9 @@ from repo import ROOT, absolute_links  # noqa: E402
 PAGES = {
     "analyse/thesaurus-voorstel.md": "analyse/begrippenvoorstel.md",
     "analyse/bronnen/regelgeving/README.md": "analyse/regelgeving.md",
+    "analyse/vhp-afstemming.md": "analyse/vhp-afstemming.md",
+    "analyse/bronnen/vhp/README.md": "analyse/vhp.md",
+    "analyse/bronnen/vhp/velden.md": "analyse/vhp-velden.md",
 }
 
 
