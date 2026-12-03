@@ -99,7 +99,7 @@ beveiligingsbeslissing, …) met **vervolgstappen** → bij een herstelprocedure
 | beslissing over publieke schade (`PostPubliekeSchadeBeslissingDtoV2`, 11 soorten) | per soort: publieke schade, adressanten, datum, stuk; vaak `bestuursdwang`, `dwangsom` | maatregel (voorstel); bestuurlijke beveiligingsbeslissing, herstelschikking (thesaurus) | **verschil** | Het voorstel had een *maatregel* met type *herstelactie / dwangsom*; *herstelactie* was een verzamelterm van de business voor alles binnen een maatregelendossier en vervalt (02/12/2026): de VHP-termen worden gevolgd. In het VHP is de dwangsom geen soort maatregel maar een **eigenschap van een beslissing** (`dwangsom.aanwezig`), en de maatregelen zelf zijn soorten (`SoortMaatregelEnum`: feitelijk herstel volledig, gelijkwaardig of gedeeltelijk, financieel herstel, inperkend, andere). |
 | adressanten | `adressantIds` | — | **ontbreekt bij ons** | De belanghebbenden tot wie een beslissing gericht is. |
 | uitvoeringstermijn | `einddatum` (optioneel) | uitvoeringstermijn van maatregel en actiepunt (voorstel) | **andere naam** | |
-| vervolgstap (`SoortVervolgstapEnum`) | `soortVervolgstap`, `datum` | actiepunt, opvolging (voorstel)? | **verschil** | VHP: beroep aangetekend, melding van uitvoering, attest van (niet-)uitvoering, bekrachtiging, verlenging van de termijn. Een actiepunt van de business is ruimer (een interne opvolging). Welke actiepunten worden een vervolgstap? |
+| vervolgstap (`SoortVervolgstapEnum`) | `soortVervolgstap`, `datum` | actiepunt, opvolging (voorstel) | **verschil** | VHP: een document dat aan een bestaande beslissing over publieke schade of in een hersteldossier wordt toegevoegd ([Proces - Vervolgstappen](https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/736231458)); soorten: beroep aangetekend (administratief, gerechtelijk), melding van uitvoering, attest van uitvoering of doorhaling, attest van niet-uitvoering, opheffing of hervorming, bekrachtiging, overeenkomst verlenging termijn. Een actiepunt is een opdracht met een termijn, geen document. **Beslist (03/12/2026)**: het actiepunt blijft een eigen proces; het afsluiten ervan kan een vervolgstap opleveren (zie §5, vraag 7). |
 | uitvoerbaar waarmerken | `stukId`, `datumUitvoerbaarGewaarmerkt` | — | **ontbreekt bij ons** | |
 | hersteldossier (`PostHersteldossierDtoV2`) | `herstelprocedureId`, `adressantId`, `stukIds` | hersteldossier (thesaurus) | **gelijk** | Bestaat pas na een beslissing *herstelprocedure* over de publieke schade. |
 | beslissing in het hersteldossier (`PostHersteldossierBeslissingDto`) | `type` (herstelbevel, bestuursdwang, geen maatregelen), `beslissingsinstantie`, `datumBeslissing`, `dwangsom`, `stukId` | bestuurlijke herstelbeslissing (thesaurus) | **andere naam** | |
@@ -108,7 +108,7 @@ beveiligingsbeslissing, …) met **vervolgstappen** → bij een herstelprocedure
 
 Niet in het VHP en dus vrij te modelleren: **aanleiding** (proactief, reactief; klacht, melding,
 incident, geplande controle), **controle** (administratief, terrein, nakijken van de zelfcontrole van de exploitant), **taak**,
-**inspectietype**, **actiepunt** (voor zover geen vervolgstap), **toezichthouder** met zijn
+**inspectietype**, **actiepunt** (het afsluiten ervan kan een vervolgstap opleveren, §5, vraag 7), **toezichthouder** met zijn
 hoedanigheid, de **waarnemingen** en meetresultaten (SSN/SOSA), en de context: exploitant,
 exploitatie, IIOA, installatie, vergunning, voorwaarde, erkenning, rubriek.
 
@@ -157,7 +157,28 @@ Naar het beslisdocument, voor de business:
 6. ~~*Maatregel* en *dwangsom*: de indeling van het VHP overnemen (soort maatregel; dwangsom als
    eigenschap van een beslissing)?~~ Ja (02/12/2026): *herstelactie* vervalt, de dwangsom is een
    eigenschap van een beslissing, en het type van een maatregel volgt `SoortMaatregelEnum`.
-7. Welke actiepunten worden een vervolgstap in het VHP?
+7. ~~Welke actiepunten worden een vervolgstap in het VHP?~~ **Beslist (03/12/2026):** geen actiepunt
+   *is* een vervolgstap. Een actiepunt is een opdracht met een termijn; een vervolgstap is een document
+   bij een beslissing in het VHP. Het afsluiten van een actiepunt levert een vervolgstap op als het
+   actiepunt volgt uit een bestuursdocument dat in het VHP een beslissing is (aanmaning, herstelschikking,
+   beveiligingsbeslissing, bestuurlijke herstelbeslissing, …):
+
+   | Uitkomst van het actiepunt | Vervolgstap | Doorgeven |
+   |---|---|---|
+   | uitvoering vastgesteld bij controle | attest van uitvoering of doorhaling | verplicht (VHP; Kaderdecreet, art. 72 en 82, 4°, i) |
+   | termijn verlengd in een schriftelijke overeenkomst | overeenkomst verlenging termijn; de uitvoeringstermijn van het actiepunt schuift mee | verplicht (VHP) |
+   | de herstelplichtige meldt de uitvoering | melding van uitvoering | optioneel, geen verplichte stap in het proces |
+   | uitvoering niet vastgesteld | attest van niet-uitvoering | optioneel, geen verplichte stap in het proces |
+
+   Het Kaderdecreet verplicht de doorgifte van de twee optionele soorten niet. Art. 72 legt de melding
+   op aan wie de maatregelen uitvoert, en verplicht de toezichthouder of herstelinstantie de melding te
+   controleren en de melder het resultaat mee te delen; alleen het attest van uitvoering is een
+   document dat het noemt en dat in het maatregelenregister komt (art. 82, 4°, i). Een *attest van
+   niet-uitvoering* kent het Kaderdecreet niet. Actiepunten uit een raadgeving, een controleverslag of
+   een interne opvolging blijven intern: er is geen VHP-beslissing om een vervolgstap aan te hangen.
+   Beroep, bekrachtiging en opheffing of hervorming komen niet uit een actiepunt; de applicatie
+   registreert ze als vervolgstap bij een beslissing die zij heeft doorgegeven. In de praktijk doet de
+   business dat zelf; heel uitzonderlijk voegt een andere instantie ze in het VHP toe (03/12/2026).
 8. ~~Locatie: altijd een identificator uit het basisregister vragen, of punt/vlak toelaten als
    *niet gespecificeerd*?~~ Beslist (03/12/2026): locaties worden in het VHP geregistreerd en die
    registratie is leidend. De applicatie volgt de soorten locatie en de verplichte velden van
