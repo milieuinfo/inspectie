@@ -255,7 +255,8 @@ Bredere en verwante begrippen volgen alleen uit de tekst van de definities: *inb
 1. ~~*Herstelactie* (type van maatregel in het domeinmodel): is dat een *publieke herstelmaatregel*?~~
    Beantwoord (02/12/2026): nee; *herstelactie* was een verzamelterm voor alles binnen een
    VHP-maatregelendossier. De term vervalt; de VHP-termen worden gevolgd (zie
-   [`vhp-afstemming.md`](vhp-afstemming.md), §2).
+   [`vhp-afstemming.md`](vhp-afstemming.md), §2). *Maatregelendossier* staat sinds 03/12/2026 in de
+   thesaurus, met de VHP-definitie.
 2. ~~*Dwangsom*: het Kaderdecreet definieert de dwangsom niet, maar verbindt ze aan een bestuurlijk
    herstelbevel en een herstelschikking (art. 52 en 60). Is een dwangsom in het domeinmodel een
    soort maatregel, of hoort ze bij de herstelbeslissing?~~ Beantwoord (02/12/2026): een eigenschap

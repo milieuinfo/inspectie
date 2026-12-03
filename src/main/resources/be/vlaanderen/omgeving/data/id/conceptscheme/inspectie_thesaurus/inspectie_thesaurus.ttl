@@ -183,9 +183,19 @@ begrip:handhavingsdossier a skos:Concept ;
     skos:hiddenLabel "inspectiedossier"@nl ;
     skos:definition "dossier in het Vlaams Handhavingsplatform dat een of meer vastgestelde feiten bevat, aangemaakt na de vaststelling van feiten die een misdrijf, inbreuk of normschending zijn."@nl ;
     skos:scopeNote "Zelfde betekenis als in het VHP (PostHandhavingsdossierDto); het domeinmodel noemt dit inspectiedossier (beslist 03/12/2026: de VHP-term volgen). Afbakening (03/12/2026): één handhavingsdossier per aanvankelijk proces-verbaal of verslag van vaststelling, met zijn navolgende stukken; het eindigt wanneer de vastgestelde feiten erin afgehandeld zijn (herstel nagegaan, definitieve beslissing of sepot). Nieuwe feiten, ook bij een opvolgende controle, komen in een nieuw handhavingsdossier; de opvolging van oudere feiten gaat met een navolgend stuk naar het oude. Aanleiding, taak, controle en controleverslag hangen aan het stamdossier; een controle zonder schending krijgt geen handhavingsdossier. Bij publieke schade volgen een of meer maatregelendossiers. Ons dossiernummer wordt internNummerInspectiedienst."@nl ;
-    skos:related begrip:vastgesteld_feit , begrip:stamdossier , begrip:hersteldossier , begrip:bestuurlijk_sanctiedossier ;
+    skos:related begrip:vastgesteld_feit , begrip:stamdossier , begrip:maatregelendossier , begrip:hersteldossier , begrip:bestuurlijk_sanctiedossier ;
     dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Handhavingsdossiers en Proces - Toevoegen handhavingsdossier (geraadpleegd op 03/12/2026)"@nl ;
     dct:source <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/14911637/Handhavingsdossiers> , <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/9356771> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:maatregelendossier a skos:Concept ;
+    skos:prefLabel "maatregelendossier"@nl ;
+    skos:definition "dossier in het Vlaams Handhavingsplatform dat aangemaakt wordt naar aanleiding van het vaststellen van publieke schade die voortvloeit uit vastgestelde feiten, en dat die publieke schade bevat met alle beslissingen die daarover genomen worden, met uitzondering van het gevolg van de herstelprocedure."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (PostMaatregelendossierDto): het verwijst naar de vastgestelde feiten waaruit de publieke schade voortvloeit, met optioneel het dossiernummer van de herstelinstantie en van het parket. Beslist (03/12/2026): de VHP-term volgen; nul, één of meer maatregelendossiers per handhavingsdossier, aangemaakt wanneer publieke schade wordt vastgesteld. Het gevolg van de herstelprocedure hoort er niet bij: dat zit in het hersteldossier."@nl ;
+    skos:related begrip:publieke_schade , begrip:vastgesteld_feit , begrip:handhavingsdossier , begrip:hersteldossier ;
+    dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Proces - Toevoegen maatregelendossier (geraadpleegd op 03/12/2026)"@nl ;
+    dct:source <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/585269250> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
@@ -290,7 +300,7 @@ begrip:publieke_herstelmaatregel a skos:Concept ;
 begrip:publieke_schade a skos:Concept ;
     skos:prefLabel "publieke schade"@nl ;
     skos:definition "de onregelmatigheden die het misdrijf, de inbreuk of de normschending vormen of er het gevolg van zijn, en de publieke verliezen die met die onregelmatigheden gepaard gaan."@nl ;
-    skos:related begrip:onregelmatigheid , begrip:publiek_verlies ;
+    skos:related begrip:onregelmatigheid , begrip:publiek_verlies , begrip:maatregelendossier ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 24° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
