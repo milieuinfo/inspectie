@@ -42,8 +42,8 @@ De omkaderde zone met de labels *handhaving* en *VHP*.
 
 | Voorkeursterm | Synoniemen / in het schema | Wat het schema zegt | Modelhint | Definitie | Vraag |
 |---|---|---|---|---|---|
-| inspectiedossier | `inspectiedossier (Zaak)` | bestaat pas met minstens één aanleiding; kan pas afgesloten worden met minstens één vaststelling | Zaak | *voorlopig niet opgenomen* (02/12/2026) | |
-| stamdossier | `stamdossier (dossier)` | — | dossier | in de thesaurus (business-analyse, 02/12/2026): dossier dat de gegevens over één exploitant bundelt; taken worden eraan gekoppeld | |
+| inspectiedossier | `inspectiedossier (Zaak)` | bestaat pas met minstens één aanleiding; kan pas afgesloten worden met minstens één vaststelling | Zaak | in de thesaurus als *handhavingsdossier* (VHP-term, 03/12/2026), met *inspectiedossier* als verborgen label. Afbakening, beslist (03/12/2026): één inspectiedossier per aanvankelijk pv of verslag van vaststelling, met zijn navolgende stukken; het begint met dat aanvankelijk stuk en eindigt wanneer de vastgestelde feiten erin afgehandeld zijn (herstel nagegaan, definitieve beslissing of sepot). Nieuwe feiten, ook bij een opvolgende controle, openen altijd een nieuw dossier; de opvolging van oudere feiten gaat met een navolgend stuk naar het oude dossier. Zo blijft een handhavingsdossier klein, ook als een bedrijf jaren wordt opgevolgd; één op één met een handhavingsdossier in het VHP. De regels *bestaat pas met minstens één aanleiding* en *kan pas afgesloten worden met minstens één vaststelling* vervallen | ~~Een eigen begrip *inspectiedossier*, of de VHP-term *handhavingsdossier* volgen?~~ Beslist (03/12/2026): de VHP-term volgen; *handhavingsdossier* staat in de thesaurus, met *inspectiedossier* als verborgen label. |
+| stamdossier | `stamdossier (dossier)` | — | dossier | in de thesaurus (business-analyse, 02/12/2026): dossier dat de gegevens over één exploitant bundelt; taken worden eraan gekoppeld. Draagt de opvolging over jaren: aanleidingen, taken, controles, controleverslagen en de inspectiedossiers van de exploitant (03/12/2026) | |
 | aanleiding | `aanleiding (activiteitencontext)` | titel, omschrijving, type, reden, status *open / afgehandeld / doorgestuurd*; kan leiden tot een taak | ~~Activiteitencontext~~ (02/12/2026) | in de thesaurus (business-analyse, 02/12/2026): reden waarom toezicht wordt opgestart (klacht, melding, incident, geplande controle); kan leiden tot een taak | ~~Is de activiteitencontext de controle of de aanleiding?~~ Beantwoord (02/12/2026): geen van beide. `dossier:ActiviteitContext` (OSLO Dossier) is een gekwalificeerde relatie (`prov:EntityInfluence`) die stukken verbindt met een activiteit, zoals een controle; een modelkeuze voor de datavoorbeelden, geen begrip. Open: is *opvragen info externen* een reden van een aanleiding, of een stap binnen een controle? |
 | proactieve aanleiding | type *proactief* | waarde van *type* van aanleiding | | | |
 | reactieve aanleiding | type *reactief* | waarde van *type* van aanleiding | | | |
@@ -190,7 +190,11 @@ als een vastgesteld feit of een aanleiding ernaar verwijst.
    een synoniem van *toezichthouder*, niet te verwarren met de stedenbouwkundige inspecteur.
 4. *Inspectiedossier* en *stamdossier*: hoe verhouden ze zich? Deels beantwoord (02/12/2026): een
    stamdossier bundelt de gegevens over één exploitant, en taken hangen eraan. Het begrip
-   *inspectiedossier* is voorlopig niet opgenomen.
+   *inspectiedossier* is voorlopig niet opgenomen. Beantwoord (03/12/2026): het domeinmodel noemt
+   *inspectiedossier* wat het VHP een *handhavingsdossier* noemt; de VHP-term staat in de thesaurus. Het stamdossier draagt de
+   opvolging over jaren (aanleidingen, taken, controles, controleverslagen); een inspectiedossier omvat één
+   aanvankelijk pv of verslag van vaststelling met zijn navolgende stukken, één op één met een
+   handhavingsdossier in het VHP (vhp-afstemming, §5, vraag 1).
 5. ~~*Installatie* en *terreinobject*: wat is het verschil?~~ Beantwoord (02/12/2026): een
    terreinobject is elk fysiek object op het terrein dat voor de inspectie telt; een installatie is er
    één soort van.

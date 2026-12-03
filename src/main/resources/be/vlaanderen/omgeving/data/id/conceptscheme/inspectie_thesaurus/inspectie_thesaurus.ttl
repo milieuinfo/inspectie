@@ -178,6 +178,17 @@ begrip:gedraging a skos:Concept ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
+begrip:handhavingsdossier a skos:Concept ;
+    skos:prefLabel "handhavingsdossier"@nl ;
+    skos:hiddenLabel "inspectiedossier"@nl ;
+    skos:definition "dossier in het Vlaams Handhavingsplatform dat een of meer vastgestelde feiten bevat, aangemaakt na de vaststelling van feiten die een misdrijf, inbreuk of normschending zijn."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (PostHandhavingsdossierDto); het domeinmodel noemt dit inspectiedossier (beslist 03/12/2026: de VHP-term volgen). Afbakening (03/12/2026): één handhavingsdossier per aanvankelijk proces-verbaal of verslag van vaststelling, met zijn navolgende stukken; het eindigt wanneer de vastgestelde feiten erin afgehandeld zijn (herstel nagegaan, definitieve beslissing of sepot). Nieuwe feiten, ook bij een opvolgende controle, komen in een nieuw handhavingsdossier; de opvolging van oudere feiten gaat met een navolgend stuk naar het oude. Aanleiding, taak, controle en controleverslag hangen aan het stamdossier; een controle zonder schending krijgt geen handhavingsdossier. Bij publieke schade volgen een of meer maatregelendossiers. Ons dossiernummer wordt internNummerInspectiedienst."@nl ;
+    skos:related begrip:vastgesteld_feit , begrip:stamdossier , begrip:hersteldossier , begrip:bestuurlijk_sanctiedossier ;
+    dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Handhavingsdossiers en Proces - Toevoegen handhavingsdossier (geraadpleegd op 03/12/2026)"@nl ;
+    dct:source <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/14911637/Handhavingsdossiers> , <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/9356771> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
 begrip:hersteldossier a skos:Concept ;
     skos:prefLabel "hersteldossier"@nl ;
     skos:definition "het dossier dat door de herstelinstantie wordt samengesteld met het oog op de beoordeling of publieke herstelmaatregelen moeten worden opgelegd aan daartoe geïdentificeerde personen."@nl ;
@@ -850,8 +861,8 @@ begrip:emissiepunt a skos:Concept ;
 begrip:stamdossier a skos:Concept ;
     skos:prefLabel "stamdossier"@nl ;
     skos:definition "dossier dat de gegevens over één exploitant bundelt."@nl ;
-    skos:scopeNote "Taken worden aan het stamdossier gekoppeld, zodat per exploitant een overzicht van de openstaande taken bestaat."@nl ;
-    skos:related begrip:exploitant ;
+    skos:scopeNote "Taken worden aan het stamdossier gekoppeld, zodat per exploitant een overzicht van de openstaande taken bestaat. Het stamdossier draagt de opvolging van een exploitant over jaren: aanleidingen, taken, controles en controleverslagen hangen eraan, net als de handhavingsdossiers van de exploitant (03/12/2026)."@nl ;
+    skos:related begrip:exploitant , begrip:handhavingsdossier ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
