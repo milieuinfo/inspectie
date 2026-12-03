@@ -11,13 +11,16 @@ definitie in het Nederlands en een bron (`dc:source` als tekst, `dct:source` als
 `dct:source` is een fout), elke `skos:broader`/`skos:related` wijst naar een
 begrip in de thesaurus, en elke `skos:exactMatch`/`closeMatch`/`narrowMatch` naar het Vlaams
 Handhavingsplatform wijst naar een waarde in de gegenereerde codelijsten (`vhp/vhp.ttl`).
+Een opgeheven begrip (`owl:deprecated true`) krijgt de vermelding *opgeheven*, zijn
+`skos:historyNote` en een link naar het begrip dat het vervangt (`dct:isReplacedBy`, dat ook naar
+een begrip in de thesaurus moet wijzen).
 """
 
 import logging
 from pathlib import Path
 
-from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DC, DCTERMS, RDF, SKOS
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DC, DCTERMS, OWL, RDF, SKOS
 
 log = logging.getLogger("mkdocs.hooks.begrippen")
 
@@ -71,7 +74,7 @@ def _check(graph, concepts):
             if not isinstance(s, URIRef):
                 log.error("Begrip '%s': dct:source '%s' is geen IRI; een bron als tekst hoort in dc:source",
                           label, s)
-        for prop in (SKOS.broader, SKOS.narrower, SKOS.related):
+        for prop in (SKOS.broader, SKOS.narrower, SKOS.related, DCTERMS.isReplacedBy):
             for target in graph.objects(c, prop):
                 if target not in concepts:
                     log.error("Begrip '%s': %s wijst naar %s, dat niet in de thesaurus staat",
@@ -90,6 +93,10 @@ def _link(concepts, iri):
 def _entry(graph, concepts, c):
     label = concepts[c]
     lines = [f"#### {label} {{ #{_slug(c)} }}", ""]
+    if (c, OWL.deprecated, Literal(True)) in graph:
+        replaced = sorted((_link(concepts, r) for r in graph.objects(c, DCTERMS.isReplacedBy)), key=str.casefold)
+        note = f" Vervangen door {', '.join(replaced)}." if replaced else ""
+        lines += [f"*Opgeheven begrip.*{note}", ""]
     for text in _nl(graph, c, SKOS.definition):
         lines += [text, ""]
     rows = []
@@ -101,6 +108,7 @@ def _entry(graph, concepts, c):
     row("Synoniemen", _nl(graph, c, SKOS.altLabel))
     row("Afbakening", _nl(graph, c, SKOS.scopeNote))
     row("Voorbeeld", _nl(graph, c, SKOS.example))
+    row("Geschiedenis", _nl(graph, c, SKOS.historyNote))
     row("Breder", sorted((_link(concepts, b) for b in graph.objects(c, SKOS.broader)), key=str.casefold))
     narrower = set(graph.objects(c, SKOS.narrower)) | set(graph.subjects(SKOS.broader, c))
     row("Enger", sorted((_link(concepts, n) for n in narrower), key=str.casefold))

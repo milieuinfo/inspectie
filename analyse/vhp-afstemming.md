@@ -1,6 +1,6 @@
 # Afstemming met het Vlaams Handhavingsplatform
 
-De inspectie-applicatie geeft vaststellingen en maatregelen/herstel door aan het Vlaams
+De inspectie-applicatie geeft vastgestelde feiten en maatregelen/herstel door aan het Vlaams
 Handhavingsplatform (VHP). Dit werkdocument legt vast waar ons model het VHP moet volgen en waar
 niet, zodat we geen termen uitvinden die het VHP al heeft, elk veld dat we moeten doorgeven ook
 langs onze kant voorzien, en toch het VHP niet nabouwen.
@@ -72,18 +72,18 @@ business-analyse ([begrippenvoorstel](thesaurus-voorstel.md)).
 | VHP | Verplicht in het VHP | Thesaurus of begrippenvoorstel | Status | Vraag of gevolg |
 |---|---|---|---|---|
 | handhavingsdossier (`PostHandhavingsdossierDto`) | niets; `internNummerInspectiedienst`, `dossierverantwoordelijke` optioneel | inspectiedossier (voorstel) | **verschil** | Is één inspectiedossier één handhavingsdossier? Ons dossier bestaat al bij de aanleiding; dat van het VHP pas als er iets door te geven is. Ons dossiernummer wordt `internNummerInspectiedienst`. |
-| vastgesteld feit (`VastgesteldFeitDto`) | `omschrijving`, `soort`, `datumVaststelling` (datum, geen tijdstip) | vastgesteld feit (voorstel) | **gelijk** | De *titel* uit het voorstel bestaat niet in het VHP. De datum is een datum: ons tijdstip van vaststelling wordt bij het doorgeven afgerond. |
-| soort van een vastgesteld feit (`VastgesteldFeitSoortEnum`) | ja | waarden *naleving / dreigende schending / inbreuk / misdrijf* (voorstel); inbreuk, misdrijf, normschending (thesaurus) | **verschil** | VHP: *inbreuk, misdrijf, normschending, controle geen schending*. *Dreigende schending* bestaat niet in het VHP; *normschending* staat niet in het voorstel. Is *naleving* hetzelfde als *controle geen schending*? Een feit zonder schending doorgeven is mogelijk, maar moet het? |
-| betrokkenen bij een feit (padsegmenten van `/vastgestelde-feiten/{id}/…`) | per rol een `belanghebbendeId` | belanghebbende, hoedanigheid (voorstel) | **verschil** | Het VHP kent als rollen *vermoedelijke overtreder, inspectiedienst, beboetingsinstantie, parket, herstelinstantie* en *andere belanghebbende* (met een vrije `hoedanigheid`). Bij ons hangt een belanghebbende aan een vergunning (exploitant, vergunninghouder, eigenaar …). **Zelfde woord, ander begrip**: in het VHP is elke betrokken persoon of organisatie een belanghebbende. *Vermoedelijke overtreder* staat nog niet in de thesaurus. |
+| vastgesteld feit (`VastgesteldFeitDto`) | `omschrijving`, `soort`, `datumVaststelling` (datum, geen tijdstip) | vastgesteld feit (thesaurus) | **gelijk** | Het oordeel van de toezichthouder; de vaststellingen waarop het steunt, gaan niet naar het VHP (thesaurus, 02/12/2026). De *titel* uit het voorstel bestaat niet in het VHP. De datum is een datum: ons tijdstip van vaststelling wordt bij het doorgeven afgerond. |
+| soort van een vastgesteld feit (`VastgesteldFeitSoortEnum`) | ja | inbreuk, misdrijf, normschending, dreigende schending (thesaurus) | **beslist** | Inbreuk, misdrijf en normschending volgen het VHP. *Dreigende schending* is een eigen soort, doorgegeven als *controle geen schending* (`skos:broadMatch`). *Naleving* is geen vastgesteld feit: een controle zonder schending blijft in het controleverslag en gaat niet naar het VHP (02/12/2026). |
+| betrokkenen bij een feit (padsegmenten van `/vastgestelde-feiten/{id}/…`) | per rol een `belanghebbendeId` | belanghebbende, hoedanigheid (voorstel) | **verschil** | Het VHP kent als rollen *vermoedelijke overtreder, inspectiedienst, beboetingsinstantie, parket, herstelinstantie* en *andere belanghebbende* (met een vrije `hoedanigheid`). Bij ons hangt een belanghebbende aan een vergunning (exploitant, vergunninghouder, eigenaar …). **Beslist (02/12/2026)**: *belanghebbende* in de VHP-betekenis, elke betrokken persoon of organisatie; de rollen bij een vergunning (exploitant, vergunninghouder, eigenaar, klager) worden hoedanigheden. *Vermoedelijke overtreder* staat in de thesaurus, gelijk aan de VHP-rol (`skos:exactMatch`); *overtreder* apart, met een definitie afgeleid uit het Kaderdecreet, art. 47 (03/12/2026). De vrije `hoedanigheid` van een andere belanghebbende wordt bij ons een lijst van hoedanigheden (aannemer, architect, bedrijfsleider, …; thesaurus, 02/12/2026); bij doorgifte gaat het label als tekst mee. |
 | belanghebbende (`PostBelanghebbendeDto`) | één van: natuurlijk persoon (INSZ of naam + andere identificatienummers), rechtspersoon (ondernemingsnummer), overheidsdienst (`ovoCode`) | natuurlijke persoon, rechtspersoon, publieke organisatie (voorstel) | **gelijk** | Een publieke organisatie heeft in ons model een OVO-code nodig. Voor buitenlandse personen: paspoort-, identiteitskaart- of rijbewijsnummer; voor buitenlandse ondernemingen: buitenlands btw-nummer of VOP-nummer. |
 | inspectiedienst als betrokkene | `ovoCode` | Vlaamse inspectiedienst (thesaurus) | **gelijk** | |
-| toezichthouder | — | toezichthouder, inspecteur (thesaurus, voorstel) | **enkel bij ons** | Het VHP kent enkel een `dossierverantwoordelijke` (vrije tekst) en de `organisatie` van een stuk. |
-| locatie (`PostLocatieDto`) | één van: gebouw, gebouweenheid, perceel, adres (elk met een `objectId` uit het basisregister); adres zonder structuur (NIS-code, straat, huisnummer, postcode); niet gespecificeerd (NIS-code, optioneel capakey, punt, begrenzing) | locatie (punt, vector), kadastraal perceel (voorstel) | **verschil** | Het VHP wil **identificatoren uit de basisregisters** (Adressenregister, Gebouwenregister, capakey). Een punt of vlak alleen past enkel in *niet gespecificeerd*. Ons model moet de identificator bewaren, niet alleen de geometrie. |
-| rechtsbrononderdeel (`PostRechtsbrononderdeelDto`) | `referentieVlaamseCodexDocument`, `referentieVlaamseCodexArtikel` (nummers in de Vlaamse Codex) | rechtsbrononderdeel (voorstel: regelgeving, rubrieknummer, artikel) | **verschil** | Wij verwijzen naar regelgeving met de ELI, het VHP met de nummers van de Vlaamse Codex. Ons model bewaart beide (de bronnen in `bronnen/regelgeving/` zijn al Codex-documenten 1002838 en 1038742). Het rubrieknummer (VLAREM) heeft geen plaats in het VHP. |
-| stuk (`PostStukMetadataDtoV4`) | `soort`, `typeBestuursdocument`, `inhoud`; optioneel `bewijsVaststelling`, `taal`, `internNummer`, `organisatie`, `politie` | stuk, instrument (voorstel) | **andere naam** | Het *instrument* van de business is het **bestuursdocument** van het VHP. Het voorstel vraagt welke instrumenten er zijn: `TypeBestuursdocumentEnumV3` geeft er 42 (verslag van vaststelling, proces-verbaal, controleverslag, waarschuwing, schriftelijke raadgeving, aanmaning, …). Die lijst overnemen in plaats van een eigen lijst te maken. `soort`: intern (met of zonder eID ondertekend), interne bijlage of extern. |
+| toezichthouder | — | toezichthouder, met synoniem inspecteur (thesaurus) | **enkel bij ons** | Het VHP kent enkel een `dossierverantwoordelijke` (vrije tekst) en de `organisatie` van een stuk. |
+| locatie (`PostLocatieDto`) | één van: gebouw, gebouweenheid, perceel, adres (elk met een `objectId` uit het basisregister); adres zonder structuur (NIS-code, straat, huisnummer, postcode); niet gespecificeerd (NIS-code, optioneel capakey, punt, begrenzing) | locatie (punt, vector), kadastraal perceel (voorstel) | **verschil** | Het VHP wil **identificatoren uit de basisregisters** (Adressenregister, Gebouwenregister, capakey). Een punt of vlak alleen past enkel in *niet gespecificeerd*. Ons model moet de identificator bewaren, niet alleen de geometrie. *Kadastraal perceel* staat in de thesaurus als het planperceel, met capakey; *locatie* met de VHP-betekenis: de plaats, aangeduid met een identificator of niet gespecificeerd (03/12/2026). |
+| rechtsbrononderdeel (`PostRechtsbrononderdeelDto`) | `referentieVlaamseCodexDocument`, `referentieVlaamseCodexArtikel` (nummers in de Vlaamse Codex) | rechtsbrononderdeel (voorstel: regelgeving, rubrieknummer, artikel) | **verschil** | Wij verwijzen naar regelgeving met de ELI, het VHP met de nummers van de Vlaamse Codex. Ons model bewaart beide (de bronnen in `bronnen/regelgeving/` zijn al Codex-documenten 1002838 en 1038742). Het rubrieknummer (VLAREM) heeft geen plaats in het VHP. **Beslist (03/12/2026)**: *rechtsbrononderdeel* staat in de thesaurus met de VHP-betekenis. |
+| stuk (`PostStukMetadataDtoV4`) | `soort`, `typeBestuursdocument`, `inhoud`; optioneel `bewijsVaststelling`, `taal`, `internNummer`, `organisatie`, `politie` | stuk, bestuursdocument (thesaurus) | **beslist** | *Instrument* was een bedachte term van de business; de thesaurus gebruikt sinds 02/12/2026 *bestuursdocument* in de betekenis van het VHP. `TypeBestuursdocumentEnumV3` geeft 42 types (verslag van vaststelling, proces-verbaal, controleverslag, waarschuwing, schriftelijke raadgeving, aanmaning, …), ook stukken van het gerecht, het parket en derden, die toezichthouders en herstelinstanties opladen. Die lijst overnemen, geen eigen lijst. `soort`: intern (met of zonder eID ondertekend), interne bijlage of extern. |
 | type proces-verbaal (`TypePvEnum`) | in `bewijsVaststelling` | aanvankelijke / opvolgende controle (voorstel) | **verschil** | In het VHP is *aanvankelijk / navolgend* een eigenschap van het **pv**, in het voorstel de *chronologie* van een **controle** en een actiepunt. Hangen ze samen (een aanvankelijk pv na een aanvankelijke controle)? |
-| handhavingsbeslissing (sepot, opsporingsonderzoek, bestuurlijke vervolging, onmiddellijke inning) | — | beslissing van het parket (voorstel) | **VHP-domein** | Het parket of de beboetingsinstantie legt de beslissing vast; wij lezen ze op (notificatie *stuk toegevoegd aan handhavingsbeslissing*). De waarden van het voorstel (*seponering, vervolging …*) zijn die van het VHP. |
-| historiek van schendingen | — | historiek van schendingen (voorstel) | **VHP-domein** | De recidive-module zoekt eerdere vastgestelde en vervolgde feiten op belanghebbende (INSZ, ondernemingsnummer, OVO-code) én op **locatie (capakey, adres)**. Geen eigen historiek bijhouden, wel opzoeken. |
+| handhavingsbeslissing (sepot, opsporingsonderzoek, bestuurlijke vervolging, onmiddellijke inning) | — | beslissing van het parket (voorstel) | **VHP-domein** | Het parket of de beboetingsinstantie legt de beslissing vast; wij lezen ze op (notificatie *stuk toegevoegd aan handhavingsbeslissing*). De waarden van het voorstel (*seponering, vervolging …*) zijn die van het VHP. Beslist (02/12/2026): *handhavingsbeslissing* in de thesaurus, met *beslissing van het parket* als synoniem en de VHP-soorten; we bewaren alleen de VHP-identificator. |
+| historiek van schendingen | — | historiek van schendingen (voorstel) | **VHP-domein** | De recidive-module zoekt eerdere vastgestelde en vervolgde feiten op belanghebbende (INSZ, ondernemingsnummer, OVO-code) én op **locatie (capakey, adres)**. Geen eigen historiek bijhouden, wel opzoeken. **Beslist (03/12/2026)**: geen begrip in de thesaurus. Open: wat *beoordeling* in het domeinmodel betekent. |
 
 ## 2. Maatregelen en herstel
 
@@ -96,7 +96,7 @@ beveiligingsbeslissing, …) met **vervolgstappen** → bij een herstelprocedure
 |---|---|---|---|---|
 | maatregelendossier (`PostMaatregelendossierDto`) | `vastgesteldFeitIds` | — | **ontbreekt bij ons** | Groepeert de vastgestelde feiten waarvoor maatregelen volgen. Is dat bij ons het inspectiedossier, of een apart dossier? |
 | publieke schade (`PostPubliekeSchadeDto`) | `maatregelendossierId`, `omschrijving`, `rechtstreekseImpactOnroerendeGoederen`, `datumVaststelling` | publieke schade (thesaurus) | **gelijk** | Het begrip staat er; het veld *rechtstreekse impact op onroerende goederen* (ja/nee) niet. Wie stelt het vast: de toezichthouder? |
-| beslissing over publieke schade (`PostPubliekeSchadeBeslissingDtoV2`, 11 soorten) | per soort: publieke schade, adressanten, datum, stuk; vaak `bestuursdwang`, `dwangsom` | maatregel (voorstel); bestuurlijke beveiligingsbeslissing, herstelschikking (thesaurus) | **verschil** | Het voorstel heeft een *maatregel* met type *herstelactie / dwangsom*. In het VHP is de dwangsom geen soort maatregel maar een **eigenschap van een beslissing** (`dwangsom.aanwezig`), en de maatregelen zelf zijn soorten (`SoortMaatregelEnum`: feitelijk herstel volledig, gelijkwaardig of gedeeltelijk, financieel herstel, inperkend, andere). |
+| beslissing over publieke schade (`PostPubliekeSchadeBeslissingDtoV2`, 11 soorten) | per soort: publieke schade, adressanten, datum, stuk; vaak `bestuursdwang`, `dwangsom` | maatregel (voorstel); bestuurlijke beveiligingsbeslissing, herstelschikking (thesaurus) | **verschil** | Het voorstel had een *maatregel* met type *herstelactie / dwangsom*; *herstelactie* was een verzamelterm van de business voor alles binnen een maatregelendossier en vervalt (02/12/2026): de VHP-termen worden gevolgd. In het VHP is de dwangsom geen soort maatregel maar een **eigenschap van een beslissing** (`dwangsom.aanwezig`), en de maatregelen zelf zijn soorten (`SoortMaatregelEnum`: feitelijk herstel volledig, gelijkwaardig of gedeeltelijk, financieel herstel, inperkend, andere). |
 | adressanten | `adressantIds` | — | **ontbreekt bij ons** | De belanghebbenden tot wie een beslissing gericht is. |
 | uitvoeringstermijn | `einddatum` (optioneel) | uitvoeringstermijn van maatregel en actiepunt (voorstel) | **andere naam** | |
 | vervolgstap (`SoortVervolgstapEnum`) | `soortVervolgstap`, `datum` | actiepunt, opvolging (voorstel)? | **verschil** | VHP: beroep aangetekend, melding van uitvoering, attest van (niet-)uitvoering, bekrachtiging, verlenging van de termijn. Een actiepunt van de business is ruimer (een interne opvolging). Welke actiepunten worden een vervolgstap? |
@@ -107,7 +107,7 @@ beveiligingsbeslissing, …) met **vervolgstappen** → bij een herstelprocedure
 ## 3. Enkel bij ons
 
 Niet in het VHP en dus vrij te modelleren: **aanleiding** (proactief, reactief; klacht, melding,
-incident, geplande controle), **controle** (administratief, terrein, zelfcontrole), **taak**,
+incident, geplande controle), **controle** (administratief, terrein, nakijken van de zelfcontrole van de exploitant), **taak**,
 **inspectietype**, **actiepunt** (voor zover geen vervolgstap), **toezichthouder** met zijn
 hoedanigheid, de **waarnemingen** en meetresultaten (SSN/SOSA), en de context: exploitant,
 exploitatie, IIOA, installatie, vergunning, voorwaarde, erkenning, rubriek.
@@ -135,15 +135,25 @@ processen te verstrengen.
 
 Naar het beslisdocument, voor de business:
 
-1. Is het inspectiedossier een handhavingsdossier (één op één), en wat is het maatregelendossier bij ons?
-2. Soorten vastgesteld feit: *dreigende schending* behouden (niet in het VHP), *normschending*
-   toevoegen, *naleving* = *controle geen schending*? Wordt een controle zonder schending doorgegeven?
-3. *Belanghebbende*: de VHP-betekenis (elke betrokkene) of die van het voorstel (rol bij een
-   vergunning)? Eén van beide krijgt een andere voorkeursterm.
-4. *Instrument* vervangen door *bestuursdocument* met de typelijst van het VHP?
+1. Is het inspectiedossier een handhavingsdossier (één op één), en wat is het maatregelendossier bij ons? (Het inspectiedossier is voorlopig niet opgenomen in de thesaurus, 02/12/2026.)
+2. ~~Soorten vastgesteld feit: *dreigende schending* behouden (niet in het VHP), *normschending*
+   toevoegen, *naleving* = *controle geen schending*? Wordt een controle zonder schending doorgegeven?~~
+   Beantwoord (02/12/2026): *normschending* erbij; *dreigende schending* blijft als eigen soort en
+   wordt doorgegeven als *controle geen schending*; *naleving* gaat niet naar het VHP (alleen
+   controleverslag).
+3. ~~*Belanghebbende*: de VHP-betekenis (elke betrokkene) of die van het voorstel (rol bij een
+   vergunning)? Eén van beide krijgt een andere voorkeursterm.~~ Beantwoord (02/12/2026): de
+   VHP-betekenis; de rollen bij een vergunning worden hoedanigheden van een andere belanghebbende.
+4. ~~*Instrument* vervangen door *bestuursdocument* met de typelijst van het VHP?~~ Ja (02/12/2026), met de volledige typelijst.
 5. *Aanvankelijk / navolgend*: eigenschap van het pv, van de controle, of van beide?
-6. *Maatregel* en *dwangsom*: de indeling van het VHP overnemen (soort maatregel; dwangsom als
-   eigenschap van een beslissing)?
+6. ~~*Maatregel* en *dwangsom*: de indeling van het VHP overnemen (soort maatregel; dwangsom als
+   eigenschap van een beslissing)?~~ Ja (02/12/2026): *herstelactie* vervalt, de dwangsom is een
+   eigenschap van een beslissing, en het type van een maatregel volgt `SoortMaatregelEnum`.
 7. Welke actiepunten worden een vervolgstap in het VHP?
 8. Locatie: altijd een identificator uit het basisregister vragen, of punt/vlak toelaten als
    *niet gespecificeerd*?
+9. Oude VCRO-dossiers (stakingsbevel, last onder dwangsom, minnelijke schikking van vóór 1/4/2026):
+   ze blijven in de toepassing met hun oude soort, omdat ze volgens het Kaderdecreet (art. 105, §2,
+   en art. 106) verder lopen en uitgevoerd worden volgens de oude regels (03/12/2026). Het VHP kent
+   voor die procedures geen soort maatregel of bestuursdocument. Moeten ze naar het VHP, en zo ja
+   met welke soort? Of bevat het VHP alleen dossiers onder het Kaderdecreet?
