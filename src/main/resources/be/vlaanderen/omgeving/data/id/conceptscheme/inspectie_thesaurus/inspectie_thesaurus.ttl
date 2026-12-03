@@ -378,7 +378,7 @@ begrip:vlaamse_regelgeving a skos:Concept ;
 begrip:exploitant a skos:Concept ;
     skos:prefLabel "exploitant"@nl ;
     skos:definition "de natuurlijke persoon of rechtspersoon die een ingedeelde inrichting exploiteert of voor de rekening van wie ze wordt geëxploiteerd."@nl ;
-    skos:related begrip:ingedeelde_inrichting_of_activiteit , begrip:vergunninghouder ;
+    skos:related begrip:ingedeelde_inrichting_of_activiteit , begrip:vergunninghouder , begrip:andere_belanghebbende ;
     dc:source "DABM, art. 5.1.1, 4° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -805,7 +805,7 @@ begrip:bestuursdocument a skos:Concept ;
     skos:prefLabel "bestuursdocument"@nl ;
     skos:hiddenLabel "instrument"@nl ;
     skos:definition "document in een handhavingsprocedure dat een toezichthouder of een herstelinstantie opstelt of ontvangt en aan het dossier toevoegt, zoals een proces-verbaal, een verslag van vaststelling, een aanmaning, een herstelbeslissing, een schriftelijk verweer of een beslissingsfiche van het parket."@nl ;
-    skos:scopeNote "Zelfde betekenis als in het VHP: de soorten zijn de waarden van de VHP-codelijst TypeBestuursdocumentEnumV3, ook de stukken van het gerecht, het parket en derden. Het domeinmodel noemde dit een instrument, een term die de business-analyse zelf had bedacht en die vervalt."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP: de soorten zijn de waarden van de VHP-codelijst TypeBestuursdocumentEnumV3, ook de stukken van het gerecht, het parket en derden. Het domeinmodel noemde dit een instrument, een term die de business-analyse zelf had bedacht en die vervalt. In de praktijk kan bijna elk type uit die codelijst voorkomen; er is geen engere betekenis. Rond een bestuursdocument lopen drie activiteiten: het opmaken, het opladen in het VHP en de kennisgeving aan de belanghebbenden. De kennisgeving verloopt via het VHP (kennisgeving-module); de applicatie bewaart daarvan de VHP-identificator en kan per ontvanger het ontvangstbewijs ophalen. De applicatie volgt per ontvanger of de kennisgeving gelukt is: een geslaagde kennisgeving kan een termijn doen lopen, een mislukte vraagt actie van een gebruiker. Kennisgevingen die het aanvangspunt van een vervaltermijn vormen, gebeuren met een beveiligde zending; een aangetekende brief wordt geacht ontvangen te zijn op de derde werkdag na de afgifte bij de post, en een termijn loopt vanaf de dag erna (Kaderdecreet, art. 7) (03/12/2026)."@nl ;
     skos:related begrip:toezichthouder , begrip:herstelinstantie ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -833,9 +833,11 @@ begrip:vastgesteld_feit a skos:Concept ;
 begrip:vergunninghouder a skos:Concept ;
     skos:prefLabel "vergunninghouder"@nl ;
     skos:definition "de natuurlijke persoon of rechtspersoon op wiens naam een vergunning staat, van een begin- tot een einddatum."@nl ;
-    skos:scopeNote "Een andere rol dan de exploitant, al is het vaak dezelfde persoon. Ze lopen uiteen bij een exploitatie zonder vergunning (een exploitant, geen vergunninghouder), na een overname (iemand anders exploiteert dan wie als houder geregistreerd staat) of wanneer een eigenaar of moedermaatschappij de vergunning houdt en een dochterbedrijf exploiteert. Toezicht en vastgestelde feiten richten zich op de exploitant."@nl ;
-    skos:related begrip:exploitant ;
+    skos:scopeNote "Een andere rol dan de exploitant, al is het vaak dezelfde persoon. Ze lopen uiteen bij een exploitatie zonder vergunning (een exploitant, geen vergunninghouder), na een overname (iemand anders exploiteert dan wie als houder geregistreerd staat) of wanneer een eigenaar of moedermaatschappij de vergunning houdt en een dochterbedrijf exploiteert. Toezicht en vastgestelde feiten richten zich op de exploitant. Het Omgevingsvergunningsdecreet definieert de term niet (art. 2), maar gebruikt hem naast de exploitant, onder meer bij het beroep (art. 53, 105), de bijstelling van voorwaarden op verzoek (art. 82/1, 89), de schorsing en opheffing (art. 92, 93) en het verval en de verlenging van de termijn (art. 99); bij de overdracht van een vergunning spreekt het van de nieuwe houder van de vergunning (art. 79). De definitie is daarvan afgeleid en volgt de business-analyse."@nl ;
+    skos:related begrip:exploitant , begrip:andere_belanghebbende ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    dc:source "Decreet van 25 april 2014 betreffende de omgevingsvergunning, art. 53, 79, 82/1, 89, 92, 93, 99 en 105"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2014/04/25/2014036510/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
@@ -871,7 +873,7 @@ begrip:emissiepunt a skos:Concept ;
 begrip:stamdossier a skos:Concept ;
     skos:prefLabel "stamdossier"@nl ;
     skos:definition "dossier dat de gegevens over één exploitant bundelt."@nl ;
-    skos:scopeNote "Taken worden aan het stamdossier gekoppeld, zodat per exploitant een overzicht van de openstaande taken bestaat. Het stamdossier draagt de opvolging van een exploitant over jaren: aanleidingen, taken, controles en controleverslagen hangen eraan, net als de handhavingsdossiers van de exploitant (03/12/2026)."@nl ;
+    skos:scopeNote "Taken kunnen aan het stamdossier gekoppeld worden, zodat per exploitant een overzicht van de openstaande taken bestaat; een taak kan ook bij een aanleiding, een controle, een handhavingsdossier of een maatregelendossier horen (03/12/2026). Het stamdossier draagt de opvolging van een exploitant over jaren: aanleidingen, taken, controles en controleverslagen hangen eraan, net als de handhavingsdossiers van de exploitant (03/12/2026)."@nl ;
     skos:related begrip:exploitant , begrip:handhavingsdossier ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -901,7 +903,7 @@ begrip:vergunning a skos:Concept ;
 begrip:controle a skos:Concept ;
     skos:prefLabel "controle"@nl ;
     skos:definition "een afgebakende handeling van toezicht door een toezichthouder bij een exploitatie, administratief of op het terrein, met een begin en een einde, die vaststellingen kan opleveren."@nl ;
-    skos:scopeNote "Enger dan toezicht (Kaderdecreet, art. 2, 29°), dat ook de functie of bevoegdheid aanduidt. Het Kaderdecreet definieert controle niet; de toezichtrechten bij een controle staan in art. 15. Vaststellingen die niet tot een misdrijf, inbreuk of normschending leiden, kunnen in een controleverslag komen (art. 9, §2). Een controle is administratief of op het terrein (waarden van een eigenschap, geen afzonderlijke begrippen). Aanvankelijk of navolgend is geen eigenschap van de controle, maar van het proces-verbaal of het verslag van vaststelling (zie vastgesteld feit; 03/12/2026). De zelfcontrole van de exploitant (zijn eigen metingen, in RIEPR de operationele gegevens zelfcontrole lucht en water) is geen controle; het nakijken van de resultaten ervan door een toezichthouder wel; in het domeinmodel heet dat type controle zelfcontrole (03/12/2026). Het nagaan van een melding van uitgevoerde herstel- of beveiligingsmaatregelen (art. 72) is een controle als een toezichthouder het doet, niet als de herstelinstantie het zelf doet (03/12/2026). Voor GPBV-installaties en activiteiten van rubriek 59 definieert het Omgevingshandhavingsbesluit controle ruimer, als alle acties die door of namens de toezichthouders worden ondernomen: bezoeken ter plaatse, controle van emissies, toetsing van interne rapporten en opvolgingsdocumenten, toetsing van het eigen controlesysteem, van de gebruikte technieken en van het milieubeheer (bijlage 5, art. 1). Die definitie geldt alleen in dat hoofdstuk en valt bijna samen met toezicht; de definitie hier blijft die van de business (03/12/2026). Na elk bezoek ter plaatse aan een GPBV-installatie maakt de gewestelijke toezichthouder een verslag (bijlage 5, art. 7)."@nl ;
+    skos:scopeNote "Enger dan toezicht (Kaderdecreet, art. 2, 29°), dat ook de functie of bevoegdheid aanduidt. Het Kaderdecreet definieert controle niet; de toezichtrechten bij een controle staan in art. 15. Vaststellingen die niet tot een misdrijf, inbreuk of normschending leiden, kunnen in een controleverslag komen (art. 9, §2). Een controle is administratief of op het terrein (zie administratieve controle en terreincontrole, 03/12/2026). Aanvankelijk of navolgend is geen eigenschap van de controle, maar van het proces-verbaal of het verslag van vaststelling (zie vastgesteld feit; 03/12/2026). De zelfcontrole van de exploitant (zijn eigen metingen, in RIEPR de operationele gegevens zelfcontrole lucht en water) is geen controle; het nakijken van de resultaten ervan door een toezichthouder wel; in het domeinmodel heet dat type controle zelfcontrole (03/12/2026). Het nagaan van een melding van uitgevoerde herstel- of beveiligingsmaatregelen (art. 72) is een controle als een toezichthouder het doet, niet als de herstelinstantie het zelf doet (03/12/2026). Voor GPBV-installaties en activiteiten van rubriek 59 definieert het Omgevingshandhavingsbesluit controle ruimer, als alle acties die door of namens de toezichthouders worden ondernomen: bezoeken ter plaatse, controle van emissies, toetsing van interne rapporten en opvolgingsdocumenten, toetsing van het eigen controlesysteem, van de gebruikte technieken en van het milieubeheer (bijlage 5, art. 1). Die definitie geldt alleen in dat hoofdstuk en valt bijna samen met toezicht; de definitie hier blijft die van de business (03/12/2026). Na elk bezoek ter plaatse aan een GPBV-installatie maakt de gewestelijke toezichthouder een verslag (bijlage 5, art. 7)."@nl ;
     skos:broader begrip:toezicht ;
     skos:related begrip:toezichthouder , begrip:vaststelling , begrip:exploitatie , begrip:zelfcontrole ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026; Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 29°, 9, §2, 15 en 72 (Codex, versie 30/11/2026); Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 1 en 7 (Codex, versie 03/12/2026)"@nl ;
@@ -932,7 +934,7 @@ begrip:zelfcontrole a skos:Concept ;
 begrip:aanleiding a skos:Concept ;
     skos:prefLabel "aanleiding"@nl ;
     skos:definition "reden waarom toezicht wordt opgestart, zoals een klacht, een melding, een incident of een geplande controle; een aanleiding kan leiden tot een taak."@nl ;
-    skos:scopeNote "Een aanleiding is proactief (geplande controle) of reactief (klacht, melding, incident). Ze is geen activiteitcontext in de zin van OSLO Dossier: die verbindt stukken met een activiteit, zoals een controle (02/12/2026). Een controle na een reactieve aanleiding is wat het Omgevingshandhavingsbesluit voor GPBV-installaties een niet-routinematige controle noemt: om ernstige milieuklachten, ernstige milieuongevallen, incidenten en gevallen van niet-naleving zo snel mogelijk te onderzoeken (bijlage 5, art. 6); geen afzonderlijk begrip. Het Seveso-samenwerkingsakkoord noemt daarbij ook bijna-ongevallen (art. 33, §6) (03/12/2026)."@nl ;
+    skos:scopeNote "Een aanleiding is proactief (geplande controle) of reactief (klacht, melding, incident); dat volgt uit de reden en is geen eigen eigenschap of begrip (03/12/2026). Ze is geen activiteitcontext in de zin van OSLO Dossier: die verbindt stukken met een activiteit, zoals een controle (02/12/2026). Een controle na een reactieve aanleiding is wat het Omgevingshandhavingsbesluit voor GPBV-installaties een niet-routinematige controle noemt: om ernstige milieuklachten, ernstige milieuongevallen, incidenten en gevallen van niet-naleving zo snel mogelijk te onderzoeken (bijlage 5, art. 6); geen afzonderlijk begrip. Het Seveso-samenwerkingsakkoord noemt daarbij ook bijna-ongevallen (art. 33, §6) (03/12/2026)."@nl ;
     skos:related begrip:toezicht , begrip:controle , begrip:geplande_controle ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -941,7 +943,7 @@ begrip:aanleiding a skos:Concept ;
 begrip:inspectietype a skos:Concept ;
     skos:prefLabel "inspectietype"@nl ;
     skos:definition "vaste werkwijze voor een soort controle, met een formulier of wizard dat bepaalt wat de toezichthouder nagaat."@nl ;
-    skos:scopeNote "Een controle gebeurt volgens een inspectietype. Een inspectietype is actief of niet-actief. Een controle of inspectietype kan bij een gewestelijke handhavingsprioriteit horen; daarvoor geldt de bestaande codelijst, er komt geen eigen begrip (02/12/2026)."@nl ;
+    skos:scopeNote "Een controle gebeurt volgens een inspectietype. Een inspectietype is actief of niet-actief. Een inspectietype voor een tijdelijke actie, bv. een thematische controleactie, heeft een einddatum (in het domeinmodel einddatum project): daarna worden geen nieuwe controles meer volgens dat inspectietype gepland. De einddatum is optioneel; zonder einddatum blijft een inspectietype onbeperkt bruikbaar. De status niet-actief blijft nodig om een inspectietype met de hand stop te zetten (03/12/2026). Een controle of inspectietype kan bij een gewestelijke handhavingsprioriteit horen; daarvoor geldt de bestaande codelijst, er komt geen eigen begrip (02/12/2026)."@nl ;
     skos:related begrip:controle ;
     rdfs:seeAlso conceptscheme:gewestelijke_handhavingsprioriteiten ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
@@ -969,10 +971,12 @@ begrip:dreigende_schending a skos:Concept ;
 
 begrip:hoedanigheid a skos:Concept ;
     skos:prefLabel "hoedanigheid"@nl ;
-    skos:definition "rol waarin een andere belanghebbende betrokken is bij een vastgesteld feit of een publieke schade, zoals aannemer, architect of bedrijfsleider."@nl ;
-    skos:scopeNote "Het VHP kent een belanghebbende met de rol andere belanghebbende en een vrij tekstveld hoedanigheid (AndereBelanghebbendeIdDto); de business wil die rol scherper benoemen met een lijst van hoedanigheden (02/12/2026). De volledige lijst staat nog open. Ook de rollen bij een vergunning zijn hoedanigheden: exploitant, vergunninghouder, eigenaar, klager, en houder van een recht op het goed (Kaderdecreet, art. 71: eigenaar, erfpachter, opstalhouder, vruchtgebruiker …), in het domeinmodel AgentMetZakelijkRecht. Niet te verwarren met de hoedanigheid van agent of officier van gerechtelijke politie van een toezichthouder (Kaderdecreet, art. 8)."@nl ;
-    skos:related begrip:belanghebbende , begrip:vastgesteld_feit , begrip:publieke_schade , begrip:exploitant , begrip:vergunninghouder ;
-    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026; VHP-API, AndereBelanghebbendeIdDto.hoedanigheid"@nl ;
+    skos:definition "rol waarin een belanghebbende betrokken is bij een vastgesteld feit of een publieke schade."@nl ;
+    skos:scopeNote "Twee lagen (03/12/2026). Eerst de rollen van het VHP, die we volgen: vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie, herstelinstantie en andere belanghebbende bij een vastgesteld feit; vermoedelijke overtreder, parket en andere belanghebbende bij een publieke schade (GetVastgesteldFeitBelanghebbendenDto, GetPubliekeSchadeBelanghebbendenDto; Confluence, Proces - Toevoegen handhavingsdossier). De rollen van instanties (inspectiedienst, parket, beboetingsinstantie, herstelinstantie) staan als verwant begrip, omdat die begrippen de instantie zelf aanduiden. Daarna een verfijning van andere belanghebbende, de engere begrippen daarvan; die gaat als tekst naar het VHP-veld hoedanigheid, dat alleen bij een andere belanghebbende bestaat (AndereBelanghebbendeIdDto, max. 100 tekens, sinds release 54). Niet te verwarren met de hoedanigheid van agent of officier van gerechtelijke politie van een toezichthouder (Kaderdecreet, art. 8)."@nl ;
+    skos:narrower begrip:vermoedelijke_overtreder , begrip:andere_belanghebbende ;
+    skos:related begrip:belanghebbende , begrip:vastgesteld_feit , begrip:publieke_schade , begrip:vlaamse_inspectiedienst , begrip:parket , begrip:beboetingsinstantie , begrip:herstelinstantie ;
+    rdfs:seeAlso conceptscheme:vhp_vastgesteld_feit_betrokkene ;
+    dc:source "VHP-API (dossier-module), GetVastgesteldFeitBelanghebbendenDto, GetPubliekeSchadeBelanghebbendenDto en AndereBelanghebbendeIdDto.hoedanigheid; VHP-documentatie op Confluence, post PubliekeSchadeAndereBelanghebbende en Nieuwe functionaliteiten (release 54), geraadpleegd 03/12/2026; business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
@@ -987,10 +991,10 @@ begrip:belanghebbende a skos:Concept ;
 
 begrip:handhavingsbeslissing a skos:Concept ;
     skos:prefLabel "handhavingsbeslissing"@nl ;
-    skos:altLabel "beslissing van het parket"@nl ;
+    skos:hiddenLabel "beslissing van het parket"@nl ;
     skos:definition "beslissing van het parket of de beboetingsinstantie over het gevolg dat aan een vastgesteld feit wordt gegeven: sepot, opsporingsonderzoek, bestuurlijke vervolging of onmiddellijke inning."@nl ;
-    skos:scopeNote "Zelfde betekenis als in het VHP (PostHandhavingsbeslissingDto); de soorten volgen de VHP-lijst. Het parket of de beboetingsinstantie legt de beslissing vast in het VHP; de toepassing leest ze en bewaart alleen de VHP-identificator, met eventueel de datum van kennisgeving en een eigen commentaar. In het domeinmodel beslissing parket, met seponering (VHP: sepot) en vervolging (VHP: bestuurlijke vervolging). Het Kaderdecreet definieert de term niet (02/12/2026)."@nl ;
-    skos:related begrip:vastgesteld_feit , begrip:beboetingsinstantie , begrip:bestuurlijk_sepot ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (PostHandhavingsbeslissingDto); de soorten volgen de VHP-lijst. Het parket of de beboetingsinstantie legt de beslissing vast in het VHP; de toepassing leest ze en bewaart alleen de VHP-identificator, met eventueel de datum van kennisgeving en een eigen commentaar. In het domeinmodel beslissing parket, met seponering (VHP: sepot) en vervolging (VHP: bestuurlijke vervolging). Het Kaderdecreet definieert de term niet (02/12/2026). Zowel de beslissingen van het parket als die van de beboetingsinstantie tellen: voor de toezichthouder gaat het om het gevolg van het vastgesteld feit, wie er ook over beslist; beslissing van het parket is daarom alleen een verborgen label, want enger (03/12/2026). In de meeste gevallen komt de beslissing van de beboetingsinstantie: een misdrijf dat het openbaar ministerie niet strafrechtelijk afhandelt of niet binnen de termijn meldt, gaat naar de beboetingsinstantie, die kan beslissen het dossier te vervolledigen, tot bestuurlijk sepot of tot bestuurlijke vervolging (Kaderdecreet, art. 38). Een onmiddellijke inning beslist een daartoe gemachtigde toezichthouder ter plaatse (art. 87); dat valt voorlopig buiten scope, omdat het in de praktijk niet gebeurt (03/12/2026)."@nl ;
+    skos:related begrip:vastgesteld_feit , begrip:beboetingsinstantie , begrip:bestuurlijk_sepot , begrip:parket ;
     rdfs:seeAlso conceptscheme:vhp_handhavingsbeslissing_type ;
     dc:source "VHP-API (dossier-module), handhavingsbeslissing; business-analyse, 02/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -1056,7 +1060,7 @@ begrip:vermoedelijke_overtreder a skos:Concept ;
     skos:exactMatch vhp-betrokkene:vermoedelijke-overtreders ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 53, 58 en 96 (Codex, versie 30/11/2026); VHP-API (dossier-module), betrokkenen bij een vastgesteld feit"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
-    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:broader begrip:hoedanigheid ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:risicoklasse a skos:Concept ;
@@ -1108,4 +1112,205 @@ begrip:rechtsbrononderdeel a skos:Concept ;
     rdfs:seeAlso eli:LegalResourceSubdivision , conceptscheme:vhp_type_rechtsbrononderdeel ;
     dc:source "VHP-API (dossier-module), PostRechtsbrononderdeelDto en TypeRechtsbrononderdeelEnum"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
+# Begrippen uit het domeinmodel zonder definitie in de bronnen (03/12/2026). De term komt uit de
+# business-analyse; de definitie is een voorstel, afgeleid uit het domeinmodel en waar mogelijk uit
+# de regelgeving, en de scopeNote zegt dat. Proactief en reactief zijn geen begrip: ze volgen uit
+# de reden van een aanleiding.
+# ---------------------------------------------------------------------------
+
+begrip:klacht a skos:Concept ;
+    skos:prefLabel "klacht"@nl ;
+    skos:definition "aanleiding waarbij iemand die hinder of schade ondervindt of verwacht, de inspectiedienst daarover inlicht."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een reden van een aanleiding; wie een klacht indient, heeft de hoedanigheid klager. Het onderscheid met een melding (wie inlicht: iemand die zelf hinder ondervindt, of een derde) is een voorstel; het domeinmodel noemt beide zonder het verschil te geven. Het Omgevingshandhavingsbesluit spreekt van ernstige milieuklachten, die een niet-routinematige controle van een GPBV-installatie vragen (bijlage 5, art. 6). Niet te verwarren met klachten over een erkend opleidingscentrum of over een ontwerplijst van zwemwateren (03/12/2026)."@nl ;
+    skos:broader begrip:aanleiding ;
+    skos:related begrip:hoedanigheid , begrip:melding ;
+    dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding; Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 6 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:melding a skos:Concept ;
+    skos:prefLabel "melding"@nl ;
+    skos:definition "aanleiding waarbij een overheid, een andere dienst of de exploitant zelf de inspectiedienst inlicht over een mogelijke schending, zonder dat de melder zelf hinder ondervindt."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een reden van een aanleiding (\"klachten, meldingen, opvragen info externen\"); de informatie komt onder meer van de gemeente, het ANB, de politie en intercommunales. Het onderscheid met een klacht is een voorstel (zie klacht). Niet te verwarren met de melding van uitgevoerde herstel- of beveiligingsmaatregelen (Kaderdecreet, art. 72; in het VHP de vervolgstap melding van uitvoering) en met de melding van een ingedeelde inrichting of activiteit van de derde klasse (03/12/2026)."@nl ;
+    skos:broader begrip:aanleiding ;
+    skos:related begrip:klacht ;
+    dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:incident a skos:Concept ;
+    skos:prefLabel "incident"@nl ;
+    skos:definition "onvoorziene gebeurtenis bij een exploitatie die de mens of het milieu aanzienlijk kan beïnvloeden, en die een aanleiding is voor toezicht."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen gebruiken de term zonder hem te definiëren. In het domeinmodel een reden van een aanleiding. Het DABM verplicht de exploitant incidenten en ongevallen die de mens of het milieu aanzienlijk beïnvloeden te voorkomen en de gevolgen ervan onmiddellijk te beperken (art. 5.4.9, §2); het Omgevingshandhavingsbesluit laat ze voor GPBV-installaties onderzoeken met een niet-routinematige controle (bijlage 5, art. 6) en laat er aanvullende maatregelen voor opleggen (bijlage 5, art. 9). Een zwaar ongeval in de zin van het Seveso-samenwerkingsakkoord is een bijzonder geval (03/12/2026)."@nl ;
+    skos:broader begrip:aanleiding ;
+    skos:related begrip:exploitatie ;
+    dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding; DABM, art. 5.4.9, §2 (Codex, versie 30/11/2026); Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 6 en 9 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:administratieve_controle a skos:Concept ;
+    skos:prefLabel "administratieve controle"@nl ;
+    skos:definition "controle zonder bezoek ter plaatse, op basis van stukken en gegevens, zoals resultaten van zelfcontrole, rapporten of opgevraagde inlichtingen."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een type van een controle, naast terrein en zelfcontrole. Het Omgevingshandhavingsbesluit rekent de toetsing van interne rapporten en opvolgingsdocumenten tot de controle van GPBV-installaties (bijlage 5, art. 1) (03/12/2026)."@nl ;
+    skos:broader begrip:controle ;
+    skos:related begrip:terreincontrole , begrip:zelfcontrole ;
+    dc:source "Business-analyse, domeinmodel (versie 5), type van een controle"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:terreincontrole a skos:Concept ;
+    skos:prefLabel "terreincontrole"@nl ;
+    skos:definition "controle met een bezoek ter plaatse bij de exploitatie."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een type van een controle. Het Omgevingshandhavingsbesluit spreekt van een bezoek ter plaatse, waarna voor een GPBV-installatie een verslag verplicht is (bijlage 5, art. 1 en 7); de rechten van de toezichthouder ter plaatse staan in het Kaderdecreet (art. 15) (03/12/2026)."@nl ;
+    skos:broader begrip:controle ;
+    skos:related begrip:administratieve_controle ;
+    dc:source "Business-analyse, domeinmodel (versie 5), type van een controle; Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 7 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:actiepunt a skos:Concept ;
+    skos:prefLabel "actiepunt"@nl ;
+    skos:altLabel "opvolging"@nl ;
+    skos:definition "opdracht met een uitvoeringstermijn en een verantwoordelijke, die volgt uit een bestuursdocument en open of afgesloten is; een actiepunt kan op een eerder actiepunt volgen."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het domeinmodel (attributen en relaties); de bronnen definiëren de term niet. Of een actiepunt op een eerder volgt, bv. een nieuwe termijn na niet-uitvoering, zegt de verwijzing naar dat actiepunt; een chronologie aanvankelijk of opvolgend heeft het niet (03/12/2026). Een actiepunt is geen VHP-term en geen vervolgstap; het afsluiten van een actiepunt bij een beslissing in het VHP kan er een opleveren, zoals een attest van uitvoering of een overeenkomst verlenging termijn (03/12/2026)."@nl ;
+    skos:related begrip:bestuursdocument , begrip:attest_van_uitvoering ;
+    dc:source "Business-analyse, domeinmodel (versie 5), actiepunten (opvolgingen)"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:taak a skos:Concept ;
+    skos:prefLabel "taak"@nl ;
+    skos:definition "interne werkopdracht voor een toezichthouder, met een deadline en een prioriteit."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het domeinmodel (taken (intern): titel, omschrijving, deadline, prioriteit, bijzondere opdracht of voorwaarden, status, toezichthouder); de bronnen definiëren de term niet. Een taak kan horen bij alles waarin werk te doen is, bv. een aanleiding, een controle, een stamdossier, een handhavingsdossier of een maatregelendossier (03/12/2026). Een taak is intern; een actiepunt is een opdracht die uit een bestuursdocument volgt."@nl ;
+    skos:related begrip:toezichthouder , begrip:aanleiding , begrip:stamdossier , begrip:actiepunt ;
+    dc:source "Business-analyse, domeinmodel (versie 5), taken (intern)"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:analyseopdracht a skos:Concept ;
+    skos:prefLabel "analyseopdracht"@nl ;
+    skos:definition "opdracht aan een laboratorium om een staal te analyseren op bepaalde parameters."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het domeinmodel (parameters, staalnummer, recipiënt, labo; hoort bij een emissiepunt); de bronnen definiëren de term niet. De toezichthouder heeft het recht monsters te nemen of te laten nemen en metingen, proeven en analyses uit te voeren of te laten uitvoeren (Kaderdecreet, art. 15, §1, 2°); het Omgevingshandhavingsbesluit noemt dat technische controles (art. 9) (03/12/2026)."@nl ;
+    skos:related begrip:laboratorium , begrip:emissiepunt , begrip:controle ;
+    dc:source "Business-analyse, domeinmodel (versie 5), analyse-opdracht; Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 15, §1, 2° (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:laboratorium a skos:Concept ;
+    skos:prefLabel "laboratorium"@nl ;
+    skos:altLabel "labo"@nl ;
+    skos:definition "laboratorium dat in opdracht van de toezichthouder stalen analyseert: een erkend laboratorium of het referentielaboratorium van het Vlaamse Gewest."@nl ;
+    skos:scopeNote "Definitie afgeleid; VLAREL definieert de term niet, maar kent de erkende laboratoria per discipline (water, lucht, bodem, …), elk voor bepaalde pakketten (art. 6, 5°), en het referentielaboratorium van het Vlaamse Gewest (hoofdstuk 2). In het domeinmodel labo, een attribuut van een analyseopdracht. Ook bij zelfcontrole voert een erkend laboratorium metingen en analyses uit (03/12/2026)."@nl ;
+    skos:related begrip:analyseopdracht , begrip:erkenning , begrip:discipline ;
+    dc:source "VLAREL, art. 6, 5°, en hoofdstuk 2 (Codex, versie 02/12/2026); business-analyse, domeinmodel (versie 5)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:attest_van_uitvoering a skos:Concept ;
+    skos:prefLabel "attest van uitvoering"@nl ;
+    skos:definition "attest dat de toezichthouder of herstelinstantie opmaakt en aan de melder en eventuele andere herstelplichtigen bezorgt, wanneer na een melding de volledige uitvoering van de opgelegde publieke herstel- en beveiligingsmaatregelen kan worden vastgesteld."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 72 van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Behalve bij bewijs van het tegendeel geldt alleen het attest als bewijs van het herstel en van de datum ervan. In het VHP is het attest van uitvoering of doorhaling een soort vervolgstap en een type bestuursdocument, ruimer dan dit begrip (03/12/2026)."@nl ;
+    skos:related begrip:publieke_herstelmaatregel , begrip:beveiligingsmaatregel , begrip:toezichthouder , begrip:herstelinstantie , begrip:actiepunt ;
+    skos:broadMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_UITVOERING_OF_DOORHALING> , <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ATTEST_VAN_UITVOERING_OF_DOORHALING> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 72 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
+# Hoedanigheden (03/12/2026). De rollen van het VHP bij een vastgesteld feit of een publieke
+# schade, en een verfijning van de rol andere belanghebbende. Definities afgeleid waar de bronnen
+# de term niet definiëren; de scopeNote zegt dat.
+# ---------------------------------------------------------------------------
+
+begrip:parket a skos:Concept ;
+    skos:prefLabel "parket"@nl ;
+    skos:definition "het openbaar ministerie bij een rechtbank, als belanghebbende bij een vastgesteld feit of een publieke schade."@nl ;
+    skos:scopeNote "Definitie afgeleid; het Kaderdecreet spreekt van het openbaar ministerie, het VHP van parket. Rol van het VHP bij een vastgesteld feit en bij een publieke schade (pad parketten). Het VHP heeft een vaste kieslijst van parketten (release 54); kennisgevingen naar een parket gaan altijd op papier. Het parket neemt een handhavingsbeslissing over een vastgesteld feit (03/12/2026)."@nl ;
+    skos:related begrip:hoedanigheid , begrip:handhavingsbeslissing ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/parketten> ;
+    dc:source "VHP-API (dossier-module), /vastgestelde-feiten/{vastgesteldFeitId}/parketten en /publieke-schades/{publiekeSchadeId}/parketten; VHP-documentatie op Confluence, Nieuwe functionaliteiten (release 54), geraadpleegd 03/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:andere_belanghebbende a skos:Concept ;
+    skos:prefLabel "andere belanghebbende"@nl ;
+    skos:definition "belanghebbende bij een vastgesteld feit of een publieke schade die geen vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie of herstelinstantie is."@nl ;
+    skos:scopeNote "Rol van het VHP (pad andere-belanghebbenden), de enige met een hoedanigheid als vrije tekst (max. 100 tekens). Wij vullen die tekst uit een vaste lijst: de engere begrippen hieronder, ook exploitant en vergunninghouder, en andere met vrije tekst. Een exploitant of eigenaar die zelf vermoedelijk overtreder is, krijgt de rol vermoedelijke overtreder, niet deze. Het Kaderdecreet spreekt van overtreders of andere belanghebbenden (art. 60) zonder de term te definiëren (03/12/2026)."@nl ;
+    skos:broader begrip:hoedanigheid ;
+    skos:narrower begrip:eigenaar , begrip:houder_van_een_recht_op_het_goed , begrip:opdrachtgever , begrip:aannemer , begrip:architect , begrip:bedrijfsleider , begrip:burgerrechtelijk_aansprakelijke_onderneming , begrip:klager ;
+    skos:related begrip:exploitant , begrip:vergunninghouder ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/andere-belanghebbenden> ;
+    dc:source "VHP-API (dossier-module), AndereBelanghebbendeIdDto; VHP-documentatie op Confluence, post PubliekeSchadeAndereBelanghebbende, geraadpleegd 03/12/2026"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:eigenaar a skos:Concept ;
+    skos:prefLabel "eigenaar"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die eigenaar is van het goed waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse (rollen bij een vergunning, AgentMetZakelijkRecht). Een bijzonder geval van een houder van een recht op het goed, apart genoemd omdat de business die rol het vaakst gebruikt (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:houder_van_een_recht_op_het_goed a skos:Concept ;
+    skos:prefLabel "houder van een recht op het goed"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon met een recht op het goed waarop publieke herstel- of beveiligingsmaatregelen betrekking hebben, zoals een erfpachter, opstalhouder of vruchtgebruiker."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Kaderdecreet, art. 71, §2: de kosten van de uitvoering van publieke herstel- en beveiligingsmaatregelen kunnen ook worden verhaald op de houders van rechten op het goed, ten belope van de verrijking die de uitvoering hen rechtstreeks opleverde. De voorbeelden zijn van ons. In het domeinmodel AgentMetZakelijkRecht (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 71, §2 (Codex, versie 30/11/2026); business-analyse, domeinmodel (versie 5)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:opdrachtgever a skos:Concept ;
+    skos:prefLabel "opdrachtgever"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die opdracht gaf tot de handelingen waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
+    skos:scopeNote "Definitie afgeleid; het Kaderdecreet laat een bestuurlijke sanctie opleggen aan wie het misdrijf of de inbreuk uitvoerde, er opdracht toe gaf of er medewerking aan verleende (art. 27, §1); de VCRO spreekt van de opdrachtgever van een architect (art. 4.2.9). Een opdrachtgever die zelf vermoedelijk overtreder is, krijgt die rol (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 27, §1 (Codex, versie 30/11/2026); VCRO, art. 4.2.9 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:aannemer a skos:Concept ;
+    skos:prefLabel "aannemer"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die de handelingen waarop een vastgesteld feit of een publieke schade betrekking heeft, in opdracht van een ander uitvoert."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:architect a skos:Concept ;
+    skos:prefLabel "architect"@nl ;
+    skos:definition "architect die betrokken is bij het ontwerp van of het toezicht op de handelingen waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse. De VCRO noemt de architect die belast is met het toezicht op de uitvoering van vergunde stedenbouwkundige handelingen (art. 4.2.9) en het uitvoeren van handelingen zonder de verplichte controle van een architect als misdrijf (art. 6.2.1) (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026; VCRO, art. 4.2.9 (Codex, versie 02/12/2026)"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bedrijfsleider a skos:Concept ;
+    skos:prefLabel "bedrijfsleider"@nl ;
+    skos:definition "natuurlijke persoon die de dagelijkse leiding heeft over het bedrijf waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:burgerrechtelijk_aansprakelijke_onderneming a skos:Concept ;
+    skos:prefLabel "burgerrechtelijk aansprakelijke onderneming"@nl ;
+    skos:definition "onderneming die burgerrechtelijk aansprakelijk is voor de bestuurlijke sancties die worden opgelegd aan haar organen of aan de personen voor wie ze aansprakelijk is."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Kaderdecreet, art. 27, §3; de beboetingsinstantie brengt ook die onderneming op de hoogte van de bestuurlijke vervolging (art. 40, §1) (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 27, §3, en art. 40, §1 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:klager a skos:Concept ;
+    skos:prefLabel "klager"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die een klacht indiende die tot een vastgesteld feit of een publieke schade leidde."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse; zie klacht (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    skos:related begrip:klacht ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
