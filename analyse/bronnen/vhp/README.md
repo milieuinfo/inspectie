@@ -6,6 +6,10 @@ het Kaderdecreet Vlaamse Handhaving van 14 juli 2023 (art. 4 en 77–83), dezelf
 definities in de thesaurus. Er is geen OSLO-standaard voor handhaving; deze OpenAPI-specificatie is
 de enige formele beschrijving van wat het VHP verwacht.
 
+Wat we doorgeven, moet in deze specificatie passen. De werkprocessen van de applicatie zijn wel de
+onze: de processen die het VHP op Confluence beschrijft, nemen we niet zomaar over (zie
+[`vhp-afstemming.md`](../../vhp-afstemming.md)).
+
 | Bestand | Module | Waarvoor in dit project |
 |---|---|---|
 | `dossier-module.yaml` | Dossier module | **de grens**: handhavingsdossier, vastgesteld feit, belanghebbende, locatie, rechtsbrononderdeel, stuk, maatregelendossier, publieke schade, hersteldossier |

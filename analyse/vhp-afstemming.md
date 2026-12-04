@@ -3,11 +3,31 @@
 De inspectie-applicatie geeft vastgestelde feiten en maatregelen/herstel door aan het Vlaams
 Handhavingsplatform (VHP). Dit werkdocument legt vast waar ons model het VHP moet volgen en waar
 niet, zodat we geen termen uitvinden die het VHP al heeft, elk veld dat we moeten doorgeven ook
-langs onze kant voorzien, en toch het VHP niet nabouwen.
+langs onze kant voorzien, en toch onze eigen werkprocessen bouwen.
 
-Bron: de API-specificatie, release R115 ([`bronnen/vhp/`](bronnen/vhp/README.md)); de verplichte
-velden per payload staan in de [veldenlijst](bronnen/vhp/velden.md), de codelijsten als SKOS in
-[`vhp.ttl`](../src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/vhp/vhp.ttl).
+**Eigen werkprocessen, afgestemd op de API van het VHP** (04/12/2026). De applicatie volgt de
+werkprocessen van onze inspectie, niet die van het VHP. De processen die het VHP beschrijft, zijn
+niet afgestemd op de dagelijkse werking van onze inspectie: we nemen ze niet zomaar over.
+
+- **De API-specificatie is bindend.** Wat we doorgeven, gebruikt de termen en codelijsten van het
+  VHP, en elk verplicht veld moet uit ons model te halen zijn.
+- **De documentatie op Confluence is uitleg.** Ze toont hoe het VHP werkt en wat het met onze
+  gegevens doet. We gebruiken ze om de API juist te begrijpen en om definities te onderbouwen, niet
+  als ontwerp voor onze processen.
+- **Sommige functies voert de applicatie zelf uit, op onze manier**, ook als het VHP er een proces
+  voor beschrijft: bv. een stuk opmaken, of per ontvanger opvolgen of een kennisgeving gelukt is.
+- **Wat alleen het VHP beheert en wij niet aanleveren** (zone 3 hieronder), bouwen we niet na.
+
+Een begrip van het VHP in de thesaurus betekent dus dat we de term en de betekenis volgen, niet dat
+we het proces van het VHP overnemen.
+
+Bronnen:
+
+- de API-specificatie, release R115 ([`bronnen/vhp/`](bronnen/vhp/README.md)), met de verplichte
+  velden per payload in de [veldenlijst](bronnen/vhp/velden.md) en de codelijsten als SKOS in
+  [`vhp.ttl`](../src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/vhp/vhp.ttl);
+- de publieke documentatie van het VHP op
+  [Confluence](https://vo-ajh.atlassian.net/wiki/spaces/VH), ter uitleg.
 
 ## Het principe: drie zones
 
