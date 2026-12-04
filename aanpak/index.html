@@ -528,6 +528,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#de-grens-met-het-vlaams-handhavingsplatform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De grens met het Vlaams Handhavingsplatform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-datavoorbeelden" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -598,6 +609,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -701,6 +718,90 @@
     
   
     Regelgeving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analyse/vhp-afstemming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afstemming met het VHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analyse/vhp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vlaams Handhavingsplatform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analyse/vhp-velden/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VHP-velden
   
 
     
@@ -966,6 +1067,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#de-grens-met-het-vlaams-handhavingsplatform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De grens met het Vlaams Handhavingsplatform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-datavoorbeelden" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1048,6 +1160,21 @@ synoniemen, definitie, afbakening en bron. Er staan nog geen modelkeuzes in.</p>
 ingevuld met de businesstaal. Elk begrip krijgt dan een plaats in het model, als eigen subklasse of
 als begrip in een codelijst
 (<a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/linked-data.md#r18--type-with-a-concept-or-with-a-class">R18</a>).</p>
+<h2 id="de-grens-met-het-vlaams-handhavingsplatform">De grens met het Vlaams Handhavingsplatform<a class="headerlink" href="#de-grens-met-het-vlaams-handhavingsplatform" title="Permanent link">&para;</a></h2>
+<p>De applicatie geeft vaststellingen en maatregelen/herstel door aan het Vlaams Handhavingsplatform
+(VHP). Om later vlot te kunnen integreren zonder het VHP na te bouwen, geldt
+(<a href="../analyse/vhp-afstemming/">afstemming</a>):</p>
+<ul>
+<li><strong>eigen processen</strong> (aanleiding, controle, taak, inspectietype, actiepunt, waarnemingen) modelleren
+  we vrij;</li>
+<li><strong>op de grens</strong> (vastgesteld feit, belanghebbende, locatie, rechtsbrononderdeel, stuk,
+  maatregelendossier, publieke schade, hersteldossier) volgen we de termen en codelijsten van het
+  VHP, en is elk verplicht veld uit ons model te halen;</li>
+<li><strong>wat het VHP beheert</strong> (handhavingsbeslissing, sanctiedossier, kennisgeving, recidive) kennen we
+  enkel via de identificator van het VHP.</li>
+</ul>
+<p>De codelijsten van het VHP worden uit de API-specificatie gegenereerd; elk datavoorbeeld met een
+vaststelling of maatregel toont in zijn bespreking hoe de payload voor het VHP gevuld wordt.</p>
 <h2 id="1-datavoorbeelden">1. Datavoorbeelden<a class="headerlink" href="#1-datavoorbeelden" title="Permanent link">&para;</a></h2>
 <p>Concrete inspectiecasussen worden als Linked Data gemodelleerd volgens de modelleergids
 <a href="https://github.com/milieuinfo/oslo-ld-kit">oslo-ld-kit</a> en gevalideerd met
@@ -1110,6 +1237,10 @@ databankschema (SQL), Java- en TypeScript-klassen, SHACL en diagrammen.</p>
 <tr>
 <td>Gewestelijke handhavingsprioriteiten</td>
 <td>prioriteiten van het handhavingsbeleid</td>
+</tr>
+<tr>
+<td>Vlaams Handhavingsplatform (API, release R115)</td>
+<td>codelijsten en verplichte velden aan de grens: vastgesteld feit, stuk, belanghebbende, maatregelen en herstel</td>
 </tr>
 </tbody>
 </table>

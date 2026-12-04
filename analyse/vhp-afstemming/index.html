@@ -1,0 +1,1705 @@
+
+<!doctype html>
+<html lang="nl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Analyse van een nieuwe applicatie voor inspectie binnen het beleidsdomein Omgeving: datavoorbeelden als Linked Data, de afgeleide ontologie en de generatie van het datamodel.">
+      
+      
+      
+        <link rel="canonical" href="https://milieuinfo.github.io/inspectie/analyse/vhp-afstemming/">
+      
+      
+        <link rel="prev" href="../regelgeving/">
+      
+      
+        <link rel="next" href="../vhp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/vlaanderen.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Afstemming met het VHP - Inspectie Omgeving</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#afstemming-met-het-vlaams-handhavingsplatform" class="md-skip">
+          Ga naar inhoud
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Inspectie Omgeving" class="md-header__button md-logo" aria-label="Inspectie Omgeving" data-md-component="logo">
+      
+  <img src="../../assets/vlaanderen.png" alt="Vlaamse overheid">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inspectie Omgeving
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Afstemming met het VHP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Donker thema"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Donker thema" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Licht thema"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Licht thema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Zoeken" placeholder="Zoeken" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Zoeken">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Leegmaken" aria-label="Leegmaken" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Zoeken initialiseren
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/milieuinfo/inspectie" title="Ga naar repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    milieuinfo/inspectie
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Analyse
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../begrippen/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Begrippen
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../datavoorbeelden/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Datavoorbeelden
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ontologie/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ontologie
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatie" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Inspectie Omgeving" class="md-nav__button md-logo" aria-label="Inspectie Omgeving" data-md-component="logo">
+      
+  <img src="../../assets/vlaanderen.png" alt="Vlaamse overheid">
+
+    </a>
+    Inspectie Omgeving
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/milieuinfo/inspectie" title="Ga naar repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    milieuinfo/inspectie
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aanpak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aanpak
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyse
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analyse
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../begrippenvoorstel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voorstel van begrippen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regelgeving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regelgeving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afstemming met het VHP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afstemming met het VHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#het-principe-drie-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Het principe: drie zones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-vaststellingen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Vaststellingen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-maatregelen-en-herstel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Maatregelen en herstel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-enkel-bij-ons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Enkel bij ons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-gevolgen-voor-het-modelleren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Gevolgen voor het modelleren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-te-beslissen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Te beslissen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vhp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vlaams Handhavingsplatform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vhp-velden/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VHP-velden
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../begrippen/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Begrippen
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Begrippen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datavoorbeelden/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datavoorbeelden
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datavoorbeelden
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ontologie/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontologie
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ontologie
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#het-principe-drie-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Het principe: drie zones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-vaststellingen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Vaststellingen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-maatregelen-en-herstel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Maatregelen en herstel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-enkel-bij-ons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Enkel bij ons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-gevolgen-voor-het-modelleren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Gevolgen voor het modelleren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-te-beslissen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Te beslissen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="afstemming-met-het-vlaams-handhavingsplatform">Afstemming met het Vlaams Handhavingsplatform<a class="headerlink" href="#afstemming-met-het-vlaams-handhavingsplatform" title="Permanent link">&para;</a></h1>
+<p>De inspectie-applicatie geeft vastgestelde feiten en maatregelen/herstel door aan het Vlaams
+Handhavingsplatform (VHP). Dit werkdocument legt vast waar ons model het VHP moet volgen en waar
+niet, zodat we geen termen uitvinden die het VHP al heeft, elk veld dat we moeten doorgeven ook
+langs onze kant voorzien, en toch onze eigen werkprocessen bouwen.</p>
+<p><strong>Eigen werkprocessen, afgestemd op de API van het VHP</strong> (04/12/2026). De applicatie volgt de
+werkprocessen van onze inspectie, niet die van het VHP. De processen die het VHP beschrijft, zijn
+niet afgestemd op de dagelijkse werking van onze inspectie: we nemen ze niet zomaar over.</p>
+<ul>
+<li><strong>De API-specificatie is bindend.</strong> Wat we doorgeven, gebruikt de termen en codelijsten van het
+  VHP, en elk verplicht veld moet uit ons model te halen zijn.</li>
+<li><strong>De documentatie op Confluence is uitleg.</strong> Ze toont hoe het VHP werkt en wat het met onze
+  gegevens doet. We gebruiken ze om de API juist te begrijpen en om definities te onderbouwen, niet
+  als ontwerp voor onze processen.</li>
+<li><strong>Sommige functies voert de applicatie zelf uit, op onze manier</strong>, ook als het VHP er een proces
+  voor beschrijft: bv. een stuk opmaken, of per ontvanger opvolgen of een kennisgeving gelukt is.</li>
+<li><strong>Wat alleen het VHP beheert en wij niet aanleveren</strong> (zone 3 hieronder), bouwen we niet na.</li>
+</ul>
+<p>Een begrip van het VHP in de thesaurus betekent dus dat we de term en de betekenis volgen, niet dat
+we het proces van het VHP overnemen.</p>
+<p>Bronnen:</p>
+<ul>
+<li>de API-specificatie, release R115 (<a href="../vhp/"><code>bronnen/vhp/</code></a>), met de verplichte
+  velden per payload in de <a href="../vhp-velden/">veldenlijst</a> en de codelijsten als SKOS in
+  <a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/vhp/vhp.ttl"><code>vhp.ttl</code></a>;</li>
+<li>de publieke documentatie van het VHP op
+  <a href="https://vo-ajh.atlassian.net/wiki/spaces/VH">Confluence</a>, ter uitleg.</li>
+</ul>
+<h2 id="het-principe-drie-zones">Het principe: drie zones<a class="headerlink" href="#het-principe-drie-zones" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    subgraph EIGEN["Eigen processen: vrij"]
+        A1["aanleiding&lt;br/&gt;(klacht, melding, incident)"]
+        A2["controle, taak,&lt;br/&gt;inspectietype, actiepunt"]
+        A3["waarnemingen,&lt;br/&gt;meetresultaten"]
+        A4["exploitatie, installatie,&lt;br/&gt;vergunning"]
+    end
+    subgraph GRENS["Grens: VHP-termen en -codelijsten"]
+        G1["handhavingsdossier,&lt;br/&gt;vastgesteld feit"]
+        G2["belanghebbende, locatie,&lt;br/&gt;rechtsbrononderdeel, stuk"]
+        G3["maatregelendossier, publieke schade,&lt;br/&gt;beslissing, vervolgstap, hersteldossier"]
+    end
+    subgraph VHP["VHP-domein: enkel verwijzen"]
+        V1["handhavingsbeslissing,&lt;br/&gt;sanctiedossier"]
+        V2["kennisgeving,&lt;br/&gt;recidive, notificatie"]
+    end
+    EIGEN --&gt; GRENS --&gt; VHP
+    style EIGEN fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style GRENS fill:#f8e1ad,stroke:#2E5C8A,color:#000
+    style VHP fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style A1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style A2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style A3 fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style A4 fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style G1 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style G2 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style G3 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style V1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style V2 fill:#e54b89,stroke:#2E5C8A,color:#fff</code></pre>
+<ol>
+<li><strong>Eigen processen: vrij.</strong> Wat het VHP niet kent, modelleren we naar onze eigen noden: de
+   aanleiding, de controle, de taak, het inspectietype, het actiepunt, de waarnemingen en de context
+   van exploitatie, installatie en vergunning. Hier is geen afstemming nodig.</li>
+<li><strong>Grens: het VHP volgen.</strong> Wat we doorgeven, krijgt de term en de codelijst van het VHP, tenzij
+   de business een gemotiveerde reden heeft om af te wijken (dan gaat het naar het beslisdocument).
+   Elk verplicht veld van een payload moet uit ons model te halen zijn.</li>
+<li><strong>VHP-domein: enkel verwijzen.</strong> Wat het VHP beheert en wij niet aanleveren, bouwen we niet na:
+   we bewaren de identificator van het VHP (een UUID) en lezen de rest op wanneer nodig.</li>
+</ol>
+<p>Beide gebruiken het Kaderdecreet Vlaamse Handhaving als bron. Waar de thesaurus een definitie uit
+het Kaderdecreet heeft, is de term dus al die van het VHP; de verschillen zitten in de termen uit de
+business-analyse (<a href="../begrippenvoorstel/">begrippenvoorstel</a>).</p>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>gelijk</strong></td>
+<td>zelfde begrip, zelfde term</td>
+</tr>
+<tr>
+<td><strong>andere naam</strong></td>
+<td>zelfde begrip, andere term: de VHP-term wordt voorkeursterm, de onze een synoniem</td>
+</tr>
+<tr>
+<td><strong>verschil</strong></td>
+<td>het begrip of de waardelijst verschilt: te beslissen</td>
+</tr>
+<tr>
+<td><strong>ontbreekt bij ons</strong></td>
+<td>het VHP vraagt iets dat de business-analyse (nog) niet heeft</td>
+</tr>
+<tr>
+<td><strong>enkel bij ons</strong></td>
+<td>eigen proces, niet in het VHP</td>
+</tr>
+<tr>
+<td><strong>VHP-domein</strong></td>
+<td>niet aanleveren, enkel de VHP-identificator bewaren</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-vaststellingen">1. Vaststellingen<a class="headerlink" href="#1-vaststellingen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>VHP</th>
+<th>Verplicht in het VHP</th>
+<th>Thesaurus of begrippenvoorstel</th>
+<th>Status</th>
+<th>Vraag of gevolg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>handhavingsdossier (<code>PostHandhavingsdossierDto</code>)</td>
+<td>niets; <code>internNummerInspectiedienst</code>, <code>dossierverantwoordelijke</code> optioneel</td>
+<td>handhavingsdossier (thesaurus; <em>inspectiedossier</em> in het domeinmodel)</td>
+<td><strong>beslist</strong></td>
+<td>~~Is één inspectiedossier één handhavingsdossier?~~ <strong>Beslist (03/12/2026)</strong>: ja, één op één. één inspectiedossier per aanvankelijk pv of verslag van vaststelling, met zijn navolgende stukken; het begint met dat aanvankelijk stuk en eindigt wanneer de vastgestelde feiten erin afgehandeld zijn (herstel nagegaan, definitieve beslissing of sepot). Nieuwe feiten, ook bij een opvolgende controle, openen altijd een nieuw dossier; de opvolging van oudere feiten gaat met een navolgend stuk naar het oude dossier. Zo blijft een handhavingsdossier klein, ook als een bedrijf jaren wordt opgevolgd. De regel uit het domeinmodel dat een inspectiedossier pas bestaat met minstens één aanleiding vervalt: aanleiding, taak, controle en controleverslag hangen aan het stamdossier, dat de lange opvolging van de exploitant draagt. Een controle zonder schending krijgt geen dossier. Ons dossiernummer wordt <code>internNummerInspectiedienst</code>. ~~Open: een eigen begrip <em>inspectiedossier</em>, of de VHP-term <em>handhavingsdossier</em> volgen?~~ Beslist (03/12/2026): de VHP-term volgen; <em>handhavingsdossier</em> staat in de thesaurus, met <em>inspectiedossier</em> als verborgen label.</td>
+</tr>
+<tr>
+<td>vastgesteld feit (<code>VastgesteldFeitDto</code>)</td>
+<td><code>omschrijving</code>, <code>soort</code>, <code>datumVaststelling</code> (datum, geen tijdstip)</td>
+<td>vastgesteld feit (thesaurus)</td>
+<td><strong>gelijk</strong></td>
+<td>Het oordeel van de toezichthouder; de vaststellingen waarop het steunt, gaan niet naar het VHP (thesaurus, 02/12/2026). De <em>titel</em> uit het voorstel bestaat niet in het VHP. De datum is een datum: ons tijdstip van vaststelling wordt bij het doorgeven afgerond.</td>
+</tr>
+<tr>
+<td>soort van een vastgesteld feit (<code>VastgesteldFeitSoortEnum</code>)</td>
+<td>ja</td>
+<td>inbreuk, misdrijf, normschending, dreigende schending (thesaurus)</td>
+<td><strong>beslist</strong></td>
+<td>Inbreuk, misdrijf en normschending volgen het VHP. <em>Dreigende schending</em> is een eigen soort, doorgegeven als <em>controle geen schending</em> (<code>skos:broadMatch</code>). <em>Naleving</em> is geen vastgesteld feit: een controle zonder schending blijft in het controleverslag en gaat niet naar het VHP (02/12/2026).</td>
+</tr>
+<tr>
+<td>betrokkenen bij een feit (padsegmenten van <code>/vastgestelde-feiten/{id}/…</code>)</td>
+<td>per rol een <code>belanghebbendeId</code></td>
+<td>belanghebbende, hoedanigheid (voorstel)</td>
+<td><strong>verschil</strong></td>
+<td>Het VHP kent als rollen <em>vermoedelijke overtreder, inspectiedienst, beboetingsinstantie, parket, herstelinstantie</em> en <em>andere belanghebbende</em> (met een vrije <code>hoedanigheid</code>). Bij ons hangt een belanghebbende aan een vergunning (exploitant, vergunninghouder, eigenaar …). <strong>Beslist (02/12/2026)</strong>: <em>belanghebbende</em> in de VHP-betekenis, elke betrokken persoon of organisatie; de rollen bij een vergunning (exploitant, vergunninghouder, eigenaar, klager) worden hoedanigheden. <em>Vermoedelijke overtreder</em> staat in de thesaurus, gelijk aan de VHP-rol (<code>skos:exactMatch</code>); <em>overtreder</em> apart, met een definitie afgeleid uit het Kaderdecreet, art. 47 (03/12/2026). De vrije <code>hoedanigheid</code> van een andere belanghebbende wordt bij ons een lijst van hoedanigheden (aannemer, architect, bedrijfsleider, …; thesaurus, 02/12/2026); bij doorgifte gaat het label als tekst mee. <strong>Beslist (03/12/2026)</strong>: <em>hoedanigheid</em> is de rol van een belanghebbende, in twee lagen: de VHP-rollen (<em>parket</em> en <em>andere belanghebbende</em> nu ook in de thesaurus, <code>exactMatch</code>) en, voor een andere belanghebbende, een vaste lijst (eigenaar, houder van een recht op het goed, opdrachtgever, aannemer, architect, bedrijfsleider, burgerrechtelijk aansprakelijke onderneming, klager, exploitant, vergunninghouder, andere). Het VHP aanvaardt de hoedanigheid alleen bij een andere belanghebbende, als tekst van max. 100 tekens (Confluence, post PubliekeSchadeAndereBelanghebbende); bij een publieke schade zijn alleen vermoedelijke overtreder, parket en andere belanghebbende mogelijk. Parketten kiezen we uit de vaste VHP-lijst.</td>
+</tr>
+<tr>
+<td>belanghebbende (<code>PostBelanghebbendeDto</code>)</td>
+<td>één van: natuurlijk persoon (INSZ of naam + andere identificatienummers), rechtspersoon (ondernemingsnummer), overheidsdienst (<code>ovoCode</code>)</td>
+<td>natuurlijke persoon, rechtspersoon, publieke organisatie (voorstel)</td>
+<td><strong>gelijk</strong></td>
+<td>Een publieke organisatie heeft in ons model een OVO-code nodig. Voor buitenlandse personen: paspoort-, identiteitskaart- of rijbewijsnummer; voor buitenlandse ondernemingen: buitenlands btw-nummer of VOP-nummer.</td>
+</tr>
+<tr>
+<td>inspectiedienst als betrokkene</td>
+<td><code>ovoCode</code></td>
+<td>Vlaamse inspectiedienst (thesaurus)</td>
+<td><strong>gelijk</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>toezichthouder</td>
+<td>—</td>
+<td>toezichthouder, met synoniem inspecteur (thesaurus)</td>
+<td><strong>enkel bij ons</strong></td>
+<td>Het VHP kent enkel een <code>dossierverantwoordelijke</code> (vrije tekst) en de <code>organisatie</code> van een stuk.</td>
+</tr>
+<tr>
+<td>locatie (<code>PostLocatieDto</code>)</td>
+<td>één van: gebouw, gebouweenheid, perceel, adres (elk met een <code>objectId</code> uit het basisregister); adres zonder structuur (NIS-code, straat, huisnummer, postcode); niet gespecificeerd (NIS-code, optioneel capakey, punt, begrenzing)</td>
+<td>locatie (punt, vector), kadastraal perceel (voorstel)</td>
+<td><strong>verschil</strong></td>
+<td>Het VHP wil <strong>identificatoren uit de basisregisters</strong> (Adressenregister, Gebouwenregister, capakey). Een punt of vlak alleen past enkel in <em>niet gespecificeerd</em>. Ons model moet de identificator bewaren, niet alleen de geometrie. <strong>Beslist (03/12/2026)</strong>: de registratie in het VHP is leidend (§5, vraag 8). <em>Kadastraal perceel</em> staat in de thesaurus als het planperceel, met capakey; <em>locatie</em> met de VHP-betekenis: de plaats, aangeduid met een identificator of niet gespecificeerd (03/12/2026).</td>
+</tr>
+<tr>
+<td>rechtsbrononderdeel (<code>PostRechtsbrononderdeelDto</code>)</td>
+<td><code>referentieVlaamseCodexDocument</code>, <code>referentieVlaamseCodexArtikel</code> (nummers in de Vlaamse Codex)</td>
+<td>rechtsbrononderdeel (voorstel: regelgeving, rubrieknummer, artikel)</td>
+<td><strong>verschil</strong></td>
+<td>Wij verwijzen naar regelgeving met de ELI, het VHP met de nummers van de Vlaamse Codex. Ons model bewaart beide (de bronnen in <code>bronnen/regelgeving/</code> zijn al Codex-documenten 1002838 en 1038742). Het rubrieknummer (VLAREM) heeft geen plaats in het VHP. <strong>Beslist (03/12/2026)</strong>: <em>rechtsbrononderdeel</em> staat in de thesaurus met de VHP-betekenis. De <em>aard van de wetgeving</em> uit het domeinmodel is het optionele veld <code>typeDocument</code> (codelijst <code>TypeWetgevingDocumentEnum</code>); de concrete regeling (VLAREM II, VLAREL, …) is het Codex-document.</td>
+</tr>
+<tr>
+<td>stuk (<code>PostStukMetadataDtoV4</code>)</td>
+<td><code>soort</code>, <code>typeBestuursdocument</code>, <code>inhoud</code>; optioneel <code>bewijsVaststelling</code>, <code>taal</code>, <code>internNummer</code>, <code>organisatie</code>, <code>politie</code></td>
+<td>stuk, bestuursdocument (thesaurus)</td>
+<td><strong>beslist</strong></td>
+<td><em>Instrument</em> was een bedachte term van de business; de thesaurus gebruikt sinds 02/12/2026 <em>bestuursdocument</em> in de betekenis van het VHP. <code>TypeBestuursdocumentEnumV3</code> geeft 42 types (verslag van vaststelling, proces-verbaal, controleverslag, waarschuwing, schriftelijke raadgeving, aanmaning, …), ook stukken van het gerecht, het parket en derden, die toezichthouders en herstelinstanties opladen. Die lijst overnemen, geen eigen lijst. <code>soort</code>: intern (met of zonder eID ondertekend), interne bijlage of extern. <strong>Beslist (03/12/2026)</strong>: de <em>inhoud</em> en <em>omschrijving</em> van een stuk uit het domeinmodel worden één veld <em>inhoud</em>, het verplichte <code>metadata.inhoud</code> van het VHP. <strong>Beslist (03/12/2026)</strong>: bijna elk type zal in de praktijk gebruikt worden. Het opmaken, het opladen in het VHP en de kennisgeving van een bestuursdocument zijn elk een activiteit. De kennisgeving zelf is VHP-domein: ze loopt via de kennisgeving-module (Magda Documentendienst); wij bewaren de VHP-identificator van de kennisgeving en kunnen per ontvanger (belanghebbende) het ontvangstbewijs downloaden (<code>/aansluiter/v1/kennisgevingen/{kennisgevingId}/ontvangers/{belanghebbendeId}/download-ontvangstbewijs</code>). <strong>Beslist (03/12/2026)</strong>: de applicatie volgt per ontvanger of de kennisgeving gelukt is. Een geslaagde kennisgeving kan een termijn doen lopen; een mislukte vraagt actie van een gebruiker (bv. een ander adres, opnieuw versturen). Wat het VHP daarvoor geeft (<code>GetKennisgevingDto</code>, per belanghebbende <code>GetKennisgevingBelanghebbendeDto</code>): <code>belanghebbendeStatus</code> (in behandeling, geslaagd, gefaald), <code>status</code> van de bezorging (<code>TO_SEND</code>, <code>SENT</code>, <code>FAILED_WITH_FUNCTIONAL_ERROR</code>, <code>FAILED_WITH_TECHNICAL_ERROR</code>) met <code>redenenKennisgevingFunctioneelGefaald</code> (o.a. adres onvolledig of onbekend, fout bij de Magda Documentendienst, te veel of te grote stukken), <code>bezorgingSoort</code> (eBox, papier of beide), <code>tijdstipKennisgevingVerstuurd</code>, <code>datumOntvangstbevestiging</code>, <code>tijdstipEersteRaadplegingDocuboxBericht</code>, de eBox-status (gelezen, vervaldatum) en de papieren status met de bpost-status (<code>ANNOUNCED</code>, <code>ON_THE_WAY</code>, <code>DELIVERY_FAILED</code>, <code>DELIVERED</code>, <code>RETURNED</code>) en <code>tijdstipAfgeleverd</code>. Een mislukte kennisgeving meldt de notificatie-module ook als <code>KENNISGEVING_GEFAALD</code>. Welk tijdstip een termijn doet lopen, volgt de regelgeving: kennisgevingen die het aanvangspunt van een vervaltermijn vormen, gebeuren met een beveiligde zending; een aangetekende brief wordt geacht ontvangen te zijn op de derde werkdag na de afgifte bij de post, en de termijn loopt vanaf de dag erna (Kaderdecreet, art. 7).</td>
+</tr>
+<tr>
+<td>type proces-verbaal (<code>TypePvEnum</code>)</td>
+<td>in <code>bewijsVaststelling</code></td>
+<td>aanvankelijke / opvolgende controle (voorstel)</td>
+<td><strong>verschil</strong></td>
+<td>In het VHP is <em>aanvankelijk / navolgend</em> een eigenschap van het <strong>pv</strong>, in het voorstel de <em>chronologie</em> van een <strong>controle</strong> en een actiepunt. ~~Hangen ze samen (een aanvankelijk pv na een aanvankelijke controle)?~~ <strong>Beslist (03/12/2026)</strong>: aanvankelijk / navolgend is een eigenschap van het pv en het verslag van vaststelling, niet van de controle; we volgen <code>TypePvEnum</code> en geven het correct door. Ook de chronologie van een actiepunt vervalt: dat een actiepunt op een eerder volgt, zegt de verwijzing naar dat actiepunt (03/12/2026). Nieuwe feiten komen altijd in een aanvankelijk pv of verslag van vaststelling; een navolgend pv of verslag bevat alleen aanvullende inlichtingen over eerder vastgestelde feiten, nooit nieuwe feiten. ~~Open: wanneer is een pv <em>navolgend besloten communicatie OM</em>?~~ Beantwoord (03/12/2026, VHP-documentatie op Confluence, <a href="https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/19792199/FAQ+-+gebruik+van+het+VHP">FAQ - gebruik van het VHP</a> en <a href="https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/1651867652">Hoe registreer ik een PV of VvV correct</a>): een uitzonderlijk type, sinds eind januari 2024, voor een pv of verslag van vaststelling waarvan de inhoud echt vertrouwelijk moet blijven, bv. als een functiehouder met toegang tot de handhavingsbibliotheek zelf vermoedelijke overtreder is. Zo'n stuk is niet zichtbaar voor anderen in de handhavingsbibliotheek en niet in het sanctieregister; het VHP controleert op overmatig gebruik. Verder: het type is verplicht bij elk pv en verslag van vaststelling, ook van een andere organisatie; alleen aanvankelijke tellen mee in de tellingen; een navolgend pv hoort in hetzelfde handhavingsdossier als het aanvankelijke.</td>
+</tr>
+<tr>
+<td>handhavingsbeslissing (sepot, opsporingsonderzoek, bestuurlijke vervolging, onmiddellijke inning)</td>
+<td>—</td>
+<td>beslissing van het parket (voorstel)</td>
+<td><strong>VHP-domein</strong></td>
+<td>Het parket of de beboetingsinstantie legt de beslissing vast; wij lezen ze op (notificatie <em>stuk toegevoegd aan handhavingsbeslissing</em>). De waarden van het voorstel (<em>seponering, vervolging …</em>) zijn die van het VHP. Beslist (02/12/2026): <em>handhavingsbeslissing</em> in de thesaurus, met <em>beslissing van het parket</em> als synoniem en de VHP-soorten; we bewaren alleen de VHP-identificator. Bijgesteld (03/12/2026): <em>beslissing van het parket</em> is een verborgen label, geen synoniem. In de meeste gevallen beslist de beboetingsinstantie (Kaderdecreet, art. 38). De <em>onmiddellijke inning</em> kan een gemachtigde toezichthouder ter plaatse beslissen (art. 87): dat is de enige soort die onze eigen toezichthouders zouden vastleggen, maar ze valt voorlopig buiten scope, omdat het in de praktijk niet gebeurt.</td>
+</tr>
+<tr>
+<td>historiek van schendingen</td>
+<td>—</td>
+<td>historiek van schendingen (voorstel)</td>
+<td><strong>VHP-domein</strong></td>
+<td>De recidive-module zoekt eerdere vastgestelde en vervolgde feiten op belanghebbende (INSZ, ondernemingsnummer, OVO-code) én op <strong>locatie (capakey, adres)</strong>. Geen eigen historiek bijhouden, wel opzoeken. <strong>Beslist (03/12/2026)</strong>: geen begrip in de thesaurus; ook <em>vergunningenregister</em> niet: de historiek per perceel komt uit de recidive-module op locatie. Het gemeentelijk vergunningenregister (VCRO, art. 5.1.2, §1, 9° en 10°) houdt per kadastraal perceel ook aanmaningen, pv's, verslagen van vaststelling over ruimtelijke ordening en hun gevolg bij, maar dat is een verplichting van de gemeente, geen begrip en geen koppeling voor deze applicatie (§5, vraag 10). Het attribuut <em>beoordeling</em> in het domeinmodel vervalt: de business wil alleen een historiek opbouwen, geen eigen beoordeling (03/12/2026).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-maatregelen-en-herstel">2. Maatregelen en herstel<a class="headerlink" href="#2-maatregelen-en-herstel" title="Permanent link">&para;</a></h2>
+<p>De keten in het VHP: vastgestelde feiten → <strong>maatregelendossier</strong> → <strong>publieke schade</strong> →
+<strong>beslissing over de publieke schade</strong> (aanmaning, herstelprocedure, herstelschikking,
+beveiligingsbeslissing, …) met <strong>vervolgstappen</strong> → bij een herstelprocedure een
+<strong>hersteldossier</strong> → <strong>beslissing in het hersteldossier</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>VHP</th>
+<th>Verplicht in het VHP</th>
+<th>Thesaurus of begrippenvoorstel</th>
+<th>Status</th>
+<th>Vraag of gevolg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maatregelendossier (<code>PostMaatregelendossierDto</code>)</td>
+<td><code>vastgesteldFeitIds</code></td>
+<td>maatregelendossier (thesaurus)</td>
+<td><strong>gelijk</strong></td>
+<td>Groepeert de publieke schade die voortvloeit uit vastgestelde feiten, met de beslissingen daarover (behalve het gevolg van de herstelprocedure). <strong>Beslist (03/12/2026)</strong>: de VHP-term volgen; nul, één of meer per handhavingsdossier, aangemaakt wanneer publieke schade wordt vastgesteld. Het begrip staat in de thesaurus met de VHP-definitie (03/12/2026).</td>
+</tr>
+<tr>
+<td>publieke schade (<code>PostPubliekeSchadeDto</code>)</td>
+<td><code>maatregelendossierId</code>, <code>omschrijving</code>, <code>rechtstreekseImpactOnroerendeGoederen</code>, <code>datumVaststelling</code></td>
+<td>publieke schade (thesaurus)</td>
+<td><strong>gelijk</strong></td>
+<td>Het begrip staat er. <strong>Beslist (03/12/2026)</strong>: <em>rechtstreekse impact op onroerende goederen</em> (ja/nee) is een eigenschap van de publieke schade, geen eigen begrip; de criteria staan in het Kaderdecreet, art. 85, §1 (werken of een aan het goed verbonden activiteit die vergunnings- of toelatingsplichtig zijn, of het gedogen van een aan het goed verbonden onregelmatigheid), met als gevolg overschrijving en informatie aan notaris en vastgoedmakelaar (art. 83). Bij <em>ja</em> is <code>impactSpecifiekeGebouweenheid</code> verplicht (Release 94), en dan een locatie van het soort gebouweenheid (<a href="https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/919797765">FAQ - maatregelen</a>). ~~Wie stelt het vast: de toezichthouder?~~ Wie de publieke schade vaststelt en opneemt: de toezichthouder, of de herstelinstantie na overdracht; de wet wijst niemand aan. Uitleg in de scopeNote van <em>publieke schade</em></td>
+</tr>
+<tr>
+<td>beslissing over publieke schade (<code>PostPubliekeSchadeBeslissingDtoV2</code>, 11 soorten)</td>
+<td>per soort: publieke schade, adressanten, datum, stuk; vaak <code>bestuursdwang</code>, <code>dwangsom</code></td>
+<td>maatregel (voorstel); bestuurlijke beveiligingsbeslissing, herstelschikking (thesaurus)</td>
+<td><strong>verschil</strong></td>
+<td>Het voorstel had een <em>maatregel</em> met type <em>herstelactie / dwangsom</em>; <em>herstelactie</em> was een verzamelterm van de business voor alles binnen een maatregelendossier en vervalt (02/12/2026): de VHP-termen worden gevolgd. In het VHP is de dwangsom geen soort maatregel maar een <strong>eigenschap van een beslissing</strong> (<code>dwangsom.aanwezig</code>), en de maatregelen zelf zijn soorten (<code>SoortMaatregelEnum</code>: feitelijk herstel volledig, gelijkwaardig of gedeeltelijk, financieel herstel, inperkend, andere).</td>
+</tr>
+<tr>
+<td>adressanten</td>
+<td><code>adressantIds</code></td>
+<td>—</td>
+<td><strong>ontbreekt bij ons</strong></td>
+<td>De belanghebbenden tot wie een beslissing gericht is.</td>
+</tr>
+<tr>
+<td>uitvoeringstermijn</td>
+<td><code>einddatum</code> (optioneel)</td>
+<td>uitvoeringstermijn van maatregel en actiepunt (voorstel)</td>
+<td><strong>andere naam</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>vervolgstap (<code>SoortVervolgstapEnum</code>)</td>
+<td><code>soortVervolgstap</code>, <code>datum</code></td>
+<td>actiepunt, opvolging (voorstel)</td>
+<td><strong>verschil</strong></td>
+<td>VHP: een document dat aan een bestaande beslissing over publieke schade of in een hersteldossier wordt toegevoegd (<a href="https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/736231458">Proces - Vervolgstappen</a>); soorten: beroep aangetekend (administratief, gerechtelijk), melding van uitvoering, attest van uitvoering of doorhaling, attest van niet-uitvoering, opheffing of hervorming, bekrachtiging, overeenkomst verlenging termijn. Een actiepunt is een opdracht met een termijn, geen document. <strong>Beslist (03/12/2026)</strong>: het actiepunt blijft een eigen proces; het afsluiten ervan kan een vervolgstap opleveren (zie §5, vraag 7). <em>Attest van uitvoering</em> staat in de thesaurus (Kaderdecreet, art. 72), met een <code>skos:broadMatch</code> naar de VHP-waarde <em>attest van uitvoering of doorhaling</em> (03/12/2026).</td>
+</tr>
+<tr>
+<td>uitvoerbaar waarmerken</td>
+<td><code>stukId</code>, <code>datumUitvoerbaarGewaarmerkt</code></td>
+<td>—</td>
+<td><strong>ontbreekt bij ons</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>hersteldossier (<code>PostHersteldossierDtoV2</code>)</td>
+<td><code>herstelprocedureId</code>, <code>adressantId</code>, <code>stukIds</code></td>
+<td>hersteldossier (thesaurus)</td>
+<td><strong>gelijk</strong></td>
+<td>Bestaat pas na een beslissing <em>herstelprocedure</em> over de publieke schade.</td>
+</tr>
+<tr>
+<td>beslissing in het hersteldossier (<code>PostHersteldossierBeslissingDto</code>)</td>
+<td><code>type</code> (herstelbevel, bestuursdwang, geen maatregelen), <code>beslissingsinstantie</code>, <code>datumBeslissing</code>, <code>dwangsom</code>, <code>stukId</code></td>
+<td>bestuurlijke herstelbeslissing (thesaurus)</td>
+<td><strong>andere naam</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-enkel-bij-ons">3. Enkel bij ons<a class="headerlink" href="#3-enkel-bij-ons" title="Permanent link">&para;</a></h2>
+<p>Niet in het VHP en dus vrij te modelleren: <strong>aanleiding</strong> (proactief, reactief; klacht, melding,
+incident, geplande controle), <strong>controle</strong> (administratief, terrein, nakijken van de zelfcontrole van de exploitant), <strong>taak</strong>,
+<strong>inspectietype</strong>, <strong>actiepunt</strong> (het afsluiten ervan kan een vervolgstap opleveren, §5, vraag 7), <strong>toezichthouder</strong> met zijn
+hoedanigheid, de <strong>waarnemingen</strong> en meetresultaten (SSN/SOSA), en de context: exploitant,
+exploitatie, IIOA, installatie, vergunning, voorwaarde, erkenning, rubriek.</p>
+<h2 id="4-gevolgen-voor-het-modelleren">4. Gevolgen voor het modelleren<a class="headerlink" href="#4-gevolgen-voor-het-modelleren" title="Permanent link">&para;</a></h2>
+<p>Voor de datavoorbeelden:</p>
+<ul>
+<li><strong>Identificatoren van het VHP</strong> (handhavingsdossier, vastgesteld feit, belanghebbende, stuk,
+  maatregelendossier, publieke schade, hersteldossier) als <code>adms:Identifier</code> met het VHP als
+  <code>adms:schemaAgency</code>: zo is elke resource aan de grens terug te vinden in het VHP.</li>
+<li><strong>Waarden aan de grens</strong> met <code>dct:type</code> naar een begrip uit <code>vhp.ttl</code> (R18), niet naar een eigen
+  lijst met dezelfde inhoud.</li>
+<li><strong>Belanghebbenden</strong> met INSZ, ondernemingsnummer of OVO-code; <strong>locaties</strong> met de identificator uit
+  het basisregister naast de geometrie; <strong>rechtsgrond</strong> met de ELI én de Codex-nummers.</li>
+<li><strong>Elk voorbeeld met een vaststelling of een maatregel toont dat de payload kan</strong>: in de bespreking
+  (§6) een subsectie <em>Doorgifte aan het VHP</em> die per verplicht veld zegt uit welke triple het komt,
+  of dat het ontbreekt.</li>
+</ul>
+<p>Voor de ontologie (fase 2): de grens wordt een apart profiel naast <code>inspectie.ttl</code>, met restricties
+enkel op wat naar het VHP gaat. Zo bewaakt de gegenereerde SHACL de doorgifte zonder onze eigen
+processen te verstrengen.</p>
+<h2 id="5-te-beslissen">5. Te beslissen<a class="headerlink" href="#5-te-beslissen" title="Permanent link">&para;</a></h2>
+<p>Naar het beslisdocument, voor de business:</p>
+<ol>
+<li>~~Is het inspectiedossier een handhavingsdossier (één op één), en wat is het maatregelendossier bij ons?~~
+   Beslist (03/12/2026): één op één. één inspectiedossier per aanvankelijk pv of verslag van vaststelling, met zijn navolgende stukken; het begint met dat aanvankelijk stuk en eindigt wanneer de vastgestelde feiten erin afgehandeld zijn (herstel nagegaan, definitieve beslissing of sepot). Nieuwe feiten, ook bij een opvolgende controle, openen altijd een nieuw dossier; de opvolging van oudere feiten gaat met een navolgend stuk naar het oude dossier. Zo blijft een handhavingsdossier klein, ook als een bedrijf jaren wordt opgevolgd (zie de rij <em>handhavingsdossier</em>). Aanleiding, taak, controle
+   en controleverslag hangen aan het stamdossier; een controle zonder schending krijgt geen dossier. Het
+   maatregelendossier volgt de VHP-term: nul, één of meer per handhavingsdossier, bij publieke schade;
+   <em>maatregelendossier</em> staat ook in de thesaurus.
+   ~~Open: een eigen begrip <em>inspectiedossier</em>, of de VHP-term <em>handhavingsdossier</em> volgen?~~ Beslist (03/12/2026): de VHP-term volgen; <em>handhavingsdossier</em> staat in de thesaurus, met <em>inspectiedossier</em> als verborgen label.</li>
+<li>~~Soorten vastgesteld feit: <em>dreigende schending</em> behouden (niet in het VHP), <em>normschending</em>
+   toevoegen, <em>naleving</em> = <em>controle geen schending</em>? Wordt een controle zonder schending doorgegeven?~~
+   Beantwoord (02/12/2026): <em>normschending</em> erbij; <em>dreigende schending</em> blijft als eigen soort en
+   wordt doorgegeven als <em>controle geen schending</em>; <em>naleving</em> gaat niet naar het VHP (alleen
+   controleverslag).</li>
+<li>~~<em>Belanghebbende</em>: de VHP-betekenis (elke betrokkene) of die van het voorstel (rol bij een
+   vergunning)? Eén van beide krijgt een andere voorkeursterm.~~ Beantwoord (02/12/2026): de
+   VHP-betekenis; de rollen bij een vergunning worden hoedanigheden van een andere belanghebbende.</li>
+<li>~~<em>Instrument</em> vervangen door <em>bestuursdocument</em> met de typelijst van het VHP?~~ Ja (02/12/2026), met de volledige typelijst.</li>
+<li>~~<em>Aanvankelijk / navolgend</em>: eigenschap van het pv, van de controle, of van beide?~~ Beslist
+   (03/12/2026): van het pv en het verslag van vaststelling, zoals <code>TypePvEnum</code>. Nieuwe feiten altijd in
+   een aanvankelijk pv of verslag van vaststelling; een navolgend pv of verslag alleen voor aanvullende
+   inlichtingen over eerder vastgestelde feiten, nooit voor nieuwe feiten.</li>
+<li>~~<em>Maatregel</em> en <em>dwangsom</em>: de indeling van het VHP overnemen (soort maatregel; dwangsom als
+   eigenschap van een beslissing)?~~ Ja (02/12/2026): <em>herstelactie</em> vervalt, de dwangsom is een
+   eigenschap van een beslissing, en het type van een maatregel volgt <code>SoortMaatregelEnum</code>.</li>
+<li>~~Welke actiepunten worden een vervolgstap in het VHP?~~ <strong>Beslist (03/12/2026):</strong> geen actiepunt
+   <em>is</em> een vervolgstap. Een actiepunt is een opdracht met een termijn; een vervolgstap is een document
+   bij een beslissing in het VHP. Het afsluiten van een actiepunt levert een vervolgstap op als het
+   actiepunt volgt uit een bestuursdocument dat in het VHP een beslissing is (aanmaning, herstelschikking,
+   beveiligingsbeslissing, bestuurlijke herstelbeslissing, …):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Uitkomst van het actiepunt</th>
+<th>Vervolgstap</th>
+<th>Doorgeven</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uitvoering vastgesteld bij controle</td>
+<td>attest van uitvoering of doorhaling</td>
+<td>verplicht (VHP; Kaderdecreet, art. 72 en 82, 4°, i)</td>
+</tr>
+<tr>
+<td>termijn verlengd in een schriftelijke overeenkomst</td>
+<td>overeenkomst verlenging termijn; de uitvoeringstermijn van het actiepunt schuift mee</td>
+<td>verplicht (VHP)</td>
+</tr>
+<tr>
+<td>de herstelplichtige meldt de uitvoering</td>
+<td>melding van uitvoering</td>
+<td>optioneel, geen verplichte stap in het proces</td>
+</tr>
+<tr>
+<td>uitvoering niet vastgesteld</td>
+<td>attest van niet-uitvoering</td>
+<td>optioneel, geen verplichte stap in het proces</td>
+</tr>
+</tbody>
+</table>
+<p>Het Kaderdecreet verplicht de doorgifte van de twee optionele soorten niet. Art. 72 legt de melding
+   op aan wie de maatregelen uitvoert, en verplicht de toezichthouder of herstelinstantie de melding te
+   controleren en de melder het resultaat mee te delen; alleen het attest van uitvoering is een
+   document dat het noemt en dat in het maatregelenregister komt (art. 82, 4°, i). Een <em>attest van
+   niet-uitvoering</em> kent het Kaderdecreet niet. Actiepunten uit een raadgeving, een controleverslag of
+   een interne opvolging blijven intern: er is geen VHP-beslissing om een vervolgstap aan te hangen.
+   Beroep, bekrachtiging en opheffing of hervorming komen niet uit een actiepunt; de applicatie
+   registreert ze als vervolgstap bij een beslissing die zij heeft doorgegeven. In de praktijk doet de
+   business dat zelf; heel uitzonderlijk voegt een andere instantie ze in het VHP toe (03/12/2026).
+8. ~~Locatie: altijd een identificator uit het basisregister vragen, of punt/vlak toelaten als
+   <em>niet gespecificeerd</em>?~~ Beslist (03/12/2026): locaties worden in het VHP geregistreerd en die
+   registratie is leidend. De applicatie volgt de soorten locatie en de verplichte velden van
+   <code>PostLocatieDto</code>: een identificator uit het basisregister waar het VHP die vraagt, en een punt of
+   begrenzing alleen als niet-gespecificeerde locatie.
+9. Oude VCRO-dossiers (stakingsbevel, last onder dwangsom, minnelijke schikking van vóór 1/4/2026):
+   ze blijven in de toepassing met hun oude soort, omdat ze volgens het Kaderdecreet (art. 105, §2,
+   en art. 106) verder lopen en uitgevoerd worden volgens de oude regels (03/12/2026). Het VHP kent
+   voor die procedures geen soort maatregel of bestuursdocument. Moeten ze naar het VHP, en zo ja
+   met welke soort? Of bevat het VHP alleen dossiers onder het Kaderdecreet? <strong>Beslist (03/12/2026):
+   voorlopig buiten scope.</strong> De nieuwe applicatie maakt alleen nieuwe dossiers; oude dossiers worden
+   niet overgenomen en niet aan het VHP doorgegeven.
+10. Historiek per perceel: de recidive-module van het VHP zoekt op locatie (capakey, adres), en
+    volstaat voor de historiek (03/12/2026). Twee kanttekeningen: (a) het VHP kent alleen wat erin
+    is ingevoerd; feiten van vóór het VHP, zoals oude VCRO-dossiers (vraag 9), staan wel in het
+    gemeentelijk vergunningenregister (VCRO, art. 5.1.2, §1, 9° en 10°), niet noodzakelijk in het
+    VHP; (b) de gemeente moet aanmaningen, pv's en verslagen van vaststelling over ruimtelijke
+    ordening in dat register vermelden. Krijgt ze die gegevens uit het VHP, of moet de applicatie
+    ze rechtstreeks doorgeven? <strong>Beslist (03/12/2026):</strong> het vergunningenregister is de
+    verantwoordelijkheid van de gemeenten; de applicatie geeft niets rechtstreeks door. Feiten van
+    vóór het VHP vallen buiten scope (vraag 9).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Terug naar boven
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../regelgeving/" class="md-footer__link md-footer__link--prev" aria-label="Vorige: Regelgeving">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Vorige
+              </span>
+              <div class="md-ellipsis">
+                Regelgeving
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../vhp/" class="md-footer__link md-footer__link--next" aria-label="Volgende: Vlaams Handhavingsplatform">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Volgende
+              </span>
+              <div class="md-ellipsis">
+                Vlaams Handhavingsplatform
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-brand md-grid">
+    <img class="md-footer-brand__logo" src="../../assets/vlaanderen.svg"
+         alt="Vlaanderen verbeelding werkt" width="239" height="95">
+    <p class="md-footer-brand__text">
+      Analyse van het Departement Omgeving, Vlaamse overheid.
+      De datavoorbeelden volgen de modelleergids
+      <a href="https://github.com/milieuinfo/oslo-ld-kit">oslo-ld-kit</a>
+      en <a href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">SSN/SOSA in Vlaanderen</a>;
+      de bronnen staan in <a href="https://github.com/milieuinfo/inspectie">milieuinfo/inspectie</a>.
+    </p>
+  </div>
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Vlaamse overheid, Departement Omgeving
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/milieuinfo/inspectie" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Gekopieerd naar klembord", "clipboard.copy": "Kopi\u00ebren naar klembord", "search.result.more.one": "1 extra overeenkomst op deze pagina", "search.result.more.other": "# extra overeenkomsten op deze pagina", "search.result.none": "Geen overeenkomende documenten", "search.result.one": "1 overeenkomende document", "search.result.other": "# overeenkomende documenten", "search.result.placeholder": "Typ om te beginnen met zoeken", "search.result.term.missing": "Ontbreekt", "select.version": "Selecteer versie"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
