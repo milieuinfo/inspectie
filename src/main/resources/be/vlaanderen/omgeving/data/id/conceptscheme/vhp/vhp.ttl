@@ -1,0 +1,1387 @@
+# Codelijsten van het Vlaams Handhavingsplatform (VHP), GEGENEREERD: niet met de hand wijzigen.
+# Bron: analyse/bronnen/vhp/dossier-module.yaml (OpenAPI van de dossier-module,
+# release R115); script: analyse/bronnen/vhp/scripts/vhp_codelijsten.py.
+#
+# Het VHP publiceert geen RDF. Deze lijsten staan daarom in de eigen namespace (R10), met de
+# enumwaarde van de API als skos:notation: die waarde gaat in de payload naar het VHP. Labels
+# zijn de enumwaarde in kleine letters (enkel spelling gecorrigeerd); de API geeft geen
+# definities, dus deze lijsten ook niet. De betekenis staat in de regelgeving: zie de
+# skos:exactMatch/closeMatch vanuit de thesaurus (inspectie_thesaurus.ttl).
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# --- VastgesteldFeitSoortEnum ------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: VastgesteldFeitSoortEnum"@nl ;
+    skos:definition "Waarden van VastgesteldFeitSoortEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in VastgesteldFeitDto.soort."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/INBREUK> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/MISDRIJF> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/NORMSCHENDING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/CONTROLE_GEEN_SCHENDING> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/INBREUK> a skos:Concept ;
+    skos:notation "INBREUK" ;
+    skos:prefLabel "inbreuk"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/MISDRIJF> a skos:Concept ;
+    skos:notation "MISDRIJF" ;
+    skos:prefLabel "misdrijf"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/NORMSCHENDING> a skos:Concept ;
+    skos:notation "NORMSCHENDING" ;
+    skos:prefLabel "normschending"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/CONTROLE_GEEN_SCHENDING> a skos:Concept ;
+    skos:notation "CONTROLE_GEEN_SCHENDING" ;
+    skos:prefLabel "controle geen schending"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_soort> .
+
+# --- StukSoortEnum -----------------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: StukSoortEnum"@nl ;
+    skos:definition "Waarden van StukSoortEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostStukMetadataDtoV4.soort."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_stuk_soort/INTERN_E_ID_ONDERTEKEND> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_stuk_soort/INTERN_NIET_E_ID_ONDERTEKEND> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_stuk_soort/INTERNE_BIJLAGE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_stuk_soort/EXTERN> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_stuk_soort/INTERN_E_ID_ONDERTEKEND> a skos:Concept ;
+    skos:notation "INTERN_E_ID_ONDERTEKEND" ;
+    skos:prefLabel "intern eID ondertekend"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_stuk_soort/INTERN_NIET_E_ID_ONDERTEKEND> a skos:Concept ;
+    skos:notation "INTERN_NIET_E_ID_ONDERTEKEND" ;
+    skos:prefLabel "intern niet eID ondertekend"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_stuk_soort/INTERNE_BIJLAGE> a skos:Concept ;
+    skos:notation "INTERNE_BIJLAGE" ;
+    skos:prefLabel "interne bijlage"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_stuk_soort/EXTERN> a skos:Concept ;
+    skos:notation "EXTERN" ;
+    skos:prefLabel "extern"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_stuk_soort> .
+
+# --- TypeBestuursdocumentEnumV3 ----------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: TypeBestuursdocumentEnumV3"@nl ;
+    skos:definition "Waarden van TypeBestuursdocumentEnumV3 in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostStukMetadataDtoV4.typeBestuursdocument."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/PROCES_VERBAAL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VERSLAG_VAN_VASTSTELLING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ADMINISTRATIEF_VERSLAG> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESLISSING_BEBOETINGSINSTANTIE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/KENNISGEVING_BEBOETINGSINSTANTIE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GEINTEGREERDE_BESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESTUURSDOCUMENT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/SCHRIFTELIJK_VERWEER> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/WAARSCHUWING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/SCHRIFTELIJKE_RAADGEVING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/CONTROLEVERSLAG> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GERECHTELIJK_BEROEP> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GERECHTELIJKE_BEROEPSBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ADMINISTRATIEF_BEROEP> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ADMINISTRATIEVE_BEROEPSBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/AANMANING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HERSTELVORDERING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/KENNISGEVING_HERSTELINSTANTIE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BEKRACHTIGINGSBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HERSTELSCHIKKING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ATTEST_VAN_UITVOERING_OF_DOORHALING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HANDHAVINGSVERZOEK> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESLISSING_OP_HANDHAVINGSVERZOEK> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/AFZONDERLIJKE_NOTARIELE_AKTE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESLISSINGSFICHE_PARKET> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/UITVOERBAAR_GEWAARMERKTE_BESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HERROEPING_BESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESTUURLIJKE_HERSTELBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GERECHTELIJKE_HERSTELBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESTUURLIJKE_BEVEILIGINGSBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GERECHTELIJKE_BEVEILIGINGSBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BURGERLIJKE_DAGVAARDING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/STRAFRECHTELIJKE_DAGVAARDING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ATTEST_VAN_NIET_UITVOERING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/MELDING_VAN_UITVOERING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VERLENGING_UITVOERINGSTERMIJN> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VERSLAG_HOORZITTING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/OPNAME_HOORZITTING_OF_VERHOOR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/PV_VAN_VERHOOR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VLAAMSE_HERSTELRAAD_POSITIEF_ADVIES> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VLAAMSE_HERSTELRAAD_NEGATIEF_ADVIES> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/PROCES_VERBAAL> a skos:Concept ;
+    skos:notation "PROCES_VERBAAL" ;
+    skos:prefLabel "proces-verbaal"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VERSLAG_VAN_VASTSTELLING> a skos:Concept ;
+    skos:notation "VERSLAG_VAN_VASTSTELLING" ;
+    skos:prefLabel "verslag van vaststelling"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ADMINISTRATIEF_VERSLAG> a skos:Concept ;
+    skos:notation "ADMINISTRATIEF_VERSLAG" ;
+    skos:prefLabel "administratief verslag"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESLISSING_BEBOETINGSINSTANTIE> a skos:Concept ;
+    skos:notation "BESLISSING_BEBOETINGSINSTANTIE" ;
+    skos:prefLabel "beslissing beboetingsinstantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/KENNISGEVING_BEBOETINGSINSTANTIE> a skos:Concept ;
+    skos:notation "KENNISGEVING_BEBOETINGSINSTANTIE" ;
+    skos:prefLabel "kennisgeving beboetingsinstantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GEINTEGREERDE_BESLISSING> a skos:Concept ;
+    skos:notation "GEINTEGREERDE_BESLISSING" ;
+    skos:prefLabel "geïntegreerde beslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESTUURSDOCUMENT> a skos:Concept ;
+    skos:notation "BESTUURSDOCUMENT" ;
+    skos:prefLabel "bestuursdocument"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/SCHRIFTELIJK_VERWEER> a skos:Concept ;
+    skos:notation "SCHRIFTELIJK_VERWEER" ;
+    skos:prefLabel "schriftelijk verweer"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/WAARSCHUWING> a skos:Concept ;
+    skos:notation "WAARSCHUWING" ;
+    skos:prefLabel "waarschuwing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/SCHRIFTELIJKE_RAADGEVING> a skos:Concept ;
+    skos:notation "SCHRIFTELIJKE_RAADGEVING" ;
+    skos:prefLabel "schriftelijke raadgeving"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/CONTROLEVERSLAG> a skos:Concept ;
+    skos:notation "CONTROLEVERSLAG" ;
+    skos:prefLabel "controleverslag"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GERECHTELIJK_BEROEP> a skos:Concept ;
+    skos:notation "GERECHTELIJK_BEROEP" ;
+    skos:prefLabel "gerechtelijk beroep"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GERECHTELIJKE_BEROEPSBESLISSING> a skos:Concept ;
+    skos:notation "GERECHTELIJKE_BEROEPSBESLISSING" ;
+    skos:prefLabel "gerechtelijke beroepsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ADMINISTRATIEF_BEROEP> a skos:Concept ;
+    skos:notation "ADMINISTRATIEF_BEROEP" ;
+    skos:prefLabel "administratief beroep"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ADMINISTRATIEVE_BEROEPSBESLISSING> a skos:Concept ;
+    skos:notation "ADMINISTRATIEVE_BEROEPSBESLISSING" ;
+    skos:prefLabel "administratieve beroepsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/AANMANING> a skos:Concept ;
+    skos:notation "AANMANING" ;
+    skos:prefLabel "aanmaning"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HERSTELVORDERING> a skos:Concept ;
+    skos:notation "HERSTELVORDERING" ;
+    skos:prefLabel "herstelvordering"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/KENNISGEVING_HERSTELINSTANTIE> a skos:Concept ;
+    skos:notation "KENNISGEVING_HERSTELINSTANTIE" ;
+    skos:prefLabel "kennisgeving herstelinstantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BEKRACHTIGINGSBESLISSING> a skos:Concept ;
+    skos:notation "BEKRACHTIGINGSBESLISSING" ;
+    skos:prefLabel "bekrachtigingsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HERSTELSCHIKKING> a skos:Concept ;
+    skos:notation "HERSTELSCHIKKING" ;
+    skos:prefLabel "herstelschikking"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ATTEST_VAN_UITVOERING_OF_DOORHALING> a skos:Concept ;
+    skos:notation "ATTEST_VAN_UITVOERING_OF_DOORHALING" ;
+    skos:prefLabel "attest van uitvoering of doorhaling"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING> a skos:Concept ;
+    skos:notation "OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING" ;
+    skos:prefLabel "opheffing of hervorming herstel beveiligingsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HANDHAVINGSVERZOEK> a skos:Concept ;
+    skos:notation "HANDHAVINGSVERZOEK" ;
+    skos:prefLabel "handhavingsverzoek"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESLISSING_OP_HANDHAVINGSVERZOEK> a skos:Concept ;
+    skos:notation "BESLISSING_OP_HANDHAVINGSVERZOEK" ;
+    skos:prefLabel "beslissing op handhavingsverzoek"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/AFZONDERLIJKE_NOTARIELE_AKTE> a skos:Concept ;
+    skos:notation "AFZONDERLIJKE_NOTARIELE_AKTE" ;
+    skos:prefLabel "afzonderlijke notariële akte"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESLISSINGSFICHE_PARKET> a skos:Concept ;
+    skos:notation "BESLISSINGSFICHE_PARKET" ;
+    skos:prefLabel "beslissingsfiche parket"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/UITVOERBAAR_GEWAARMERKTE_BESLISSING> a skos:Concept ;
+    skos:notation "UITVOERBAAR_GEWAARMERKTE_BESLISSING" ;
+    skos:prefLabel "uitvoerbaar gewaarmerkte beslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HERROEPING_BESLISSING> a skos:Concept ;
+    skos:notation "HERROEPING_BESLISSING" ;
+    skos:prefLabel "herroeping beslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESTUURLIJKE_HERSTELBESLISSING> a skos:Concept ;
+    skos:notation "BESTUURLIJKE_HERSTELBESLISSING" ;
+    skos:prefLabel "bestuurlijke herstelbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GERECHTELIJKE_HERSTELBESLISSING> a skos:Concept ;
+    skos:notation "GERECHTELIJKE_HERSTELBESLISSING" ;
+    skos:prefLabel "gerechtelijke herstelbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESTUURLIJKE_BEVEILIGINGSBESLISSING> a skos:Concept ;
+    skos:notation "BESTUURLIJKE_BEVEILIGINGSBESLISSING" ;
+    skos:prefLabel "bestuurlijke beveiligingsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/GERECHTELIJKE_BEVEILIGINGSBESLISSING> a skos:Concept ;
+    skos:notation "GERECHTELIJKE_BEVEILIGINGSBESLISSING" ;
+    skos:prefLabel "gerechtelijke beveiligingsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BURGERLIJKE_DAGVAARDING> a skos:Concept ;
+    skos:notation "BURGERLIJKE_DAGVAARDING" ;
+    skos:prefLabel "burgerlijke dagvaarding"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/STRAFRECHTELIJKE_DAGVAARDING> a skos:Concept ;
+    skos:notation "STRAFRECHTELIJKE_DAGVAARDING" ;
+    skos:prefLabel "strafrechtelijke dagvaarding"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ATTEST_VAN_NIET_UITVOERING> a skos:Concept ;
+    skos:notation "ATTEST_VAN_NIET_UITVOERING" ;
+    skos:prefLabel "attest van niet-uitvoering"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/MELDING_VAN_UITVOERING> a skos:Concept ;
+    skos:notation "MELDING_VAN_UITVOERING" ;
+    skos:prefLabel "melding van uitvoering"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VERLENGING_UITVOERINGSTERMIJN> a skos:Concept ;
+    skos:notation "VERLENGING_UITVOERINGSTERMIJN" ;
+    skos:prefLabel "verlenging uitvoeringstermijn"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VERSLAG_HOORZITTING> a skos:Concept ;
+    skos:notation "VERSLAG_HOORZITTING" ;
+    skos:prefLabel "verslag hoorzitting"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/OPNAME_HOORZITTING_OF_VERHOOR> a skos:Concept ;
+    skos:notation "OPNAME_HOORZITTING_OF_VERHOOR" ;
+    skos:prefLabel "opname hoorzitting of verhoor"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/PV_VAN_VERHOOR> a skos:Concept ;
+    skos:notation "PV_VAN_VERHOOR" ;
+    skos:prefLabel "pv van verhoor"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VLAAMSE_HERSTELRAAD_POSITIEF_ADVIES> a skos:Concept ;
+    skos:notation "VLAAMSE_HERSTELRAAD_POSITIEF_ADVIES" ;
+    skos:prefLabel "Vlaamse Herstelraad positief advies"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VLAAMSE_HERSTELRAAD_NEGATIEF_ADVIES> a skos:Concept ;
+    skos:notation "VLAAMSE_HERSTELRAAD_NEGATIEF_ADVIES" ;
+    skos:prefLabel "Vlaamse Herstelraad negatief advies"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_bestuursdocument> .
+
+# --- TypePvEnum --------------------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_pv> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: TypePvEnum"@nl ;
+    skos:definition "Waarden van TypePvEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in BewijsVaststellingDto.type."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_pv/AANVANKELIJK> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_pv/NAVOLGEND> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_pv/NAVOLGEND_BESLOTEN_COMMUNICATIE_OM> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_pv/AANVANKELIJK> a skos:Concept ;
+    skos:notation "AANVANKELIJK" ;
+    skos:prefLabel "aanvankelijk"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_pv> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_pv> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_pv/NAVOLGEND> a skos:Concept ;
+    skos:notation "NAVOLGEND" ;
+    skos:prefLabel "navolgend"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_pv> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_pv> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_pv/NAVOLGEND_BESLOTEN_COMMUNICATIE_OM> a skos:Concept ;
+    skos:notation "NAVOLGEND_BESLOTEN_COMMUNICATIE_OM" ;
+    skos:prefLabel "navolgend besloten communicatie OM"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_pv> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_pv> .
+
+# --- TypeRechtsbrononderdeelEnum ---------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: TypeRechtsbrononderdeelEnum"@nl ;
+    skos:definition "Waarden van TypeRechtsbrononderdeelEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostRechtsbrononderdeelDto.type."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/AANHEF> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/ARTIKEL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/BIJLAGE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/PARAGRAAF> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/HOOFDSTUK> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/AANHEF> a skos:Concept ;
+    skos:notation "AANHEF" ;
+    skos:prefLabel "aanhef"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/ARTIKEL> a skos:Concept ;
+    skos:notation "ARTIKEL" ;
+    skos:prefLabel "artikel"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/BIJLAGE> a skos:Concept ;
+    skos:notation "BIJLAGE" ;
+    skos:prefLabel "bijlage"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/PARAGRAAF> a skos:Concept ;
+    skos:notation "PARAGRAAF" ;
+    skos:prefLabel "paragraaf"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_rechtsbrononderdeel/HOOFDSTUK> a skos:Concept ;
+    skos:notation "HOOFDSTUK" ;
+    skos:prefLabel "hoofdstuk"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_rechtsbrononderdeel> .
+
+# --- TypeWetgevingDocumentEnum -----------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: TypeWetgevingDocumentEnum"@nl ;
+    skos:definition "Waarden van TypeWetgevingDocumentEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostRechtsbrononderdeelDto.typeDocument."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/ANDERE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_ADMINISTRATEUR_GENERAAL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_ALGEMEEN_DIRECTEUR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_DIRECTEUR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_GEDELEGEERD_BESTUURDER> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_HOOFDDIRECTEUR_HOOFDCONSERVATOR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_INSPECTEUR_GENERAAL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_OPERATIONEEL_DIRECTEUR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_RAAD_VAN_BESTUUR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_REGENT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_SECRETARIS_GENERAAL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_TOEZICHTHOUDENDE_AMBTENAAR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_VLAAMSE_REGERING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_VOORZITTER_VAN_HET_EIGEN_VERMOGEN> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_EEN_AMBTENAAR> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_HET_AFDELINGSHOOFD> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_HET_DIENSTHOOFD> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_HET_POLITIEK_COLLEGE_VAN_DE_VLAAMS_NEDERLANDSE_SCHELDECOMMISSIE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUITWET> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BIJZONDER_DECREET> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BIJZONDERE_ORDONNANTIE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BIJZONDERE_WET> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/DECREET> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/EDICT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GECODIFICEERDE_DECRETEN> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GECOORDINEERDE_WETTEN> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GEMEENSCHAPPELIJKE_VERKLARING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GENUMMERD_KONINKLIJK_BESLUIT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GEZAMENLIJKE_BEKENDMAKING_VAN_DE_GEMEENSCHAPPELIJKE_NAUTISCHE_AUTORITEIT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GRONDWET> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GRONDWETSWIJZIGING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/HUISHOUDELIJK_REGLEMENT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/KEIZERLIJK_DECREET> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/KONINKLIJK_BESLUIT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/MINISTERIEEL_BESLUIT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/MINISTERIEEL_BESLUIT_FEDERAAL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/OMZENDBRIEF> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/ORDONNANTIE_VAN_HET_BRUSSELSE_HOOFDSTEDELIJKE_PARLEMENT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/OVEREENKOMST> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/PROTOCOL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/S_KONINGS_VERKLARING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/SAMENWERKINGSAKKOORD> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/VERDRAG> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/VERORDENING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/VERORDENING_VAN_HET_VERZEKERINGSCOMITE_VAN_DE_DIENST_VOOR_GENEESKUNDIGE_VERZORGING_VAN_HET_RIZIV> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/WET> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/WETBOEK> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/ANDERE> a skos:Concept ;
+    skos:notation "ANDERE" ;
+    skos:prefLabel "andere"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_ADMINISTRATEUR_GENERAAL> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_ADMINISTRATEUR_GENERAAL" ;
+    skos:prefLabel "besluit van de administrateur-generaal"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_ALGEMEEN_DIRECTEUR> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_ALGEMEEN_DIRECTEUR" ;
+    skos:prefLabel "besluit van de algemeen directeur"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_DIRECTEUR> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_DIRECTEUR" ;
+    skos:prefLabel "besluit van de directeur"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_GEDELEGEERD_BESTUURDER> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_GEDELEGEERD_BESTUURDER" ;
+    skos:prefLabel "besluit van de gedelegeerd bestuurder"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_HOOFDDIRECTEUR_HOOFDCONSERVATOR> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_HOOFDDIRECTEUR_HOOFDCONSERVATOR" ;
+    skos:prefLabel "besluit van de hoofddirecteur hoofdconservator"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_INSPECTEUR_GENERAAL> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_INSPECTEUR_GENERAAL" ;
+    skos:prefLabel "besluit van de inspecteur-generaal"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_OPERATIONEEL_DIRECTEUR> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_OPERATIONEEL_DIRECTEUR" ;
+    skos:prefLabel "besluit van de operationeel directeur"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_RAAD_VAN_BESTUUR> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_RAAD_VAN_BESTUUR" ;
+    skos:prefLabel "besluit van de raad van bestuur"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_REGENT> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_REGENT" ;
+    skos:prefLabel "besluit van de regent"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_SECRETARIS_GENERAAL> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_SECRETARIS_GENERAAL" ;
+    skos:prefLabel "besluit van de secretaris-generaal"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_TOEZICHTHOUDENDE_AMBTENAAR> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_TOEZICHTHOUDENDE_AMBTENAAR" ;
+    skos:prefLabel "besluit van de toezichthoudende ambtenaar"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_VLAAMSE_REGERING> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_VLAAMSE_REGERING" ;
+    skos:prefLabel "besluit van de Vlaamse Regering"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_DE_VOORZITTER_VAN_HET_EIGEN_VERMOGEN> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_DE_VOORZITTER_VAN_HET_EIGEN_VERMOGEN" ;
+    skos:prefLabel "besluit van de voorzitter van het eigen vermogen"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_EEN_AMBTENAAR> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_EEN_AMBTENAAR" ;
+    skos:prefLabel "besluit van een ambtenaar"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_HET_AFDELINGSHOOFD> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_HET_AFDELINGSHOOFD" ;
+    skos:prefLabel "besluit van het afdelingshoofd"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_HET_DIENSTHOOFD> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_HET_DIENSTHOOFD" ;
+    skos:prefLabel "besluit van het diensthoofd"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUIT_VAN_HET_POLITIEK_COLLEGE_VAN_DE_VLAAMS_NEDERLANDSE_SCHELDECOMMISSIE> a skos:Concept ;
+    skos:notation "BESLUIT_VAN_HET_POLITIEK_COLLEGE_VAN_DE_VLAAMS_NEDERLANDSE_SCHELDECOMMISSIE" ;
+    skos:prefLabel "besluit van het politiek college van de Vlaams-Nederlandse Scheldecommissie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BESLUITWET> a skos:Concept ;
+    skos:notation "BESLUITWET" ;
+    skos:prefLabel "besluitwet"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BIJZONDER_DECREET> a skos:Concept ;
+    skos:notation "BIJZONDER_DECREET" ;
+    skos:prefLabel "bijzonder decreet"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BIJZONDERE_ORDONNANTIE> a skos:Concept ;
+    skos:notation "BIJZONDERE_ORDONNANTIE" ;
+    skos:prefLabel "bijzondere ordonnantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/BIJZONDERE_WET> a skos:Concept ;
+    skos:notation "BIJZONDERE_WET" ;
+    skos:prefLabel "bijzondere wet"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/DECREET> a skos:Concept ;
+    skos:notation "DECREET" ;
+    skos:prefLabel "decreet"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/EDICT> a skos:Concept ;
+    skos:notation "EDICT" ;
+    skos:prefLabel "edict"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GECODIFICEERDE_DECRETEN> a skos:Concept ;
+    skos:notation "GECODIFICEERDE_DECRETEN" ;
+    skos:prefLabel "gecodificeerde decreten"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GECOORDINEERDE_WETTEN> a skos:Concept ;
+    skos:notation "GECOORDINEERDE_WETTEN" ;
+    skos:prefLabel "gecoördineerde wetten"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GEMEENSCHAPPELIJKE_VERKLARING> a skos:Concept ;
+    skos:notation "GEMEENSCHAPPELIJKE_VERKLARING" ;
+    skos:prefLabel "gemeenschappelijke verklaring"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GENUMMERD_KONINKLIJK_BESLUIT> a skos:Concept ;
+    skos:notation "GENUMMERD_KONINKLIJK_BESLUIT" ;
+    skos:prefLabel "genummerd koninklijk besluit"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GEZAMENLIJKE_BEKENDMAKING_VAN_DE_GEMEENSCHAPPELIJKE_NAUTISCHE_AUTORITEIT> a skos:Concept ;
+    skos:notation "GEZAMENLIJKE_BEKENDMAKING_VAN_DE_GEMEENSCHAPPELIJKE_NAUTISCHE_AUTORITEIT" ;
+    skos:prefLabel "gezamenlijke bekendmaking van de gemeenschappelijke nautische autoriteit"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GRONDWET> a skos:Concept ;
+    skos:notation "GRONDWET" ;
+    skos:prefLabel "grondwet"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/GRONDWETSWIJZIGING> a skos:Concept ;
+    skos:notation "GRONDWETSWIJZIGING" ;
+    skos:prefLabel "grondwetswijziging"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/HUISHOUDELIJK_REGLEMENT> a skos:Concept ;
+    skos:notation "HUISHOUDELIJK_REGLEMENT" ;
+    skos:prefLabel "huishoudelijk reglement"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/KEIZERLIJK_DECREET> a skos:Concept ;
+    skos:notation "KEIZERLIJK_DECREET" ;
+    skos:prefLabel "keizerlijk decreet"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/KONINKLIJK_BESLUIT> a skos:Concept ;
+    skos:notation "KONINKLIJK_BESLUIT" ;
+    skos:prefLabel "koninklijk besluit"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/MINISTERIEEL_BESLUIT> a skos:Concept ;
+    skos:notation "MINISTERIEEL_BESLUIT" ;
+    skos:prefLabel "ministerieel besluit"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/MINISTERIEEL_BESLUIT_FEDERAAL> a skos:Concept ;
+    skos:notation "MINISTERIEEL_BESLUIT_FEDERAAL" ;
+    skos:prefLabel "ministerieel besluit federaal"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/OMZENDBRIEF> a skos:Concept ;
+    skos:notation "OMZENDBRIEF" ;
+    skos:prefLabel "omzendbrief"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/ORDONNANTIE_VAN_HET_BRUSSELSE_HOOFDSTEDELIJKE_PARLEMENT> a skos:Concept ;
+    skos:notation "ORDONNANTIE_VAN_HET_BRUSSELSE_HOOFDSTEDELIJKE_PARLEMENT" ;
+    skos:prefLabel "ordonnantie van het Brusselse Hoofdstedelijke Parlement"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/OVEREENKOMST> a skos:Concept ;
+    skos:notation "OVEREENKOMST" ;
+    skos:prefLabel "overeenkomst"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/PROTOCOL> a skos:Concept ;
+    skos:notation "PROTOCOL" ;
+    skos:prefLabel "protocol"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/S_KONINGS_VERKLARING> a skos:Concept ;
+    skos:notation "S_KONINGS_VERKLARING" ;
+    skos:prefLabel "'s Konings verklaring"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/SAMENWERKINGSAKKOORD> a skos:Concept ;
+    skos:notation "SAMENWERKINGSAKKOORD" ;
+    skos:prefLabel "samenwerkingsakkoord"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/VERDRAG> a skos:Concept ;
+    skos:notation "VERDRAG" ;
+    skos:prefLabel "verdrag"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/VERORDENING> a skos:Concept ;
+    skos:notation "VERORDENING" ;
+    skos:prefLabel "verordening"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/VERORDENING_VAN_HET_VERZEKERINGSCOMITE_VAN_DE_DIENST_VOOR_GENEESKUNDIGE_VERZORGING_VAN_HET_RIZIV> a skos:Concept ;
+    skos:notation "VERORDENING_VAN_HET_VERZEKERINGSCOMITE_VAN_DE_DIENST_VOOR_GENEESKUNDIGE_VERZORGING_VAN_HET_RIZIV" ;
+    skos:prefLabel "verordening van het verzekeringscomite van de dienst voor geneeskundige verzorging van het RIZIV"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/WET> a skos:Concept ;
+    skos:notation "WET" ;
+    skos:prefLabel "wet"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_wetgeving_document/WETBOEK> a skos:Concept ;
+    skos:notation "WETBOEK" ;
+    skos:prefLabel "wetboek"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_wetgeving_document> .
+
+# --- NatuurlijkPersoonAnderIdentificatienummerTypeEnum -----------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_natuurlijk_persoon_ander_identificatienummer_type> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: NatuurlijkPersoonAnderIdentificatienummerTypeEnum"@nl ;
+    skos:definition "Waarden van NatuurlijkPersoonAnderIdentificatienummerTypeEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in NatuurlijkPersoonAnderIdentificatienummerDto.type."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_natuurlijk_persoon_ander_identificatienummer_type/PASPOORTNUMMER> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_natuurlijk_persoon_ander_identificatienummer_type/IDENTITEITSKAARTNUMMER> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_natuurlijk_persoon_ander_identificatienummer_type/RIJBEWIJSNUMMER> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_natuurlijk_persoon_ander_identificatienummer_type/PASPOORTNUMMER> a skos:Concept ;
+    skos:notation "PASPOORTNUMMER" ;
+    skos:prefLabel "paspoortnummer"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_natuurlijk_persoon_ander_identificatienummer_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_natuurlijk_persoon_ander_identificatienummer_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_natuurlijk_persoon_ander_identificatienummer_type/IDENTITEITSKAARTNUMMER> a skos:Concept ;
+    skos:notation "IDENTITEITSKAARTNUMMER" ;
+    skos:prefLabel "identiteitskaartnummer"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_natuurlijk_persoon_ander_identificatienummer_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_natuurlijk_persoon_ander_identificatienummer_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_natuurlijk_persoon_ander_identificatienummer_type/RIJBEWIJSNUMMER> a skos:Concept ;
+    skos:notation "RIJBEWIJSNUMMER" ;
+    skos:prefLabel "rijbewijsnummer"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_natuurlijk_persoon_ander_identificatienummer_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_natuurlijk_persoon_ander_identificatienummer_type> .
+
+# --- RechtspersoonAnderIdentificatienummerTypeEnum ---------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtspersoon_ander_identificatienummer_type> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: RechtspersoonAnderIdentificatienummerTypeEnum"@nl ;
+    skos:definition "Waarden van RechtspersoonAnderIdentificatienummerTypeEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in RechtspersoonAnderIdentificatienummerDto.type."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtspersoon_ander_identificatienummer_type/BUITENLANDS_BTW_NUMMER> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtspersoon_ander_identificatienummer_type/VOP_NUMMER> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtspersoon_ander_identificatienummer_type/BUITENLANDS_BTW_NUMMER> a skos:Concept ;
+    skos:notation "BUITENLANDS_BTW_NUMMER" ;
+    skos:prefLabel "buitenlands btw-nummer"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtspersoon_ander_identificatienummer_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtspersoon_ander_identificatienummer_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtspersoon_ander_identificatienummer_type/VOP_NUMMER> a skos:Concept ;
+    skos:notation "VOP_NUMMER" ;
+    skos:prefLabel "VOP-nummer"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtspersoon_ander_identificatienummer_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtspersoon_ander_identificatienummer_type> .
+
+# --- SoortMaatregelEnum ------------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: SoortMaatregelEnum"@nl ;
+    skos:definition "Waarden van SoortMaatregelEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostHersteldossierBeslissingDto.soortMaatregelen, PostPubliekeSchadeBeslissingAanmaningDto.soortMaatregelen, PostPubliekeSchadeBeslissingBeroepsbeslissingDto.soortMaatregelen, PostPubliekeSchadeBeslissingBeroepsbeslissingDtoV2.soortMaatregelen, PostPubliekeSchadeBeslissingDagvaardingDto.soortMaatregelen, PostPubliekeSchadeBeslissingGerechtelijkeHerstelbeslissingDto.soortMaatregelen, PostPubliekeSchadeBeslissingGerechtelijkeHerstelbeslissingDtoV2.soortMaatregelen, PostPubliekeSchadeBeslissingHerstelschikkingDto.soortMaatregelen, PostPubliekeSchadeBeslissingHerstelschikkingDtoV2.soortMaatregelen, PostPubliekeSchadeBeslissingPubliekeHerstelvorderingDto.soortMaatregelen."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/FEITELIJK_HERSTEL_VOLLEDIG> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/FEITELIJK_HERSTEL_GELIJKWAARDIG> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/FEITELIJK_HERSTEL_GEDEELTELIJK> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/FINANCIEEL_HERSTEL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/INPERKEND> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/ANDERE> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/FEITELIJK_HERSTEL_VOLLEDIG> a skos:Concept ;
+    skos:notation "FEITELIJK_HERSTEL_VOLLEDIG" ;
+    skos:prefLabel "feitelijk herstel volledig"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/FEITELIJK_HERSTEL_GELIJKWAARDIG> a skos:Concept ;
+    skos:notation "FEITELIJK_HERSTEL_GELIJKWAARDIG" ;
+    skos:prefLabel "feitelijk herstel gelijkwaardig"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/FEITELIJK_HERSTEL_GEDEELTELIJK> a skos:Concept ;
+    skos:notation "FEITELIJK_HERSTEL_GEDEELTELIJK" ;
+    skos:prefLabel "feitelijk herstel gedeeltelijk"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/FINANCIEEL_HERSTEL> a skos:Concept ;
+    skos:notation "FINANCIEEL_HERSTEL" ;
+    skos:prefLabel "financieel herstel"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/INPERKEND> a skos:Concept ;
+    skos:notation "INPERKEND" ;
+    skos:prefLabel "inperkend"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/ANDERE> a skos:Concept ;
+    skos:notation "ANDERE" ;
+    skos:prefLabel "andere"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_maatregel> .
+
+# --- SoortVervolgstapEnum ----------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: SoortVervolgstapEnum"@nl ;
+    skos:definition "Waarden van SoortVervolgstapEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostVervolgstapDto.soortVervolgstap."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ADMINISTRATIEF_BEROEP_AANGETEKEND> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/GERECHTELIJK_BEROEP_AANGETEKEND> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/MELDING_VAN_UITVOERING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_UITVOERING_OF_DOORHALING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_NIET_UITVOERING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OPHEFFING_OF_HERVORMING_HERSTEL_OF_BEVEILIGINGSBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/BEKRACHTIGINGSBESLISSING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OVEREENKOMST_VERLENGING_TERMIJN> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ADMINISTRATIEF_BEROEP_AANGETEKEND> a skos:Concept ;
+    skos:notation "ADMINISTRATIEF_BEROEP_AANGETEKEND" ;
+    skos:prefLabel "administratief beroep aangetekend"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/GERECHTELIJK_BEROEP_AANGETEKEND> a skos:Concept ;
+    skos:notation "GERECHTELIJK_BEROEP_AANGETEKEND" ;
+    skos:prefLabel "gerechtelijk beroep aangetekend"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/MELDING_VAN_UITVOERING> a skos:Concept ;
+    skos:notation "MELDING_VAN_UITVOERING" ;
+    skos:prefLabel "melding van uitvoering"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_UITVOERING_OF_DOORHALING> a skos:Concept ;
+    skos:notation "ATTEST_VAN_UITVOERING_OF_DOORHALING" ;
+    skos:prefLabel "attest van uitvoering of doorhaling"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_NIET_UITVOERING> a skos:Concept ;
+    skos:notation "ATTEST_VAN_NIET_UITVOERING" ;
+    skos:prefLabel "attest van niet-uitvoering"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OPHEFFING_OF_HERVORMING_HERSTEL_OF_BEVEILIGINGSBESLISSING> a skos:Concept ;
+    skos:notation "OPHEFFING_OF_HERVORMING_HERSTEL_OF_BEVEILIGINGSBESLISSING" ;
+    skos:prefLabel "opheffing of hervorming herstel of beveiligingsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/BEKRACHTIGINGSBESLISSING> a skos:Concept ;
+    skos:notation "BEKRACHTIGINGSBESLISSING" ;
+    skos:prefLabel "bekrachtigingsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OVEREENKOMST_VERLENGING_TERMIJN> a skos:Concept ;
+    skos:notation "OVEREENKOMST_VERLENGING_TERMIJN" ;
+    skos:prefLabel "overeenkomst verlenging termijn"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_soort_vervolgstap> .
+
+# --- HerstelOfBeveiliging ----------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_herstel_of_beveiliging> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: HerstelOfBeveiliging"@nl ;
+    skos:definition "Waarden van HerstelOfBeveiliging in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostPubliekeSchadeBeslissingBeroepsbeslissingDto.herstelOfBeveiliging, PostPubliekeSchadeBeslissingBeroepsbeslissingDtoV2.herstelOfBeveiliging, PostPubliekeSchadeBeslissingDagvaardingDto.herstelOfBeveiliging."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_herstel_of_beveiliging/HERSTEL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_herstel_of_beveiliging/BEVEILIGING> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_herstel_of_beveiliging/HERSTEL> a skos:Concept ;
+    skos:notation "HERSTEL" ;
+    skos:prefLabel "herstel"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_herstel_of_beveiliging> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_herstel_of_beveiliging> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_herstel_of_beveiliging/BEVEILIGING> a skos:Concept ;
+    skos:notation "BEVEILIGING" ;
+    skos:prefLabel "beveiliging"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_herstel_of_beveiliging> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_herstel_of_beveiliging> .
+
+# --- HersteldossierBeslissingTypeEnum ----------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissing_type> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: HersteldossierBeslissingTypeEnum"@nl ;
+    skos:definition "Waarden van HersteldossierBeslissingTypeEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostHersteldossierBeslissingDto.type."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissing_type/HERSTELBEVEL> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissing_type/BESTUURSDWANG> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissing_type/GEEN_MAATREGELEN> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissing_type/HERSTELBEVEL> a skos:Concept ;
+    skos:notation "HERSTELBEVEL" ;
+    skos:prefLabel "herstelbevel"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissing_type/BESTUURSDWANG> a skos:Concept ;
+    skos:notation "BESTUURSDWANG" ;
+    skos:prefLabel "bestuursdwang"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissing_type/GEEN_MAATREGELEN> a skos:Concept ;
+    skos:notation "GEEN_MAATREGELEN" ;
+    skos:prefLabel "geen maatregelen"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissing_type> .
+
+# --- HersteldossierBeslissingsinstantieEnum ----------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: HersteldossierBeslissingsinstantieEnum"@nl ;
+    skos:definition "Waarden van HersteldossierBeslissingsinstantieEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostHersteldossierBeslissingDto.beslissingsinstantie."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/HERSTELINSTANTIE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/HANDHAVINGSCOLLEGE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/ADMINISTRATIEVE_BEROEPSINSTANTIE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/RAAD_VAN_STATE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/ARBEIDSHOF> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/HOF_VAN_BEROEP> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/HOF_VAN_CASSATIE> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/HERSTELINSTANTIE> a skos:Concept ;
+    skos:notation "HERSTELINSTANTIE" ;
+    skos:prefLabel "herstelinstantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/HANDHAVINGSCOLLEGE> a skos:Concept ;
+    skos:notation "HANDHAVINGSCOLLEGE" ;
+    skos:prefLabel "handhavingscollege"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/ADMINISTRATIEVE_BEROEPSINSTANTIE> a skos:Concept ;
+    skos:notation "ADMINISTRATIEVE_BEROEPSINSTANTIE" ;
+    skos:prefLabel "administratieve beroepsinstantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/RAAD_VAN_STATE> a skos:Concept ;
+    skos:notation "RAAD_VAN_STATE" ;
+    skos:prefLabel "Raad van State"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/ARBEIDSHOF> a skos:Concept ;
+    skos:notation "ARBEIDSHOF" ;
+    skos:prefLabel "arbeidshof"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/HOF_VAN_BEROEP> a skos:Concept ;
+    skos:notation "HOF_VAN_BEROEP" ;
+    skos:prefLabel "hof van beroep"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissingsinstantie/HOF_VAN_CASSATIE> a skos:Concept ;
+    skos:notation "HOF_VAN_CASSATIE" ;
+    skos:prefLabel "hof van cassatie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_hersteldossier_beslissingsinstantie> .
+
+# --- BeroepsbeslissingsinstantieEnum -----------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: BeroepsbeslissingsinstantieEnum"@nl ;
+    skos:definition "Waarden van BeroepsbeslissingsinstantieEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostPubliekeSchadeBeslissingBeroepsbeslissingDto.beslissingsinstantie, PostPubliekeSchadeBeslissingBeroepsbeslissingDtoV2.beslissingsinstantie."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/HANDHAVINGSCOLLEGE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/ADMINISTRATIEVE_BEROEPSINSTANTIE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/RAAD_VAN_STATE> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/ARBEIDSHOF> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/HOF_VAN_BEROEP> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/HOF_VAN_CASSATIE> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/HANDHAVINGSCOLLEGE> a skos:Concept ;
+    skos:notation "HANDHAVINGSCOLLEGE" ;
+    skos:prefLabel "handhavingscollege"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/ADMINISTRATIEVE_BEROEPSINSTANTIE> a skos:Concept ;
+    skos:notation "ADMINISTRATIEVE_BEROEPSINSTANTIE" ;
+    skos:prefLabel "administratieve beroepsinstantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/RAAD_VAN_STATE> a skos:Concept ;
+    skos:notation "RAAD_VAN_STATE" ;
+    skos:prefLabel "Raad van State"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/ARBEIDSHOF> a skos:Concept ;
+    skos:notation "ARBEIDSHOF" ;
+    skos:prefLabel "arbeidshof"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/HOF_VAN_BEROEP> a skos:Concept ;
+    skos:notation "HOF_VAN_BEROEP" ;
+    skos:prefLabel "hof van beroep"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_beroepsbeslissingsinstantie/HOF_VAN_CASSATIE> a skos:Concept ;
+    skos:notation "HOF_VAN_CASSATIE" ;
+    skos:prefLabel "hof van cassatie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_beroepsbeslissingsinstantie> .
+
+# --- BevestigingOfAanpassingEnum ---------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_bevestiging_of_aanpassing> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: BevestigingOfAanpassingEnum"@nl ;
+    skos:definition "Waarden van BevestigingOfAanpassingEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostHersteldossierBeslissingDto.bevestigingOfAanpassing, PostPubliekeSchadeBeslissingBeroepsbeslissingDto.bevestigingOfAanpassing, PostPubliekeSchadeBeslissingBeroepsbeslissingDtoV2.bevestigingOfAanpassing."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_bevestiging_of_aanpassing/BEVESTIGING> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_bevestiging_of_aanpassing/AANPASSING> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_bevestiging_of_aanpassing/BEVESTIGING> a skos:Concept ;
+    skos:notation "BEVESTIGING" ;
+    skos:prefLabel "bevestiging"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_bevestiging_of_aanpassing> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_bevestiging_of_aanpassing> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_bevestiging_of_aanpassing/AANPASSING> a skos:Concept ;
+    skos:notation "AANPASSING" ;
+    skos:prefLabel "aanpassing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_bevestiging_of_aanpassing> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_bevestiging_of_aanpassing> .
+
+# --- RechtbankTypeEnum -------------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: RechtbankTypeEnum"@nl ;
+    skos:definition "Waarden van RechtbankTypeEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in RechtbankDto.type."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtbank_type/BURGERLIJKE_RECHTBANK> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtbank_type/CORRECTIONELE_RECHTBANK> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtbank_type/POLITIERECHTBANK> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtbank_type/ANDERE> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtbank_type/BURGERLIJKE_RECHTBANK> a skos:Concept ;
+    skos:notation "BURGERLIJKE_RECHTBANK" ;
+    skos:prefLabel "burgerlijke rechtbank"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtbank_type/CORRECTIONELE_RECHTBANK> a skos:Concept ;
+    skos:notation "CORRECTIONELE_RECHTBANK" ;
+    skos:prefLabel "correctionele rechtbank"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtbank_type/POLITIERECHTBANK> a skos:Concept ;
+    skos:notation "POLITIERECHTBANK" ;
+    skos:prefLabel "politierechtbank"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_rechtbank_type/ANDERE> a skos:Concept ;
+    skos:notation "ANDERE" ;
+    skos:prefLabel "andere"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_rechtbank_type> .
+
+# --- RegresOfRetentieEnum ----------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_regres_of_retentie> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: RegresOfRetentieEnum"@nl ;
+    skos:definition "Waarden van RegresOfRetentieEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in RegresOfRetentieDto.type."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_regres_of_retentie/REGRES> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_regres_of_retentie/RETENTIE> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_regres_of_retentie/REGRES> a skos:Concept ;
+    skos:notation "REGRES" ;
+    skos:prefLabel "regres"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_regres_of_retentie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_regres_of_retentie> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_regres_of_retentie/RETENTIE> a skos:Concept ;
+    skos:notation "RETENTIE" ;
+    skos:prefLabel "retentie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_regres_of_retentie> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_regres_of_retentie> .
+
+# --- PubliekeSchadeBeslissingType (afgeleid) ----------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: PubliekeSchadeBeslissingType"@nl ;
+    skos:definition "Keuzes die de API van het Vlaams Handhavingsplatform geeft als eigenschappen van PostPubliekeSchadeBeslissingDtoV2; geen enum in de API, de notatie is de naam van de eigenschap of het padsegment."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/aanmaning> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/herstelprocedure> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/herstelschikking> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/bestuurlijkeBeveiligingsbeslissing> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/gerechtelijkeBeveiligingsbeslissing> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/publiekeHerstelvordering> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/gerechtelijkeHerstelbeslissing> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/dagvaarding> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/akte85Paragraaf4> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/beroepsbeslissing> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/beslissingOpHandhavingsverzoek> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/aanmaning> a skos:Concept ;
+    skos:notation "aanmaning" ;
+    skos:prefLabel "aanmaning"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/herstelprocedure> a skos:Concept ;
+    skos:notation "herstelprocedure" ;
+    skos:prefLabel "herstelprocedure"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/herstelschikking> a skos:Concept ;
+    skos:notation "herstelschikking" ;
+    skos:prefLabel "herstelschikking"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/bestuurlijkeBeveiligingsbeslissing> a skos:Concept ;
+    skos:notation "bestuurlijkeBeveiligingsbeslissing" ;
+    skos:prefLabel "bestuurlijke beveiligingsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/gerechtelijkeBeveiligingsbeslissing> a skos:Concept ;
+    skos:notation "gerechtelijkeBeveiligingsbeslissing" ;
+    skos:prefLabel "gerechtelijke beveiligingsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/publiekeHerstelvordering> a skos:Concept ;
+    skos:notation "publiekeHerstelvordering" ;
+    skos:prefLabel "publieke herstelvordering"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/gerechtelijkeHerstelbeslissing> a skos:Concept ;
+    skos:notation "gerechtelijkeHerstelbeslissing" ;
+    skos:prefLabel "gerechtelijke herstelbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/dagvaarding> a skos:Concept ;
+    skos:notation "dagvaarding" ;
+    skos:prefLabel "dagvaarding"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/akte85Paragraaf4> a skos:Concept ;
+    skos:notation "akte85Paragraaf4" ;
+    skos:prefLabel "akte 85 paragraaf 4"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/beroepsbeslissing> a skos:Concept ;
+    skos:notation "beroepsbeslissing" ;
+    skos:prefLabel "beroepsbeslissing"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/beslissingOpHandhavingsverzoek> a skos:Concept ;
+    skos:notation "beslissingOpHandhavingsverzoek" ;
+    skos:prefLabel "beslissing op handhavingsverzoek"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> .
+
+# --- HandhavingsbeslissingType (afgeleid) -------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: HandhavingsbeslissingType"@nl ;
+    skos:definition "Keuzes die de API van het Vlaams Handhavingsplatform geeft als eigenschappen van PostHandhavingsbeslissingDto; geen enum in de API, de notatie is de naam van de eigenschap of het padsegment."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_handhavingsbeslissing_type/bestuurlijkeVervolging> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_handhavingsbeslissing_type/onmiddellijkeInning> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_handhavingsbeslissing_type/opsporingsonderzoek> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_handhavingsbeslissing_type/sepot> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_handhavingsbeslissing_type/bestuurlijkeVervolging> a skos:Concept ;
+    skos:notation "bestuurlijkeVervolging" ;
+    skos:prefLabel "bestuurlijke vervolging"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_handhavingsbeslissing_type/onmiddellijkeInning> a skos:Concept ;
+    skos:notation "onmiddellijkeInning" ;
+    skos:prefLabel "onmiddellijke inning"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_handhavingsbeslissing_type/opsporingsonderzoek> a skos:Concept ;
+    skos:notation "opsporingsonderzoek" ;
+    skos:prefLabel "opsporingsonderzoek"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_handhavingsbeslissing_type/sepot> a skos:Concept ;
+    skos:notation "sepot" ;
+    skos:prefLabel "sepot"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_handhavingsbeslissing_type> .
+
+# --- VastgesteldFeitBetrokkene (afgeleid) -------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: VastgesteldFeitBetrokkene"@nl ;
+    skos:definition "Keuzes die de API van het Vlaams Handhavingsplatform geeft als paden /aansluiter/v*/vastgestelde-feiten/{vastgesteldFeitId}/<rol>; geen enum in de API, de notatie is de naam van de eigenschap of het padsegment."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/vermoedelijke-overtreders> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/beboetingsinstanties> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/inspectiediensten> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/parketten> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/herstelinstanties> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/andere-belanghebbenden> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/vermoedelijke-overtreders> a skos:Concept ;
+    skos:notation "vermoedelijke-overtreders" ;
+    skos:prefLabel "vermoedelijke overtreder"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/beboetingsinstanties> a skos:Concept ;
+    skos:notation "beboetingsinstanties" ;
+    skos:prefLabel "beboetingsinstantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/inspectiediensten> a skos:Concept ;
+    skos:notation "inspectiediensten" ;
+    skos:prefLabel "inspectiedienst"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/parketten> a skos:Concept ;
+    skos:notation "parketten" ;
+    skos:prefLabel "parket"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/herstelinstanties> a skos:Concept ;
+    skos:notation "herstelinstanties" ;
+    skos:prefLabel "herstelinstantie"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/andere-belanghebbenden> a skos:Concept ;
+    skos:notation "andere-belanghebbenden" ;
+    skos:prefLabel "andere belanghebbende"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_vastgesteld_feit_betrokkene> .

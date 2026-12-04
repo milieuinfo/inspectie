@@ -1,0 +1,388 @@
+openapi: 3.0.0
+info:
+  title: Kennisgeving module
+  version: R115
+servers:
+- description: Lokale omgeving
+  url: http://localhost:8080/api
+- description: Test omgeving
+  url: https://handhaving.api.test-vlaanderen.be/api
+- description: Integratie omgeving
+  url: https://integration.handhaving.api.tni-vlaanderen.be/api
+- description: Acceptatie omgeving
+  url: https://handhaving.api.tni-vlaanderen.be/api
+- description: Productie omgeving
+  url: https://handhaving.api.vlaanderen.be/api
+tags:
+- description: Alle API calls met betrekking tot de documentendienst endpoints.
+  name: Documentendienst
+- description: Alle API calls met betrekking tot kennisgevingen.
+  name: Kennisgevingen
+paths:
+  /documentendienst/documents/{paperMessageId}/attachments:
+    get:
+      description: Endpoint is enkel bestemd voor de Magda Documentendienst.
+      operationId: getDocumentendienstKennisgevingStukkenByPaperMessageId
+      parameters:
+      - description: De paperMessageId van een kennisgeving
+        in: path
+        name: paperMessageId
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetDocumentendienstKennisgevingStukkenDto"
+          description: De details van de kennisgeving stukken werden opgehaald.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag alle kennisgeving stukken details op.
+      tags:
+      - Documentendienst
+  /documentendienst/documents/{paperMessageId}/attachments/{attachmentId}/download:
+    get:
+      description: Endpoint is enkel bestemd voor de Magda Documentendienst.
+      operationId: getDocumentendienstKennisgevingStukDownloadByPaperMessageIdAndAttachmentId
+      parameters:
+      - description: De paperMessageId van een kennisgeving
+        in: path
+        name: paperMessageId
+        required: true
+        schema:
+          type: string
+      - description: De attachmentId van een kennisgeving stuk
+        in: path
+        name: attachmentId
+        required: true
+        schema:
+          format: uuid
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetDocumentendienstKennisgevingStukDownloadDto"
+          description: De downloadinformatie van het kennisgeving stuk werd opgehaald.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag de downloadinformatie op van een kennisgeving stuk.
+      tags:
+      - Documentendienst
+  /aansluiter/v1/kennisgevingen/{kennisgevingId}/ontvangers/{belanghebbendeId}/download-ontvangstbewijs:
+    get:
+      description: v1.0.0
+      operationId: downloadKennisgevingOntvangstbewijsById
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De id van een kennisgeving
+        in: path
+        name: kennisgevingId
+        required: true
+        schema:
+          format: uuid
+          type: string
+      - description: De id van een belanghebbende
+        in: path
+        name: belanghebbendeId
+        required: true
+        schema:
+          format: uuid
+          type: string
+      responses:
+        "200":
+          content:
+            application/octet-stream:
+              schema:
+                format: binary
+                type: string
+          description: Het ontvangstbewijs werd gedownload.
+          headers:
+            content-length:
+              description: De lengte in bytes van het ontvangstbewijs
+              schema:
+                minimum: 0
+                type: number
+            content-disposition:
+              description: Bevat informatie over het verwerken van de respons payload
+                en aanvullende informatie zoals de documentnaam
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Download het ontvangstbewijs van een kennisgeving voor een ontvanger
+      tags:
+      - Kennisgevingen
+components:
+  parameters:
+    PaperMessageIdPath:
+      description: De paperMessageId van een kennisgeving
+      in: path
+      name: paperMessageId
+      required: true
+      schema:
+        type: string
+    AttachmentIdPath:
+      description: De attachmentId van een kennisgeving stuk
+      in: path
+      name: attachmentId
+      required: true
+      schema:
+        format: uuid
+        type: string
+    CorrelationId:
+      in: header
+      name: X-Correlation-Id
+      required: false
+      schema:
+        description: De X-Correlation-Id header is een unieke id over meerdere requests
+          die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+          te identificeren
+        type: string
+    RequestId:
+      in: header
+      name: X-Request-Id
+      required: false
+      schema:
+        description: De X-Request-Id header is een unieke id per request
+        type: string
+    KennisgevingIdPath:
+      description: De id van een kennisgeving
+      in: path
+      name: kennisgevingId
+      required: true
+      schema:
+        format: uuid
+        type: string
+    BelanghebbendeIdPath:
+      description: De id van een belanghebbende
+      in: path
+      name: belanghebbendeId
+      required: true
+      schema:
+        format: uuid
+        type: string
+  responses:
+    "401":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+    "403":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens ontoereikende machtiging.
+    "404":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onbestaande resource.
+    "500":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onverwachte fout.
+  schemas:
+    GetDocumentendienstKennisgevingStukkenDto:
+      example:
+        contactInfo:
+          website: website
+          phone: phone
+          name: name
+          email: email
+        files:
+        - fileName: fileName
+          size: size
+          fileUrl: fileUrl
+          id: id
+          mimeType: mimeType
+          title: title
+        - fileName: fileName
+          size: size
+          fileUrl: fileUrl
+          id: id
+          mimeType: mimeType
+          title: title
+      properties:
+        files:
+          items:
+            $ref: "#/components/schemas/GetDocumentendienstKennisgevingStukDto"
+          type: array
+        contactInfo:
+          $ref: "#/components/schemas/GetDocumentendienstKennisgevingContactInfoDto"
+      required:
+      - files
+      type: object
+    StandardErrorPayloadDto:
+      properties:
+        timestamp:
+          format: date-time
+          type: string
+        errorId:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+      required:
+      - instance
+      - status
+      - timestamp
+      - title
+      type: object
+    GetDocumentendienstKennisgevingStukDownloadDto:
+      example:
+        fileName: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        downloadUrl: downloadUrl
+        mimeType: mimeType
+        expiresAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        fileName:
+          format: uuid
+          type: string
+        mimeType:
+          type: string
+        downloadUrl:
+          type: string
+        expiresAt:
+          format: date-time
+          type: string
+      required:
+      - downloadUrl
+      - expiresAt
+      - fileName
+      - mimeType
+      type: object
+    GetDocumentendienstKennisgevingStukDto:
+      example:
+        fileName: fileName
+        size: size
+        fileUrl: fileUrl
+        id: id
+        mimeType: mimeType
+        title: title
+      properties:
+        id:
+          type: string
+        fileUrl:
+          type: string
+        fileName:
+          type: string
+        mimeType:
+          type: string
+        size:
+          type: string
+        title:
+          type: string
+      required:
+      - fileName
+      - id
+      - mimeType
+      type: object
+    GetDocumentendienstKennisgevingContactInfoDto:
+      example:
+        website: website
+        phone: phone
+        name: name
+        email: email
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        website:
+          type: string
+      type: object

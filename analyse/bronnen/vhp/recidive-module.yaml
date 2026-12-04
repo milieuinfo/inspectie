@@ -1,0 +1,4499 @@
+openapi: 3.0.0
+info:
+  title: Recidive module
+  version: R115
+servers:
+- description: Lokale omgeving
+  url: http://localhost:8080/api
+- description: Test omgeving
+  url: https://handhaving.api.test-vlaanderen.be/api
+- description: Integratie omgeving
+  url: https://integration.handhaving.api.tni-vlaanderen.be/api
+- description: Acceptatie omgeving
+  url: https://handhaving.api.tni-vlaanderen.be/api
+- description: Productie omgeving
+  url: https://handhaving.api.vlaanderen.be/api
+tags:
+- description: Alle API calls met betrekking tot recidiven
+  name: Recidiven
+paths:
+  /aansluiter/v1/recidiven/vastgestelde-feiten/zoeken:
+    post:
+      description: v0.1.0
+      operationId: searchRecidivenVastgesteldeFeiten
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: Volgnummer van het eerstvolgend resultaat
+        in: query
+        name: offset
+        required: false
+        schema:
+          default: 0
+          type: integer
+      - description: Aantal resultaten om weer te geven
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecidiveVastgesteldFeitFilterDto"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResultRecidivenVastgesteldeFeitenDto"
+          description: De recidive vastgestelde feiten die voldoen aan de zoekcriteria
+            werden opgevraagd.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Zoek recidiven vastgestelde feiten
+      tags:
+      - Recidiven
+  /aansluiter/v1/recidiven/vervolgde-feiten/zoeken:
+    post:
+      description: v0.0.3
+      operationId: searchRecidivenVervolgdeFeiten
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: Volgnummer van het eerstvolgend resultaat
+        in: query
+        name: offset
+        required: false
+        schema:
+          default: 0
+          type: integer
+      - description: Aantal resultaten om weer te geven
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecidiveVervolgdFeitFilterDto"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResultRecidivenVervolgdeFeitenDto"
+          description: De recidive vervolgde feiten die voldoen aan de zoekcriteria
+            werden opgevraagd.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Zoek recidiven vervolgde feiten
+      tags:
+      - Recidiven
+components:
+  parameters:
+    CorrelationId:
+      in: header
+      name: X-Correlation-Id
+      required: false
+      schema:
+        description: De X-Correlation-Id header is een unieke id over meerdere requests
+          die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+          te identificeren
+        type: string
+    RequestId:
+      in: header
+      name: X-Request-Id
+      required: false
+      schema:
+        description: De X-Request-Id header is een unieke id per request
+        type: string
+    PaginatieOffsetQuery:
+      description: Volgnummer van het eerstvolgend resultaat
+      in: query
+      name: offset
+      required: false
+      schema:
+        default: 0
+        type: integer
+    PaginatieLimitQuery:
+      description: Aantal resultaten om weer te geven
+      in: query
+      name: limit
+      required: false
+      schema:
+        default: 10
+        type: integer
+  responses:
+    "401":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+    "403":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens ontoereikende machtiging.
+    "500":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onverwachte fout.
+  schemas:
+    RecidiveVastgesteldFeitFilterDto:
+      example:
+        locatieFilter:
+          busnummer: busnummer
+          gemeenteNiscode: gemeenteNiscode
+          capakey: capakey
+          huisnummer: huisnummer
+          postcode: postcode
+          straatnaam: straatnaam
+          gemeentenaam: gemeentenaam
+        dossierFilter:
+          einddatumFeit: 2000-01-23
+          begindatumFeit: 2000-01-23
+          feitSoorten:
+          - null
+          - null
+        belanghebbendeFilter:
+          interneReferentie: interneReferentie
+          voornaam: voornaam
+          naam: naam
+          insz: insz
+          ovoCode: ovoCode
+          ondernemingsnummer: ondernemingsnummer
+      properties:
+        belanghebbendeFilter:
+          $ref: "#/components/schemas/RecidiveBelanghebbendeFilterDto"
+        dossierFilter:
+          $ref: "#/components/schemas/RecidiveVastgesteldFeitDossierFilterDto"
+        locatieFilter:
+          $ref: "#/components/schemas/RecidiveLocatieFilterDto"
+      type: object
+    SearchResultRecidivenVastgesteldeFeitenDto:
+      example:
+        metadata:
+          retrievedElements: 1.4658129805029452
+          offset: 0
+          limit: 6
+          totalElements: 5.962133916683182
+        data:
+        - omschrijving: omschrijving
+          vastgesteldFeitId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          handhavingsbeslissingen:
+          - bestuurlijkeVervolging:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              sanctiedossier:
+                sanctiedossiernummer: sanctiedossiernummer
+                sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            onmiddellijkeInning:
+              datumBetaling: 2000-01-23
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              betalingsstatus: null
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+            sepot:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              type: null
+              vermoedelijkeOvertrederIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            opsporingsonderzoek:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - bestuurlijkeVervolging:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              sanctiedossier:
+                sanctiedossiernummer: sanctiedossiernummer
+                sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            onmiddellijkeInning:
+              datumBetaling: 2000-01-23
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              betalingsstatus: null
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+            sepot:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              type: null
+              vermoedelijkeOvertrederIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            opsporingsonderzoek:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          periodeInformatie:
+            omschrijving: omschrijving
+            periode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+          dossiernummer: dossiernummer
+          datumVaststelling: 2000-01-23
+          handhavingsdossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          stukken:
+          - bewijsVaststelling:
+              type: null
+              nummer: nummer
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentnaam: documentnaam
+            taal: null
+            inhoud: inhoud
+            politie: true
+            typeDocument: null
+            bijlagen:
+            - null
+            - null
+            typeBestuursdocument: null
+            internNummer: internNummer
+            soort: null
+            organisatie: organisatie
+            documentgrootte: 5
+          - bewijsVaststelling:
+              type: null
+              nummer: nummer
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentnaam: documentnaam
+            taal: null
+            inhoud: inhoud
+            politie: true
+            typeDocument: null
+            bijlagen:
+            - null
+            - null
+            typeBestuursdocument: null
+            internNummer: internNummer
+            soort: null
+            organisatie: organisatie
+            documentgrootte: 5
+          soort: null
+          vermoedelijkeOvertreders:
+          - natuurlijkPersoon:
+              historischeInszLijst:
+              - historischeInszLijst
+              - historischeInszLijst
+              voornamen:
+              - voornamen
+              - voornamen
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              insz: insz
+            overheidsdienst:
+              kboNummer: kboNummer
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              naam: naam
+              ovoCode: ovoCode
+            rechtspersoon:
+              kboNummer: kboNummer
+              vestigingsnummer: vestigingsnummer
+              commercieleNaam: commercieleNaam
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              vestigingseenheid: true
+              typeRechtspersoon: null
+              afgekorteNaam: afgekorteNaam
+          - natuurlijkPersoon:
+              historischeInszLijst:
+              - historischeInszLijst
+              - historischeInszLijst
+              voornamen:
+              - voornamen
+              - voornamen
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              insz: insz
+            overheidsdienst:
+              kboNummer: kboNummer
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              naam: naam
+              ovoCode: ovoCode
+            rechtspersoon:
+              kboNummer: kboNummer
+              vestigingsnummer: vestigingsnummer
+              commercieleNaam: commercieleNaam
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              vestigingseenheid: true
+              typeRechtspersoon: null
+              afgekorteNaam: afgekorteNaam
+        - omschrijving: omschrijving
+          vastgesteldFeitId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          handhavingsbeslissingen:
+          - bestuurlijkeVervolging:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              sanctiedossier:
+                sanctiedossiernummer: sanctiedossiernummer
+                sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            onmiddellijkeInning:
+              datumBetaling: 2000-01-23
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              betalingsstatus: null
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+            sepot:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              type: null
+              vermoedelijkeOvertrederIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            opsporingsonderzoek:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - bestuurlijkeVervolging:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              sanctiedossier:
+                sanctiedossiernummer: sanctiedossiernummer
+                sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            onmiddellijkeInning:
+              datumBetaling: 2000-01-23
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              betalingsstatus: null
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+            sepot:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              type: null
+              vermoedelijkeOvertrederIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            opsporingsonderzoek:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumHandhavingsbeslissing: 2000-01-23
+              vermoedelijkeOvertrederIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          periodeInformatie:
+            omschrijving: omschrijving
+            periode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+          dossiernummer: dossiernummer
+          datumVaststelling: 2000-01-23
+          handhavingsdossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          stukken:
+          - bewijsVaststelling:
+              type: null
+              nummer: nummer
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentnaam: documentnaam
+            taal: null
+            inhoud: inhoud
+            politie: true
+            typeDocument: null
+            bijlagen:
+            - null
+            - null
+            typeBestuursdocument: null
+            internNummer: internNummer
+            soort: null
+            organisatie: organisatie
+            documentgrootte: 5
+          - bewijsVaststelling:
+              type: null
+              nummer: nummer
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentnaam: documentnaam
+            taal: null
+            inhoud: inhoud
+            politie: true
+            typeDocument: null
+            bijlagen:
+            - null
+            - null
+            typeBestuursdocument: null
+            internNummer: internNummer
+            soort: null
+            organisatie: organisatie
+            documentgrootte: 5
+          soort: null
+          vermoedelijkeOvertreders:
+          - natuurlijkPersoon:
+              historischeInszLijst:
+              - historischeInszLijst
+              - historischeInszLijst
+              voornamen:
+              - voornamen
+              - voornamen
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              insz: insz
+            overheidsdienst:
+              kboNummer: kboNummer
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              naam: naam
+              ovoCode: ovoCode
+            rechtspersoon:
+              kboNummer: kboNummer
+              vestigingsnummer: vestigingsnummer
+              commercieleNaam: commercieleNaam
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              vestigingseenheid: true
+              typeRechtspersoon: null
+              afgekorteNaam: afgekorteNaam
+          - natuurlijkPersoon:
+              historischeInszLijst:
+              - historischeInszLijst
+              - historischeInszLijst
+              voornamen:
+              - voornamen
+              - voornamen
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              insz: insz
+            overheidsdienst:
+              kboNummer: kboNummer
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              naam: naam
+              ovoCode: ovoCode
+            rechtspersoon:
+              kboNummer: kboNummer
+              vestigingsnummer: vestigingsnummer
+              commercieleNaam: commercieleNaam
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              vestigingseenheid: true
+              typeRechtspersoon: null
+              afgekorteNaam: afgekorteNaam
+      properties:
+        metadata:
+          $ref: "#/components/schemas/PaginatieMetadataDto"
+        data:
+          items:
+            $ref: "#/components/schemas/GetRecidiveVastgesteldFeitDetailsDto"
+          type: array
+      required:
+      - data
+      - metadata
+      type: object
+    StandardErrorPayloadDto:
+      properties:
+        timestamp:
+          format: date-time
+          type: string
+        errorId:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+      required:
+      - instance
+      - status
+      - timestamp
+      - title
+      type: object
+    RecidiveVervolgdFeitFilterDto:
+      example:
+        locatieFilter:
+          busnummer: busnummer
+          gemeenteNiscode: gemeenteNiscode
+          capakey: capakey
+          huisnummer: huisnummer
+          postcode: postcode
+          straatnaam: straatnaam
+          gemeentenaam: gemeentenaam
+        dossierFilter:
+          einddatumFeit: 2000-01-23
+          begindatumFeit: 2000-01-23
+          feitSoorten:
+          - null
+          - null
+        belanghebbendeFilter:
+          interneReferentie: interneReferentie
+          voornaam: voornaam
+          naam: naam
+          insz: insz
+          ovoCode: ovoCode
+          ondernemingsnummer: ondernemingsnummer
+      properties:
+        belanghebbendeFilter:
+          $ref: "#/components/schemas/RecidiveBelanghebbendeFilterDto"
+        dossierFilter:
+          $ref: "#/components/schemas/RecidiveVervolgdFeitDossierFilterDto"
+        locatieFilter:
+          $ref: "#/components/schemas/RecidiveLocatieFilterDto"
+      type: object
+    SearchResultRecidivenVervolgdeFeitenDto:
+      example:
+        metadata:
+          retrievedElements: 1.4658129805029452
+          offset: 0
+          limit: 6
+          totalElements: 5.962133916683182
+        data:
+        - omschrijving: omschrijving
+          handhavingsdossierIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervolgdFeitId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          periodeInformatie:
+            omschrijving: omschrijving
+            periode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+          dossiernummer: dossiernummer
+          datumVaststelling: 2000-01-23
+          vermoedelijkeOvertreder:
+            natuurlijkPersoon:
+              historischeInszLijst:
+              - historischeInszLijst
+              - historischeInszLijst
+              voornamen:
+              - voornamen
+              - voornamen
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              insz: insz
+            overheidsdienst:
+              kboNummer: kboNummer
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              naam: naam
+              ovoCode: ovoCode
+            rechtspersoon:
+              kboNummer: kboNummer
+              vestigingsnummer: vestigingsnummer
+              commercieleNaam: commercieleNaam
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              vestigingseenheid: true
+              typeRechtspersoon: null
+              afgekorteNaam: afgekorteNaam
+          stukken:
+          - bewijsVaststelling:
+              type: null
+              nummer: nummer
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentnaam: documentnaam
+            taal: null
+            inhoud: inhoud
+            politie: true
+            typeDocument: null
+            bijlagen:
+            - null
+            - null
+            typeBestuursdocument: null
+            internNummer: internNummer
+            soort: null
+            organisatie: organisatie
+            documentgrootte: 5
+          - bewijsVaststelling:
+              type: null
+              nummer: nummer
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentnaam: documentnaam
+            taal: null
+            inhoud: inhoud
+            politie: true
+            typeDocument: null
+            bijlagen:
+            - null
+            - null
+            typeBestuursdocument: null
+            internNummer: internNummer
+            soort: null
+            organisatie: organisatie
+            documentgrootte: 5
+          voorstelTotBetalingGeldsom:
+            datum: 2000-01-23
+            voorstelTotBetalingGeldsomId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            betalingsperiode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+            datumBetaling: 2000-01-23
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            betalingsstatus: null
+            bedrag:
+              valuta: null
+              waarde: 0.24021358869347653
+          soort: null
+          sanctiebeslissingen:
+          - stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiebeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumSanctiebeslissing: 2000-01-23
+            sanctiebeslissingsonderdelen:
+            - sanctie:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                bestuurlijkeGeldboete:
+                  omschrijving: omschrijving
+                  betalingsperiode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                  uitstel:
+                    probatievoorwaarde: probatievoorwaarde
+                    herroeping:
+                      omschrijvingBeslissing: omschrijvingBeslissing
+                      herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                      omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                      datumHerroepen: 2000-01-23
+                      datumBeslissingHerroeping: 2000-01-23
+                      redenHerroepen: null
+                    bedrag:
+                      valuta: null
+                      waarde: 0.24021358869347653
+                    periode:
+                      einde: 2000-01-23
+                      begin: 2000-01-23
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                aanvullendeSanctieAndere:
+                  omschrijving: omschrijving
+                verbeurdverklaring:
+                  omschrijving: omschrijving
+                  type: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                uitsluitingVanSteun:
+                  omschrijving: omschrijving
+                  type: null
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                sanctieprocedure: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vrijspraak:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              opschorting:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                opschortingProefperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                probatievoorwaarde: probatievoorwaarde
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              afgeslotenZonderBeslissing:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervalVervolging:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                redenVervalVervolging: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              eenvoudigeSchuldigverklaring:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              nonBisInIdem:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - sanctie:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                bestuurlijkeGeldboete:
+                  omschrijving: omschrijving
+                  betalingsperiode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                  uitstel:
+                    probatievoorwaarde: probatievoorwaarde
+                    herroeping:
+                      omschrijvingBeslissing: omschrijvingBeslissing
+                      herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                      omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                      datumHerroepen: 2000-01-23
+                      datumBeslissingHerroeping: 2000-01-23
+                      redenHerroepen: null
+                    bedrag:
+                      valuta: null
+                      waarde: 0.24021358869347653
+                    periode:
+                      einde: 2000-01-23
+                      begin: 2000-01-23
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                aanvullendeSanctieAndere:
+                  omschrijving: omschrijving
+                verbeurdverklaring:
+                  omschrijving: omschrijving
+                  type: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                uitsluitingVanSteun:
+                  omschrijving: omschrijving
+                  type: null
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                sanctieprocedure: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vrijspraak:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              opschorting:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                opschortingProefperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                probatievoorwaarde: probatievoorwaarde
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              afgeslotenZonderBeslissing:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervalVervolging:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                redenVervalVervolging: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              eenvoudigeSchuldigverklaring:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              nonBisInIdem:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiebeslissingsinstantie: null
+            uitvoerbaarGewaarmerkt:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumUitvoerbaarGewaarmerkt: 2000-01-23
+            toelichtingUitvoerbaarWaarmerken: toelichtingUitvoerbaarWaarmerken
+          - stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiebeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumSanctiebeslissing: 2000-01-23
+            sanctiebeslissingsonderdelen:
+            - sanctie:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                bestuurlijkeGeldboete:
+                  omschrijving: omschrijving
+                  betalingsperiode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                  uitstel:
+                    probatievoorwaarde: probatievoorwaarde
+                    herroeping:
+                      omschrijvingBeslissing: omschrijvingBeslissing
+                      herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                      omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                      datumHerroepen: 2000-01-23
+                      datumBeslissingHerroeping: 2000-01-23
+                      redenHerroepen: null
+                    bedrag:
+                      valuta: null
+                      waarde: 0.24021358869347653
+                    periode:
+                      einde: 2000-01-23
+                      begin: 2000-01-23
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                aanvullendeSanctieAndere:
+                  omschrijving: omschrijving
+                verbeurdverklaring:
+                  omschrijving: omschrijving
+                  type: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                uitsluitingVanSteun:
+                  omschrijving: omschrijving
+                  type: null
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                sanctieprocedure: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vrijspraak:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              opschorting:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                opschortingProefperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                probatievoorwaarde: probatievoorwaarde
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              afgeslotenZonderBeslissing:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervalVervolging:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                redenVervalVervolging: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              eenvoudigeSchuldigverklaring:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              nonBisInIdem:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - sanctie:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                bestuurlijkeGeldboete:
+                  omschrijving: omschrijving
+                  betalingsperiode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                  uitstel:
+                    probatievoorwaarde: probatievoorwaarde
+                    herroeping:
+                      omschrijvingBeslissing: omschrijvingBeslissing
+                      herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                      omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                      datumHerroepen: 2000-01-23
+                      datumBeslissingHerroeping: 2000-01-23
+                      redenHerroepen: null
+                    bedrag:
+                      valuta: null
+                      waarde: 0.24021358869347653
+                    periode:
+                      einde: 2000-01-23
+                      begin: 2000-01-23
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                aanvullendeSanctieAndere:
+                  omschrijving: omschrijving
+                verbeurdverklaring:
+                  omschrijving: omschrijving
+                  type: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                uitsluitingVanSteun:
+                  omschrijving: omschrijving
+                  type: null
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                sanctieprocedure: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vrijspraak:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              opschorting:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                opschortingProefperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                probatievoorwaarde: probatievoorwaarde
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              afgeslotenZonderBeslissing:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervalVervolging:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                redenVervalVervolging: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              eenvoudigeSchuldigverklaring:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              nonBisInIdem:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiebeslissingsinstantie: null
+            uitvoerbaarGewaarmerkt:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumUitvoerbaarGewaarmerkt: 2000-01-23
+            toelichtingUitvoerbaarWaarmerken: toelichtingUitvoerbaarWaarmerken
+          sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - omschrijving: omschrijving
+          handhavingsdossierIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervolgdFeitId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          periodeInformatie:
+            omschrijving: omschrijving
+            periode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+          dossiernummer: dossiernummer
+          datumVaststelling: 2000-01-23
+          vermoedelijkeOvertreder:
+            natuurlijkPersoon:
+              historischeInszLijst:
+              - historischeInszLijst
+              - historischeInszLijst
+              voornamen:
+              - voornamen
+              - voornamen
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              insz: insz
+            overheidsdienst:
+              kboNummer: kboNummer
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              naam: naam
+              ovoCode: ovoCode
+            rechtspersoon:
+              kboNummer: kboNummer
+              vestigingsnummer: vestigingsnummer
+              commercieleNaam: commercieleNaam
+              belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              andereIdentificatienummers:
+              - waarde: waarde
+                type: null
+              - waarde: waarde
+                type: null
+              naam: naam
+              vestigingseenheid: true
+              typeRechtspersoon: null
+              afgekorteNaam: afgekorteNaam
+          stukken:
+          - bewijsVaststelling:
+              type: null
+              nummer: nummer
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentnaam: documentnaam
+            taal: null
+            inhoud: inhoud
+            politie: true
+            typeDocument: null
+            bijlagen:
+            - null
+            - null
+            typeBestuursdocument: null
+            internNummer: internNummer
+            soort: null
+            organisatie: organisatie
+            documentgrootte: 5
+          - bewijsVaststelling:
+              type: null
+              nummer: nummer
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentnaam: documentnaam
+            taal: null
+            inhoud: inhoud
+            politie: true
+            typeDocument: null
+            bijlagen:
+            - null
+            - null
+            typeBestuursdocument: null
+            internNummer: internNummer
+            soort: null
+            organisatie: organisatie
+            documentgrootte: 5
+          voorstelTotBetalingGeldsom:
+            datum: 2000-01-23
+            voorstelTotBetalingGeldsomId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            betalingsperiode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+            datumBetaling: 2000-01-23
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            betalingsstatus: null
+            bedrag:
+              valuta: null
+              waarde: 0.24021358869347653
+          soort: null
+          sanctiebeslissingen:
+          - stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiebeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumSanctiebeslissing: 2000-01-23
+            sanctiebeslissingsonderdelen:
+            - sanctie:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                bestuurlijkeGeldboete:
+                  omschrijving: omschrijving
+                  betalingsperiode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                  uitstel:
+                    probatievoorwaarde: probatievoorwaarde
+                    herroeping:
+                      omschrijvingBeslissing: omschrijvingBeslissing
+                      herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                      omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                      datumHerroepen: 2000-01-23
+                      datumBeslissingHerroeping: 2000-01-23
+                      redenHerroepen: null
+                    bedrag:
+                      valuta: null
+                      waarde: 0.24021358869347653
+                    periode:
+                      einde: 2000-01-23
+                      begin: 2000-01-23
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                aanvullendeSanctieAndere:
+                  omschrijving: omschrijving
+                verbeurdverklaring:
+                  omschrijving: omschrijving
+                  type: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                uitsluitingVanSteun:
+                  omschrijving: omschrijving
+                  type: null
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                sanctieprocedure: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vrijspraak:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              opschorting:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                opschortingProefperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                probatievoorwaarde: probatievoorwaarde
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              afgeslotenZonderBeslissing:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervalVervolging:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                redenVervalVervolging: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              eenvoudigeSchuldigverklaring:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              nonBisInIdem:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - sanctie:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                bestuurlijkeGeldboete:
+                  omschrijving: omschrijving
+                  betalingsperiode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                  uitstel:
+                    probatievoorwaarde: probatievoorwaarde
+                    herroeping:
+                      omschrijvingBeslissing: omschrijvingBeslissing
+                      herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                      omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                      datumHerroepen: 2000-01-23
+                      datumBeslissingHerroeping: 2000-01-23
+                      redenHerroepen: null
+                    bedrag:
+                      valuta: null
+                      waarde: 0.24021358869347653
+                    periode:
+                      einde: 2000-01-23
+                      begin: 2000-01-23
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                aanvullendeSanctieAndere:
+                  omschrijving: omschrijving
+                verbeurdverklaring:
+                  omschrijving: omschrijving
+                  type: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                uitsluitingVanSteun:
+                  omschrijving: omschrijving
+                  type: null
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                sanctieprocedure: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vrijspraak:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              opschorting:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                opschortingProefperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                probatievoorwaarde: probatievoorwaarde
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              afgeslotenZonderBeslissing:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervalVervolging:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                redenVervalVervolging: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              eenvoudigeSchuldigverklaring:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              nonBisInIdem:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiebeslissingsinstantie: null
+            uitvoerbaarGewaarmerkt:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumUitvoerbaarGewaarmerkt: 2000-01-23
+            toelichtingUitvoerbaarWaarmerken: toelichtingUitvoerbaarWaarmerken
+          - stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiebeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumSanctiebeslissing: 2000-01-23
+            sanctiebeslissingsonderdelen:
+            - sanctie:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                bestuurlijkeGeldboete:
+                  omschrijving: omschrijving
+                  betalingsperiode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                  uitstel:
+                    probatievoorwaarde: probatievoorwaarde
+                    herroeping:
+                      omschrijvingBeslissing: omschrijvingBeslissing
+                      herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                      omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                      datumHerroepen: 2000-01-23
+                      datumBeslissingHerroeping: 2000-01-23
+                      redenHerroepen: null
+                    bedrag:
+                      valuta: null
+                      waarde: 0.24021358869347653
+                    periode:
+                      einde: 2000-01-23
+                      begin: 2000-01-23
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                aanvullendeSanctieAndere:
+                  omschrijving: omschrijving
+                verbeurdverklaring:
+                  omschrijving: omschrijving
+                  type: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                uitsluitingVanSteun:
+                  omschrijving: omschrijving
+                  type: null
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                sanctieprocedure: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vrijspraak:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              opschorting:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                opschortingProefperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                probatievoorwaarde: probatievoorwaarde
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              afgeslotenZonderBeslissing:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervalVervolging:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                redenVervalVervolging: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              eenvoudigeSchuldigverklaring:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              nonBisInIdem:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - sanctie:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                bestuurlijkeGeldboete:
+                  omschrijving: omschrijving
+                  betalingsperiode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                  uitstel:
+                    probatievoorwaarde: probatievoorwaarde
+                    herroeping:
+                      omschrijvingBeslissing: omschrijvingBeslissing
+                      herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                      omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                      datumHerroepen: 2000-01-23
+                      datumBeslissingHerroeping: 2000-01-23
+                      redenHerroepen: null
+                    bedrag:
+                      valuta: null
+                      waarde: 0.24021358869347653
+                    periode:
+                      einde: 2000-01-23
+                      begin: 2000-01-23
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                aanvullendeSanctieAndere:
+                  omschrijving: omschrijving
+                verbeurdverklaring:
+                  omschrijving: omschrijving
+                  type: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                uitsluitingVanSteun:
+                  omschrijving: omschrijving
+                  type: null
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                sanctieprocedure: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vrijspraak:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              opschorting:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                opschortingProefperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                probatievoorwaarde: probatievoorwaarde
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              afgeslotenZonderBeslissing:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervalVervolging:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                redenVervalVervolging: null
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              eenvoudigeSchuldigverklaring:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              nonBisInIdem:
+                datumBeslissingDefinitief: 2000-01-23
+                aangetekendBeroep:
+                  aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  datumAangetekendBeroep: 2000-01-23
+                sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                vervolgdFeitIds:
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiebeslissingsinstantie: null
+            uitvoerbaarGewaarmerkt:
+              stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumUitvoerbaarGewaarmerkt: 2000-01-23
+            toelichtingUitvoerbaarWaarmerken: toelichtingUitvoerbaarWaarmerken
+          sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        metadata:
+          $ref: "#/components/schemas/PaginatieMetadataDto"
+        data:
+          items:
+            $ref: "#/components/schemas/GetRecidiveVervolgdFeitDetailsDto"
+          type: array
+      required:
+      - data
+      - metadata
+      type: object
+    RecidiveBelanghebbendeFilterDto:
+      example:
+        interneReferentie: interneReferentie
+        voornaam: voornaam
+        naam: naam
+        insz: insz
+        ovoCode: ovoCode
+        ondernemingsnummer: ondernemingsnummer
+      properties:
+        interneReferentie:
+          type: string
+        insz:
+          type: string
+        ondernemingsnummer:
+          type: string
+        ovoCode:
+          type: string
+        voornaam:
+          type: string
+        naam:
+          type: string
+      type: object
+    RecidiveVastgesteldFeitDossierFilterDto:
+      example:
+        einddatumFeit: 2000-01-23
+        begindatumFeit: 2000-01-23
+        feitSoorten:
+        - null
+        - null
+      properties:
+        begindatumFeit:
+          format: date
+          type: string
+        einddatumFeit:
+          format: date
+          type: string
+        feitSoorten:
+          items:
+            $ref: "#/components/schemas/RecidiveVastgesteldFeitSoortEnum"
+          type: array
+      type: object
+    RecidiveLocatieFilterDto:
+      example:
+        busnummer: busnummer
+        gemeenteNiscode: gemeenteNiscode
+        capakey: capakey
+        huisnummer: huisnummer
+        postcode: postcode
+        straatnaam: straatnaam
+        gemeentenaam: gemeentenaam
+      properties:
+        capakey:
+          type: string
+        straatnaam:
+          type: string
+        huisnummer:
+          type: string
+        busnummer:
+          type: string
+        postcode:
+          type: string
+        gemeenteNiscode:
+          type: string
+        gemeentenaam:
+          type: string
+      type: object
+    PaginatieMetadataDto:
+      example:
+        retrievedElements: 1.4658129805029452
+        offset: 0
+        limit: 6
+        totalElements: 5.962133916683182
+      properties:
+        offset:
+          type: integer
+        limit:
+          type: integer
+        retrievedElements:
+          type: number
+        totalElements:
+          type: number
+      required:
+      - limit
+      - offset
+      - retrievedElements
+      - totalElements
+      type: object
+    GetRecidiveVastgesteldFeitDetailsDto:
+      example:
+        omschrijving: omschrijving
+        vastgesteldFeitId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        handhavingsbeslissingen:
+        - bestuurlijkeVervolging:
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumHandhavingsbeslissing: 2000-01-23
+            vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiedossier:
+              sanctiedossiernummer: sanctiedossiernummer
+              sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          onmiddellijkeInning:
+            datumBetaling: 2000-01-23
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumHandhavingsbeslissing: 2000-01-23
+            vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            betalingsstatus: null
+            bedrag:
+              valuta: null
+              waarde: 0.24021358869347653
+          sepot:
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumHandhavingsbeslissing: 2000-01-23
+            type: null
+            vermoedelijkeOvertrederIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          opsporingsonderzoek:
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumHandhavingsbeslissing: 2000-01-23
+            vermoedelijkeOvertrederIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - bestuurlijkeVervolging:
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumHandhavingsbeslissing: 2000-01-23
+            vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            sanctiedossier:
+              sanctiedossiernummer: sanctiedossiernummer
+              sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          onmiddellijkeInning:
+            datumBetaling: 2000-01-23
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumHandhavingsbeslissing: 2000-01-23
+            vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            betalingsstatus: null
+            bedrag:
+              valuta: null
+              waarde: 0.24021358869347653
+          sepot:
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumHandhavingsbeslissing: 2000-01-23
+            type: null
+            vermoedelijkeOvertrederIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          opsporingsonderzoek:
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumHandhavingsbeslissing: 2000-01-23
+            vermoedelijkeOvertrederIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        periodeInformatie:
+          omschrijving: omschrijving
+          periode:
+            einde: 2000-01-23
+            begin: 2000-01-23
+        dossiernummer: dossiernummer
+        datumVaststelling: 2000-01-23
+        handhavingsdossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        stukken:
+        - bewijsVaststelling:
+            type: null
+            nummer: nummer
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          documentnaam: documentnaam
+          taal: null
+          inhoud: inhoud
+          politie: true
+          typeDocument: null
+          bijlagen:
+          - null
+          - null
+          typeBestuursdocument: null
+          internNummer: internNummer
+          soort: null
+          organisatie: organisatie
+          documentgrootte: 5
+        - bewijsVaststelling:
+            type: null
+            nummer: nummer
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          documentnaam: documentnaam
+          taal: null
+          inhoud: inhoud
+          politie: true
+          typeDocument: null
+          bijlagen:
+          - null
+          - null
+          typeBestuursdocument: null
+          internNummer: internNummer
+          soort: null
+          organisatie: organisatie
+          documentgrootte: 5
+        soort: null
+        vermoedelijkeOvertreders:
+        - natuurlijkPersoon:
+            historischeInszLijst:
+            - historischeInszLijst
+            - historischeInszLijst
+            voornamen:
+            - voornamen
+            - voornamen
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            andereIdentificatienummers:
+            - waarde: waarde
+              type: null
+            - waarde: waarde
+              type: null
+            naam: naam
+            insz: insz
+          overheidsdienst:
+            kboNummer: kboNummer
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            naam: naam
+            ovoCode: ovoCode
+          rechtspersoon:
+            kboNummer: kboNummer
+            vestigingsnummer: vestigingsnummer
+            commercieleNaam: commercieleNaam
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            andereIdentificatienummers:
+            - waarde: waarde
+              type: null
+            - waarde: waarde
+              type: null
+            naam: naam
+            vestigingseenheid: true
+            typeRechtspersoon: null
+            afgekorteNaam: afgekorteNaam
+        - natuurlijkPersoon:
+            historischeInszLijst:
+            - historischeInszLijst
+            - historischeInszLijst
+            voornamen:
+            - voornamen
+            - voornamen
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            andereIdentificatienummers:
+            - waarde: waarde
+              type: null
+            - waarde: waarde
+              type: null
+            naam: naam
+            insz: insz
+          overheidsdienst:
+            kboNummer: kboNummer
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            naam: naam
+            ovoCode: ovoCode
+          rechtspersoon:
+            kboNummer: kboNummer
+            vestigingsnummer: vestigingsnummer
+            commercieleNaam: commercieleNaam
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            andereIdentificatienummers:
+            - waarde: waarde
+              type: null
+            - waarde: waarde
+              type: null
+            naam: naam
+            vestigingseenheid: true
+            typeRechtspersoon: null
+            afgekorteNaam: afgekorteNaam
+      properties:
+        vastgesteldFeitId:
+          format: uuid
+          type: string
+        handhavingsdossierId:
+          format: uuid
+          type: string
+        dossiernummer:
+          pattern: "^HHD-\\d{4}-\\d{7}$"
+          type: string
+        omschrijving:
+          type: string
+        soort:
+          $ref: "#/components/schemas/RecidiveVastgesteldFeitSoortEnum"
+        datumVaststelling:
+          format: date
+          type: string
+        periodeInformatie:
+          $ref: "#/components/schemas/VastgesteldFeitPeriodeInformatieDto"
+        vermoedelijkeOvertreders:
+          items:
+            $ref: "#/components/schemas/GetRecidiveBelanghebbendeDetailsDto"
+          type: array
+        stukken:
+          items:
+            $ref: "#/components/schemas/GetRecidiveStukDetailsDto"
+          type: array
+        handhavingsbeslissingen:
+          items:
+            $ref: "#/components/schemas/GetRecidiveHandhavingsbeslissingDetailsDto"
+          type: array
+      required:
+      - datumVaststelling
+      - dossiernummer
+      - handhavingsbeslissingen
+      - handhavingsdossierId
+      - omschrijving
+      - soort
+      - stukken
+      - vastgesteldFeitId
+      - vermoedelijkeOvertreders
+      type: object
+    RecidiveVervolgdFeitDossierFilterDto:
+      example:
+        einddatumFeit: 2000-01-23
+        begindatumFeit: 2000-01-23
+        feitSoorten:
+        - null
+        - null
+      properties:
+        begindatumFeit:
+          format: date
+          type: string
+        einddatumFeit:
+          format: date
+          type: string
+        feitSoorten:
+          items:
+            $ref: "#/components/schemas/RecidiveVervolgdFeitSoortEnum"
+          type: array
+      type: object
+    GetRecidiveVervolgdFeitDetailsDto:
+      example:
+        omschrijving: omschrijving
+        handhavingsdossierIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vervolgdFeitId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        periodeInformatie:
+          omschrijving: omschrijving
+          periode:
+            einde: 2000-01-23
+            begin: 2000-01-23
+        dossiernummer: dossiernummer
+        datumVaststelling: 2000-01-23
+        vermoedelijkeOvertreder:
+          natuurlijkPersoon:
+            historischeInszLijst:
+            - historischeInszLijst
+            - historischeInszLijst
+            voornamen:
+            - voornamen
+            - voornamen
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            andereIdentificatienummers:
+            - waarde: waarde
+              type: null
+            - waarde: waarde
+              type: null
+            naam: naam
+            insz: insz
+          overheidsdienst:
+            kboNummer: kboNummer
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            naam: naam
+            ovoCode: ovoCode
+          rechtspersoon:
+            kboNummer: kboNummer
+            vestigingsnummer: vestigingsnummer
+            commercieleNaam: commercieleNaam
+            belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            andereIdentificatienummers:
+            - waarde: waarde
+              type: null
+            - waarde: waarde
+              type: null
+            naam: naam
+            vestigingseenheid: true
+            typeRechtspersoon: null
+            afgekorteNaam: afgekorteNaam
+        stukken:
+        - bewijsVaststelling:
+            type: null
+            nummer: nummer
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          documentnaam: documentnaam
+          taal: null
+          inhoud: inhoud
+          politie: true
+          typeDocument: null
+          bijlagen:
+          - null
+          - null
+          typeBestuursdocument: null
+          internNummer: internNummer
+          soort: null
+          organisatie: organisatie
+          documentgrootte: 5
+        - bewijsVaststelling:
+            type: null
+            nummer: nummer
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          documentnaam: documentnaam
+          taal: null
+          inhoud: inhoud
+          politie: true
+          typeDocument: null
+          bijlagen:
+          - null
+          - null
+          typeBestuursdocument: null
+          internNummer: internNummer
+          soort: null
+          organisatie: organisatie
+          documentgrootte: 5
+        voorstelTotBetalingGeldsom:
+          datum: 2000-01-23
+          voorstelTotBetalingGeldsomId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          betalingsperiode:
+            einde: 2000-01-23
+            begin: 2000-01-23
+          datumBetaling: 2000-01-23
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          betalingsstatus: null
+          bedrag:
+            valuta: null
+            waarde: 0.24021358869347653
+        soort: null
+        sanctiebeslissingen:
+        - stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          sanctiebeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumSanctiebeslissing: 2000-01-23
+          sanctiebeslissingsonderdelen:
+          - sanctie:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              bestuurlijkeGeldboete:
+                omschrijving: omschrijving
+                betalingsperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                uitstel:
+                  probatievoorwaarde: probatievoorwaarde
+                  herroeping:
+                    omschrijvingBeslissing: omschrijvingBeslissing
+                    herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                    omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                    datumHerroepen: 2000-01-23
+                    datumBeslissingHerroeping: 2000-01-23
+                    redenHerroepen: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+              aanvullendeSanctieAndere:
+                omschrijving: omschrijving
+              verbeurdverklaring:
+                omschrijving: omschrijving
+                type: null
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+              uitsluitingVanSteun:
+                omschrijving: omschrijving
+                type: null
+                periode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+              sanctieprocedure: null
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vrijspraak:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            opschorting:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              opschortingProefperiode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+              probatievoorwaarde: probatievoorwaarde
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              herroeping:
+                omschrijvingBeslissing: omschrijvingBeslissing
+                herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                datumHerroepen: 2000-01-23
+                datumBeslissingHerroeping: 2000-01-23
+                redenHerroepen: null
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            afgeslotenZonderBeslissing:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervalVervolging:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              redenVervalVervolging: null
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            eenvoudigeSchuldigverklaring:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            nonBisInIdem:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - sanctie:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              bestuurlijkeGeldboete:
+                omschrijving: omschrijving
+                betalingsperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                uitstel:
+                  probatievoorwaarde: probatievoorwaarde
+                  herroeping:
+                    omschrijvingBeslissing: omschrijvingBeslissing
+                    herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                    omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                    datumHerroepen: 2000-01-23
+                    datumBeslissingHerroeping: 2000-01-23
+                    redenHerroepen: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+              aanvullendeSanctieAndere:
+                omschrijving: omschrijving
+              verbeurdverklaring:
+                omschrijving: omschrijving
+                type: null
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+              uitsluitingVanSteun:
+                omschrijving: omschrijving
+                type: null
+                periode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+              sanctieprocedure: null
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vrijspraak:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            opschorting:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              opschortingProefperiode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+              probatievoorwaarde: probatievoorwaarde
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              herroeping:
+                omschrijvingBeslissing: omschrijvingBeslissing
+                herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                datumHerroepen: 2000-01-23
+                datumBeslissingHerroeping: 2000-01-23
+                redenHerroepen: null
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            afgeslotenZonderBeslissing:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervalVervolging:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              redenVervalVervolging: null
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            eenvoudigeSchuldigverklaring:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            nonBisInIdem:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          sanctiebeslissingsinstantie: null
+          uitvoerbaarGewaarmerkt:
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumUitvoerbaarGewaarmerkt: 2000-01-23
+          toelichtingUitvoerbaarWaarmerken: toelichtingUitvoerbaarWaarmerken
+        - stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          sanctiebeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumSanctiebeslissing: 2000-01-23
+          sanctiebeslissingsonderdelen:
+          - sanctie:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              bestuurlijkeGeldboete:
+                omschrijving: omschrijving
+                betalingsperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                uitstel:
+                  probatievoorwaarde: probatievoorwaarde
+                  herroeping:
+                    omschrijvingBeslissing: omschrijvingBeslissing
+                    herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                    omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                    datumHerroepen: 2000-01-23
+                    datumBeslissingHerroeping: 2000-01-23
+                    redenHerroepen: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+              aanvullendeSanctieAndere:
+                omschrijving: omschrijving
+              verbeurdverklaring:
+                omschrijving: omschrijving
+                type: null
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+              uitsluitingVanSteun:
+                omschrijving: omschrijving
+                type: null
+                periode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+              sanctieprocedure: null
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vrijspraak:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            opschorting:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              opschortingProefperiode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+              probatievoorwaarde: probatievoorwaarde
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              herroeping:
+                omschrijvingBeslissing: omschrijvingBeslissing
+                herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                datumHerroepen: 2000-01-23
+                datumBeslissingHerroeping: 2000-01-23
+                redenHerroepen: null
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            afgeslotenZonderBeslissing:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervalVervolging:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              redenVervalVervolging: null
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            eenvoudigeSchuldigverklaring:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            nonBisInIdem:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - sanctie:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              bestuurlijkeGeldboete:
+                omschrijving: omschrijving
+                betalingsperiode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+                uitstel:
+                  probatievoorwaarde: probatievoorwaarde
+                  herroeping:
+                    omschrijvingBeslissing: omschrijvingBeslissing
+                    herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                    omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                    datumHerroepen: 2000-01-23
+                    datumBeslissingHerroeping: 2000-01-23
+                    redenHerroepen: null
+                  bedrag:
+                    valuta: null
+                    waarde: 0.24021358869347653
+                  periode:
+                    einde: 2000-01-23
+                    begin: 2000-01-23
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+              aanvullendeSanctieAndere:
+                omschrijving: omschrijving
+              verbeurdverklaring:
+                omschrijving: omschrijving
+                type: null
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+              uitsluitingVanSteun:
+                omschrijving: omschrijving
+                type: null
+                periode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+              sanctieprocedure: null
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vrijspraak:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            opschorting:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              opschortingProefperiode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+              probatievoorwaarde: probatievoorwaarde
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              herroeping:
+                omschrijvingBeslissing: omschrijvingBeslissing
+                herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                datumHerroepen: 2000-01-23
+                datumBeslissingHerroeping: 2000-01-23
+                redenHerroepen: null
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            afgeslotenZonderBeslissing:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervalVervolging:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              redenVervalVervolging: null
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            eenvoudigeSchuldigverklaring:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            nonBisInIdem:
+              datumBeslissingDefinitief: 2000-01-23
+              aangetekendBeroep:
+                aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                datumAangetekendBeroep: 2000-01-23
+              sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              vervolgdFeitIds:
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          sanctiebeslissingsinstantie: null
+          uitvoerbaarGewaarmerkt:
+            stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumUitvoerbaarGewaarmerkt: 2000-01-23
+          toelichtingUitvoerbaarWaarmerken: toelichtingUitvoerbaarWaarmerken
+        sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        vervolgdFeitId:
+          format: uuid
+          type: string
+        handhavingsdossierIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+        sanctiedossierId:
+          format: uuid
+          type: string
+        dossiernummer:
+          pattern: "^SD-\\d{4}-\\d{7}$"
+          type: string
+        omschrijving:
+          type: string
+        soort:
+          $ref: "#/components/schemas/RecidiveVervolgdFeitSoortEnum"
+        datumVaststelling:
+          format: date
+          type: string
+        periodeInformatie:
+          $ref: "#/components/schemas/VervolgdFeitPeriodeInformatieDto"
+        vermoedelijkeOvertreder:
+          $ref: "#/components/schemas/GetRecidiveBelanghebbendeDetailsDto"
+        stukken:
+          items:
+            $ref: "#/components/schemas/GetRecidiveStukDetailsDto"
+          type: array
+        sanctiebeslissingen:
+          items:
+            $ref: "#/components/schemas/GetRecidiveSanctiebeslissingDetailsDto"
+          type: array
+        voorstelTotBetalingGeldsom:
+          $ref: "#/components/schemas/GetRecidiveVoorstelTotBetalingGeldsomDto"
+      required:
+      - datumVaststelling
+      - dossiernummer
+      - handhavingsdossierIds
+      - omschrijving
+      - sanctiebeslissingen
+      - sanctiedossierId
+      - soort
+      - stukken
+      - vermoedelijkeOvertreder
+      - vervolgdFeitId
+      type: object
+    RecidiveVastgesteldFeitSoortEnum:
+      enum:
+      - INBREUK
+      - MISDRIJF
+      - NORMSCHENDING
+      type: string
+    HandhavingsdossiernummerDto:
+      pattern: "^HHD-\\d{4}-\\d{7}$"
+      type: string
+    VastgesteldFeitPeriodeInformatieDto:
+      example:
+        omschrijving: omschrijving
+        periode:
+          einde: 2000-01-23
+          begin: 2000-01-23
+      properties:
+        periode:
+          $ref: "#/components/schemas/OpenPeriodeDto"
+        omschrijving:
+          type: string
+      type: object
+    GetRecidiveBelanghebbendeDetailsDto:
+      example:
+        natuurlijkPersoon:
+          historischeInszLijst:
+          - historischeInszLijst
+          - historischeInszLijst
+          voornamen:
+          - voornamen
+          - voornamen
+          belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          andereIdentificatienummers:
+          - waarde: waarde
+            type: null
+          - waarde: waarde
+            type: null
+          naam: naam
+          insz: insz
+        overheidsdienst:
+          kboNummer: kboNummer
+          belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          naam: naam
+          ovoCode: ovoCode
+        rechtspersoon:
+          kboNummer: kboNummer
+          vestigingsnummer: vestigingsnummer
+          commercieleNaam: commercieleNaam
+          belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          andereIdentificatienummers:
+          - waarde: waarde
+            type: null
+          - waarde: waarde
+            type: null
+          naam: naam
+          vestigingseenheid: true
+          typeRechtspersoon: null
+          afgekorteNaam: afgekorteNaam
+      properties:
+        natuurlijkPersoon:
+          $ref: "#/components/schemas/GetRecidiveBelanghebbendeNatuurlijkPersoonDto"
+        rechtspersoon:
+          $ref: "#/components/schemas/GetRecidiveBelanghebbendeRechtspersoonDto"
+        overheidsdienst:
+          $ref: "#/components/schemas/GetRecidiveBelanghebbendeOverheidsdienstDto"
+      type: object
+    GetRecidiveStukDetailsDto:
+      example:
+        bewijsVaststelling:
+          type: null
+          nummer: nummer
+        stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        documentnaam: documentnaam
+        taal: null
+        inhoud: inhoud
+        politie: true
+        typeDocument: null
+        bijlagen:
+        - null
+        - null
+        typeBestuursdocument: null
+        internNummer: internNummer
+        soort: null
+        organisatie: organisatie
+        documentgrootte: 5
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        documentnaam:
+          type: string
+        typeDocument:
+          $ref: "#/components/schemas/TypeDocumentEnumV2"
+        soort:
+          $ref: "#/components/schemas/StukSoortEnum"
+        typeBestuursdocument:
+          $ref: "#/components/schemas/TypeBestuursdocumentEnumAllUpToV3"
+        bewijsVaststelling:
+          $ref: "#/components/schemas/BewijsVaststellingDto"
+        inhoud:
+          type: string
+        taal:
+          $ref: "#/components/schemas/TaalEnum"
+        internNummer:
+          type: string
+        organisatie:
+          type: string
+        politie:
+          type: boolean
+        documentgrootte:
+          format: int64
+          type: integer
+        bijlagen:
+          items:
+            $ref: "#/components/schemas/GetRecidiveStukDetailsDto"
+          type: array
+      required:
+      - bijlagen
+      - documentnaam
+      - inhoud
+      - soort
+      - stukId
+      - typeBestuursdocument
+      - typeDocument
+      type: object
+    GetRecidiveHandhavingsbeslissingDetailsDto:
+      example:
+        bestuurlijkeVervolging:
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumHandhavingsbeslissing: 2000-01-23
+          vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          sanctiedossier:
+            sanctiedossiernummer: sanctiedossiernummer
+            sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        onmiddellijkeInning:
+          datumBetaling: 2000-01-23
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumHandhavingsbeslissing: 2000-01-23
+          vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          betalingsstatus: null
+          bedrag:
+            valuta: null
+            waarde: 0.24021358869347653
+        sepot:
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumHandhavingsbeslissing: 2000-01-23
+          type: null
+          vermoedelijkeOvertrederIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        opsporingsonderzoek:
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumHandhavingsbeslissing: 2000-01-23
+          vermoedelijkeOvertrederIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        bestuurlijkeVervolging:
+          $ref: "#/components/schemas/GetRecidiveHandhavingsbeslissingBestuurlijkeVervolgingDetailsDto"
+        onmiddellijkeInning:
+          $ref: "#/components/schemas/GetRecidiveHandhavingsbeslissingOnmiddellijkeInningDetailsDto"
+        opsporingsonderzoek:
+          $ref: "#/components/schemas/GetRecidiveHandhavingsbeslissingOpsporingsonderzoekDetailsDto"
+        sepot:
+          $ref: "#/components/schemas/GetRecidiveHandhavingsbeslissingSepotDetailsDto"
+      type: object
+    RecidiveVervolgdFeitSoortEnum:
+      enum:
+      - INBREUK
+      - MISDRIJF
+      type: string
+    SanctiedossiernummerDto:
+      pattern: "^SD-\\d{4}-\\d{7}$"
+      type: string
+    VervolgdFeitPeriodeInformatieDto:
+      example:
+        omschrijving: omschrijving
+        periode:
+          einde: 2000-01-23
+          begin: 2000-01-23
+      properties:
+        periode:
+          $ref: "#/components/schemas/OpenPeriodeDto"
+        omschrijving:
+          type: string
+      type: object
+    GetRecidiveSanctiebeslissingDetailsDto:
+      example:
+        stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        sanctiebeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        datumSanctiebeslissing: 2000-01-23
+        sanctiebeslissingsonderdelen:
+        - sanctie:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            bestuurlijkeGeldboete:
+              omschrijving: omschrijving
+              betalingsperiode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+              uitstel:
+                probatievoorwaarde: probatievoorwaarde
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+                periode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+            aanvullendeSanctieAndere:
+              omschrijving: omschrijving
+            verbeurdverklaring:
+              omschrijving: omschrijving
+              type: null
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+            uitsluitingVanSteun:
+              omschrijving: omschrijving
+              type: null
+              periode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+            sanctieprocedure: null
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vrijspraak:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          opschorting:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            opschortingProefperiode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+            probatievoorwaarde: probatievoorwaarde
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            herroeping:
+              omschrijvingBeslissing: omschrijvingBeslissing
+              herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+              datumHerroepen: 2000-01-23
+              datumBeslissingHerroeping: 2000-01-23
+              redenHerroepen: null
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          afgeslotenZonderBeslissing:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervalVervolging:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            redenVervalVervolging: null
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          eenvoudigeSchuldigverklaring:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          nonBisInIdem:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - sanctie:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            bestuurlijkeGeldboete:
+              omschrijving: omschrijving
+              betalingsperiode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+              uitstel:
+                probatievoorwaarde: probatievoorwaarde
+                herroeping:
+                  omschrijvingBeslissing: omschrijvingBeslissing
+                  herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                  omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                  datumHerroepen: 2000-01-23
+                  datumBeslissingHerroeping: 2000-01-23
+                  redenHerroepen: null
+                bedrag:
+                  valuta: null
+                  waarde: 0.24021358869347653
+                periode:
+                  einde: 2000-01-23
+                  begin: 2000-01-23
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+            aanvullendeSanctieAndere:
+              omschrijving: omschrijving
+            verbeurdverklaring:
+              omschrijving: omschrijving
+              type: null
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+            uitsluitingVanSteun:
+              omschrijving: omschrijving
+              type: null
+              periode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+            sanctieprocedure: null
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vrijspraak:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          opschorting:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            opschortingProefperiode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+            probatievoorwaarde: probatievoorwaarde
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            herroeping:
+              omschrijvingBeslissing: omschrijvingBeslissing
+              herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+              datumHerroepen: 2000-01-23
+              datumBeslissingHerroeping: 2000-01-23
+              redenHerroepen: null
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          afgeslotenZonderBeslissing:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervalVervolging:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            redenVervalVervolging: null
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          eenvoudigeSchuldigverklaring:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          nonBisInIdem:
+            datumBeslissingDefinitief: 2000-01-23
+            aangetekendBeroep:
+              aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              datumAangetekendBeroep: 2000-01-23
+            sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            vervolgdFeitIds:
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        sanctiebeslissingsinstantie: null
+        uitvoerbaarGewaarmerkt:
+          stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumUitvoerbaarGewaarmerkt: 2000-01-23
+        toelichtingUitvoerbaarWaarmerken: toelichtingUitvoerbaarWaarmerken
+      properties:
+        sanctiebeslissingId:
+          format: uuid
+          type: string
+        datumSanctiebeslissing:
+          format: date
+          type: string
+        sanctiebeslissingsinstantie:
+          $ref: "#/components/schemas/SanctiebeslissingsinstantieEnum"
+        uitvoerbaarGewaarmerkt:
+          $ref: "#/components/schemas/UitvoerbaarGewaarmerktDto"
+        stukId:
+          format: uuid
+          type: string
+        toelichtingUitvoerbaarWaarmerken:
+          type: string
+        sanctiebeslissingsonderdelen:
+          items:
+            $ref: "#/components/schemas/GetRecidiveSanctiebeslissingsonderdeelDetailsDto"
+          type: array
+      required:
+      - datumSanctiebeslissing
+      - sanctiebeslissingId
+      - sanctiebeslissingsinstantie
+      - sanctiebeslissingsonderdelen
+      - stukId
+      type: object
+    GetRecidiveVoorstelTotBetalingGeldsomDto:
+      example:
+        datum: 2000-01-23
+        voorstelTotBetalingGeldsomId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        betalingsperiode:
+          einde: 2000-01-23
+          begin: 2000-01-23
+        datumBetaling: 2000-01-23
+        stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        betalingsstatus: null
+        bedrag:
+          valuta: null
+          waarde: 0.24021358869347653
+      properties:
+        voorstelTotBetalingGeldsomId:
+          format: uuid
+          type: string
+        datum:
+          format: date
+          type: string
+        bedrag:
+          $ref: "#/components/schemas/BedragDto"
+        betalingsperiode:
+          $ref: "#/components/schemas/GeslotenPeriodeDto"
+        betalingsstatus:
+          $ref: "#/components/schemas/BetalingsstatusEnum"
+        datumBetaling:
+          format: date
+          type: string
+        stukId:
+          format: uuid
+          type: string
+      required:
+      - bedrag
+      - betalingsperiode
+      - betalingsstatus
+      - datum
+      - stukId
+      - voorstelTotBetalingGeldsomId
+      type: object
+    OpenPeriodeDto:
+      example:
+        einde: 2000-01-23
+        begin: 2000-01-23
+      properties:
+        begin:
+          format: date
+          type: string
+        einde:
+          format: date
+          type: string
+      required:
+      - begin
+      type: object
+    GetRecidiveBelanghebbendeNatuurlijkPersoonDto:
+      example:
+        historischeInszLijst:
+        - historischeInszLijst
+        - historischeInszLijst
+        voornamen:
+        - voornamen
+        - voornamen
+        belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        andereIdentificatienummers:
+        - waarde: waarde
+          type: null
+        - waarde: waarde
+          type: null
+        naam: naam
+        insz: insz
+      properties:
+        belanghebbendeId:
+          format: uuid
+          type: string
+        insz:
+          type: string
+        historischeInszLijst:
+          items:
+            type: string
+          type: array
+        andereIdentificatienummers:
+          items:
+            $ref: "#/components/schemas/NatuurlijkPersoonAnderIdentificatienummerDto"
+          type: array
+        voornamen:
+          items:
+            type: string
+          type: array
+        naam:
+          type: string
+      required:
+      - belanghebbendeId
+      - voornamen
+      type: object
+    GetRecidiveBelanghebbendeRechtspersoonDto:
+      example:
+        kboNummer: kboNummer
+        vestigingsnummer: vestigingsnummer
+        commercieleNaam: commercieleNaam
+        belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        andereIdentificatienummers:
+        - waarde: waarde
+          type: null
+        - waarde: waarde
+          type: null
+        naam: naam
+        vestigingseenheid: true
+        typeRechtspersoon: null
+        afgekorteNaam: afgekorteNaam
+      properties:
+        belanghebbendeId:
+          format: uuid
+          type: string
+        typeRechtspersoon:
+          $ref: "#/components/schemas/TypeRechtspersoonEnum"
+        kboNummer:
+          type: string
+        vestigingsnummer:
+          type: string
+        andereIdentificatienummers:
+          items:
+            $ref: "#/components/schemas/RechtspersoonAnderIdentificatienummerDto"
+          type: array
+        vestigingseenheid:
+          type: boolean
+        naam:
+          type: string
+        afgekorteNaam:
+          type: string
+        commercieleNaam:
+          type: string
+      required:
+      - belanghebbendeId
+      - typeRechtspersoon
+      type: object
+    GetRecidiveBelanghebbendeOverheidsdienstDto:
+      example:
+        kboNummer: kboNummer
+        belanghebbendeId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        naam: naam
+        ovoCode: ovoCode
+      properties:
+        belanghebbendeId:
+          format: uuid
+          type: string
+        ovoCode:
+          type: string
+        naam:
+          type: string
+        kboNummer:
+          type: string
+      required:
+      - belanghebbendeId
+      - ovoCode
+      type: object
+    TypeDocumentEnumV2:
+      enum:
+      - PDF
+      - DOC
+      - DOCX
+      - JPG
+      - JPEG
+      - EML
+      - MSG
+      - MOV
+      - MP4
+      - WEBM
+      - M4A
+      - MP3
+      - OPUS
+      - WAV
+      - ASIC_E
+      type: string
+    StukSoortEnum:
+      enum:
+      - INTERN_E_ID_ONDERTEKEND
+      - INTERN_NIET_E_ID_ONDERTEKEND
+      - INTERNE_BIJLAGE
+      - EXTERN
+      type: string
+    TypeBestuursdocumentEnumAllUpToV3:
+      enum:
+      - PROCES_VERBAAL
+      - VERSLAG_VAN_VASTSTELLING
+      - ADMINISTRATIEF_VERSLAG
+      - BESLISSING_BEBOETINGSINSTANTIE
+      - KENNISGEVING_BEBOETINGSINSTANTIE
+      - GEINTEGREERDE_BESLISSING
+      - BESTUURSDOCUMENT
+      - SCHRIFTELIJK_VERWEER
+      - WAARSCHUWING
+      - SCHRIFTELIJKE_RAADGEVING
+      - CONTROLEVERSLAG
+      - GERECHTELIJK_BEROEP
+      - GERECHTELIJKE_BEROEPSBESLISSING
+      - ADMINISTRATIEF_BEROEP
+      - ADMINISTRATIEVE_BEROEPSBESLISSING
+      - AANMANING
+      - HERSTELVORDERING
+      - KENNISGEVING_HERSTELINSTANTIE
+      - HERSTELBESLISSING
+      - BEVEILIGINGSBESLISSING
+      - BEKRACHTIGINGSBESLISSING
+      - HERSTELSCHIKKING
+      - ATTEST_VAN_UITVOERING_OF_DOORHALING
+      - OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING
+      - HANDHAVINGSVERZOEK
+      - BESLISSING_OP_HANDHAVINGSVERZOEK
+      - AFZONDERLIJKE_NOTARIELE_AKTE
+      - BESLISSINGSFICHE_PARKET
+      - UITVOERBAAR_GEWAARMERKTE_BESLISSING
+      - HERROEPING_BESLISSING
+      - BESTUURLIJKE_HERSTELBESLISSING
+      - GERECHTELIJKE_HERSTELBESLISSING
+      - BESTUURLIJKE_BEVEILIGINGSBESLISSING
+      - GERECHTELIJKE_BEVEILIGINGSBESLISSING
+      - BURGERLIJKE_DAGVAARDING
+      - STRAFRECHTELIJKE_DAGVAARDING
+      - ATTEST_VAN_NIET_UITVOERING
+      - MELDING_VAN_UITVOERING
+      - VERLENGING_UITVOERINGSTERMIJN
+      - VERSLAG_HOORZITTING
+      - OPNAME_HOORZITTING_OF_VERHOOR
+      - PV_VAN_VERHOOR
+      - VLAAMSE_HERSTELRAAD_POSITIEF_ADVIES
+      - VLAAMSE_HERSTELRAAD_NEGATIEF_ADVIES
+      type: string
+    BewijsVaststellingDto:
+      example:
+        type: null
+        nummer: nummer
+      properties:
+        type:
+          $ref: "#/components/schemas/TypePvEnum"
+        nummer:
+          type: string
+      required:
+      - type
+      type: object
+    TaalEnum:
+      enum:
+      - AA
+      - AB
+      - AE
+      - AF
+      - AK
+      - AM
+      - AN
+      - AR
+      - AS
+      - AV
+      - AY
+      - AZ
+      - BA
+      - BE
+      - BG
+      - BH
+      - BI
+      - BM
+      - BN
+      - BO
+      - BR
+      - BS
+      - CA
+      - CE
+      - CH
+      - CO
+      - CR
+      - CS
+      - CU
+      - CV
+      - CY
+      - DA
+      - DE
+      - DV
+      - DZ
+      - EE
+      - EL
+      - EN
+      - EO
+      - ES
+      - ET
+      - EU
+      - FA
+      - FF
+      - FI
+      - FJ
+      - FO
+      - FR
+      - FY
+      - GA
+      - GD
+      - GL
+      - GN
+      - GU
+      - GV
+      - HA
+      - HE
+      - HI
+      - HO
+      - HR
+      - HT
+      - HU
+      - HY
+      - HZ
+      - IA
+      - ID
+      - IE
+      - IG
+      - II
+      - IK
+      - IO
+      - IS
+      - IT
+      - IU
+      - JA
+      - JV
+      - KA
+      - KG
+      - KI
+      - KJ
+      - KK
+      - KL
+      - KM
+      - KN
+      - KO
+      - KR
+      - KS
+      - KU
+      - KV
+      - KW
+      - KY
+      - LA
+      - LB
+      - LG
+      - LI
+      - LN
+      - LO
+      - LT
+      - LU
+      - LV
+      - MG
+      - MH
+      - MI
+      - MK
+      - ML
+      - MN
+      - MR
+      - MS
+      - MT
+      - MY
+      - NA
+      - NB
+      - ND
+      - NE
+      - NG
+      - NL
+      - NN
+      - "NO"
+      - NR
+      - NV
+      - NY
+      - OC
+      - OJ
+      - OM
+      - OR
+      - OS
+      - PA
+      - PI
+      - PL
+      - PS
+      - PT
+      - QU
+      - RM
+      - RN
+      - RO
+      - RU
+      - RW
+      - SA
+      - SC
+      - SD
+      - SE
+      - SG
+      - SI
+      - SK
+      - SL
+      - SM
+      - SN
+      - SO
+      - SQ
+      - SR
+      - SS
+      - ST
+      - SU
+      - SV
+      - SW
+      - TA
+      - TE
+      - TG
+      - TH
+      - TI
+      - TK
+      - TL
+      - TN
+      - TO
+      - TR
+      - TS
+      - TT
+      - TW
+      - TY
+      - UG
+      - UK
+      - UR
+      - UZ
+      - VE
+      - VI
+      - VO
+      - WA
+      - WO
+      - XH
+      - YI
+      - YO
+      - ZA
+      - ZH
+      - ZU
+      type: string
+    GetRecidiveHandhavingsbeslissingBestuurlijkeVervolgingDetailsDto:
+      example:
+        stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        datumHandhavingsbeslissing: 2000-01-23
+        vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        sanctiedossier:
+          sanctiedossiernummer: sanctiedossiernummer
+          sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        handhavingsbeslissingId:
+          format: uuid
+          type: string
+        vermoedelijkeOvertrederId:
+          format: uuid
+          type: string
+        datumHandhavingsbeslissing:
+          format: date
+          type: string
+        stukId:
+          format: uuid
+          type: string
+        sanctiedossier:
+          $ref: "#/components/schemas/GetRecidiveSanctiedossierSummaryDto"
+      required:
+      - datumHandhavingsbeslissing
+      - handhavingsbeslissingId
+      - stukId
+      - vermoedelijkeOvertrederId
+      type: object
+    GetRecidiveHandhavingsbeslissingOnmiddellijkeInningDetailsDto:
+      example:
+        datumBetaling: 2000-01-23
+        stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        datumHandhavingsbeslissing: 2000-01-23
+        vermoedelijkeOvertrederId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        betalingsstatus: null
+        bedrag:
+          valuta: null
+          waarde: 0.24021358869347653
+      properties:
+        handhavingsbeslissingId:
+          format: uuid
+          type: string
+        vermoedelijkeOvertrederId:
+          format: uuid
+          type: string
+        datumHandhavingsbeslissing:
+          format: date
+          type: string
+        bedrag:
+          $ref: "#/components/schemas/BedragDto"
+        betalingsstatus:
+          $ref: "#/components/schemas/BetalingsstatusEnum"
+        datumBetaling:
+          format: date
+          type: string
+        stukId:
+          format: uuid
+          type: string
+      required:
+      - bedrag
+      - betalingsstatus
+      - datumHandhavingsbeslissing
+      - handhavingsbeslissingId
+      - stukId
+      - vermoedelijkeOvertrederId
+      type: object
+    GetRecidiveHandhavingsbeslissingOpsporingsonderzoekDetailsDto:
+      example:
+        stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        datumHandhavingsbeslissing: 2000-01-23
+        vermoedelijkeOvertrederIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        handhavingsbeslissingId:
+          format: uuid
+          type: string
+        vermoedelijkeOvertrederIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+        datumHandhavingsbeslissing:
+          format: date
+          type: string
+        stukId:
+          format: uuid
+          type: string
+      required:
+      - datumHandhavingsbeslissing
+      - handhavingsbeslissingId
+      - stukId
+      - vermoedelijkeOvertrederIds
+      type: object
+    GetRecidiveHandhavingsbeslissingSepotDetailsDto:
+      example:
+        stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        handhavingsbeslissingId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        datumHandhavingsbeslissing: 2000-01-23
+        type: null
+        vermoedelijkeOvertrederIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        handhavingsbeslissingId:
+          format: uuid
+          type: string
+        vermoedelijkeOvertrederIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+        datumHandhavingsbeslissing:
+          format: date
+          type: string
+        type:
+          $ref: "#/components/schemas/TypeSepotEnum"
+        stukId:
+          format: uuid
+          type: string
+      required:
+      - datumHandhavingsbeslissing
+      - handhavingsbeslissingId
+      - stukId
+      - type
+      - vermoedelijkeOvertrederIds
+      type: object
+    SanctiebeslissingsinstantieEnum:
+      enum:
+      - BEBOETINGSINSTANTIE
+      - HANDHAVINGSCOLLEGE
+      - RAAD_VAN_STATE
+      - HOF_VAN_CASSATIE
+      - ARBEIDSRECHTBANK
+      type: string
+    UitvoerbaarGewaarmerktDto:
+      example:
+        stukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        datumUitvoerbaarGewaarmerkt: 2000-01-23
+      properties:
+        stukId:
+          format: uuid
+          type: string
+        datumUitvoerbaarGewaarmerkt:
+          format: date
+          type: string
+      required:
+      - datumUitvoerbaarGewaarmerkt
+      - stukId
+      type: object
+    GetRecidiveSanctiebeslissingsonderdeelDetailsDto:
+      example:
+        sanctie:
+          datumBeslissingDefinitief: 2000-01-23
+          aangetekendBeroep:
+            aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumAangetekendBeroep: 2000-01-23
+          bestuurlijkeGeldboete:
+            omschrijving: omschrijving
+            betalingsperiode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+            uitstel:
+              probatievoorwaarde: probatievoorwaarde
+              herroeping:
+                omschrijvingBeslissing: omschrijvingBeslissing
+                herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+                omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+                datumHerroepen: 2000-01-23
+                datumBeslissingHerroeping: 2000-01-23
+                redenHerroepen: null
+              bedrag:
+                valuta: null
+                waarde: 0.24021358869347653
+              periode:
+                einde: 2000-01-23
+                begin: 2000-01-23
+            bedrag:
+              valuta: null
+              waarde: 0.24021358869347653
+          aanvullendeSanctieAndere:
+            omschrijving: omschrijving
+          verbeurdverklaring:
+            omschrijving: omschrijving
+            type: null
+            bedrag:
+              valuta: null
+              waarde: 0.24021358869347653
+          uitsluitingVanSteun:
+            omschrijving: omschrijving
+            type: null
+            periode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+          sanctieprocedure: null
+          sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervolgdFeitIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vrijspraak:
+          datumBeslissingDefinitief: 2000-01-23
+          aangetekendBeroep:
+            aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumAangetekendBeroep: 2000-01-23
+          sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervolgdFeitIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        opschorting:
+          datumBeslissingDefinitief: 2000-01-23
+          aangetekendBeroep:
+            aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumAangetekendBeroep: 2000-01-23
+          opschortingProefperiode:
+            einde: 2000-01-23
+            begin: 2000-01-23
+          probatievoorwaarde: probatievoorwaarde
+          sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          herroeping:
+            omschrijvingBeslissing: omschrijvingBeslissing
+            herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+            datumHerroepen: 2000-01-23
+            datumBeslissingHerroeping: 2000-01-23
+            redenHerroepen: null
+          vervolgdFeitIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        afgeslotenZonderBeslissing:
+          datumBeslissingDefinitief: 2000-01-23
+          aangetekendBeroep:
+            aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumAangetekendBeroep: 2000-01-23
+          sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervolgdFeitIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vervalVervolging:
+          datumBeslissingDefinitief: 2000-01-23
+          aangetekendBeroep:
+            aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumAangetekendBeroep: 2000-01-23
+          redenVervalVervolging: null
+          sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervolgdFeitIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        eenvoudigeSchuldigverklaring:
+          datumBeslissingDefinitief: 2000-01-23
+          aangetekendBeroep:
+            aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumAangetekendBeroep: 2000-01-23
+          sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervolgdFeitIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        nonBisInIdem:
+          datumBeslissingDefinitief: 2000-01-23
+          aangetekendBeroep:
+            aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            datumAangetekendBeroep: 2000-01-23
+          sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          vervolgdFeitIds:
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctie:
+          $ref: "#/components/schemas/GetRecidiveSanctiebeslissingsonderdeelSanctieDetailsDto"
+        opschorting:
+          $ref: "#/components/schemas/GetRecidiveSanctiebeslissingsonderdeelOpschortingDetailsDto"
+        vervalVervolging:
+          $ref: "#/components/schemas/GetRecidiveSanctiebeslissingsonderdeelVervalVervolgingDetailsDto"
+        vrijspraak:
+          $ref: "#/components/schemas/GetRecidiveSanctiebeslissingsonderdeelVrijspraakDetailsDto"
+        eenvoudigeSchuldigverklaring:
+          $ref: "#/components/schemas/GetRecidiveSanctiebeslissingsonderdeelEenvoudigeSchuldigverklaringDetailsDto"
+        afgeslotenZonderBeslissing:
+          $ref: "#/components/schemas/GetRecidiveSanctiebeslissingsonderdeelAfgeslotenZonderBeslissingDetailsDto"
+        nonBisInIdem:
+          $ref: "#/components/schemas/GetRecidiveSanctiebeslissingsonderdeelNonBisInIdemDetailsDto"
+      type: object
+    BedragDto:
+      example:
+        valuta: null
+        waarde: 0.24021358869347653
+      properties:
+        waarde:
+          minimum: 0.01
+          multipleOf: 0.01
+          type: number
+        valuta:
+          $ref: "#/components/schemas/ValutaEnum"
+      required:
+      - valuta
+      - waarde
+      type: object
+    GeslotenPeriodeDto:
+      example:
+        einde: 2000-01-23
+        begin: 2000-01-23
+      properties:
+        begin:
+          format: date
+          type: string
+        einde:
+          format: date
+          type: string
+      required:
+      - begin
+      - einde
+      type: object
+    BetalingsstatusEnum:
+      enum:
+      - OPENSTAAND
+      - TIJDIG_BETAALD
+      type: string
+    NatuurlijkPersoonAnderIdentificatienummerDto:
+      example:
+        waarde: waarde
+        type: null
+      properties:
+        type:
+          $ref: "#/components/schemas/NatuurlijkPersoonAnderIdentificatienummerTypeEnum"
+        waarde:
+          type: string
+      required:
+      - type
+      - waarde
+      type: object
+    TypeRechtspersoonEnum:
+      enum:
+      - PARKET
+      - ANDERE
+      type: string
+    RechtspersoonAnderIdentificatienummerDto:
+      example:
+        waarde: waarde
+        type: null
+      properties:
+        type:
+          $ref: "#/components/schemas/RechtspersoonAnderIdentificatienummerTypeEnum"
+        waarde:
+          type: string
+      required:
+      - type
+      - waarde
+      type: object
+    TypePvEnum:
+      enum:
+      - AANVANKELIJK
+      - NAVOLGEND
+      - NAVOLGEND_BESLOTEN_COMMUNICATIE_OM
+      type: string
+    GetRecidiveSanctiedossierSummaryDto:
+      example:
+        sanctiedossiernummer: sanctiedossiernummer
+        sanctiedossierId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctiedossierId:
+          format: uuid
+          type: string
+        sanctiedossiernummer:
+          pattern: "^SD-\\d{4}-\\d{7}$"
+          type: string
+      required:
+      - sanctiedossierId
+      - sanctiedossiernummer
+      type: object
+    TypeSepotEnum:
+      enum:
+      - TECHNISCHE_SEPOT
+      - OPPORTUNITEITSSEPOT
+      type: string
+    GetRecidiveSanctiebeslissingsonderdeelSanctieDetailsDto:
+      example:
+        datumBeslissingDefinitief: 2000-01-23
+        aangetekendBeroep:
+          aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumAangetekendBeroep: 2000-01-23
+        bestuurlijkeGeldboete:
+          omschrijving: omschrijving
+          betalingsperiode:
+            einde: 2000-01-23
+            begin: 2000-01-23
+          uitstel:
+            probatievoorwaarde: probatievoorwaarde
+            herroeping:
+              omschrijvingBeslissing: omschrijvingBeslissing
+              herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+              datumHerroepen: 2000-01-23
+              datumBeslissingHerroeping: 2000-01-23
+              redenHerroepen: null
+            bedrag:
+              valuta: null
+              waarde: 0.24021358869347653
+            periode:
+              einde: 2000-01-23
+              begin: 2000-01-23
+          bedrag:
+            valuta: null
+            waarde: 0.24021358869347653
+        aanvullendeSanctieAndere:
+          omschrijving: omschrijving
+        verbeurdverklaring:
+          omschrijving: omschrijving
+          type: null
+          bedrag:
+            valuta: null
+            waarde: 0.24021358869347653
+        uitsluitingVanSteun:
+          omschrijving: omschrijving
+          type: null
+          periode:
+            einde: 2000-01-23
+            begin: 2000-01-23
+        sanctieprocedure: null
+        sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vervolgdFeitIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctiebeslissingsonderdeelId:
+          format: uuid
+          type: string
+        datumBeslissingDefinitief:
+          format: date
+          type: string
+        aangetekendBeroep:
+          $ref: "#/components/schemas/AangetekendBeroepDto"
+        vervolgdFeitIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+        sanctieprocedure:
+          $ref: "#/components/schemas/SanctieprocedureEnum"
+        bestuurlijkeGeldboete:
+          $ref: "#/components/schemas/BestuurlijkeGeldboeteDto"
+        verbeurdverklaring:
+          $ref: "#/components/schemas/VerbeurdverklaringDto"
+        uitsluitingVanSteun:
+          $ref: "#/components/schemas/UitsluitingVanSteunDto"
+        aanvullendeSanctieAndere:
+          $ref: "#/components/schemas/AanvullendeSanctieAndereDto"
+      required:
+      - bestuurlijkeGeldboete
+      - sanctiebeslissingsonderdeelId
+      - sanctieprocedure
+      - stukId
+      - vervolgdFeitIds
+      type: object
+    GetRecidiveSanctiebeslissingsonderdeelOpschortingDetailsDto:
+      example:
+        datumBeslissingDefinitief: 2000-01-23
+        aangetekendBeroep:
+          aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumAangetekendBeroep: 2000-01-23
+        opschortingProefperiode:
+          einde: 2000-01-23
+          begin: 2000-01-23
+        probatievoorwaarde: probatievoorwaarde
+        sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        herroeping:
+          omschrijvingBeslissing: omschrijvingBeslissing
+          herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+          datumHerroepen: 2000-01-23
+          datumBeslissingHerroeping: 2000-01-23
+          redenHerroepen: null
+        vervolgdFeitIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctiebeslissingsonderdeelId:
+          format: uuid
+          type: string
+        datumBeslissingDefinitief:
+          format: date
+          type: string
+        aangetekendBeroep:
+          $ref: "#/components/schemas/AangetekendBeroepDto"
+        herroeping:
+          $ref: "#/components/schemas/HerroepingDto"
+        vervolgdFeitIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+        opschortingProefperiode:
+          $ref: "#/components/schemas/GeslotenPeriodeDto"
+        probatievoorwaarde:
+          type: string
+      required:
+      - opschortingProefperiode
+      - sanctiebeslissingsonderdeelId
+      - vervolgdFeitIds
+      type: object
+    GetRecidiveSanctiebeslissingsonderdeelVervalVervolgingDetailsDto:
+      example:
+        datumBeslissingDefinitief: 2000-01-23
+        aangetekendBeroep:
+          aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumAangetekendBeroep: 2000-01-23
+        redenVervalVervolging: null
+        sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vervolgdFeitIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctiebeslissingsonderdeelId:
+          format: uuid
+          type: string
+        datumBeslissingDefinitief:
+          format: date
+          type: string
+        aangetekendBeroep:
+          $ref: "#/components/schemas/AangetekendBeroepDto"
+        vervolgdFeitIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+        redenVervalVervolging:
+          $ref: "#/components/schemas/RedenVervalVervolgingEnum"
+      required:
+      - redenVervalVervolging
+      - sanctiebeslissingsonderdeelId
+      - vervolgdFeitIds
+      type: object
+    GetRecidiveSanctiebeslissingsonderdeelVrijspraakDetailsDto:
+      example:
+        datumBeslissingDefinitief: 2000-01-23
+        aangetekendBeroep:
+          aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumAangetekendBeroep: 2000-01-23
+        sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vervolgdFeitIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctiebeslissingsonderdeelId:
+          format: uuid
+          type: string
+        datumBeslissingDefinitief:
+          format: date
+          type: string
+        aangetekendBeroep:
+          $ref: "#/components/schemas/AangetekendBeroepDto"
+        vervolgdFeitIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+      required:
+      - sanctiebeslissingsonderdeelId
+      - vervolgdFeitIds
+      type: object
+    GetRecidiveSanctiebeslissingsonderdeelEenvoudigeSchuldigverklaringDetailsDto:
+      example:
+        datumBeslissingDefinitief: 2000-01-23
+        aangetekendBeroep:
+          aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumAangetekendBeroep: 2000-01-23
+        sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vervolgdFeitIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctiebeslissingsonderdeelId:
+          format: uuid
+          type: string
+        datumBeslissingDefinitief:
+          format: date
+          type: string
+        aangetekendBeroep:
+          $ref: "#/components/schemas/AangetekendBeroepDto"
+        vervolgdFeitIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+      required:
+      - sanctiebeslissingsonderdeelId
+      - vervolgdFeitIds
+      type: object
+    GetRecidiveSanctiebeslissingsonderdeelAfgeslotenZonderBeslissingDetailsDto:
+      example:
+        datumBeslissingDefinitief: 2000-01-23
+        aangetekendBeroep:
+          aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumAangetekendBeroep: 2000-01-23
+        sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vervolgdFeitIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctiebeslissingsonderdeelId:
+          format: uuid
+          type: string
+        datumBeslissingDefinitief:
+          format: date
+          type: string
+        aangetekendBeroep:
+          $ref: "#/components/schemas/AangetekendBeroepDto"
+        vervolgdFeitIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+      required:
+      - sanctiebeslissingsonderdeelId
+      - vervolgdFeitIds
+      type: object
+    GetRecidiveSanctiebeslissingsonderdeelNonBisInIdemDetailsDto:
+      example:
+        datumBeslissingDefinitief: 2000-01-23
+        aangetekendBeroep:
+          aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          datumAangetekendBeroep: 2000-01-23
+        sanctiebeslissingsonderdeelId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        vervolgdFeitIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        sanctiebeslissingsonderdeelId:
+          format: uuid
+          type: string
+        datumBeslissingDefinitief:
+          format: date
+          type: string
+        aangetekendBeroep:
+          $ref: "#/components/schemas/AangetekendBeroepDto"
+        vervolgdFeitIds:
+          items:
+            format: uuid
+            type: string
+          type: array
+      required:
+      - sanctiebeslissingsonderdeelId
+      - vervolgdFeitIds
+      type: object
+    ValutaEnum:
+      enum:
+      - EUR
+      format: iso-4217
+      type: string
+    NatuurlijkPersoonAnderIdentificatienummerTypeEnum:
+      enum:
+      - PASPOORTNUMMER
+      - IDENTITEITSKAARTNUMMER
+      - RIJBEWIJSNUMMER
+      type: string
+    RechtspersoonAnderIdentificatienummerTypeEnum:
+      enum:
+      - BUITENLANDS_BTW_NUMMER
+      - VOP_NUMMER
+      type: string
+    AangetekendBeroepDto:
+      example:
+        aangetekendBeroepStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        datumAangetekendBeroep: 2000-01-23
+      properties:
+        aangetekendBeroepStukId:
+          format: uuid
+          type: string
+        datumAangetekendBeroep:
+          format: date
+          type: string
+      required:
+      - aangetekendBeroepStukId
+      - datumAangetekendBeroep
+      type: object
+    SanctieprocedureEnum:
+      enum:
+      - GEWONE_BESTUURLIJKE_SANCTIEPROCEDURE
+      - VEREENVOUDIGDE_BESTUURLIJKE_SANCTIEPROCEDURE
+      type: string
+    BestuurlijkeGeldboeteDto:
+      example:
+        omschrijving: omschrijving
+        betalingsperiode:
+          einde: 2000-01-23
+          begin: 2000-01-23
+        uitstel:
+          probatievoorwaarde: probatievoorwaarde
+          herroeping:
+            omschrijvingBeslissing: omschrijvingBeslissing
+            herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+            datumHerroepen: 2000-01-23
+            datumBeslissingHerroeping: 2000-01-23
+            redenHerroepen: null
+          bedrag:
+            valuta: null
+            waarde: 0.24021358869347653
+          periode:
+            einde: 2000-01-23
+            begin: 2000-01-23
+        bedrag:
+          valuta: null
+          waarde: 0.24021358869347653
+      properties:
+        omschrijving:
+          type: string
+        bedrag:
+          $ref: "#/components/schemas/BedragDto"
+        betalingsperiode:
+          $ref: "#/components/schemas/GeslotenPeriodeDto"
+        uitstel:
+          $ref: "#/components/schemas/BestuurlijkeGeldboeteUitstelDto"
+      required:
+      - bedrag
+      - betalingsperiode
+      type: object
+    VerbeurdverklaringDto:
+      example:
+        omschrijving: omschrijving
+        type: null
+        bedrag:
+          valuta: null
+          waarde: 0.24021358869347653
+      properties:
+        omschrijving:
+          type: string
+        type:
+          $ref: "#/components/schemas/TypeVerbeurdverklaringEnum"
+        bedrag:
+          $ref: "#/components/schemas/BedragDto"
+      required:
+      - type
+      type: object
+    UitsluitingVanSteunDto:
+      example:
+        omschrijving: omschrijving
+        type: null
+        periode:
+          einde: 2000-01-23
+          begin: 2000-01-23
+      properties:
+        omschrijving:
+          type: string
+        type:
+          $ref: "#/components/schemas/TypeUitsluitingEnum"
+        periode:
+          $ref: "#/components/schemas/GeslotenPeriodeDto"
+      required:
+      - periode
+      - type
+      type: object
+    AanvullendeSanctieAndereDto:
+      example:
+        omschrijving: omschrijving
+      properties:
+        omschrijving:
+          type: string
+      required:
+      - omschrijving
+      type: object
+    HerroepingDto:
+      example:
+        omschrijvingBeslissing: omschrijvingBeslissing
+        herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+        datumHerroepen: 2000-01-23
+        datumBeslissingHerroeping: 2000-01-23
+        redenHerroepen: null
+      properties:
+        datumHerroepen:
+          format: date
+          type: string
+        redenHerroepen:
+          $ref: "#/components/schemas/RedenHerroepingEnum"
+        omschrijvingRedenHerroepen:
+          type: string
+        datumBeslissingHerroeping:
+          format: date
+          type: string
+        omschrijvingBeslissing:
+          type: string
+        herroepenStukId:
+          format: uuid
+          type: string
+      required:
+      - datumHerroepen
+      - herroepenStukId
+      - redenHerroepen
+      type: object
+    RedenVervalVervolgingEnum:
+      enum:
+      - OVERLIJDEN
+      - AFSLUITING_VEREFFENING
+      - GERECHTELIJKE_ONTBINDING
+      - ONTBINDING_ZONDER_VEREFFENING
+      - VERJARING
+      type: string
+    BestuurlijkeGeldboeteUitstelDto:
+      example:
+        probatievoorwaarde: probatievoorwaarde
+        herroeping:
+          omschrijvingBeslissing: omschrijvingBeslissing
+          herroepenStukId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          omschrijvingRedenHerroepen: omschrijvingRedenHerroepen
+          datumHerroepen: 2000-01-23
+          datumBeslissingHerroeping: 2000-01-23
+          redenHerroepen: null
+        bedrag:
+          valuta: null
+          waarde: 0.24021358869347653
+        periode:
+          einde: 2000-01-23
+          begin: 2000-01-23
+      properties:
+        periode:
+          $ref: "#/components/schemas/GeslotenPeriodeDto"
+        bedrag:
+          $ref: "#/components/schemas/BedragDto"
+        probatievoorwaarde:
+          type: string
+        herroeping:
+          $ref: "#/components/schemas/HerroepingDto"
+      required:
+      - periode
+      type: object
+    TypeVerbeurdverklaringEnum:
+      enum:
+      - EIGENDOM_VORDEREN
+      - TERUGBETALING_VERMOGENSDEEL
+      - EXPERTISEKOSTEN
+      type: string
+    TypeUitsluitingEnum:
+      enum:
+      - GEHEEL
+      - VOORWAARDELIJK
+      - GEDEELTELIJK
+      type: string
+    RedenHerroepingEnum:
+      enum:
+      - PLEGEN_VAN_NIEUW_FEIT_TIJDENS_PROEFPERIODE
+      - NIET_NALEVEN_VAN_PROBATIEVOORWAARDEN
+      type: string

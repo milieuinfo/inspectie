@@ -1,0 +1,882 @@
+openapi: 3.0.0
+info:
+  title: Docubox module
+  version: R115
+servers:
+- description: Lokale omgeving
+  url: http://localhost:8080/api
+- description: Test omgeving
+  url: https://handhaving.api.test-vlaanderen.be/api
+- description: Integratie omgeving
+  url: https://integration.handhaving.api.tni-vlaanderen.be/api
+- description: Acceptatie omgeving
+  url: https://handhaving.api.tni-vlaanderen.be/api
+- description: Productie omgeving
+  url: https://handhaving.api.vlaanderen.be/api
+tags:
+- description: Alle E-loket API calls met betrekking tot Docubox berichten.
+  name: EloketDocubox
+- description: Alle MijnBurgerprofiel API calls met betrekking tot Docubox berichten.
+  name: MbpDocubox
+paths:
+  /eloketvoorondernemers/v2/berichten:
+    get:
+      description: v2.1.0
+      operationId: getOverzichtDocuboxBerichtenByKboNummerV2
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: Het kbo nummer van een belanghebbende
+        in: query
+        name: kboNummer
+        required: true
+        schema:
+          type: string
+      - description: Volgnummer van het eerstvolgend resultaat
+        in: query
+        name: offset
+        required: false
+        schema:
+          default: 0
+          type: integer
+      - description: Aantal resultaten om weer te geven
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetOverzichtDocuboxBerichtenSearchResultV2"
+          description: De docubox berichten die voldoen aan de zoekcriteria werden
+            opgevraagd.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag de docubox berichten op aan de hand van een kbonummer
+      tags:
+      - EloketDocubox
+  /eloketvoorondernemers/v2/berichten/{shortcode}:
+    get:
+      description: v2.1.0
+      operationId: getDocuboxBerichtByShortcodeV2
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De shortcode van een bericht
+        in: path
+        name: shortcode
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetDocuboxBerichtDtoV2"
+          description: Een docubox bericht werd opgevraagd.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens foute structuur van de aanvraag.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag een docubox bericht op aan de hand van een shortcode
+      tags:
+      - EloketDocubox
+  /eloketvoorondernemers/v2/berichten/{shortcode}/download:
+    get:
+      description: v2.0.0
+      operationId: downloadDocuboxDocumentByIdV2
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De shortcode van een bericht
+        in: path
+        name: shortcode
+        required: true
+        schema:
+          type: string
+      - description: De id van een docubox document
+        in: query
+        name: documentId
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/octet-stream:
+              schema:
+                format: binary
+                type: string
+          description: Het docubox document werd gedownload.
+          headers:
+            content-length:
+              description: De lengte in bytes van het document
+              schema:
+                minimum: 0
+                type: number
+            content-disposition:
+              description: Bevat informatie over het verwerken van de respons payload
+                en aanvullende informatie zoals de documentnaam
+              schema:
+                type: string
+        "302":
+          description: Er werd omgeleid naar de download url voor dit docubox document
+          headers:
+            location:
+              description: De URI naar de resource
+              schema:
+                format: uri
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Download een docubox document aan de hand van een documentId
+      tags:
+      - EloketDocubox
+  /mijnburgerprofiel/v2/berichten:
+    get:
+      description: v2.1.0
+      operationId: getOverzichtDocuboxBerichtenByInszV2
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De INSZ van een gebruiker van MBP
+        in: query
+        name: insz
+        required: true
+        schema:
+          pattern: "^\\d{2}.\\d{2}.\\d{2}-\\d{3}.\\d{2}$"
+          type: string
+      - description: Volgnummer van het eerstvolgend resultaat
+        in: query
+        name: offset
+        required: false
+        schema:
+          default: 0
+          type: integer
+      - description: Aantal resultaten om weer te geven
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetOverzichtDocuboxBerichtenSearchResultV2"
+          description: De docubox berichten die voldoen aan de zoekcriteria werden
+            opgevraagd.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag de docubox berichten op aan de hand van een insz
+      tags:
+      - MbpDocubox
+  /mijnburgerprofiel/v2/berichten/{shortcode}:
+    get:
+      description: v2.1.0
+      operationId: getDocuboxBerichtByShortcodeV2
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De shortcode van een bericht
+        in: path
+        name: shortcode
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetDocuboxBerichtDtoV2"
+          description: Een docubox bericht werd opgevraagd.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens foute structuur van de aanvraag.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Vraag een docubox bericht op aan de hand van een shortcode
+      tags:
+      - MbpDocubox
+  /mijnburgerprofiel/v2/berichten/{shortcode}/download:
+    get:
+      description: v2.0.0
+      operationId: downloadDocuboxDocumentByIdV2
+      parameters:
+      - in: header
+        name: X-Correlation-Id
+        required: false
+        schema:
+          description: De X-Correlation-Id header is een unieke id over meerdere requests
+            die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+            te identificeren
+          type: string
+      - in: header
+        name: X-Request-Id
+        required: false
+        schema:
+          description: De X-Request-Id header is een unieke id per request
+          type: string
+      - description: De shortcode van een bericht
+        in: path
+        name: shortcode
+        required: true
+        schema:
+          type: string
+      - description: De id van een docubox document
+        in: query
+        name: documentId
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/octet-stream:
+              schema:
+                format: binary
+                type: string
+          description: Het docubox document werd gedownload.
+          headers:
+            content-length:
+              description: De lengte in bytes van het document
+              schema:
+                minimum: 0
+                type: number
+            content-disposition:
+              description: Bevat informatie over het verwerken van de respons payload
+                en aanvullende informatie zoals de documentnaam
+              schema:
+                type: string
+        "302":
+          description: Er werd omgeleid naar de download url voor dit docubox document
+          headers:
+            location:
+              description: De URI naar de resource
+              schema:
+                format: uri
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens ontoereikende machtiging.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onbestaande resource.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardErrorPayloadDto"
+          description: De aanvraag is mislukt wegens een onverwachte fout.
+      summary: Download een docubox document aan de hand van een documentId
+      tags:
+      - MbpDocubox
+components:
+  parameters:
+    CorrelationId:
+      in: header
+      name: X-Correlation-Id
+      required: false
+      schema:
+        description: De X-Correlation-Id header is een unieke id over meerdere requests
+          die de mogelijkheid biedt deze requests aan elkaar te linken om een transactie
+          te identificeren
+        type: string
+    RequestId:
+      in: header
+      name: X-Request-Id
+      required: false
+      schema:
+        description: De X-Request-Id header is een unieke id per request
+        type: string
+    KboNummerQuery:
+      description: Het kbo nummer van een belanghebbende
+      in: query
+      name: kboNummer
+      required: true
+      schema:
+        type: string
+    PaginatieOffsetQuery:
+      description: Volgnummer van het eerstvolgend resultaat
+      in: query
+      name: offset
+      required: false
+      schema:
+        default: 0
+        type: integer
+    PaginatieLimitQuery:
+      description: Aantal resultaten om weer te geven
+      in: query
+      name: limit
+      required: false
+      schema:
+        default: 10
+        type: integer
+    ShortcodePath:
+      description: De shortcode van een bericht
+      in: path
+      name: shortcode
+      required: true
+      schema:
+        type: string
+    DocumentIdQuery:
+      description: De id van een docubox document
+      in: query
+      name: documentId
+      required: true
+      schema:
+        type: string
+    InszQuery:
+      description: De INSZ van een gebruiker van MBP
+      in: query
+      name: insz
+      required: true
+      schema:
+        pattern: "^\\d{2}.\\d{2}.\\d{2}-\\d{3}.\\d{2}$"
+        type: string
+  responses:
+    "401":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens niet geautoriseerd te zijn.
+    "403":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens ontoereikende machtiging.
+    "500":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onverwachte fout.
+    "400":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens foute structuur van de aanvraag.
+    "404":
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StandardErrorPayloadDto"
+      description: De aanvraag is mislukt wegens een onbestaande resource.
+  schemas:
+    GetOverzichtDocuboxBerichtenSearchResultV2:
+      example:
+        metadata:
+          retrievedElements: 1.4658129805029452
+          offset: 0
+          limit: 6
+          totalElements: 5.962133916683182
+        data:
+        - ontvanger:
+            terAttentieVan: terAttentieVan
+            voornaam: voornaam
+            identificatienummer: identificatienummer
+            naam: naam
+          gelezen: true
+          datumVerzonden: 2000-01-23
+          documenten:
+          - documentId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentTitel: null
+            documentOndertitel: null
+            documentgrootte: 5
+          - documentId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentTitel: null
+            documentOndertitel: null
+            documentgrootte: 5
+          afzender:
+            hoofdAdres:
+              busnummer: busnummer
+              huisnummer: huisnummer
+              postcode: postcode
+              land: land
+              straatnaam: straatnaam
+              gemeentenaam: gemeentenaam
+            contactgegevens:
+              telefoonnummer: telefoonnummer
+              contactformulier: contactformulier
+              emailadres: emailadres
+            identificatienummer: identificatienummer
+            naam: naam
+          shortcode: shortcode
+        - ontvanger:
+            terAttentieVan: terAttentieVan
+            voornaam: voornaam
+            identificatienummer: identificatienummer
+            naam: naam
+          gelezen: true
+          datumVerzonden: 2000-01-23
+          documenten:
+          - documentId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentTitel: null
+            documentOndertitel: null
+            documentgrootte: 5
+          - documentId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            documentTitel: null
+            documentOndertitel: null
+            documentgrootte: 5
+          afzender:
+            hoofdAdres:
+              busnummer: busnummer
+              huisnummer: huisnummer
+              postcode: postcode
+              land: land
+              straatnaam: straatnaam
+              gemeentenaam: gemeentenaam
+            contactgegevens:
+              telefoonnummer: telefoonnummer
+              contactformulier: contactformulier
+              emailadres: emailadres
+            identificatienummer: identificatienummer
+            naam: naam
+          shortcode: shortcode
+      properties:
+        metadata:
+          $ref: "#/components/schemas/PaginatieMetadataDto"
+        data:
+          items:
+            $ref: "#/components/schemas/GetDocuboxBerichtDtoV2"
+          type: array
+      required:
+      - data
+      - metadata
+      type: object
+    StandardErrorPayloadDto:
+      properties:
+        timestamp:
+          format: date-time
+          type: string
+        errorId:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+      required:
+      - instance
+      - status
+      - timestamp
+      - title
+      type: object
+    GetDocuboxBerichtDtoV2:
+      example:
+        ontvanger:
+          terAttentieVan: terAttentieVan
+          voornaam: voornaam
+          identificatienummer: identificatienummer
+          naam: naam
+        gelezen: true
+        datumVerzonden: 2000-01-23
+        documenten:
+        - documentId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          documentTitel: null
+          documentOndertitel: null
+          documentgrootte: 5
+        - documentId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          documentTitel: null
+          documentOndertitel: null
+          documentgrootte: 5
+        afzender:
+          hoofdAdres:
+            busnummer: busnummer
+            huisnummer: huisnummer
+            postcode: postcode
+            land: land
+            straatnaam: straatnaam
+            gemeentenaam: gemeentenaam
+          contactgegevens:
+            telefoonnummer: telefoonnummer
+            contactformulier: contactformulier
+            emailadres: emailadres
+          identificatienummer: identificatienummer
+          naam: naam
+        shortcode: shortcode
+      properties:
+        afzender:
+          $ref: "#/components/schemas/DocuboxBerichtVerzenderDto"
+        ontvanger:
+          $ref: "#/components/schemas/DocuboxBerichtOntvangerDto"
+        datumVerzonden:
+          format: date
+          type: string
+        documenten:
+          items:
+            $ref: "#/components/schemas/GetDocuboxDocumentDtoV2"
+          type: array
+        shortcode:
+          type: string
+        gelezen:
+          type: boolean
+      required:
+      - afzender
+      - datumVerzonden
+      - gelezen
+      - ontvanger
+      - shortcode
+      type: object
+    PaginatieMetadataDto:
+      example:
+        retrievedElements: 1.4658129805029452
+        offset: 0
+        limit: 6
+        totalElements: 5.962133916683182
+      properties:
+        offset:
+          type: integer
+        limit:
+          type: integer
+        retrievedElements:
+          type: number
+        totalElements:
+          type: number
+      required:
+      - limit
+      - offset
+      - retrievedElements
+      - totalElements
+      type: object
+    DocuboxBerichtVerzenderDto:
+      example:
+        hoofdAdres:
+          busnummer: busnummer
+          huisnummer: huisnummer
+          postcode: postcode
+          land: land
+          straatnaam: straatnaam
+          gemeentenaam: gemeentenaam
+        contactgegevens:
+          telefoonnummer: telefoonnummer
+          contactformulier: contactformulier
+          emailadres: emailadres
+        identificatienummer: identificatienummer
+        naam: naam
+      properties:
+        identificatienummer:
+          type: string
+        naam:
+          type: string
+        hoofdAdres:
+          $ref: "#/components/schemas/GetDocuboxBerichtVerzenderAdresDto"
+        contactgegevens:
+          $ref: "#/components/schemas/DocuboxBerichtContactgegevensDto"
+      required:
+      - identificatienummer
+      type: object
+    DocuboxBerichtOntvangerDto:
+      example:
+        terAttentieVan: terAttentieVan
+        voornaam: voornaam
+        identificatienummer: identificatienummer
+        naam: naam
+      properties:
+        identificatienummer:
+          type: string
+        naam:
+          type: string
+        voornaam:
+          type: string
+        terAttentieVan:
+          type: string
+      required:
+      - identificatienummer
+      type: object
+    GetDocuboxDocumentDtoV2:
+      example:
+        documentId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        documentTitel: null
+        documentOndertitel: null
+        documentgrootte: 5
+      properties:
+        documentId:
+          format: uuid
+          type: string
+        documentTitel:
+          $ref: "#/components/schemas/DocumentTitelEnumAll"
+        documentOndertitel:
+          $ref: "#/components/schemas/DocumentOndertitelEnum"
+        documentgrootte:
+          format: int64
+          type: integer
+      required:
+      - documentId
+      - documentTitel
+      - documentgrootte
+      type: object
+    GetDocuboxBerichtVerzenderAdresDto:
+      example:
+        busnummer: busnummer
+        huisnummer: huisnummer
+        postcode: postcode
+        land: land
+        straatnaam: straatnaam
+        gemeentenaam: gemeentenaam
+      properties:
+        straatnaam:
+          type: string
+        huisnummer:
+          type: string
+        busnummer:
+          type: string
+        postcode:
+          type: string
+        gemeentenaam:
+          type: string
+        land:
+          type: string
+      type: object
+    DocuboxBerichtContactgegevensDto:
+      example:
+        telefoonnummer: telefoonnummer
+        contactformulier: contactformulier
+        emailadres: emailadres
+      properties:
+        emailadres:
+          type: string
+        telefoonnummer:
+          type: string
+        contactformulier:
+          type: string
+      type: object
+    DocumentTitelEnumAll:
+      enum:
+      - PROCES_VERBAAL
+      - VERSLAG_VAN_VASTSTELLING
+      - ADMINISTRATIEF_VERSLAG
+      - BESLISSING_BEBOETINGSINSTANTIE
+      - KENNISGEVING_BEBOETINGSINSTANTIE
+      - GEINTEGREERDE_BESLISSING
+      - BESTUURSDOCUMENT
+      - SCHRIFTELIJK_VERWEER
+      - WAARSCHUWING
+      - SCHRIFTELIJKE_RAADGEVING
+      - CONTROLEVERSLAG
+      - GERECHTELIJK_BEROEP
+      - GERECHTELIJKE_BEROEPSBESLISSING
+      - ADMINISTRATIEF_BEROEP
+      - ADMINISTRATIEVE_BEROEPSBESLISSING
+      - AANMANING
+      - HERSTELVORDERING
+      - KENNISGEVING_HERSTELINSTANTIE
+      - HERSTELBESLISSING
+      - BEVEILIGINGSBESLISSING
+      - BEKRACHTIGINGSBESLISSING
+      - HERSTELSCHIKKING
+      - ATTEST_VAN_UITVOERING_OF_DOORHALING
+      - OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING
+      - HANDHAVINGSVERZOEK
+      - BESLISSING_OP_HANDHAVINGSVERZOEK
+      - AFZONDERLIJKE_NOTARIELE_AKTE
+      - BESLISSINGSFICHE_PARKET
+      - UITVOERBAAR_GEWAARMERKTE_BESLISSING
+      - HERROEPING_BESLISSING
+      - BESTUURLIJKE_HERSTELBESLISSING
+      - GERECHTELIJKE_HERSTELBESLISSING
+      - BESTUURLIJKE_BEVEILIGINGSBESLISSING
+      - GERECHTELIJKE_BEVEILIGINGSBESLISSING
+      - BURGERLIJKE_DAGVAARDING
+      - STRAFRECHTELIJKE_DAGVAARDING
+      - ATTEST_VAN_NIET_UITVOERING
+      - MELDING_VAN_UITVOERING
+      - VERLENGING_UITVOERINGSTERMIJN
+      type: string
+    DocumentOndertitelEnum:
+      enum:
+      - AANVANKELIJK
+      - NAVOLGEND
+      - NAVOLGEND_BESLOTEN_COMMUNICATIE_OM
+      type: string

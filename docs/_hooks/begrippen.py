@@ -8,21 +8,29 @@ anker op de slug van zijn IRI, zodat andere pagina's ernaar kunnen linken
 
 Controles (een fout breekt `mkdocs build --strict`): elk begrip heeft een voorkeursterm en een
 definitie in het Nederlands en een bron (`dc:source` als tekst, `dct:source` als IRI; een tekst in
-`dct:source` is een fout), en elke `skos:broader`/`skos:related` wijst naar een
-begrip in de thesaurus.
+`dct:source` is een fout), elke `skos:broader`/`skos:related` wijst naar een
+begrip in de thesaurus, en elke `skos:exactMatch`/`closeMatch`/`narrowMatch` naar het Vlaams
+Handhavingsplatform wijst naar een waarde in de gegenereerde codelijsten (`vhp/vhp.ttl`).
+Een opgeheven begrip (`owl:deprecated true`) krijgt de vermelding *opgeheven*, zijn
+`skos:historyNote` en een link naar het begrip dat het vervangt (`dct:isReplacedBy`, dat ook naar
+een begrip in de thesaurus moet wijzen).
 """
 
 import logging
 from pathlib import Path
 
-from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DC, DCTERMS, RDF, SKOS
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DC, DCTERMS, OWL, RDF, SKOS
 
 log = logging.getLogger("mkdocs.hooks.begrippen")
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = (ROOT / "src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme"
           / "inspectie_thesaurus/inspectie_thesaurus.ttl")
+VHP = SOURCE.parents[1] / "vhp/vhp.ttl"
+VHP_CONCEPT = "https://data.omgeving.vlaanderen.be/id/concept/vhp_"
+MATCHES = ((SKOS.exactMatch, "gelijk aan"), (SKOS.closeMatch, "bijna gelijk aan"),
+           (SKOS.narrowMatch, "enger"))
 REPO_URL = "https://github.com/milieuinfo/inspectie"
 SCHEME = URIRef("https://data.omgeving.vlaanderen.be/id/conceptscheme/inspectie_thesaurus")
 CONCEPT = Namespace("https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/")
@@ -66,10 +74,15 @@ def _check(graph, concepts):
             if not isinstance(s, URIRef):
                 log.error("Begrip '%s': dct:source '%s' is geen IRI; een bron als tekst hoort in dc:source",
                           label, s)
-        for prop in (SKOS.broader, SKOS.narrower, SKOS.related):
+        for prop in (SKOS.broader, SKOS.narrower, SKOS.related, DCTERMS.isReplacedBy):
             for target in graph.objects(c, prop):
                 if target not in concepts:
                     log.error("Begrip '%s': %s wijst naar %s, dat niet in de thesaurus staat",
+                              label, graph.namespace_manager.qname(prop), target)
+        for prop, _ in MATCHES:
+            for target in graph.objects(c, prop):
+                if str(target).startswith(VHP_CONCEPT) and (target, RDF.type, SKOS.Concept) not in graph:
+                    log.error("Begrip '%s': %s wijst naar %s, dat niet in de VHP-codelijsten staat",
                               label, graph.namespace_manager.qname(prop), target)
 
 
@@ -80,6 +93,10 @@ def _link(concepts, iri):
 def _entry(graph, concepts, c):
     label = concepts[c]
     lines = [f"#### {label} {{ #{_slug(c)} }}", ""]
+    if (c, OWL.deprecated, Literal(True)) in graph:
+        replaced = sorted((_link(concepts, r) for r in graph.objects(c, DCTERMS.isReplacedBy)), key=str.casefold)
+        note = f" Vervangen door {', '.join(replaced)}." if replaced else ""
+        lines += [f"*Opgeheven begrip.*{note}", ""]
     for text in _nl(graph, c, SKOS.definition):
         lines += [text, ""]
     rows = []
@@ -91,11 +108,22 @@ def _entry(graph, concepts, c):
     row("Synoniemen", _nl(graph, c, SKOS.altLabel))
     row("Afbakening", _nl(graph, c, SKOS.scopeNote))
     row("Voorbeeld", _nl(graph, c, SKOS.example))
+    row("Geschiedenis", _nl(graph, c, SKOS.historyNote))
     row("Breder", sorted((_link(concepts, b) for b in graph.objects(c, SKOS.broader)), key=str.casefold))
     narrower = set(graph.objects(c, SKOS.narrower)) | set(graph.subjects(SKOS.broader, c))
     row("Enger", sorted((_link(concepts, n) for n in narrower), key=str.casefold))
     related = set(graph.objects(c, SKOS.related)) | set(graph.subjects(SKOS.related, c))
     row("Verwant", sorted((_link(concepts, r) for r in related), key=str.casefold))
+    vhp = []
+    for prop, relation in MATCHES:
+        for target in sorted(graph.objects(c, prop)):
+            if not str(target).startswith(VHP_CONCEPT):
+                continue
+            scheme = next(graph.objects(target, SKOS.inScheme), None)
+            name = next(iter(_nl(graph, scheme, SKOS.prefLabel)), "") if scheme else ""
+            notation = next(graph.objects(target, SKOS.notation), target)
+            vhp.append(f"{relation} `{notation}` ({name.removeprefix('VHP: ')})")
+    row("In het VHP", vhp)
     texts = sorted(str(s) for s in graph.objects(c, DC.source))
     links = sorted(f"[ELI]({s})" if "/eli/" in str(s) else f"<{s}>"
                    for s in graph.objects(c, DCTERMS.source) if isinstance(s, URIRef))
@@ -129,4 +157,5 @@ def on_page_markdown(markdown, page, config, files):
         return markdown
     graph = Graph()
     graph.parse(SOURCE, format="turtle")
+    graph.parse(VHP, format="turtle")  # enkel voor de labels en de controle van de VHP-verwijzingen
     return markdown + _render(graph)

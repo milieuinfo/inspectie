@@ -25,13 +25,39 @@
 #       skos:related begrip:<verwante term> ;
 #       dc:source "<bron als tekst: workshop, document, artikel van de regelgeving>"@nl ;
 #       dct:source <IRI van de bron, bv. de ELI van een decreet> ;   # waar er een is
+#       skos:exactMatch <begrip in een codelijst van het VHP> ;  # of closeMatch / narrowMatch
 #       skos:inScheme conceptscheme:inspectie_thesaurus .
+#
+# Bron van de definitie (beslist 03/12/2026): de eerste die er een geeft, in deze volgorde:
+#   1. regelgeving (Kaderdecreet Vlaamse Handhaving, DABM, VCRO, VLAREL, ...), met het artikel in
+#      dc:source en de ELI in dct:source;
+#   2. een bestaand model of register (OSLO, RIEPR, AP Omgevingsvergunning, VHP, ELI);
+#   3. de business-analyse (toelichting bij het domeinmodel, workshop, interne handleiding).
+# Letterlijk waar dat kan; een definitie die we afleiden omdat de bron de term niet definieert,
+# krijgt een scopeNote die dat zegt. Geen begrip voor een term die in geen enkele bron staat.
+#
+# Afstemming met het Vlaams Handhavingsplatform (VHP): een begrip dat ook een waarde is in de API
+# van het VHP, wijst daarnaar met skos:exactMatch (zelfde betekenis), skos:closeMatch (bijna, bv.
+# een rol of documenttype naast de instantie of beslissing zelf) of skos:narrowMatch (de VHP-waarde
+# is enger). De codelijsten van het VHP staan in ../vhp/vhp.ttl (gegenereerd); de afstemming in
+# analyse/vhp-afstemming.md.
 
 @prefix skos:          <http://www.w3.org/2004/02/skos/core#> .
 @prefix dc:            <http://purl.org/dc/elements/1.1/> .
 @prefix dct:           <http://purl.org/dc/terms/> .
+@prefix owl:           <http://www.w3.org/2002/07/owl#> .
 @prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/> .
+@prefix riepr:         <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#> .
+@prefix rdfs:          <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ov:            <https://data.vlaanderen.be/ns/omgevingsvergunning#> .
+@prefix eli:           <http://data.europa.eu/eli/ontology#> .
 @prefix begrip:        <https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/> .
+@prefix vhp-feitsoort:      <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_soort/> .
+@prefix vhp-betrokkene:     <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/> .
+@prefix vhp-beslissing:     <https://data.omgeving.vlaanderen.be/id/concept/vhp_publieke_schade_beslissing_type/> .
+@prefix vhp-bestuursdocument: <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/> .
+@prefix vhp-maatregel:      <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_maatregel/> .
+@prefix vhp-herstelbeslissing: <https://data.omgeving.vlaanderen.be/id/concept/vhp_hersteldossier_beslissing_type/> .
 
 conceptscheme:inspectie_thesaurus a skos:ConceptScheme ;
     skos:prefLabel "Thesaurus inspectie"@nl ;
@@ -43,6 +69,7 @@ conceptscheme:inspectie_thesaurus a skos:ConceptScheme ;
 # (geconsolideerde versie in Justel; Justel heeft geen ankers per artikel):
 #   Kaderdecreet Vlaamse Handhaving  https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel
 #   DABM                             https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel
+#   VCRO                             https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel
 # De wet definieert in het meervoud ("beveiligingsmaatregelen"); de voorkeursterm staat in het
 # enkelvoud.
 # ---------------------------------------------------------------------------
@@ -59,6 +86,7 @@ begrip:beboetingsinstantie a skos:Concept ;
     skos:prefLabel "beboetingsinstantie"@nl ;
     skos:definition "de personeelsleden of de entiteiten van de Vlaamse overheid die binnen hetzelfde beleidsdomein of voor dezelfde regelgeving door de Vlaamse Regering belast zijn met de bestuurlijke vervolging en sanctionering van bepaalde misdrijven of inbreuken."@nl ;
     skos:related begrip:bestuurlijke_sanctie ;
+    skos:closeMatch vhp-betrokkene:beboetingsinstanties ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 3° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -68,6 +96,7 @@ begrip:bestuurlijke_beveiligingsbeslissing a skos:Concept ;
     skos:prefLabel "bestuurlijke beveiligingsbeslissing"@nl ;
     skos:definition "het besluit van de toezichthouder of de herstelinstantie waarin wordt beslist over het opleggen van beveiligings-maatregelen."@nl ;
     skos:related begrip:beveiligingsmaatregel , begrip:toezichthouder , begrip:herstelinstantie ;
+    skos:exactMatch vhp-beslissing:bestuurlijkeBeveiligingsbeslissing ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 4° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -77,9 +106,34 @@ begrip:bestuurlijke_herstelbeslissing a skos:Concept ;
     skos:prefLabel "bestuurlijke herstelbeslissing"@nl ;
     skos:definition "het besluit van de herstelinstantie, waarin wordt beslist over het opleggen van publieke herstelmaatregelen."@nl ;
     skos:related begrip:herstelinstantie , begrip:publieke_herstelmaatregel ;
+    skos:closeMatch vhp-bestuursdocument:BESTUURLIJKE_HERSTELBESLISSING ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 5° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuurlijk_herstelbevel a skos:Concept ;
+    skos:prefLabel "bestuurlijk herstelbevel"@nl ;
+    skos:altLabel "herstelbevel"@nl ;
+    skos:definition "een bestuurlijke herstelbeslissing waarin aan de overtreder een hersteltermijn wordt toegekend om de opgelegde publieke herstelmaatregel zelf uit te voeren en om daarvan het bewijs te leveren."@nl ;
+    skos:scopeNote "Het Kaderdecreet definieert het herstelbevel niet in art. 2; de definitie volgt uit art. 52: \"Dat gebeurt via een bestuurlijke herstelbeslissing in de vorm van bestuursdwang of een bestuurlijk herstelbevel. [...] In een bestuurlijk herstelbevel wordt aan de overtreder een hersteltermijn toegekend om de opgelegde publieke herstelmaatregel zelf uit te voeren en om daarvan het bewijs te leveren.\" De overschrijding van de termijn geeft aanleiding tot het verbeuren van een dwangsom of de toepassing van bestuursdwang."@nl ;
+    skos:broader begrip:bestuurlijke_herstelbeslissing ;
+    skos:related begrip:publieke_herstelmaatregel , begrip:bestuursdwang ;
+    skos:exactMatch vhp-herstelbeslissing:HERSTELBEVEL ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuursdwang a skos:Concept ;
+    skos:prefLabel "bestuursdwang"@nl ;
+    skos:definition "een bestuurlijke herstelbeslissing die de herstelinstantie toelaat om onmiddellijk tot de ambtshalve uitvoering van de publieke herstelmaatregel over te gaan, in de plaats en op kosten van de overtreder."@nl ;
+    skos:scopeNote "Het Kaderdecreet definieert bestuursdwang niet in art. 2; de definitie volgt uit art. 52: \"Bestuursdwang laat de herstelinstantie toe om onmiddellijk tot de ambtshalve uitvoering van de publieke herstelmaatregel over te gaan, in de plaats en op kosten van de overtreder.\" Buiten een bestuurlijk herstelbevel alleen bij urgentie of als de aard van het herstel het vereist."@nl ;
+    skos:historyNote "Tot 31/3/2026 regelde de VCRO bestuursdwang voor stedenbouwkundige misdrijven en inbreuken zelf (oud art. 6.4.7): \"Bestuursdwang houdt in dat bestuurlijke maatregelen aan overtreders worden opgelegd door middel van een bestuurlijke beslissing die onmiddellijk uitvoerbaar is en steeds het recht op ambtshalve uitvoering insluit.\" Sinds 1/4/2026 geldt het Kaderdecreet (VCRO, art. 6.1.2)."@nl ;
+    skos:broader begrip:bestuurlijke_herstelbeslissing ;
+    skos:related begrip:publieke_herstelmaatregel , begrip:herstelinstantie ;
+    skos:exactMatch vhp-herstelbeslissing:BESTUURSDWANG ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:bestuurlijke_sanctie a skos:Concept ;
@@ -124,6 +178,27 @@ begrip:gedraging a skos:Concept ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
+begrip:handhavingsdossier a skos:Concept ;
+    skos:prefLabel "handhavingsdossier"@nl ;
+    skos:hiddenLabel "inspectiedossier"@nl ;
+    skos:definition "dossier in het Vlaams Handhavingsplatform dat een of meer vastgestelde feiten bevat, aangemaakt na de vaststelling van feiten die een misdrijf, inbreuk of normschending zijn."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (PostHandhavingsdossierDto); het domeinmodel noemt dit inspectiedossier (beslist 03/12/2026: de VHP-term volgen). Afbakening (03/12/2026): één handhavingsdossier per aanvankelijk proces-verbaal of verslag van vaststelling, met zijn navolgende stukken; het eindigt wanneer de vastgestelde feiten erin afgehandeld zijn (herstel nagegaan, definitieve beslissing of sepot). Nieuwe feiten, ook bij een opvolgende controle, komen in een nieuw handhavingsdossier; de opvolging van oudere feiten gaat met een navolgend stuk naar het oude. Aanleiding, taak, controle en controleverslag hangen aan het stamdossier; een controle zonder schending krijgt geen handhavingsdossier. Bij publieke schade volgen een of meer maatregelendossiers. Ons dossiernummer wordt internNummerInspectiedienst."@nl ;
+    skos:related begrip:vastgesteld_feit , begrip:stamdossier , begrip:maatregelendossier , begrip:hersteldossier , begrip:bestuurlijk_sanctiedossier ;
+    dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Handhavingsdossiers en Proces - Toevoegen handhavingsdossier (geraadpleegd op 03/12/2026)"@nl ;
+    dct:source <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/14911637/Handhavingsdossiers> , <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/9356771> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:maatregelendossier a skos:Concept ;
+    skos:prefLabel "maatregelendossier"@nl ;
+    skos:definition "dossier in het Vlaams Handhavingsplatform dat aangemaakt wordt naar aanleiding van het vaststellen van publieke schade die voortvloeit uit vastgestelde feiten, en dat die publieke schade bevat met alle beslissingen die daarover genomen worden, met uitzondering van het gevolg van de herstelprocedure."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (PostMaatregelendossierDto): het verwijst naar de vastgestelde feiten waaruit de publieke schade voortvloeit, met optioneel het dossiernummer van de herstelinstantie en van het parket. Beslist (03/12/2026): de VHP-term volgen; nul, één of meer maatregelendossiers per handhavingsdossier, aangemaakt wanneer publieke schade wordt vastgesteld. Het gevolg van de herstelprocedure hoort er niet bij: dat zit in het hersteldossier."@nl ;
+    skos:related begrip:publieke_schade , begrip:vastgesteld_feit , begrip:handhavingsdossier , begrip:hersteldossier ;
+    dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Proces - Toevoegen maatregelendossier (geraadpleegd op 03/12/2026)"@nl ;
+    dct:source <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/585269250> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
 begrip:hersteldossier a skos:Concept ;
     skos:prefLabel "hersteldossier"@nl ;
     skos:definition "het dossier dat door de herstelinstantie wordt samengesteld met het oog op de beoordeling of publieke herstelmaatregelen moeten worden opgelegd aan daartoe geïdentificeerde personen."@nl ;
@@ -136,6 +211,7 @@ begrip:hersteldossier a skos:Concept ;
 begrip:herstelinstantie a skos:Concept ;
     skos:prefLabel "herstelinstantie"@nl ;
     skos:definition "de bestuurlijke instantie of personen die voor Vlaamse regelgeving zijn aangewezen om toe te zien op herstel en beveiliging conform dit decreet."@nl ;
+    skos:closeMatch vhp-betrokkene:herstelinstanties ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 15° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -145,6 +221,7 @@ begrip:herstelschikking a skos:Concept ;
     skos:prefLabel "herstelschikking"@nl ;
     skos:definition "de overeenkomst tussen de herstelinstantie en overtreders of andere belanghebbenden die gericht is op het vrijwillig herstel van publieke schade en opgenomen is in een uitvoerbare authentieke akte."@nl ;
     skos:related begrip:herstelinstantie , begrip:publieke_schade ;
+    skos:exactMatch vhp-beslissing:herstelschikking ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 16° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -152,9 +229,12 @@ begrip:herstelschikking a skos:Concept ;
 
 begrip:inbreuk a skos:Concept ;
     skos:prefLabel "inbreuk"@nl ;
+    skos:hiddenLabel "milieu-inbreuk"@nl ;
+    skos:scopeNote "Vóór het Kaderdecreet heette een inbreuk op de milieuregelgeving een milieu-inbreuk (titel XVI DABM). Het geldende recht kent die term niet meer."@nl ;
     skos:definition "de gedragingen die op grond van de geschonden Vlaamse regelgeving uitsluitend met bestuurlijke sancties gesanctioneerd kunnen worden."@nl ;
     skos:broader begrip:gedraging ;
     skos:related begrip:bestuurlijke_sanctie ;
+    skos:exactMatch vhp-feitsoort:INBREUK ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 17° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -164,15 +244,19 @@ begrip:inperkende_maatregel a skos:Concept ;
     skos:definition "de maatregelen die moeten voorkomen dat publieke verliezen optreden of nog verder toenemen."@nl ;
     skos:broader begrip:beveiligingsmaatregel ;
     skos:related begrip:publiek_verlies ;
+    skos:closeMatch vhp-maatregel:INPERKEND ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 18° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:misdrijf a skos:Concept ;
     skos:prefLabel "misdrijf"@nl ;
+    skos:hiddenLabel "milieumisdrijf"@nl ;
+    skos:scopeNote "Vóór het Kaderdecreet heette een misdrijf op de milieuregelgeving een milieumisdrijf (titel XVI DABM). Het geldende recht kent die term niet meer."@nl ;
     skos:definition "de gedragingen die op grond van Vlaamse regelgeving met straffen kunnen worden gesanctioneerd."@nl ;
     skos:broader begrip:gedraging ;
     skos:related begrip:straf ;
+    skos:exactMatch vhp-feitsoort:MISDRIJF ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 19° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -181,6 +265,7 @@ begrip:normschending a skos:Concept ;
     skos:prefLabel "normschending"@nl ;
     skos:definition "de gedragingen die uitdrukkelijk door Vlaamse regelgeving als normschending zijn aangewezen. Die gedragingen zijn verboden, zonder dat ze een misdrijf of een inbreuk uitmaken."@nl ;
     skos:broader begrip:gedraging ;
+    skos:exactMatch vhp-feitsoort:NORMSCHENDING ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 20° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -205,6 +290,8 @@ begrip:publieke_herstelmaatregel a skos:Concept ;
     skos:prefLabel "publieke herstelmaatregel"@nl ;
     skos:definition "de maatregelen die gericht zijn op het herstel van publieke schade."@nl ;
     skos:related begrip:publieke_schade ;
+    skos:narrowMatch vhp-maatregel:FEITELIJK_HERSTEL_VOLLEDIG , vhp-maatregel:FEITELIJK_HERSTEL_GELIJKWAARDIG ,
+        vhp-maatregel:FEITELIJK_HERSTEL_GEDEELTELIJK , vhp-maatregel:FINANCIEEL_HERSTEL ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 23° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -213,9 +300,10 @@ begrip:publieke_herstelmaatregel a skos:Concept ;
 begrip:publieke_schade a skos:Concept ;
     skos:prefLabel "publieke schade"@nl ;
     skos:definition "de onregelmatigheden die het misdrijf, de inbreuk of de normschending vormen of er het gevolg van zijn, en de publieke verliezen die met die onregelmatigheden gepaard gaan."@nl ;
-    skos:related begrip:onregelmatigheid , begrip:publiek_verlies ;
-    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 24° (Codex, versie 30/11/2026)"@nl ;
-    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:scopeNote "Een publieke schade heeft al dan niet een rechtstreekse impact op specifieke onroerende goederen. Daarvan is sprake als de beoogde of opgelegde herstelmaatregelen verplichten om werken uit te voeren die aan een vergunning of toelating onderworpen zijn, verplichten om een aan het onroerend goed verbonden activiteit te staken of te wijzigen die aan een vergunning of toelating onderworpen is, of leiden tot het gedogen van een aan het onroerend goed verbonden onregelmatigheid (Kaderdecreet, art. 85, §1). Dan worden dagvaardingen, kennisgevingen en herstelschikkingen overgeschreven volgens de hypotheekwet, en lichten notarissen en vastgoedmakelaars de partijen in bij de overdracht van het goed (art. 83, §4 en §5). Het VHP vraagt dat bij elke publieke schade (rechtstreekseImpactOnroerendeGoederen, ja of nee) en, bij ja, of de impact een specifieke gebouweenheid treft (impactSpecifiekeGebouweenheid); dan heeft de publieke schade ook een locatie van het soort gebouweenheid. Bv. bodemverontreiniging op een perceel of een volledig gebouw: impact, maar niet op een specifieke gebouweenheid; een overtreding in enkele appartementen: impact op die gebouweenheden. Wie de publieke schade vaststelt en in het maatregelendossier opneemt, beoordeelt de impact: de toezichthouder, of de herstelinstantie na overdracht van het maatregelendossier; de wet wijst daarvoor niemand aan (03/12/2026). Geen eigen begrip: het is een eigenschap van de publieke schade."@nl ;
+    skos:related begrip:onregelmatigheid , begrip:publiek_verlies , begrip:maatregelendossier ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 24°, art. 83 en 85 (Codex, versie 30/11/2026); VHP-documentatie op Confluence, FAQ - maatregelen en Release 94, geraadpleegd 03/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> , <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/919797765> , <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/1310883845> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
@@ -262,7 +350,9 @@ begrip:toezicht a skos:Concept ;
 
 begrip:toezichthouder a skos:Concept ;
     skos:prefLabel "toezichthouder"@nl ;
+    skos:altLabel "inspecteur"@nl ;
     skos:definition "een persoon die bevoegd is om toezicht en opsporing uit te oefenen."@nl ;
+    skos:scopeNote "In de business-analyse ook inspecteur genoemd (synoniem, 02/12/2026). Niet te verwarren met de gewestelijke en gemeentelijke stedenbouwkundige inspecteur, die volgens de VCRO (art. 1.4.9) herstelinstantie is."@nl ;
     skos:related begrip:toezicht , begrip:opsporing ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 30° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
@@ -272,6 +362,7 @@ begrip:toezichthouder a skos:Concept ;
 begrip:vlaamse_inspectiedienst a skos:Concept ;
     skos:prefLabel "Vlaamse inspectiedienst"@nl ;
     skos:definition "een entiteit van de Vlaamse overheid die binnen hetzelfde beleidsdomein of voor dezelfde regelgeving belast is met de handhaving van Vlaamse regelgeving."@nl ;
+    skos:closeMatch vhp-betrokkene:inspectiediensten ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 31° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -288,7 +379,7 @@ begrip:vlaamse_regelgeving a skos:Concept ;
 begrip:exploitant a skos:Concept ;
     skos:prefLabel "exploitant"@nl ;
     skos:definition "de natuurlijke persoon of rechtspersoon die een ingedeelde inrichting exploiteert of voor de rekening van wie ze wordt geëxploiteerd."@nl ;
-    skos:related begrip:ingedeelde_inrichting_of_activiteit ;
+    skos:related begrip:ingedeelde_inrichting_of_activiteit , begrip:vergunninghouder , begrip:andere_belanghebbende ;
     dc:source "DABM, art. 5.1.1, 4° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -297,10 +388,29 @@ begrip:exploitant a skos:Concept ;
 begrip:gpbv_installatie a skos:Concept ;
     skos:prefLabel "GPBV-installatie"@nl ;
     skos:definition "een vaste technische eenheid waarin een of meer van de activiteiten en processen, vermeld in de indelingslijst, en aangeduid met de letter X in de vierde kolom van de indelingslijst, alsook andere op dezelfde locatie ten uitvoer gebrachte en daarmee rechtstreeks samenhangende activiteiten plaatsvinden die technisch in verband staan met de voormelde activiteiten en die gevolgen kunnen hebben voor de emissies en de verontreiniging."@nl ;
-    skos:related begrip:indelingslijst ;
+    skos:scopeNote "Het domeinmodel (versie 5) noemt dit installatie; de business bedoelt daarmee een GPBV-installatie (02/12/2026)."@nl ;
+    skos:broader begrip:installatie ;
+    skos:related begrip:indelingslijst , begrip:ingedeelde_inrichting_of_activiteit ;
     dc:source "DABM, art. 5.1.1, 6° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
-    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:hogedrempelinrichting a skos:Concept ;
+    skos:prefLabel "hogedrempelinrichting"@nl ;
+    skos:definition "een inrichting waar gevaarlijke stoffen aanwezig zijn in hoeveelheden die gelijk zijn aan of groter dan de in kolom 3 van deel 1 of kolom 3 van deel 2 van bijlage 1 van het samenwerkingsakkoord vermelde hoeveelheden, in voorkomend geval gebruikmakend van de sommatieregel."@nl ;
+    skos:scopeNote "Een inrichting in de zin van het samenwerkingsakkoord is het gehele door een exploitant beheerde gebied waar gevaarlijke stoffen aanwezig zijn in een of meer installaties, met de gemeenschappelijke of bijbehorende infrastructuur of activiteiten (art. 2, 1°); dat is niet hetzelfde als de inrichting van het DABM. De inspectieteams bepalen de frequentie van de routinematige controles na een systematische beoordeling van de gevaren (art. 33, §4). Sommige bepalingen gelden alleen voor hogedrempelinrichtingen, zoals het veiligheidsrapport en het extern noodplan (art. 3, 1, art. 8 en 13) (03/12/2026)."@nl ;
+    skos:related begrip:lagedrempelinrichting , begrip:ingedeelde_inrichting_of_activiteit , begrip:exploitant , begrip:risicoklasse ;
+    dc:source "Samenwerkingsakkoord van 16 februari 2016 betreffende de beheersing van de gevaren van zware ongevallen waarbij gevaarlijke stoffen zijn betrokken, art. 2, 1°, en 3° (Justel, opgehaald 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/samenwerkingsakkoord/2016/02/16/2016A12077/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:lagedrempelinrichting a skos:Concept ;
+    skos:prefLabel "lagedrempelinrichting"@nl ;
+    skos:definition "een inrichting waar gevaarlijke stoffen aanwezig zijn in hoeveelheden die gelijk zijn aan of groter dan de in kolom 2 van deel 1 of kolom 2 van deel 2 van bijlage 1 van het samenwerkingsakkoord vermelde hoeveelheden, maar niet gelijk aan of groter dan de in kolom 3 vermelde hoeveelheden, in voorkomend geval gebruikmakend van de sommatieregel."@nl ;
+    skos:scopeNote "Een inrichting in de zin van het samenwerkingsakkoord is het gehele door een exploitant beheerde gebied waar gevaarlijke stoffen aanwezig zijn in een of meer installaties, met de gemeenschappelijke of bijbehorende infrastructuur of activiteiten (art. 2, 1°); dat is niet hetzelfde als de inrichting van het DABM. De inspectieteams bepalen de frequentie van de routinematige controles na een systematische beoordeling van de gevaren (art. 33, §4) (03/12/2026)."@nl ;
+    skos:related begrip:hogedrempelinrichting , begrip:ingedeelde_inrichting_of_activiteit , begrip:exploitant , begrip:risicoklasse ;
+    dc:source "Samenwerkingsakkoord van 16 februari 2016 betreffende de beheersing van de gevaren van zware ongevallen waarbij gevaarlijke stoffen zijn betrokken, art. 2, 1°, en 2° (Justel, opgehaald 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/samenwerkingsakkoord/2016/02/16/2016A12077/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:indelingslijst a skos:Concept ;
@@ -336,4 +446,872 @@ begrip:milieuvoorschrift a skos:Concept ;
     dc:source "DABM, art. 16.1.2, 7° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:milieuvoorwaarde a skos:Concept ;
+    skos:prefLabel "milieuvoorwaarde"@nl ;
+    skos:altLabel "voorwaarde"@nl ;
+    skos:definition "voorwaarde die het voorkomen en beperken beoogt van onaanvaardbare hinder en risico's die ingedeelde inrichtingen en activiteiten kunnen veroorzaken."@nl ;
+    skos:scopeNote "Het DABM definieert de term niet in art. 5.1.1; de definitie volgt uit de vermelde artikelen. Er zijn drie soorten: algemene, sectorale en bijzondere milieuvoorwaarden. De exploitant moet ze alle drie naleven (art. 5.4.9, §1). Voor erkenningen gelden geen milieuvoorwaarden maar gebruikseisen (art. 5.6.5)."@nl ;
+    skos:related begrip:milieuvoorschrift , begrip:exploitant , begrip:ingedeelde_inrichting_of_activiteit , begrip:gebruikseis ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    dc:source "DABM, art. 5.4.1 en 5.4.9 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:algemene_milieuvoorwaarde a skos:Concept ;
+    skos:prefLabel "algemene milieuvoorwaarde"@nl ;
+    skos:altLabel "algemene voorwaarde"@nl ;
+    skos:definition "milieuvoorwaarde die de Vlaamse Regering vaststelt en die geldt voor alle ingedeelde inrichtingen of activiteiten."@nl ;
+    skos:scopeNote "Het DABM definieert de term niet in art. 5.1.1; de definitie volgt uit de vermelde artikelen. Vastgesteld in VLAREM II."@nl ;
+    skos:broader begrip:milieuvoorwaarde ;
+    dc:source "DABM, art. 5.4.1 en 5.4.2 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:sectorale_milieuvoorwaarde a skos:Concept ;
+    skos:prefLabel "sectorale milieuvoorwaarde"@nl ;
+    skos:altLabel "sectorale voorwaarde"@nl ;
+    skos:definition "milieuvoorwaarde die de Vlaamse Regering vaststelt en die geldt voor bepaalde types van ingedeelde inrichtingen of activiteiten."@nl ;
+    skos:scopeNote "Het DABM definieert de term niet in art. 5.1.1; de definitie volgt uit de vermelde artikelen. Vastgesteld in VLAREM II. Sectorale milieuvoorwaarden kunnen de algemene aanvullen of bijkomende eisen stellen, kunnen strenger zijn en kunnen om technische redenen in minder strenge zin afwijken (art. 5.4.5). Geen synoniem van algemene milieuvoorwaarde."@nl ;
+    skos:broader begrip:milieuvoorwaarde ;
+    dc:source "DABM, art. 5.4.1, 5.4.2 en 5.4.5 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bijzondere_milieuvoorwaarde a skos:Concept ;
+    skos:prefLabel "bijzondere milieuvoorwaarde"@nl ;
+    skos:altLabel "bijzondere voorwaarde"@nl ;
+    skos:altLabel "specifieke voorwaarde"@nl ;
+    skos:definition "milieuvoorwaarde die in een omgevingsvergunning wordt opgelegd en die de algemene en sectorale milieuvoorwaarden aanvult of bijkomende eisen stelt."@nl ;
+    skos:scopeNote "Het DABM definieert de term niet in art. 5.1.1; de definitie volgt uit de vermelde artikelen. Opgelegd op grond van art. 72 en 113 van het Omgevingsvergunningsdecreet. Het domeinmodel noemt ze specifieke voorwaarden. Strengere bijzondere milieuvoorwaarden uit een lopende vergunning blijven gelden na nieuwe algemene of sectorale milieuvoorwaarden (art. 5.4.7)."@nl ;
+    skos:broader begrip:milieuvoorwaarde ;
+    skos:related begrip:vergunninghouder ;
+    dc:source "DABM, art. 5.4.6 en 5.4.7 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
+# Vlaamse Codex Ruimtelijke Ordening (VCRO), geldende tekst (Codex, versie 02/12/2026).
+# Begrippen uit art. 1.1.2 en 4.1.1 die nodig zijn om stedenbouwkundige handelingen, vergunningen
+# en schendingen te beschrijven. Niet opgenomen: definities over planning, grondbeleid en
+# instellingen (bv. grondruilplan, rooilijnplan, strategische adviesraad, Vlaamse Grondenbank) en
+# beveiligde zending (zoals bij het Kaderdecreet).
+#
+# Handhaving: sinds 1/4/2026 is het Kaderdecreet Vlaamse Handhaving van toepassing op alle
+# misdrijven en inbreuken van titel VI (VCRO, art. 6.1.2, ingevoerd bij het decreet van 26 april
+# 2024 tot wijziging van diverse decreten, wat betreft de implementatie van het Kaderdecreet
+# Vlaamse Handhaving). De VCRO bepaalt nog welke gedragingen stedenbouwkundige misdrijven
+# (art. 6.2.1) en inbreuken (art. 6.2.2) zijn en wie herstelinstantie is (art. 1.4.9); de
+# procedures (stakingsbevel, bestuursdwang, last onder dwangsom, minnelijke schikking,
+# bestuurlijke geldboete) en de definities van art. 6.1.1 zijn opgeheven.
+# ---------------------------------------------------------------------------
+
+begrip:handeling a skos:Concept ;
+    skos:prefLabel "handeling"@nl ;
+    skos:definition "werkzaamheden, wijzigingen of activiteiten met ruimtelijke implicaties."@nl ;
+    skos:altLabel "stedenbouwkundige handeling"@nl ;
+    skos:scopeNote "Handeling in de zin van de ruimtelijke ordening. Niet te verwarren met gedraging (Kaderdecreet: handelen of nalaten te handelen). Welke handelingen vergunningsplichtig zijn, bepaalt art. 4.2.1 VCRO."@nl ;
+    dc:source "VCRO, art. 1.1.2, 7° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:functie a skos:Concept ;
+    skos:prefLabel "functie"@nl ;
+    skos:definition "het feitelijk gebruik van een onroerend goed of een gedeelte daarvan."@nl ;
+    dc:source "VCRO, art. 1.1.2, 5° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:ruimtelijk_kwetsbaar_gebied a skos:Concept ;
+    skos:prefLabel "ruimtelijk kwetsbaar gebied"@nl ;
+    skos:definition "a) de volgende gebieden, aangewezen op plannen van aanleg : 1) agrarische gebieden met ecologisch belang, 2) agrarische gebieden met ecologische waarde, 3) bosgebieden, 4) brongebieden, 5) groengebieden, 6) natuurgebieden, 7) natuurgebieden met wetenschappelijke waarde, 8) natuurontwikkelingsgebieden, 9) natuurreservaten, 10) overstromingsgebieden, 11) parkgebieden, 12) valleigebieden, b) de volgende gebieden, aangewezen op ruimtelijke uitvoeringsplannen: 1) gebieden sorterend onder de categorie van gebiedsaanduiding bos; 2) gebieden sorterend onder de subcategorie van gebiedsaanduiding parkgebied; 3) gebieden sorterend onder de categorie van gebiedsaanduiding reservaat en natuur; 4) agrarische gebieden met ecologisch belang c) het Vlaams Ecologisch Netwerk, bestaande uit de gebiedscategorieën Grote Eenheden Natuur en Grote Eenheden Natuur in Ontwikkeling, vermeld in het decreet van 21 oktober 1997 betreffende het natuurbehoud en het natuurlijk milieu, d) de beschermde duingebieden en de voor het duingebied belangrijke landbouwgebieden, aangeduid krachtens artikel 52, § 1, van de wet van 12 juli 1973 op het natuurbehoud."@nl ;
+    skos:altLabel "kwetsbaar gebied"@nl ;
+    skos:scopeNote "Van belang voor de handhaving: de instandhouding van de illegale gevolgen van een stedenbouwkundig misdrijf in kwetsbaar gebied is een stedenbouwkundige inbreuk (art. 6.2.2, 1°)."@nl ;
+    dc:source "VCRO, art. 1.1.2, 10° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:stedenbouwkundige_ambtenaar a skos:Concept ;
+    skos:prefLabel "stedenbouwkundige ambtenaar"@nl ;
+    skos:definition "de gewestelijke, de provinciale of de gemeentelijke stedenbouwkundige ambtenaar die bevoegd is voor het geografische gebied waarop zijn taken vermeld in deze codex betrekking hebben."@nl ;
+    skos:scopeNote "Niet te verwarren met de stedenbouwkundige inspecteur, die herstelinstantie is (art. 1.4.9)."@nl ;
+    dc:source "VCRO, art. 1.1.2, 11° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:stedenbouwkundig_voorschrift a skos:Concept ;
+    skos:prefLabel "stedenbouwkundig voorschrift"@nl ;
+    skos:definition "een reglementaire bepaling, opgenomen in: a) een ruimtelijk uitvoeringsplan; b) een plan van aanleg; c) een stedenbouwkundige verordening, of een bouwverordening vastgelegd op grond van het decreet betreffende de ruimtelijke ordening, gecoördineerd op 22 oktober 1996; d) het herkenbare onderdeel van een projectbesluit dat geldt als ruimtelijk uitvoeringsplan."@nl ;
+    dc:source "VCRO, art. 1.1.2, 13° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestemmingsvoorschrift a skos:Concept ;
+    skos:prefLabel "bestemmingsvoorschrift"@nl ;
+    skos:definition "een stedenbouwkundig voorschrift dat is neergelegd in : a) een gewestplan, in welk geval het betrekking heeft op de omschrijving van de bestemmingsgebieden, in de zin van artikel 1, § 1, tweede lid, van het koninklijk besluit van 28 december 1972 betreffende de inrichting en de toepassing van de ontwerpgewestplannen en gewestplannen, b) een algemeen plan van aanleg, in welk geval het betrekking heeft op de omschrijving van de algemene bestemming van de verschillende delen van het grondgebied voor bewoning, nijverheid, landbouw of enig ander gebruik, c) een bijzonder plan van aanleg, in welk geval het betrekking heeft op de omschrijving van de gedetailleerde bestemming van de verschillende delen van het grondgebied voor bewoning, nijverheid, landbouw of enig ander gebruik, d) een ruimtelijk uitvoeringsplan, in welk geval het betrekking heeft op de omschrijving van de bestemming van een gebied overeenkomstig artikel 2.2.5, § 1, eerste lid, 3°; e) het herkenbare onderdeel van een projectbesluit dat geldt als ruimtelijk uitvoeringsplan, in welk geval het betrekking heeft op de omschrijving van de bestemming van een gebied conform artikel 2.2.5, § 1, eerste lid, 3°."@nl ;
+    skos:broader begrip:stedenbouwkundig_voorschrift ;
+    dc:source "VCRO, art. 4.1.1, 1° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bouwvolume a skos:Concept ;
+    skos:prefLabel "bouwvolume"@nl ;
+    skos:definition "het bruto-bouwvolume van een constructie en haar fysisch aansluitende aanhorigheden die in bouwtechnisch opzicht een rechtstreekse aansluiting of steun vinden bij het hoofdgebouw, zoals een aangebouwde garage, veranda of berging, gemeten met inbegrip van buitenmuren en dak, en met uitsluiting van het volume van de gebruikelijke onderkeldering onder het maaiveld."@nl ;
+    skos:related begrip:constructie ;
+    dc:source "VCRO, art. 4.1.1, 2° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:constructie a skos:Concept ;
+    skos:prefLabel "constructie"@nl ;
+    skos:definition "een gebouw, een bouwwerk, een vaste inrichting, een verharding, al dan niet bestaande uit duurzame materialen, in de grond ingebouwd, aan de grond bevestigd of op de grond steunend omwille van de stabiliteit, en bestemd om ter plaatse te blijven staan of liggen, ook al kan het goed uit elkaar genomen worden, verplaatst worden, of is het goed volledig ondergronds."@nl ;
+    skos:scopeNote "Een vaste inrichting in de zin van de VCRO is niet hetzelfde als een inrichting in de zin van het DABM (art. 5.1.1, 9°)."@nl ;
+    dc:source "VCRO, art. 4.1.1, 3° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:herbouwen a skos:Concept ;
+    skos:prefLabel "herbouwen"@nl ;
+    skos:definition "een constructie volledig afbreken, of méér dan veertig procent van de buitenmuren van een constructie afbreken, en binnen het bestaande bouwvolume van de geheel of gedeeltelijk afgebroken constructie een nieuwe constructie bouwen."@nl ;
+    skos:related begrip:constructie , begrip:verbouwen ;
+    dc:source "VCRO, art. 4.1.1, 6° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:hoofdzakelijk_vergund a skos:Concept ;
+    skos:prefLabel "hoofdzakelijk vergund"@nl ;
+    skos:definition "een vergunningstoestand, waarbij voor de omgevingsvergunning voor stedenbouwkundige handelingen geldt dat: a) bedrijven en hun constructies slechts hoofdzakelijk vergund zijn indien de voor een normale bedrijfsvoering noodzakelijke constructies vergund of vergund geacht zijn, ook wat de functie betreft, b) overige constructies slechts hoofdzakelijk vergund zijn indien ten minste negentig procent van het bruto-bouwvolume van de constructie, gemeten met inbegrip van buitenmuren en dak, en met uitsluiting van het volume van de gebruikelijke onderkeldering onder het maaiveld en van de fysisch aansluitende aanhorigheden die in bouwtechnisch opzicht een rechtstreekse aansluiting of steun vinden bij het hoofdgebouw, vergund of vergund geacht is, ook wat de functie betreft."@nl ;
+    skos:related begrip:constructie , begrip:vergunningenregister ;
+    dc:source "VCRO, art. 4.1.1, 7° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:onderhoudswerk a skos:Concept ;
+    skos:prefLabel "onderhoudswerk"@nl ;
+    skos:definition "werken, andere dan stabiliteitswerken, die het gebruik van een constructie voor de toekomst ongewijzigd veilig stellen door het bijwerken, herstellen of vervangen van geërodeerde of versleten materialen of onderdelen."@nl ;
+    skos:altLabel "onderhoudswerken"@nl ;
+    skos:scopeNote "Onderhoudswerken zijn vrijgesteld van de vergunningsplicht voor bouwwerken (art. 4.2.1, 1°). Na de afgifte van het attest van uitvoering van herstelmaatregelen (Kaderdecreet, art. 72) mogen ze worden uitgevoerd (art. 6.3.4)."@nl ;
+    skos:related begrip:stabiliteitswerk ;
+    dc:source "VCRO, art. 4.1.1, 9° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:publiciteitsinrichting a skos:Concept ;
+    skos:prefLabel "publiciteitsinrichting"@nl ;
+    skos:definition "elk visueel middel en elke constructie, met inbegrip van alle onderdelen ervan en ongeacht het verplaatsbare of tijdelijke karakter ervan, met als doel publiciteitsboodschappen op een vaste plaats kenbaar te maken aan het publiek."@nl ;
+    dc:source "VCRO, art. 4.1.1, 9°/1 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:stabiliteitswerk a skos:Concept ;
+    skos:prefLabel "stabiliteitswerk"@nl ;
+    skos:definition "werken die betrekking hebben op de constructieve elementen van een constructie, zoals : a) het vervangen van dakgebintes of dragende balken van het dak, met uitzondering van plaatselijke herstellingen, b) het geheel of gedeeltelijk herbouwen of vervangen van buitenmuren of dragende binnenmuren, zelfs met recuperatie van de bestaande stenen."@nl ;
+    skos:altLabel "stabiliteitswerken"@nl ;
+    skos:related begrip:onderhoudswerk ;
+    dc:source "VCRO, art. 4.1.1, 11° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:verbouwen a skos:Concept ;
+    skos:prefLabel "verbouwen"@nl ;
+    skos:definition "aanpassingswerken doorvoeren binnen het bestaande bouwvolume van een constructie waarvan de buitenmuren voor ten minste zestig procent behouden worden. Het aanbrengen van isolatie aan de buitenzijde van een woning tot een maximum van 26 centimeter wordt beschouwd als aanpassingswerken binnen het bestaande bouwvolume."@nl ;
+    skos:related begrip:constructie ;
+    dc:source "VCRO, art. 4.1.1, 12° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:verkavelen a skos:Concept ;
+    skos:prefLabel "verkavelen"@nl ;
+    skos:definition "een grond vrijwillig verdelen in twee of meer kavels om ten minste één van deze kavels te verkopen of te verhuren voor méér dan negen jaar, om er een recht van erfpacht of opstal op te vestigen, of om één van deze overdrachtsvormen aan te bieden, zelfs onder opschortende voorwaarde, zulks met het oog op woningbouw of de oprichting van constructies."@nl ;
+    dc:source "VCRO, art. 4.1.1, 14° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:verkrot a skos:Concept ;
+    skos:prefLabel "verkrot"@nl ;
+    skos:definition "niet voldoend aan de elementaire eisen van stabiliteit."@nl ;
+    skos:related begrip:constructie ;
+    dc:source "VCRO, art. 4.1.1, 15° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:zonevreemde_constructie a skos:Concept ;
+    skos:prefLabel "zonevreemde constructie"@nl ;
+    skos:definition "hetzij een constructie die niet beantwoordt aan de voor het perceel geldende bestemmingsvoorschriften en die niet gelegen is binnen een minder dan vijftien jaar oude niet-vervallen verkaveling, hetzij een constructie die gelegen is in een reservatiestrook en die niet behoort tot de nutswerken waarvoor de reservatiestrook is afgebakend."@nl ;
+    skos:broader begrip:constructie ;
+    skos:related begrip:bestemmingsvoorschrift ;
+    dc:source "VCRO, art. 4.1.1, 17° (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vergunningenregister a skos:Concept ;
+    skos:prefLabel "vergunningenregister"@nl ;
+    skos:definition "een gemeentelijk gegevensbestand, waarin voor het grondgebied van de gemeente perceelsgebonden informatie is opgenomen met betrekking tot de ruimtelijke ordening."@nl ;
+    skos:scopeNote "Een constructie kan erin opgenomen zijn als \"vergund geacht\" (art. 5.1.3)."@nl ;
+    dc:source "VCRO, art. 5.1.2, § 1 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:stedenbouwkundig_misdrijf a skos:Concept ;
+    skos:prefLabel "stedenbouwkundig misdrijf"@nl ;
+    skos:definition "de misdrijven, vermeld in artikel 6.2.1, eerste lid, van de Vlaamse Codex Ruimtelijke Ordening."@nl ;
+    skos:altLabel "misdrijf ruimtelijke ordening"@nl ;
+    skos:scopeNote "Verwijsdefinitie: de VCRO definieert de term niet, maar somt de misdrijven op in art. 6.2.1 (o.a. handelingen zonder of in strijd met een vergunning, in strijd met een ruimtelijk uitvoeringsplan of een verordening, het verder uitvoeren van handelingen in strijd met een vóór 1/4/2026 gegeven bevel tot staken). De term stond tot 31/3/2026 in het opschrift van titel VI, hoofdstuk II, afdeling 1, en in de definitie van overtreder (oud art. 6.1.1, 6°). Bestuurlijk vervolgd: alternatieve bestuurlijke geldboete van 50 tot 2.000.000 euro."@nl ;
+    skos:broader begrip:misdrijf ;
+    dc:source "VCRO, art. 6.2.1 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:stedenbouwkundige_inbreuk a skos:Concept ;
+    skos:prefLabel "stedenbouwkundige inbreuk"@nl ;
+    skos:definition "de inbreuken, vermeld in artikel 6.2.2 van de Vlaamse Codex Ruimtelijke Ordening."@nl ;
+    skos:altLabel "inbreuk ruimtelijke ordening"@nl ;
+    skos:scopeNote "Verwijsdefinitie: de VCRO definieert de term niet, maar somt de inbreuken op in art. 6.2.2 (o.a. de instandhouding van illegale gevolgen van misdrijven in kwetsbaar gebied, meldingsplichtige handelingen zonder of in strijd met de meldingsakte, de schending van de informatieplicht, handelingen zonder verplichte controle van een architect). Gesanctioneerd met een exclusieve bestuurlijke geldboete van 50 tot 400.000 euro."@nl ;
+    skos:broader begrip:inbreuk ;
+    skos:related begrip:ruimtelijk_kwetsbaar_gebied ;
+    dc:source "VCRO, art. 6.2.2 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:gewestelijke_stedenbouwkundige_inspecteur a skos:Concept ;
+    skos:prefLabel "gewestelijke stedenbouwkundige inspecteur"@nl ;
+    skos:definition "herstelinstantie die de Vlaamse Regering of haar gemachtigde aanwijst onder de personeelsleden van de departementen en de agentschappen, vermeld in artikel I.3, 2°, a) tot en met d), van het Bestuursdecreet van 7 december 2018."@nl ;
+    skos:scopeNote "Art. 1.4.9 maakt de gewestelijke en gemeentelijke stedenbouwkundige inspecteur en de burgemeester of zijn plaatsvervanger herstelinstanties in de zin van het Kaderdecreet (art. 2, 15°)."@nl ;
+    skos:historyNote "Tot 31/3/2026 (oud art. 6.1.1, 3°): het gewestelijke personeelslid dat belast is met de uitvoering van de handhaving van de ruimtelijke ordening, vermeld in deze titel, bevoegd voor het geheel of voor onderdelen van het grondgebied van het Vlaamse Gewest, die de Vlaamse Regering als zodanig heeft aangesteld als gewestelijk stedenbouwkundig inspecteur. Hij legde toen zelf bestuursdwang en lasten onder dwangsom op, vorderde herstel en sloot minnelijke schikkingen."@nl ;
+    skos:broader begrip:herstelinstantie ;
+    dc:source "VCRO, art. 1.4.9, § 1, eerste en tweede lid (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:gemeentelijke_stedenbouwkundige_inspecteur a skos:Concept ;
+    skos:prefLabel "gemeentelijke stedenbouwkundige inspecteur"@nl ;
+    skos:definition "herstelinstantie die wordt aangewezen onder: 1° de personeelsleden van de gemeente die voor de misdrijven en de inbreuken, vermeld in titel VI, belast zijn met de uitvoering van de handhaving voor het grondgebied van hun gemeente of verschillende gemeenten, die het college van burgemeester en schepenen daarvoor aanwijst; 2° de personeelsleden van een intergemeentelijk samenwerkingsverband die voor de misdrijven en de inbreuken, vermeld in titel VI, belast zijn met de uitvoering van de handhaving voor het grondgebied van een of meer gemeenten, die het intergemeentelijk samenwerkingsverband daarvoor aanwijst."@nl ;
+    skos:historyNote "Tot 31/3/2026 (oud art. 6.1.1, 1°): het personeelslid dat belast is met de uitvoering van de handhaving van de ruimtelijke ordening, vermeld in deze titel, bevoegd voor het grondgebied van een of meer gemeenten die het college of de colleges van burgemeester en schepenen van de gemeente of de gemeenten in kwestie daarvoor als zodanig hebben aangesteld."@nl ;
+    skos:broader begrip:herstelinstantie ;
+    dc:source "VCRO, art. 1.4.9, § 1, eerste en derde lid (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+
+# ---------------------------------------------------------------------------
+# Opgeheven VCRO-begrippen: handhavingsprocedures en -rollen van titel VI die op 1/4/2026 zijn
+# opgeheven en vervangen door het Kaderdecreet Vlaamse Handhaving (decreet van 26 april 2024 tot
+# wijziging van diverse decreten). Ze blijven in de thesaurus voor lopende en oude dossiers (een vóór 1/4/2026
+# gegeven stakingsbevel blijft bv. strafbaar te schenden, VCRO art. 6.2.1, 3°) en voor de
+# overgang van oude naar nieuwe gegevens. Volgens het Kaderdecreet (art. 105 en 106) worden oude
+# procedures afgehandeld en oude beslissingen uitgevoerd volgens de oude regels; een oud dossier
+# behoudt daarom het opgeheven begrip als soort en wordt niet omgezet (03/12/2026). Gemarkeerd met owl:deprecated true; dct:isReplacedBy
+# wijst naar het begrip uit het Kaderdecreet dat de plaats inneemt, skos:historyNote zegt wat er
+# veranderde. Definitie uit de tekst zoals die gold tot 31/3/2026 (Justel, gearchiveerde versie 062,
+# analyse/bronnen/regelgeving/vcro-justel-archief-062-2026-12-02.html): letterlijk waar het artikel
+# een definitie gaf (verbalisant, gewestelijke entiteit, last onder dwangsom), anders samengesteld
+# uit de bewoordingen van het artikel (stakingsbevel, minnelijke schikking, Hoge Raad).
+# ---------------------------------------------------------------------------
+
+begrip:stakingsbevel a skos:Concept ;
+    skos:prefLabel "stakingsbevel"@nl ;
+    skos:definition "een preventieve en voorlopige maatregel, gericht op het voorkomen van schendingen die betrekking hebben op het uitvoeren of voortzetten van de handelingen, vermeld in artikel 4.2.1 of 4.2.15, zonder de vereiste vergunning; de verbalisanten ruimtelijke ordening en de agenten of officieren van de gerechtelijke politie konden mondeling ter plaatse de onmiddellijke staking van handelingen bevelen als ze vaststelden dat de handeling voldeed aan de materiële omschrijving van een misdrijf of inbreuk als vermeld in artikel 6.2.1 of 6.2.2."@nl ;
+    skos:altLabel "bevel tot staken"@nl , "bevel tot staking"@nl ;
+    skos:historyNote "Opgeheven op 1/4/2026. Een stakingsbevel wordt nu een bestuurlijke beveiligingsmaatregel in een bestuurlijke beveiligingsbeslissing (Kaderdecreet, art. 2, 4° en 10°); het Kaderdecreet kent daarnaast een stakingsbevel bij verhindering van toezicht (art. 102). Het verder uitvoeren van handelingen in strijd met een niet-vervallen en niet-opgeheven bevel tot staken dat vóór die datum is gegeven, blijft een stedenbouwkundig misdrijf (VCRO, art. 6.2.1, 3°)."@nl ;
+    skos:scopeNote "Overgang (Kaderdecreet, art. 105, §2, en art. 106): een procedure die vóór 1/4/2026 formeel was opgestart, wordt afgehandeld volgens de oude regels door de instanties die toen bevoegd waren; een beslissing van vóór 1/4/2026 behoudt haar rechtskracht volgens de oude regels en wordt uitgevoerd door de huidige herstelinstantie. Een oud dossier behoudt daarom dit begrip als soort en wordt niet omgezet naar het begrip uit het Kaderdecreet (03/12/2026). Oude dossiers vallen voorlopig buiten de scope van de nieuwe applicatie, die alleen nieuwe dossiers maakt; het begrip blijft in de thesaurus om oude stukken te kunnen duiden (03/12/2026)."@nl ;
+    owl:deprecated true ;
+    dct:isReplacedBy begrip:bestuurlijke_beveiligingsbeslissing ;
+    skos:related begrip:beveiligingsmaatregel , begrip:stedenbouwkundig_misdrijf ;
+    dc:source "VCRO, oud art. 6.4.4, § 1 (opgeheven op 1/4/2026; Justel, gearchiveerde versie 062)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:last_onder_dwangsom a skos:Concept ;
+    skos:prefLabel "last onder dwangsom"@nl ;
+    skos:definition "bestuurlijke maatregelen die aan overtreders worden opgelegd door middel van een bestuurlijke beslissing, die onmiddellijk uitvoerbaar is en steeds de verbeurte van een dwangsom als sanctie bij negatie insluit."@nl ;
+    skos:historyNote "Opgeheven op 1/4/2026. Opgelegd door de stedenbouwkundige inspecteur of de burgemeester. Vervangen door het bestuurlijk herstelbevel (Kaderdecreet, art. 52), waarin de herstelinstantie een dwangsom kan opleggen als de hersteltermijn wordt overschreden."@nl ;
+    skos:scopeNote "Overgang (Kaderdecreet, art. 105, §2, en art. 106): een procedure die vóór 1/4/2026 formeel was opgestart, wordt afgehandeld volgens de oude regels door de instanties die toen bevoegd waren; een beslissing van vóór 1/4/2026 behoudt haar rechtskracht volgens de oude regels en wordt uitgevoerd door de huidige herstelinstantie. Een oud dossier behoudt daarom dit begrip als soort en wordt niet omgezet naar het begrip uit het Kaderdecreet (03/12/2026). Oude dossiers vallen voorlopig buiten de scope van de nieuwe applicatie, die alleen nieuwe dossiers maakt; het begrip blijft in de thesaurus om oude stukken te kunnen duiden (03/12/2026)."@nl ;
+    owl:deprecated true ;
+    dct:isReplacedBy begrip:bestuurlijk_herstelbevel ;
+    dc:source "VCRO, oud art. 6.4.14 (opgeheven op 1/4/2026; Justel, gearchiveerde versie 062)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:minnelijke_schikking a skos:Concept ;
+    skos:prefLabel "minnelijke schikking"@nl ;
+    skos:definition "een schikking die de gewestelijke stedenbouwkundige inspecteur, de gemeentelijke stedenbouwkundige inspecteur of de burgemeester, respectievelijk in naam van het Vlaamse Gewest of de gemeente, met de overtreder, overtreders of andere belanghebbenden kon aangaan over herstelmaatregelen als vermeld in artikel 6.3.1, met een uitvoeringstermijn van niet meer dan vijf jaar."@nl ;
+    skos:historyNote "Opgeheven op 1/4/2026. Vervangen door de herstelschikking (Kaderdecreet, art. 2, 16°): een overeenkomst gericht op het vrijwillig herstel van publieke schade, opgenomen in een uitvoerbare authentieke akte."@nl ;
+    skos:scopeNote "Overgang (Kaderdecreet, art. 105, §2, en art. 106): een procedure die vóór 1/4/2026 formeel was opgestart, wordt afgehandeld volgens de oude regels door de instanties die toen bevoegd waren; een beslissing van vóór 1/4/2026 behoudt haar rechtskracht volgens de oude regels en wordt uitgevoerd door de huidige herstelinstantie. Een oud dossier behoudt daarom dit begrip als soort en wordt niet omgezet naar het begrip uit het Kaderdecreet (03/12/2026). Oude dossiers vallen voorlopig buiten de scope van de nieuwe applicatie, die alleen nieuwe dossiers maakt; het begrip blijft in de thesaurus om oude stukken te kunnen duiden (03/12/2026)."@nl ;
+    owl:deprecated true ;
+    dct:isReplacedBy begrip:herstelschikking ;
+    dc:source "VCRO, oud art. 6.4.19, § 1 (opgeheven op 1/4/2026; Justel, gearchiveerde versie 062)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:verbalisant_ruimtelijke_ordening a skos:Concept ;
+    skos:prefLabel "verbalisant ruimtelijke ordening"@nl ;
+    skos:definition "het personeelslid, bedoeld in artikel 6.2.5/1, dat belast is met de uitvoering van de handhaving van de ruimtelijke ordening vermeld in deze titel."@nl ;
+    skos:historyNote "Opgeheven op 1/4/2026. De verbalisant gaf raadgevingen en aanmaningen, stelde misdrijven vast in een proces-verbaal en inbreuken in een verslag van vaststelling, en kon een stakingsbevel geven. Die taken liggen nu bij de toezichthouder (Kaderdecreet, art. 2, 30°, en art. 10)."@nl ;
+    skos:scopeNote "Overgang (Kaderdecreet, art. 107): wie vóór 1/4/2026 bevoegd was om een proces-verbaal of verslag van vaststelling op te stellen, krijgt gedurende maximaal vijf jaar van rechtswege de hoedanigheid van toezichthouder (03/12/2026)."@nl ;
+    owl:deprecated true ;
+    dct:isReplacedBy begrip:toezichthouder ;
+    dc:source "VCRO, oud art. 6.1.1, 8° (opgeheven op 1/4/2026; Justel, gearchiveerde versie 062)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:gewestelijke_entiteit a skos:Concept ;
+    skos:prefLabel "gewestelijke entiteit"@nl ;
+    skos:definition "de personeelsleden van het Departement Omgeving die de Vlaamse Regering of haar gemachtigde aanwijst om overeenkomstig artikel 6.2.7 een bestuurlijke geldboete op te leggen."@nl ;
+    skos:historyNote "Opgeheven op 1/4/2026. Vervangen door de beboetingsinstantie (Kaderdecreet, art. 2, 3°), die de Vlaamse Regering aanduidt volgens VCRO art. 1.4.9, § 2."@nl ;
+    owl:deprecated true ;
+    dct:isReplacedBy begrip:beboetingsinstantie ;
+    dc:source "VCRO, oud art. 6.1.1, 2° (opgeheven op 1/4/2026; Justel, gearchiveerde versie 062)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:hoge_raad_voor_de_handhavingsuitvoering a skos:Concept ;
+    skos:prefLabel "Hoge Raad voor de Handhavingsuitvoering"@nl ;
+    skos:definition "een orgaan van actief bestuur, opgericht bij het Vlaams Ministerie van Omgeving, dat adviezen en beslissingen gaf over de handhaving van de ruimtelijke ordening."@nl ;
+    skos:hiddenLabel "HRH"@nl ;
+    skos:historyNote "Opgeheven op 1/4/2026, zonder rechtstreekse opvolger in het Kaderdecreet. De VCRO laat de Vlaamse Regering nu een adviesplicht of andere formele voorwaarden verbinden aan het inleiden van een publieke herstelvordering en het opstarten van een ambtshalve uitvoering (art. 6.3.1)."@nl ;
+    owl:deprecated true ;
+    dc:source "VCRO, oud art. 6.3.7 (opgeheven op 1/4/2026; Justel, gearchiveerde versie 062)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
+# Begrippen met een definitie uit de business-analyse. dc:source vermeldt wie of wat de
+# definitie gaf, met de datum.
+# ---------------------------------------------------------------------------
+
+begrip:bestuursdocument a skos:Concept ;
+    skos:prefLabel "bestuursdocument"@nl ;
+    skos:hiddenLabel "instrument"@nl ;
+    skos:definition "document in een handhavingsprocedure dat een toezichthouder of een herstelinstantie opstelt of ontvangt en aan het dossier toevoegt, zoals een proces-verbaal, een verslag van vaststelling, een aanmaning, een herstelbeslissing, een schriftelijk verweer of een beslissingsfiche van het parket."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP: de soorten zijn de waarden van de VHP-codelijst TypeBestuursdocumentEnumV3, ook de stukken van het gerecht, het parket en derden. Het domeinmodel noemde dit een instrument, een term die de business-analyse zelf had bedacht en die vervalt. In de praktijk kan bijna elk type uit die codelijst voorkomen; er is geen engere betekenis. Rond een bestuursdocument lopen drie activiteiten: het opmaken, het opladen in het VHP en de kennisgeving aan de belanghebbenden. De kennisgeving verloopt via het VHP (kennisgeving-module); de applicatie bewaart daarvan de VHP-identificator en kan per ontvanger het ontvangstbewijs ophalen. De applicatie volgt per ontvanger of de kennisgeving gelukt is: een geslaagde kennisgeving kan een termijn doen lopen, een mislukte vraagt actie van een gebruiker. Kennisgevingen die het aanvangspunt van een vervaltermijn vormen, gebeuren met een beveiligde zending; een aangetekende brief wordt geacht ontvangen te zijn op de derde werkdag na de afgifte bij de post, en een termijn loopt vanaf de dag erna (Kaderdecreet, art. 7) (03/12/2026)."@nl ;
+    skos:related begrip:toezichthouder , begrip:herstelinstantie ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vaststelling a skos:Concept ;
+    skos:prefLabel "vaststelling"@nl ;
+    skos:definition "wat een toezichthouder bij toezicht waarneemt en vastlegt, bijvoorbeeld op het terrein."@nl ;
+    skos:scopeNote "Niet elke vaststelling wordt aan het VHP doorgegeven: dat gebeurt alleen met het oordeel dat de toezichthouder erover velt, het vastgesteld feit. Het Kaderdecreet gebruikt de term zonder definitie: vaststellingen en inlichtingen worden opgenomen in een proces-verbaal, een verslag van vaststelling of een controleverslag (art. 9, §2)."@nl ;
+    skos:related begrip:vastgesteld_feit , begrip:toezicht , begrip:toezichthouder ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vastgesteld_feit a skos:Concept ;
+    skos:prefLabel "vastgesteld feit"@nl ;
+    skos:definition "oordeel van een toezichthouder op basis van een of meer vaststellingen, dat aan het VHP wordt doorgegeven."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (VastgesteldFeitDto). Soorten: inbreuk, misdrijf en normschending, zoals in de VHP-codelijst VastgesteldFeitSoortEnum, en dreigende schending, die als controle geen schending wordt doorgegeven. Naleving is geen vastgesteld feit: een controle zonder schending blijft in het controleverslag (Kaderdecreet, art. 9, §2) en gaat niet naar het VHP (02/12/2026). Een vastgesteld feit staat in een proces-verbaal of verslag van vaststelling dat aanvankelijk of navolgend is, zoals de VHP-codelijst TypePvEnum (bewijsVaststelling.type van een stuk). Nieuwe feiten, ook die tijdens een opvolgende controle worden vastgesteld, komen altijd in een aanvankelijk pv of verslag van vaststelling. Een navolgend pv of verslag van vaststelling bevat alleen aanvullende inlichtingen over eerder vastgestelde feiten, nooit nieuwe feiten (03/12/2026)."@nl ;
+    skos:related begrip:vaststelling , begrip:inbreuk , begrip:misdrijf , begrip:normschending ;
+    skos:narrower begrip:dreigende_schending ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vergunninghouder a skos:Concept ;
+    skos:prefLabel "vergunninghouder"@nl ;
+    skos:definition "de natuurlijke persoon of rechtspersoon op wiens naam een vergunning staat, van een begin- tot een einddatum."@nl ;
+    skos:scopeNote "Een andere rol dan de exploitant, al is het vaak dezelfde persoon. Ze lopen uiteen bij een exploitatie zonder vergunning (een exploitant, geen vergunninghouder), na een overname (iemand anders exploiteert dan wie als houder geregistreerd staat) of wanneer een eigenaar of moedermaatschappij de vergunning houdt en een dochterbedrijf exploiteert. Toezicht en vastgestelde feiten richten zich op de exploitant. Het Omgevingsvergunningsdecreet definieert de term niet (art. 2), maar gebruikt hem naast de exploitant, onder meer bij het beroep (art. 53, 105), de bijstelling van voorwaarden op verzoek (art. 82/1, 89), de schorsing en opheffing (art. 92, 93) en het verval en de verlenging van de termijn (art. 99); bij de overdracht van een vergunning spreekt het van de nieuwe houder van de vergunning (art. 79). De definitie is daarvan afgeleid en volgt de business-analyse."@nl ;
+    skos:related begrip:exploitant , begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    dc:source "Decreet van 25 april 2014 betreffende de omgevingsvergunning, art. 53, 79, 82/1, 89, 92, 93, 99 en 105"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2014/04/25/2014036510/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:terreinobject a skos:Concept ;
+    skos:prefLabel "terreinobject"@nl ;
+    skos:definition "fysiek object op het terrein van een exploitatie dat voor de inspectie van belang is, zoals een installatie, een emissiepunt, een meetpunt of een gebouw."@nl ;
+    skos:scopeNote "In RIEPR zijn dit de systemen op een exploitatielocatie: installatie, emissiepunt, onttrekkingspunt, uitwisselpunt, meetpunt en filter (elk een sosa:System), met hun soorten in de RIEPR-codelijst Systeem types (o.a. stookinstallatie, opslag en overslag, schoorsteen, lozingspunt, gebouw, peilput)."@nl ;
+    skos:related begrip:ingedeelde_inrichting_of_activiteit ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:installatie a skos:Concept ;
+    skos:prefLabel "installatie"@nl ;
+    skos:definition "infrastructuur of een verzameling van infrastructuur op een bepaalde locatie die een specifieke functie vervult."@nl ;
+    skos:scopeNote "Definitie uit RIEPR. Soorten in de RIEPR-codelijst Systeem types (installatietypes: o.a. stookinstallatie, productie-installatie, opslag en overslag, waterzuivering, luchtzuivering, GPBV). Wat het domeinmodel een installatie noemt, is een GPBV-installatie (enger begrip). Een installatie is een inrichting in de zin van het DABM als de indelingslijst ze omschrijft; omgekeerd is niet elke inrichting een installatie (ook bedrijven, werkplaatsen, opslagplaatsen, machines en toestellen zijn inrichtingen, DABM art. 5.1.1, 9°)."@nl ;
+    skos:broader begrip:terreinobject ;
+    skos:related begrip:inrichting ;
+    rdfs:seeAlso riepr:Installatie ;
+    dc:source "RIE-IEPR-ontologie (Departement Omgeving), klasse Installatie"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:emissiepunt a skos:Concept ;
+    skos:prefLabel "emissiepunt"@nl ;
+    skos:definition "specifiek punt waar stoffen de installatie verlaten en in de omgeving worden uitgestoten."@nl ;
+    skos:scopeNote "Definitie uit RIEPR. Soorten in de RIEPR-codelijst Systeem types (emissiepunttypes: o.a. schoorsteen, fakkel, lozingspunt, emissiepunt lucht)."@nl ;
+    skos:broader begrip:terreinobject ;
+    skos:related begrip:installatie ;
+    rdfs:seeAlso riepr:Emissiepunt ;
+    dc:source "RIE-IEPR-ontologie (Departement Omgeving), klasse Emissiepunt"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:stamdossier a skos:Concept ;
+    skos:prefLabel "stamdossier"@nl ;
+    skos:definition "dossier dat de gegevens over één exploitant bundelt."@nl ;
+    skos:scopeNote "Taken kunnen aan het stamdossier gekoppeld worden, zodat per exploitant een overzicht van de openstaande taken bestaat; een taak kan ook bij een aanleiding, een controle, een handhavingsdossier of een maatregelendossier horen (03/12/2026). Het stamdossier draagt de opvolging van een exploitant over jaren: aanleidingen, taken, controles en controleverslagen hangen eraan, net als de handhavingsdossiers van de exploitant (03/12/2026)."@nl ;
+    skos:related begrip:exploitant , begrip:handhavingsdossier ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:exploitatie a skos:Concept ;
+    skos:prefLabel "exploitatie"@nl ;
+    skos:definition "de uitrol van middelen door een exploitant op een exploitatielocatie leidend tot een milieueffect."@nl ;
+    skos:scopeNote "Definitie uit RIEPR. Het DABM definieert het werkwoord: exploiteren is \"het installeren, in werking stellen, gebruiken of in stand houden van ingedeelde inrichtingen of het aanvangen en uitvoeren van ingedeelde activiteiten\" (art. 5.1.1, 5°). De omgevingsvergunning wordt verleend voor de exploitatie van een ingedeelde inrichting of activiteit (art. 5.2.1): vergund is een eigenschap van de exploitatie, niet van een installatie."@nl ;
+    skos:related begrip:exploitant , begrip:ingedeelde_inrichting_of_activiteit , begrip:vergunning , begrip:risicoklasse ;
+    rdfs:seeAlso riepr:Exploitatie ;
+    dc:source "RIE-IEPR-ontologie (Departement Omgeving), klasse Exploitatie; DABM, art. 5.1.1, 5° en 5.2.1 (Codex, versie 30/11/2026)"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vergunning a skos:Concept ;
+    skos:prefLabel "vergunning"@nl ;
+    skos:altLabel "omgevingsvergunning"@nl ;
+    skos:definition "de rechtshandeling, zijnde een beslissing, die toelating inhoudt voor een activiteit."@nl ;
+    skos:scopeNote "Definitie uit het AP Omgevingsvergunning. Voor ingedeelde inrichtingen of activiteiten van de eerste of tweede klasse is de activiteit de exploitatie (DABM, art. 5.2.1; derde klasse: een meldingsakte). Een installatie is niet zelf vergund, maar valt onder een vergunde exploitatie als ze bij de vergunde rubrieken hoort. De toezichthouder toetst aan de vergunde toestand zowel wat er staat (installaties, capaciteiten) als wat er gebeurt (naleving van de voorwaarden)."@nl ;
+    skos:related begrip:exploitatie , begrip:vergunninghouder , begrip:bijzondere_milieuvoorwaarde ;
+    rdfs:seeAlso ov:Vergunning ;
+    dc:source "AP Omgevingsvergunning, klasse Vergunning; DABM, art. 5.2.1 (Codex, versie 30/11/2026)"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:controle a skos:Concept ;
+    skos:prefLabel "controle"@nl ;
+    skos:definition "een afgebakende handeling van toezicht door een toezichthouder bij een exploitatie, administratief of op het terrein, met een begin en een einde, die vaststellingen kan opleveren."@nl ;
+    skos:scopeNote "Enger dan toezicht (Kaderdecreet, art. 2, 29°), dat ook de functie of bevoegdheid aanduidt. Het Kaderdecreet definieert controle niet; de toezichtrechten bij een controle staan in art. 15. Vaststellingen die niet tot een misdrijf, inbreuk of normschending leiden, kunnen in een controleverslag komen (art. 9, §2). Een controle is administratief of op het terrein (zie administratieve controle en terreincontrole, 03/12/2026). Aanvankelijk of navolgend is geen eigenschap van de controle, maar van het proces-verbaal of het verslag van vaststelling (zie vastgesteld feit; 03/12/2026). De zelfcontrole van de exploitant (zijn eigen metingen, in RIEPR de operationele gegevens zelfcontrole lucht en water) is geen controle; het nakijken van de resultaten ervan door een toezichthouder wel; in het domeinmodel heet dat type controle zelfcontrole (03/12/2026). Het nagaan van een melding van uitgevoerde herstel- of beveiligingsmaatregelen (art. 72) is een controle als een toezichthouder het doet, niet als de herstelinstantie het zelf doet (03/12/2026). Voor GPBV-installaties en activiteiten van rubriek 59 definieert het Omgevingshandhavingsbesluit controle ruimer, als alle acties die door of namens de toezichthouders worden ondernomen: bezoeken ter plaatse, controle van emissies, toetsing van interne rapporten en opvolgingsdocumenten, toetsing van het eigen controlesysteem, van de gebruikte technieken en van het milieubeheer (bijlage 5, art. 1). Die definitie geldt alleen in dat hoofdstuk en valt bijna samen met toezicht; de definitie hier blijft die van de business (03/12/2026). Na elk bezoek ter plaatse aan een GPBV-installatie maakt de gewestelijke toezichthouder een verslag (bijlage 5, art. 7)."@nl ;
+    skos:broader begrip:toezicht ;
+    skos:related begrip:toezichthouder , begrip:vaststelling , begrip:exploitatie , begrip:zelfcontrole ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026; Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 29°, 9, §2, 15 en 72 (Codex, versie 30/11/2026); Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 1 en 7 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:geplande_controle a skos:Concept ;
+    skos:prefLabel "geplande controle"@nl ;
+    skos:altLabel "routinematige controle"@nl ;
+    skos:definition "controle die volgens een inspectieprogramma of planning plaatsvindt, en niet naar aanleiding van een klacht, een melding of een incident."@nl ;
+    skos:scopeNote "In het domeinmodel een reden van een aanleiding. Niet te verwarren met de status gepland van een controle: die zegt waar een controle in haar verloop staat, ongeacht de reden; ook een controle na een klacht wordt eerst gepland. Vergelijk de routine-inspectie volgens een inspectieprogramma in de richtlijn industriële emissies (2010/75/EU, art. 23), tegenover de niet-routinematige inspectie na klachten, ongevallen en incidenten. In Vlaanderen omgezet in het Omgevingshandhavingsbesluit, bijlage 5: programma's voor routinematige controles van GPBV-installaties, met een frequentie die steunt op de systematische evaluatie van de milieurisico's (art. 4 en 5, zie risicoklasse), tegenover niet-routinematige controles (art. 6). Het Seveso-samenwerkingsakkoord kent dezelfde tweedeling: programma's voor routinematige controles van alle Seveso-inrichtingen (art. 33, §3) en niet-routinematige controles (art. 33, §6). De business gebruikt geplande controle voor alle controles, de wet routinematige controle alleen voor GPBV- en Seveso-inrichtingen (03/12/2026)."@nl ;
+    skos:broader begrip:controle ;
+    skos:related begrip:aanleiding , begrip:risicoklasse ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026; Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 4 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:zelfcontrole a skos:Concept ;
+    skos:prefLabel "zelfcontrole"@nl ;
+    skos:definition "monsternames, metingen en analyses die de exploitant volgens de milieuvoorwaarden of zijn omgevingsvergunning op eigen kosten uitvoert of laat uitvoeren door een erkend laboratorium, en waarvan hij de resultaten ter inzage van de toezichthouder houdt."@nl ;
+    skos:scopeNote "VLAREM II gebruikt de term zonder hem te definiëren; de definitie is afgeleid uit het zelfcontroleprogramma bij de lozing van bedrijfsafvalwater (art. 4.2.5.2.1 en 4.2.5.3.1: jaarlijkse metingen door de exploitant of een erkend laboratorium, met een methode goedgekeurd door een erkend laboratorium, resultaten in een dossier ter inzage van de toezichthouder) en uit de verplichtingen inzake zelfcontrole die uit de omgevingsvergunning voortkomen (art. 4.1.8.1, §1, 1°). Het zelfcontroleprogramma is het geheel van verplichte metingen. Het Omgevingshandhavingsbesluit spreekt van het eigen controlesysteem (bijlage 5, art. 1). Zelfcontrole is geen controle; het nakijken van de resultaten door een toezichthouder wel: dat is het type controle zelfcontrole in het domeinmodel. In RIEPR: de operationele gegevens zelfcontrole lucht en water (03/12/2026)."@nl ;
+    skos:related begrip:controle , begrip:exploitant , begrip:erkenning ;
+    rdfs:seeAlso <https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_zelfcontrole_lucht> , <https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_zelfcontrole_water> ;
+    dc:source "VLAREM II (besluit van de Vlaamse Regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne), art. 4.1.8.1, §1, 1°, 4.2.5.2.1 en 4.2.5.3.1 (Codex, versie 03/12/2026); Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 1; business-analyse, domeinmodel (versie 5)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/1995/06/01/1995035883/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:aanleiding a skos:Concept ;
+    skos:prefLabel "aanleiding"@nl ;
+    skos:definition "reden waarom toezicht wordt opgestart, zoals een klacht, een melding, een incident of een geplande controle; een aanleiding kan leiden tot een taak."@nl ;
+    skos:scopeNote "Een aanleiding is proactief (geplande controle) of reactief (klacht, melding, incident); dat volgt uit de reden en is geen eigen eigenschap of begrip (03/12/2026). Ze is geen activiteitcontext in de zin van OSLO Dossier: die verbindt stukken met een activiteit, zoals een controle (02/12/2026). Een controle na een reactieve aanleiding is wat het Omgevingshandhavingsbesluit voor GPBV-installaties een niet-routinematige controle noemt: om ernstige milieuklachten, ernstige milieuongevallen, incidenten en gevallen van niet-naleving zo snel mogelijk te onderzoeken (bijlage 5, art. 6); geen afzonderlijk begrip. Het Seveso-samenwerkingsakkoord noemt daarbij ook bijna-ongevallen (art. 33, §6) (03/12/2026)."@nl ;
+    skos:related begrip:toezicht , begrip:controle , begrip:geplande_controle ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:inspectietype a skos:Concept ;
+    skos:prefLabel "inspectietype"@nl ;
+    skos:definition "vaste werkwijze voor een soort controle, met een formulier of wizard dat bepaalt wat de toezichthouder nagaat."@nl ;
+    skos:scopeNote "Een controle gebeurt volgens een inspectietype. Een inspectietype is actief of niet-actief. Een inspectietype voor een tijdelijke actie, bv. een thematische controleactie, heeft een einddatum (in het domeinmodel einddatum project): daarna worden geen nieuwe controles meer volgens dat inspectietype gepland. De einddatum is optioneel; zonder einddatum blijft een inspectietype onbeperkt bruikbaar. De status niet-actief blijft nodig om een inspectietype met de hand stop te zetten (03/12/2026). Een controle of inspectietype kan bij een gewestelijke handhavingsprioriteit horen; daarvoor geldt de bestaande codelijst, er komt geen eigen begrip (02/12/2026)."@nl ;
+    skos:related begrip:controle ;
+    rdfs:seeAlso conceptscheme:gewestelijke_handhavingsprioriteiten ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:dwangsom a skos:Concept ;
+    skos:prefLabel "dwangsom"@nl ;
+    skos:definition "geldsom die verbeurd wordt als de opgelegde maatregelen niet binnen de termijn worden uitgevoerd of de afspraken van een herstelschikking niet worden nagekomen; vastgesteld in een herstel- of beveiligingsbevel, een herstelschikking of een rechterlijke beslissing."@nl ;
+    skos:scopeNote "Het Kaderdecreet definieert de dwangsom niet in art. 2; de definitie is afgeleid uit art. 52, 56, 60 en 65. Een dwangsom is geen soort maatregel maar een eigenschap van een beslissing: ze kan verbonden worden aan het geheel van de opgelegde maatregelen of aan elke maatregel afzonderlijk, als bedrag ineens, per tijdseenheid of per overtreding. In het VHP het veld dwangsom (aanwezig, omschrijving) bij onder meer de herstelschikking, de beveiligingsbeslissing en de herstelbeslissing (02/12/2026)."@nl ;
+    skos:related begrip:bestuurlijk_herstelbevel , begrip:bestuurlijke_herstelbeslissing , begrip:bestuurlijke_beveiligingsbeslissing , begrip:herstelschikking ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52, 56, 60 en 65 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:dreigende_schending a skos:Concept ;
+    skos:prefLabel "dreigende schending"@nl ;
+    skos:definition "soort vastgesteld feit: het oordeel dat een normschending, een inbreuk of een misdrijf dreigt, zonder dat ze al gepleegd is."@nl ;
+    skos:scopeNote "Het VHP kent deze soort niet; ze wordt doorgegeven als controle geen schending (02/12/2026). Het Kaderdecreet spreekt van dreigende normschendingen, inbreuken of misdrijven, die toezichthouders met raadgevingen kunnen voorkomen (art. 10, §1), maar definieert de term niet."@nl ;
+    skos:broader begrip:vastgesteld_feit ;
+    skos:broadMatch vhp-feitsoort:CONTROLE_GEEN_SCHENDING ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026; Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 10, §1 (Codex, versie 30/11/2026)"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:hoedanigheid a skos:Concept ;
+    skos:prefLabel "hoedanigheid"@nl ;
+    skos:definition "rol waarin een belanghebbende betrokken is bij een vastgesteld feit of een publieke schade."@nl ;
+    skos:scopeNote "Twee lagen (03/12/2026). Eerst de rollen van het VHP, die we volgen: vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie, herstelinstantie en andere belanghebbende bij een vastgesteld feit; vermoedelijke overtreder, parket en andere belanghebbende bij een publieke schade (GetVastgesteldFeitBelanghebbendenDto, GetPubliekeSchadeBelanghebbendenDto; Confluence, Proces - Toevoegen handhavingsdossier). De rollen van instanties (inspectiedienst, parket, beboetingsinstantie, herstelinstantie) staan als verwant begrip, omdat die begrippen de instantie zelf aanduiden. Daarna een verfijning van andere belanghebbende, de engere begrippen daarvan; die gaat als tekst naar het VHP-veld hoedanigheid, dat alleen bij een andere belanghebbende bestaat (AndereBelanghebbendeIdDto, max. 100 tekens, sinds release 54). Niet te verwarren met de hoedanigheid van agent of officier van gerechtelijke politie van een toezichthouder (Kaderdecreet, art. 8)."@nl ;
+    skos:narrower begrip:vermoedelijke_overtreder , begrip:andere_belanghebbende ;
+    skos:related begrip:belanghebbende , begrip:vastgesteld_feit , begrip:publieke_schade , begrip:vlaamse_inspectiedienst , begrip:parket , begrip:beboetingsinstantie , begrip:herstelinstantie ;
+    rdfs:seeAlso conceptscheme:vhp_vastgesteld_feit_betrokkene ;
+    dc:source "VHP-API (dossier-module), GetVastgesteldFeitBelanghebbendenDto, GetPubliekeSchadeBelanghebbendenDto en AndereBelanghebbendeIdDto.hoedanigheid; VHP-documentatie op Confluence, post PubliekeSchadeAndereBelanghebbende en Nieuwe functionaliteiten (release 54), geraadpleegd 03/12/2026; business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:belanghebbende a skos:Concept ;
+    skos:prefLabel "belanghebbende"@nl ;
+    skos:definition "natuurlijke persoon, onderneming of overheid die betrokken is bij een vastgesteld feit of een publieke schade, zoals een vermoedelijke overtreder, een instantie of een andere belanghebbende."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP: een belanghebbende wordt geïdentificeerd met INSZ, KBO- of OVO-nummer en heeft bij een vastgesteld feit of een publieke schade een rol: vermoedelijke overtreder, inspectiedienst, beboetingsinstantie, parket, herstelinstantie of andere belanghebbende. Een andere belanghebbende krijgt een hoedanigheid. Het Kaderdecreet spreekt van overtreders of andere belanghebbenden (art. 2, 16°, en art. 60), zonder de term te definiëren. De rollen die het domeinmodel bij een belanghebbende noemt, zijn hoedanigheden (02/12/2026)."@nl ;
+    skos:related begrip:hoedanigheid , begrip:vermoedelijke_overtreder , begrip:vastgesteld_feit , begrip:publieke_schade ;
+    dc:source "VHP-API (dossier-module), belanghebbenden; Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 16°, en art. 60 (Codex, versie 30/11/2026); business-analyse, 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:handhavingsbeslissing a skos:Concept ;
+    skos:prefLabel "handhavingsbeslissing"@nl ;
+    skos:hiddenLabel "beslissing van het parket"@nl ;
+    skos:definition "beslissing van het parket of de beboetingsinstantie over het gevolg dat aan een vastgesteld feit wordt gegeven: sepot, opsporingsonderzoek, bestuurlijke vervolging of onmiddellijke inning."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (PostHandhavingsbeslissingDto); de soorten volgen de VHP-lijst. Het parket of de beboetingsinstantie legt de beslissing vast in het VHP; de toepassing leest ze en bewaart alleen de VHP-identificator, met eventueel de datum van kennisgeving en een eigen commentaar. In het domeinmodel beslissing parket, met seponering (VHP: sepot) en vervolging (VHP: bestuurlijke vervolging). Het Kaderdecreet definieert de term niet (02/12/2026). Zowel de beslissingen van het parket als die van de beboetingsinstantie tellen: voor de toezichthouder gaat het om het gevolg van het vastgesteld feit, wie er ook over beslist; beslissing van het parket is daarom alleen een verborgen label, want enger (03/12/2026). In de meeste gevallen komt de beslissing van de beboetingsinstantie: een misdrijf dat het openbaar ministerie niet strafrechtelijk afhandelt of niet binnen de termijn meldt, gaat naar de beboetingsinstantie, die kan beslissen het dossier te vervolledigen, tot bestuurlijk sepot of tot bestuurlijke vervolging (Kaderdecreet, art. 38). Een onmiddellijke inning beslist een daartoe gemachtigde toezichthouder ter plaatse (art. 87); dat valt voorlopig buiten scope, omdat het in de praktijk niet gebeurt (03/12/2026)."@nl ;
+    skos:related begrip:vastgesteld_feit , begrip:beboetingsinstantie , begrip:bestuurlijk_sepot , begrip:parket ;
+    rdfs:seeAlso conceptscheme:vhp_handhavingsbeslissing_type ;
+    dc:source "VHP-API (dossier-module), handhavingsbeslissing; business-analyse, 02/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:erkenning a skos:Concept ;
+    skos:prefLabel "erkenning"@nl ;
+    skos:definition "toelating die een natuurlijke persoon of rechtspersoon vooraf moet verkrijgen om bepaalde functies uit te oefenen, opleidingen te verstrekken, monsters te nemen of metingen, beproevingen en analyses uit te voeren."@nl ;
+    skos:scopeNote "Het DABM definieert de term niet; de definitie volgt uit art. 5.6.2. Voor een erkenning gelden gebruikseisen, geen milieuvoorwaarden (art. 5.6.5). VLAREL regelt de erkenningen met betrekking tot het leefmilieu; volgens de business vallen ook de registratie als inzamelaar en de grondstoffenverklaring (VLAREMA) en erkenningen krachtens een Europese richtlijn eronder (domeinmodel versie 5)."@nl ;
+    skos:related begrip:categorie_van_erkenning , begrip:discipline , begrip:vergunning ;
+    dc:source "DABM, art. 5.6.2 (Codex, versie 30/11/2026); VLAREL, art. 6 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:categorie_van_erkenning a skos:Concept ;
+    skos:prefLabel "categorie van erkenning"@nl ;
+    skos:definition "indeling van de erkenningen naar hun aard, zoals deskundigen, technici, opleidingscentra, laboratoria of bedrijven."@nl ;
+    skos:scopeNote "Het DABM deelt de erkenningen in categorieën in (art. 5.6.2, tweede lid); VLAREL somt ze op (art. 6): deskundigen, technici, milieucoördinatoren en milieuverificateurs, opleidingscentra, laboratoria, bodemsaneringsdeskundigen en bedrijven, telkens met de erkenningstypes die eronder vallen (bv. milieudeskundige, laboratorium). Bodemsaneringsdeskundigen zijn van type 1 of type 2."@nl ;
+    skos:related begrip:erkenning , begrip:discipline ;
+    dc:source "DABM, art. 5.6.2 (Codex, versie 30/11/2026); VLAREL, art. 6 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:discipline a skos:Concept ;
+    skos:prefLabel "discipline"@nl ;
+    skos:definition "vakgebied waarvoor een erkenning geldt, binnen een erkenningstype, zoals de discipline water voor een laboratorium of de discipline geluid en trillingen voor een milieudeskundige."@nl ;
+    skos:scopeNote "VLAREL definieert de term niet; de definitie volgt uit art. 6. Een discipline kan verder opgesplitst zijn in deeldomeinen (bv. afvalwater, oppervlaktewater, grondwater en drinkwater in de discipline water, art. 4, §1, 22° tot 25°) en, voor laboratoria, in pakketten (bijlage 3)."@nl ;
+    skos:related begrip:erkenning , begrip:categorie_van_erkenning ;
+    dc:source "VLAREL, art. 4, §1, en art. 6 en bijlage 3 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:klasse a skos:Concept ;
+    skos:prefLabel "klasse"@nl ;
+    skos:hiddenLabel "vergunningsklasse"@nl ;
+    skos:definition "indeling van een inrichting of activiteit in de indelingslijst naar de risico's of hinder die ze kan veroorzaken: eerste klasse (grootste risico's of hinder), tweede of derde klasse (minste risico's of hinder)."@nl ;
+    skos:scopeNote "Een ingedeelde inrichting of activiteit heeft de hoogste klasse van de inrichtingen of activiteiten waaruit ze bestaat (DABM, art. 5.2.1, §3 tot §5). Voor de eerste en de tweede klasse is een omgevingsvergunning vereist, voor de derde klasse een melding. De business gebruikt de klasse ook bij erkenningen, omdat ze mee bepaalt wat een persoon of bedrijf mag uitvoeren, en spreekt bij een vergunning van vergunningsklasse (03/12/2026). Een vergunning heeft zelf geen klasse: vergunningsklasse is spreektaal voor de klasse van de ingedeelde inrichting of activiteit waarvoor de vergunning geldt. De klasse bepaalt mee wie toezicht houdt: gemeentelijke toezichthouders, die van een intergemeentelijk samenwerkingsverband, de politie en de toezichthouders van het Kaderdecreet, art. 8, §2, eerste lid, 7° en 8°, zijn niet bevoegd voor het toezicht op de milieuvoorschriften voor inrichtingen van klasse 1, behalve voor vaststellingen op basis van zintuiglijke waarneming (Omgevingshandhavingsbesluit, art. 6, §4). De klasse volgt uit officiële gegevens (de vergunde of gemelde rubrieken) en wordt niet door de inspectie toegekend; niet te verwarren met de risicoklasse (03/12/2026)."@nl ;
+    skos:related begrip:indelingslijst , begrip:ingedeelde_inrichting_of_activiteit , begrip:vergunning , begrip:toezichthouder , begrip:risicoklasse ;
+    dc:source "DABM, art. 5.2.1, §2 (Codex, versie 30/11/2026); Omgevingshandhavingsbesluit van 23 mei 2025, art. 6, §4 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:overtreder a skos:Concept ;
+    skos:prefLabel "overtreder"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die betrokken is bij een misdrijf, een inbreuk of een normschending."@nl ;
+    skos:scopeNote "Het Kaderdecreet definieert de term niet in art. 2; de definitie volgt uit art. 47: overtreders die door hun betrokkenheid bij het misdrijf, de inbreuk of de normschending hebben bijgedragen tot publieke schade, zijn hoofdelijk tot herstel verplicht. Zolang er geen beslissing is, spreekt het Kaderdecreet van een vermoedelijke overtreder (03/12/2026)."@nl ;
+    skos:historyNote "Tot 31/3/2026 definieerde de VCRO de overtreder voor ruimtelijke ordening (oud art. 6.1.1, 6°): \"de natuurlijke persoon of de rechtspersoon die het stedenbouwkundige misdrijf of de stedenbouwkundige inbreuk heeft uitgevoerd, er opdracht toe heeft gegeven of er zijn medewerking aan heeft verleend\"."@nl ;
+    skos:related begrip:vermoedelijke_overtreder , begrip:misdrijf , begrip:inbreuk , begrip:normschending , begrip:publieke_schade ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 47 (Codex, versie 30/11/2026); VCRO, oud art. 6.1.1, 6° (Justel, archief 062)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vermoedelijke_overtreder a skos:Concept ;
+    skos:prefLabel "vermoedelijke overtreder"@nl ;
+    skos:definition "belanghebbende die bij een vastgesteld feit of een publieke schade als overtreder wordt aangewezen, zolang daarover geen beslissing is genomen."@nl ;
+    skos:scopeNote "Het Kaderdecreet gebruikt de term zonder definitie (art. 53, 58 en 96); in het VHP is het een rol van een belanghebbende bij een vastgesteld feit. Dit is wat de toepassing vastlegt: de toezichthouder stelt vast, maar oordeelt niet over de schuld (03/12/2026)."@nl ;
+    skos:related begrip:overtreder , begrip:belanghebbende , begrip:vastgesteld_feit , begrip:publieke_schade ;
+    skos:exactMatch vhp-betrokkene:vermoedelijke-overtreders ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 53, 58 en 96 (Codex, versie 30/11/2026); VHP-API (dossier-module), betrokkenen bij een vastgesteld feit"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:broader begrip:hoedanigheid ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:risicoklasse a skos:Concept ;
+    skos:prefLabel "risicoklasse"@nl ;
+    skos:definition "inschatting door de inspectie van het risico dat een exploitatie voor mens en milieu inhoudt, op basis van onder meer de gevolgen van de activiteiten, de naleving in het verleden en de deelname aan EMAS, die mee bepaalt hoe vaak de exploitatie gecontroleerd wordt."@nl ;
+    skos:scopeNote "Definitie afgeleid (03/12/2026): de inspectie kent de risicoklasse zelf toe aan een exploitatie, voor elke exploitatie en niet alleen voor GPBV- en Seveso-inrichtingen. Bij de naleving tellen onder meer recidive en het aantal opgemaakte processen-verbaal in het verleden, op te zoeken in het VHP (vastgestelde feiten, recidive-module); de historiek van de exploitant telt zo mee, maar de klasse hangt aan de exploitatie. Niet te verwarren met de klasse uit de indelingslijst (eerste, tweede of derde klasse), die uit officiële gegevens volgt en mee bepaalt wie toezicht houdt. Wettelijke basis voor GPBV- en Seveso-inrichtingen: het Omgevingshandhavingsbesluit gebruikt de term niet, maar bijlage 5, art. 4 en 5, schrijft een systematische evaluatie van de milieurisico's voor: de periode tussen twee bezoeken ter plaatse aan een GPBV-installatie steunt op een systematische evaluatie van de milieurisico's, en bedraagt ten hoogste een jaar bij de grootste en drie jaar bij de kleinste risico's. Criteria: de mogelijke en werkelijke gevolgen voor mens en milieu (emissies, gevoeligheid van de omgeving, risico op ongevallen), de naleving van de milieuvoorwaarden en de deelname aan EMAS. De term komt uit het domeinmodel. Voor Seveso-inrichtingen bepalen de inspectieteams de frequentie van de bezoeken ter plaatse na een systematische beoordeling van de gevaren, op basis van de mogelijke effecten op mens en milieu en de naleving door de exploitant (samenwerkingsakkoord van 16 februari 2016, art. 33, §4); dat akkoord legt geen vaste frequentie vast. Geen van beide regelingen noemt klassen. Niet te verwarren met de biologische risicoklassen 1 tot 4 van genetisch gemodificeerde (micro-)organismen in VLAREM II, bijlage 5.51.3 (03/12/2026). Welke waarden een risicoklasse aanneemt, volgt uit het model, niet uit de thesaurus (03/12/2026)."@nl ;
+    skos:related begrip:exploitatie , begrip:klasse , begrip:gpbv_installatie , begrip:hogedrempelinrichting , begrip:lagedrempelinrichting , begrip:controle , begrip:geplande_controle ;
+    dc:source "Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, hoofdstuk 1, art. 4 en 5 (Codex, versie 03/12/2026); samenwerkingsakkoord van 16 februari 2016 (Seveso), art. 33, §4 (Justel, opgehaald 03/12/2026); business-analyse, domeinmodel (versie 5)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> , <https://www.ejustice.just.fgov.be/eli/samenwerkingsakkoord/2016/02/16/2016A12077/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:kadastraal_perceel a skos:Concept ;
+    skos:prefLabel "kadastraal perceel"@nl ;
+    skos:altLabel "planperceel"@nl ;
+    skos:definition "perceel van het kadastrale plan, met een geometrie die op kaart kan worden getoond, aangeduid met een kadastrale aanduiding of capakey."@nl ;
+    skos:scopeNote "Definitie samengesteld uit de MAGDA-documentatie (domein kadaster), die het planperceel beschrijft als een perceel dat een geometrie heeft en aangeduid wordt met een kadastrale aanduiding of capakey (bv. 11111A2222/33B444). Wijzigt de geometrie, dan ontstaan nieuwe planpercelen. Een planperceel kan meerdere partities (administratieve percelen) hebben, bv. één per appartement; op de partitie hangen het gebruik en de eigendom. Het domeinmodel onderscheidt een patrimonium- en een planperceel; beslist (03/12/2026): één begrip, de eigenaars worden via MAGDA opgezocht, zonder eigen begrip voor de partitie. Het VHP kent een locatie van het soort perceel, met een objectId uit het basisregister, en een capakey bij een niet-gespecificeerde locatie. OSLO Perceel modelleert het kadastraal planperceel (INSPIRE CadastralParcel) als subklasse van Ruimtelijke Eenheid (ISO 19152, LADM), die ook andere soorten gebieden dekt, zoals een vervuilingsperceel of openbaar domein; ruimtelijke eenheid is een modelklasse, geen begrip (03/12/2026)."@nl ;
+    skos:related begrip:hoedanigheid ;
+    dc:source "MAGDA, domein kadaster: algemene informatie rond het kadaster en zoeken via perceel (Digitaal Vlaanderen, geraadpleegd op 03/12/2026); business-analyse, domeinmodel (versie 5)"@nl ;
+    dct:source <https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/magda-online/domein-kadaster/algemene-informatie-rond-het-kadaster> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:locatie a skos:Concept ;
+    skos:prefLabel "locatie"@nl ;
+    skos:definition "ruimtelijk gebied of benoemde plaats."@nl ;
+    skos:scopeNote "Vertaling van de definitie van dct:Location (DCTERMS: \"A spatial region or named place\"). Zelfde betekenis als in het VHP, waar een locatie een van deze soorten is: een gebouw, een gebouweenheid, een perceel of een adres, elk met een identificator uit het basisregister; een adres zonder structuur; of een niet-gespecificeerde locatie (NIS-code, eventueel capakey, punt of begrenzing). Een locatie is dus geen adres, punt of vlak, maar de plaats die op een van die manieren wordt aangeduid. Beslist (03/12/2026): locaties worden in het VHP geregistreerd en die registratie is leidend; de applicatie volgt de soorten locatie en de verplichte velden van het VHP, ook de niet-gespecificeerde locatie met punt of begrenzing (vhp-afstemming, §5, vraag 8)."@nl ;
+    skos:related begrip:kadastraal_perceel , begrip:vastgesteld_feit , begrip:ingedeelde_inrichting_of_activiteit , begrip:installatie ;
+    rdfs:seeAlso dct:Location ;
+    dc:source "DCTERMS, dct:Location; VHP-API (dossier-module), PostLocatieDto"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:gebruikseis a skos:Concept ;
+    skos:prefLabel "gebruikseis"@nl ;
+    skos:definition "eis waaraan het gebruik van een erkenning is onderworpen, vastgesteld door de Vlaamse Regering."@nl ;
+    skos:scopeNote "Het DABM definieert de term niet; de definitie volgt uit art. 5.6.5: gebruikseisen kunnen periodieke evaluaties inhouden, waarvan het resultaat de schorsing of het verval van rechtswege van de erkenning kan zijn. VLAREL onderscheidt algemene en bijzondere gebruikseisen, die laatste per categorie van erkenning (hoofdstuk 8). Voor een erkenning is de gebruikseis wat de milieuvoorwaarde is voor een ingedeelde inrichting of activiteit (03/12/2026)."@nl ;
+    skos:related begrip:erkenning , begrip:categorie_van_erkenning , begrip:milieuvoorwaarde ;
+    dc:source "DABM, art. 5.6.5 (Codex, versie 30/11/2026); VLAREL, hoofdstuk 8 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:rechtsbrononderdeel a skos:Concept ;
+    skos:prefLabel "rechtsbrononderdeel"@nl ;
+    skos:definition "onderdeel van een rechtsbron, zoals een artikel, een paragraaf, een hoofdstuk, een bijlage of de aanhef, waarnaar een vastgesteld feit of een publieke schade verwijst."@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (PostRechtsbrononderdeelDto), dat de term gebruikt zonder definitie; de definitie volgt uit de velden en de codelijst van het type rechtsbrononderdeel. Het VHP vraagt het nummer van het document en van het artikel in de Vlaamse Codex, met optioneel het type onderdeel, het type document, een omschrijving en de datum van inwerkingtreding; wij bewaren daarnaast de ELI. Het rubrieknummer uit het domeinmodel hoort er niet bij: dat is een rubriek van de indelingslijst (03/12/2026)."@nl ;
+    skos:related begrip:vastgesteld_feit , begrip:publieke_schade , begrip:vlaamse_regelgeving ;
+    rdfs:seeAlso eli:LegalResourceSubdivision , conceptscheme:vhp_type_rechtsbrononderdeel ;
+    dc:source "VHP-API (dossier-module), PostRechtsbrononderdeelDto en TypeRechtsbrononderdeelEnum"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
+# Begrippen uit het domeinmodel zonder definitie in de bronnen (03/12/2026). De term komt uit de
+# business-analyse; de definitie is een voorstel, afgeleid uit het domeinmodel en waar mogelijk uit
+# de regelgeving, en de scopeNote zegt dat. Proactief en reactief zijn geen begrip: ze volgen uit
+# de reden van een aanleiding.
+# ---------------------------------------------------------------------------
+
+begrip:klacht a skos:Concept ;
+    skos:prefLabel "klacht"@nl ;
+    skos:definition "aanleiding waarbij iemand die hinder of schade ondervindt of verwacht, de inspectiedienst daarover inlicht."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een reden van een aanleiding; wie een klacht indient, heeft de hoedanigheid klager. Het onderscheid met een melding (wie inlicht: iemand die zelf hinder ondervindt, of een derde) is een voorstel; het domeinmodel noemt beide zonder het verschil te geven. Het Omgevingshandhavingsbesluit spreekt van ernstige milieuklachten, die een niet-routinematige controle van een GPBV-installatie vragen (bijlage 5, art. 6). Niet te verwarren met klachten over een erkend opleidingscentrum of over een ontwerplijst van zwemwateren (03/12/2026)."@nl ;
+    skos:broader begrip:aanleiding ;
+    skos:related begrip:hoedanigheid , begrip:melding ;
+    dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding; Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 6 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:melding a skos:Concept ;
+    skos:prefLabel "melding"@nl ;
+    skos:definition "aanleiding waarbij een overheid, een andere dienst of de exploitant zelf de inspectiedienst inlicht over een mogelijke schending, zonder dat de melder zelf hinder ondervindt."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een reden van een aanleiding (\"klachten, meldingen, opvragen info externen\"); de informatie komt onder meer van de gemeente, het ANB, de politie en intercommunales. Het onderscheid met een klacht is een voorstel (zie klacht). Niet te verwarren met de melding van uitgevoerde herstel- of beveiligingsmaatregelen (Kaderdecreet, art. 72; in het VHP de vervolgstap melding van uitvoering) en met de melding van een ingedeelde inrichting of activiteit van de derde klasse (03/12/2026)."@nl ;
+    skos:broader begrip:aanleiding ;
+    skos:related begrip:klacht ;
+    dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:incident a skos:Concept ;
+    skos:prefLabel "incident"@nl ;
+    skos:definition "onvoorziene gebeurtenis bij een exploitatie die de mens of het milieu aanzienlijk kan beïnvloeden, en die een aanleiding is voor toezicht."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen gebruiken de term zonder hem te definiëren. In het domeinmodel een reden van een aanleiding. Het DABM verplicht de exploitant incidenten en ongevallen die de mens of het milieu aanzienlijk beïnvloeden te voorkomen en de gevolgen ervan onmiddellijk te beperken (art. 5.4.9, §2); het Omgevingshandhavingsbesluit laat ze voor GPBV-installaties onderzoeken met een niet-routinematige controle (bijlage 5, art. 6) en laat er aanvullende maatregelen voor opleggen (bijlage 5, art. 9). Een zwaar ongeval in de zin van het Seveso-samenwerkingsakkoord is een bijzonder geval (03/12/2026)."@nl ;
+    skos:broader begrip:aanleiding ;
+    skos:related begrip:exploitatie ;
+    dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding; DABM, art. 5.4.9, §2 (Codex, versie 30/11/2026); Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 6 en 9 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:administratieve_controle a skos:Concept ;
+    skos:prefLabel "administratieve controle"@nl ;
+    skos:definition "controle zonder bezoek ter plaatse, op basis van stukken en gegevens, zoals resultaten van zelfcontrole, rapporten of opgevraagde inlichtingen."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een type van een controle, naast terrein en zelfcontrole. Het Omgevingshandhavingsbesluit rekent de toetsing van interne rapporten en opvolgingsdocumenten tot de controle van GPBV-installaties (bijlage 5, art. 1) (03/12/2026)."@nl ;
+    skos:broader begrip:controle ;
+    skos:related begrip:terreincontrole , begrip:zelfcontrole ;
+    dc:source "Business-analyse, domeinmodel (versie 5), type van een controle"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:terreincontrole a skos:Concept ;
+    skos:prefLabel "terreincontrole"@nl ;
+    skos:definition "controle met een bezoek ter plaatse bij de exploitatie."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een type van een controle. Het Omgevingshandhavingsbesluit spreekt van een bezoek ter plaatse, waarna voor een GPBV-installatie een verslag verplicht is (bijlage 5, art. 1 en 7); de rechten van de toezichthouder ter plaatse staan in het Kaderdecreet (art. 15) (03/12/2026)."@nl ;
+    skos:broader begrip:controle ;
+    skos:related begrip:administratieve_controle ;
+    dc:source "Business-analyse, domeinmodel (versie 5), type van een controle; Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 7 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:actiepunt a skos:Concept ;
+    skos:prefLabel "actiepunt"@nl ;
+    skos:altLabel "opvolging"@nl ;
+    skos:definition "opdracht met een uitvoeringstermijn en een verantwoordelijke, die volgt uit een bestuursdocument en open of afgesloten is; een actiepunt kan op een eerder actiepunt volgen."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. De term komt uit het domeinmodel. Of een actiepunt op een eerder volgt, bv. een nieuwe termijn na niet-uitvoering, zegt de verwijzing naar dat actiepunt; een chronologie aanvankelijk of opvolgend heeft het niet (03/12/2026). Een actiepunt is geen VHP-term en geen vervolgstap; het afsluiten van een actiepunt bij een beslissing in het VHP kan er een opleveren, zoals een attest van uitvoering of een overeenkomst verlenging termijn (03/12/2026)."@nl ;
+    skos:related begrip:bestuursdocument , begrip:attest_van_uitvoering ;
+    dc:source "Business-analyse, domeinmodel (versie 5), actiepunten (opvolgingen)"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:taak a skos:Concept ;
+    skos:prefLabel "taak"@nl ;
+    skos:definition "interne werkopdracht voor een toezichthouder, met een deadline en een prioriteit."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. De term komt uit het domeinmodel (taken (intern)). Een taak kan horen bij alles waarin werk te doen is, bv. een aanleiding, een controle, een stamdossier, een handhavingsdossier of een maatregelendossier (03/12/2026). Een taak is intern; een actiepunt is een opdracht die uit een bestuursdocument volgt."@nl ;
+    skos:related begrip:toezichthouder , begrip:aanleiding , begrip:stamdossier , begrip:actiepunt ;
+    dc:source "Business-analyse, domeinmodel (versie 5), taken (intern)"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:analyseopdracht a skos:Concept ;
+    skos:prefLabel "analyseopdracht"@nl ;
+    skos:definition "opdracht aan een laboratorium om een staal te analyseren op bepaalde parameters."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. De term komt uit het domeinmodel (analyse-opdracht). De toezichthouder heeft het recht monsters te nemen of te laten nemen en metingen, proeven en analyses uit te voeren of te laten uitvoeren (Kaderdecreet, art. 15, §1, 2°); het Omgevingshandhavingsbesluit noemt dat technische controles (art. 9) (03/12/2026)."@nl ;
+    skos:related begrip:laboratorium , begrip:emissiepunt , begrip:controle ;
+    dc:source "Business-analyse, domeinmodel (versie 5), analyse-opdracht; Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 15, §1, 2° (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:laboratorium a skos:Concept ;
+    skos:prefLabel "laboratorium"@nl ;
+    skos:altLabel "labo"@nl ;
+    skos:definition "laboratorium dat in opdracht van de toezichthouder stalen analyseert: een erkend laboratorium of het referentielaboratorium van het Vlaamse Gewest."@nl ;
+    skos:scopeNote "Definitie afgeleid; VLAREL definieert de term niet, maar kent de erkende laboratoria per discipline (water, lucht, bodem, …), elk voor bepaalde pakketten (art. 6, 5°), en het referentielaboratorium van het Vlaamse Gewest (hoofdstuk 2). In het domeinmodel labo. Ook bij zelfcontrole voert een erkend laboratorium metingen en analyses uit (03/12/2026)."@nl ;
+    skos:related begrip:analyseopdracht , begrip:erkenning , begrip:discipline ;
+    dc:source "VLAREL, art. 6, 5°, en hoofdstuk 2 (Codex, versie 02/12/2026); business-analyse, domeinmodel (versie 5)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:attest_van_uitvoering a skos:Concept ;
+    skos:prefLabel "attest van uitvoering"@nl ;
+    skos:definition "attest dat de toezichthouder of herstelinstantie opmaakt en aan de melder en eventuele andere herstelplichtigen bezorgt, wanneer na een melding de volledige uitvoering van de opgelegde publieke herstel- en beveiligingsmaatregelen kan worden vastgesteld."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 72 van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Behalve bij bewijs van het tegendeel geldt alleen het attest als bewijs van het herstel en van de datum ervan. In het VHP is het attest van uitvoering of doorhaling een soort vervolgstap en een type bestuursdocument, ruimer dan dit begrip (03/12/2026)."@nl ;
+    skos:related begrip:publieke_herstelmaatregel , begrip:beveiligingsmaatregel , begrip:toezichthouder , begrip:herstelinstantie , begrip:actiepunt ;
+    skos:broadMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_UITVOERING_OF_DOORHALING> , <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ATTEST_VAN_UITVOERING_OF_DOORHALING> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 72 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
+# Hoedanigheden (03/12/2026). De rollen van het VHP bij een vastgesteld feit of een publieke
+# schade, en een verfijning van de rol andere belanghebbende. Definities afgeleid waar de bronnen
+# de term niet definiëren; de scopeNote zegt dat.
+# ---------------------------------------------------------------------------
+
+begrip:parket a skos:Concept ;
+    skos:prefLabel "parket"@nl ;
+    skos:definition "het openbaar ministerie bij een rechtbank, als belanghebbende bij een vastgesteld feit of een publieke schade."@nl ;
+    skos:scopeNote "Definitie afgeleid; het Kaderdecreet spreekt van het openbaar ministerie, het VHP van parket. Rol van het VHP bij een vastgesteld feit en bij een publieke schade (pad parketten). Het VHP heeft een vaste kieslijst van parketten (release 54); kennisgevingen naar een parket gaan altijd op papier. Het parket neemt een handhavingsbeslissing over een vastgesteld feit (03/12/2026)."@nl ;
+    skos:related begrip:hoedanigheid , begrip:handhavingsbeslissing ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/parketten> ;
+    dc:source "VHP-API (dossier-module), /vastgestelde-feiten/{vastgesteldFeitId}/parketten en /publieke-schades/{publiekeSchadeId}/parketten; VHP-documentatie op Confluence, Nieuwe functionaliteiten (release 54), geraadpleegd 03/12/2026"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:andere_belanghebbende a skos:Concept ;
+    skos:prefLabel "andere belanghebbende"@nl ;
+    skos:definition "belanghebbende bij een vastgesteld feit of een publieke schade die geen vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie of herstelinstantie is."@nl ;
+    skos:scopeNote "Rol van het VHP (pad andere-belanghebbenden), de enige met een hoedanigheid als vrije tekst (max. 100 tekens). Wij vullen die tekst uit een vaste lijst: de engere begrippen hieronder, ook exploitant en vergunninghouder, en andere met vrije tekst. Een exploitant of eigenaar die zelf vermoedelijk overtreder is, krijgt de rol vermoedelijke overtreder, niet deze. Het Kaderdecreet spreekt van overtreders of andere belanghebbenden (art. 60) zonder de term te definiëren (03/12/2026)."@nl ;
+    skos:broader begrip:hoedanigheid ;
+    skos:narrower begrip:eigenaar , begrip:houder_van_een_recht_op_het_goed , begrip:opdrachtgever , begrip:aannemer , begrip:architect , begrip:bedrijfsleider , begrip:burgerrechtelijk_aansprakelijke_onderneming , begrip:klager ;
+    skos:related begrip:exploitant , begrip:vergunninghouder ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/andere-belanghebbenden> ;
+    dc:source "VHP-API (dossier-module), AndereBelanghebbendeIdDto; VHP-documentatie op Confluence, post PubliekeSchadeAndereBelanghebbende, geraadpleegd 03/12/2026"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:eigenaar a skos:Concept ;
+    skos:prefLabel "eigenaar"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die eigenaar is van het goed waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse (rollen bij een vergunning, AgentMetZakelijkRecht). Een bijzonder geval van een houder van een recht op het goed, apart genoemd omdat de business die rol het vaakst gebruikt (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:houder_van_een_recht_op_het_goed a skos:Concept ;
+    skos:prefLabel "houder van een recht op het goed"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon met een recht op het goed waarop publieke herstel- of beveiligingsmaatregelen betrekking hebben, zoals een erfpachter, opstalhouder of vruchtgebruiker."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Kaderdecreet, art. 71, §2: de kosten van de uitvoering van publieke herstel- en beveiligingsmaatregelen kunnen ook worden verhaald op de houders van rechten op het goed, ten belope van de verrijking die de uitvoering hen rechtstreeks opleverde. De voorbeelden zijn van ons. In het domeinmodel AgentMetZakelijkRecht (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 71, §2 (Codex, versie 30/11/2026); business-analyse, domeinmodel (versie 5)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:opdrachtgever a skos:Concept ;
+    skos:prefLabel "opdrachtgever"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die opdracht gaf tot de handelingen waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
+    skos:scopeNote "Definitie afgeleid; het Kaderdecreet laat een bestuurlijke sanctie opleggen aan wie het misdrijf of de inbreuk uitvoerde, er opdracht toe gaf of er medewerking aan verleende (art. 27, §1); de VCRO spreekt van de opdrachtgever van een architect (art. 4.2.9). Een opdrachtgever die zelf vermoedelijk overtreder is, krijgt die rol (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 27, §1 (Codex, versie 30/11/2026); VCRO, art. 4.2.9 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:aannemer a skos:Concept ;
+    skos:prefLabel "aannemer"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die de handelingen waarop een vastgesteld feit of een publieke schade betrekking heeft, in opdracht van een ander uitvoert."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:architect a skos:Concept ;
+    skos:prefLabel "architect"@nl ;
+    skos:definition "architect die betrokken is bij het ontwerp van of het toezicht op de handelingen waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse. De VCRO noemt de architect die belast is met het toezicht op de uitvoering van vergunde stedenbouwkundige handelingen (art. 4.2.9) en het uitvoeren van handelingen zonder de verplichte controle van een architect als misdrijf (art. 6.2.1) (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026; VCRO, art. 4.2.9 (Codex, versie 02/12/2026)"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bedrijfsleider a skos:Concept ;
+    skos:prefLabel "bedrijfsleider"@nl ;
+    skos:definition "natuurlijke persoon die de dagelijkse leiding heeft over het bedrijf waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:burgerrechtelijk_aansprakelijke_onderneming a skos:Concept ;
+    skos:prefLabel "burgerrechtelijk aansprakelijke onderneming"@nl ;
+    skos:definition "onderneming die burgerrechtelijk aansprakelijk is voor de bestuurlijke sancties die worden opgelegd aan haar organen of aan de personen voor wie ze aansprakelijk is."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Kaderdecreet, art. 27, §3; de beboetingsinstantie brengt ook die onderneming op de hoogte van de bestuurlijke vervolging (art. 40, §1) (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 27, §3, en art. 40, §1 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:klager a skos:Concept ;
+    skos:prefLabel "klager"@nl ;
+    skos:definition "natuurlijke persoon of rechtspersoon die een klacht indiende die tot een vastgesteld feit of een publieke schade leidde."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse; zie klacht (03/12/2026)."@nl ;
+    skos:broader begrip:andere_belanghebbende ;
+    skos:related begrip:klacht ;
+    dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:inScheme conceptscheme:inspectie_thesaurus .

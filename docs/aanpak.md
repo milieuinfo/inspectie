@@ -25,6 +25,23 @@ ingevuld met de businesstaal. Elk begrip krijgt dan een plaats in het model, als
 als begrip in een codelijst
 ([R18](https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/linked-data.md#r18--type-with-a-concept-or-with-a-class)).
 
+## De grens met het Vlaams Handhavingsplatform
+
+De applicatie geeft vaststellingen en maatregelen/herstel door aan het Vlaams Handhavingsplatform
+(VHP). Om later vlot te kunnen integreren zonder het VHP na te bouwen, geldt
+([afstemming](analyse/vhp-afstemming.md)):
+
+- **eigen processen** (aanleiding, controle, taak, inspectietype, actiepunt, waarnemingen) modelleren
+  we vrij;
+- **op de grens** (vastgesteld feit, belanghebbende, locatie, rechtsbrononderdeel, stuk,
+  maatregelendossier, publieke schade, hersteldossier) volgen we de termen en codelijsten van het
+  VHP, en is elk verplicht veld uit ons model te halen;
+- **wat het VHP beheert** (handhavingsbeslissing, sanctiedossier, kennisgeving, recidive) kennen we
+  enkel via de identificator van het VHP.
+
+De codelijsten van het VHP worden uit de API-specificatie gegenereerd; elk datavoorbeeld met een
+vaststelling of maatregel toont in zijn bespreking hoe de payload voor het VHP gevuld wordt.
+
 ## 1. Datavoorbeelden
 
 Concrete inspectiecasussen worden als Linked Data gemodelleerd volgens de modelleergids
@@ -59,3 +76,4 @@ databankschema (SQL), Java- en TypeScript-klassen, SHACL en diagrammen.
 | CSOR | parameters en eenheden van het beleidsdomein |
 | VLAREM-rubrieken | ingedeelde inrichtingen en activiteiten |
 | Gewestelijke handhavingsprioriteiten | prioriteiten van het handhavingsbeleid |
+| Vlaams Handhavingsplatform (API, release R115) | codelijsten en verplichte velden aan de grens: vastgesteld feit, stuk, belanghebbende, maatregelen en herstel |
