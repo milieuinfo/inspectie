@@ -1241,16 +1241,16 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td>aanleiding</td>
 <td><code>aanleiding (activiteitencontext)</code></td>
 <td>titel, omschrijving, type, reden, status <em>open / afgehandeld / doorgestuurd</em>; kan leiden tot een taak</td>
-<td>~~Activiteitencontext~~ (02/12/2026)</td>
-<td>in de thesaurus (business-analyse, 02/12/2026): reden waarom toezicht wordt opgestart (klacht, melding, incident, geplande controle); kan leiden tot een taak</td>
-<td>~~Is de activiteitencontext de controle of de aanleiding?~~ Beantwoord (02/12/2026): geen van beide. <code>dossier:ActiviteitContext</code> (OSLO Dossier) is een gekwalificeerde relatie (<code>prov:EntityInfluence</code>) die stukken verbindt met een activiteit, zoals een controle; een modelkeuze voor de datavoorbeelden, geen begrip. Open: is <em>opvragen info externen</em> een reden van een aanleiding, of een stap binnen een controle?</td>
+<td>Activiteitencontext (herzien 08/12/2026; op 02/12/2026 doorgehaald)</td>
+<td>in de thesaurus (business-analyse, 02/12/2026): reden waarom toezicht wordt opgestart (volgens planning, klacht, melding, incident; <em>volgens planning</em> vervangt <em>geplande controle</em> als type, 08/12/2026); kan leiden tot een taak. Meerdere aanleidingen kunnen tot één controle leiden, bv. meerdere klachten over geurhinder bij hetzelfde bedrijf (08/12/2026). Afhandeling op drie manieren (08/12/2026): met een controle (afgehandeld), door doorsturen naar een andere bevoegde instantie (doorgestuurd), of afsluiten zonder gevolg (nieuw ten opzichte van de status in het domeinmodel)</td>
+<td>~~Is de activiteitencontext de controle of de aanleiding?~~ ~~Beantwoord (02/12/2026): geen van beide.~~ Herzien (08/12/2026): ook de aanleiding is een activiteitcontext; stukken worden eraan verbonden, bv. de e-mail waarmee een klacht binnenkomt. In OSLO Dossier is <code>dossier:ActiviteitContext</code> een gekwalificeerde relatie (<code>prov:EntityInfluence</code>) naar een <code>prov:Activity</code>; hoe de aanleiding daarin past, is een modelkeuze voor de datavoorbeelden. ~~Open: is <em>opvragen info externen</em> een reden van een aanleiding, of een stap binnen een controle?~~ Beantwoord (04/12/2026): een stap binnen een controle, geen reden van een aanleiding; geen eigen begrip (scopeNote bij <em>controle</em> en <em>melding</em>).</td>
 </tr>
 <tr>
 <td>proactieve aanleiding</td>
 <td>type <em>proactief</em></td>
 <td>waarde van <em>type</em> van aanleiding</td>
 <td></td>
-<td>geen begrip (03/12/2026): volgt uit de <em>reden</em> (geplande controle); het attribuut <em>type</em> van een aanleiding vervalt</td>
+<td>geen begrip (03/12/2026): volgt uit de <em>reden</em> (volgens planning); het attribuut <em>type</em> van een aanleiding vervalt</td>
 <td></td>
 </tr>
 <tr>
@@ -1266,7 +1266,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td>reden <em>geplande controle</em></td>
 <td>waarde van <em>reden</em> van aanleiding</td>
 <td></td>
-<td>in de thesaurus (business-analyse, 02/12/2026): controle volgens een inspectieprogramma of planning, niet na klacht, melding of incident. Niet hetzelfde als een controle met status <em>gepland</em> (andere as: reden tegenover verloop). Alternatief label <em>routinematige controle</em> (Omgevingshandhavingsbesluit, bijlage 5, art. 4; 03/12/2026). De niet-routinematige controle (art. 6) is een controle na een reactieve aanleiding, geen apart begrip</td>
+<td>~~in de thesaurus~~ Geschrapt (08/12/2026): als type van aanleiding vervangen door <em>volgens planning</em>; <em>voorbereid</em> (in het domeinmodel <em>gepland</em>) is een status van een controle, geen begrip. De juridische context (routinematige controle) staat nu bij <em>volgens planning</em>. Eerder: ~~controle volgens een inspectieprogramma of planning, niet na klacht, melding of incident. Niet hetzelfde als een controle met status <em>gepland</em> (andere as: reden tegenover verloop). Alternatief label <em>routinematige controle</em> (Omgevingshandhavingsbesluit, bijlage 5, art. 4; 03/12/2026). De niet-routinematige controle (art. 6) is een controle na een reactieve aanleiding, geen apart begrip~~</td>
 <td>Volgt het type <em>proactief / reactief</em> uit de reden (gepland = proactief; klacht, melding, incident = reactief)?</td>
 </tr>
 <tr>
@@ -1294,11 +1294,19 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td></td>
 </tr>
 <tr>
+<td>volgens planning</td>
+<td>reden <em>geplande controle</em></td>
+<td>waarde van <em>reden</em> van aanleiding</td>
+<td></td>
+<td>in de thesaurus (definitie afgeleid, 08/12/2026): aanleiding waarbij toezicht wordt opgestart volgens een inspectieprogramma of planning; vervangt <em>geplande controle</em> als type van aanleiding; <em>geplande controle</em> is geen begrip meer (08/12/2026)</td>
+<td></td>
+</tr>
+<tr>
 <td>controle</td>
 <td><code>controle (Activiteit)</code></td>
 <td>type, chronologie, korte omschrijving, start en eind (tijdstempel), status <em>gepland / open / afgesloten</em>; gebeurt volgens een inspectietype; genereert 0..1 …</td>
 <td>Activiteit</td>
-<td>in de thesaurus (business-analyse, 02/12/2026): handeling van toezicht door een toezichthouder, enger dan <em>toezicht</em>. Aanvulling (03/12/2026): het Omgevingshandhavingsbesluit (bijlage 5, art. 1) definieert controle voor GPBV-installaties ruimer, als <em>alle acties</em> van de toezichthouders; die definitie geldt alleen in dat hoofdstuk en staat in de scopeNote</td>
+<td>in de thesaurus (business-analyse, 02/12/2026): handeling van toezicht door een toezichthouder, enger dan <em>toezicht</em>. Aanvulling (03/12/2026): het Omgevingshandhavingsbesluit (bijlage 5, art. 1) definieert controle voor GPBV-installaties ruimer, als <em>alle acties</em> van de toezichthouders; die definitie geldt alleen in dat hoofdstuk en staat in de scopeNote. Status (08/12/2026): <em>voorbereid</em> (vervangt <em>gepland</em>), <em>open</em>, <em>afgesloten</em>, in die volgorde; de voorbereiding kan overgeslagen worden. Verruimd (08/12/2026): niet beperkt tot een exploitatie; ook stedenbouwkundige handelingen en hun gevolgen op een goed (VCRO, art. 6.2.1 en 6.2.2)</td>
 <td>Na elk bezoek ter plaatse aan een GPBV-installatie is een verslag verplicht (bijlage 5, art. 7): bevindingen over de naleving en conclusies over verdere maatregelen; binnen 60 dagen aan de exploitant, binnen vier maanden openbaar. ~~Eisen voor het controleverslag in de applicatie: gelden ze ook buiten GPBV?~~ Beantwoord (03/12/2026): nee. Buiten GPBV is een controleverslag facultatief (Kaderdecreet, art. 9, §2: vaststellingen zonder misdrijf, inbreuk of normschending <em>kunnen</em> erin), zonder termijn of openbaarmaking; het is een elektronisch bestuursdocument met handtekening, bewaard in het digitaal klassement (art. 4) en een type bestuursdocument van het VHP (<code>CONTROLEVERSLAG</code>). Seveso heeft een eigen regel: de conclusies en de corrigerende acties gaan binnen vier maanden naar de exploitant, zonder openbaarmaking (samenwerkingsakkoord van 16 februari 2016, art. 33, §7). De applicatie moet dus per regeling andere termijnen kunnen volgen</td>
 </tr>
 <tr>
@@ -1314,7 +1322,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td>type <em>terrein</em></td>
 <td>waarde van <em>type</em> van controle</td>
 <td></td>
-<td>in de thesaurus (definitie afgeleid, voorstel, 03/12/2026): controle met een bezoek ter plaatse bij de exploitatie</td>
+<td>in de thesaurus (definitie afgeleid, voorstel, 03/12/2026): controle met een bezoek ter plaatse, bv. bij een exploitatie of op het goed waar stedenbouwkundige handelingen worden of werden uitgevoerd (verruimd 08/12/2026)</td>
 <td></td>
 </tr>
 <tr>
@@ -1459,7 +1467,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td>rol</td>
 <td>AgentInRol</td>
 <td>in de thesaurus (business-analyse, 02/12/2026): rol van een andere belanghebbende bij een vastgesteld feit of publieke schade (aannemer, architect, bedrijfsleider, …); scherper dan de vrije <code>hoedanigheid</code> van het VHP</td>
-<td>~~Welke hoedanigheden horen in de lijst, en met welke omschrijving?~~ Beslist (03/12/2026): twee lagen. De VHP-rollen (vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie, herstelinstantie, andere belanghebbende) volgen we; <em>parket</em> en <em>andere belanghebbende</em> zijn nieuwe begrippen. <em>Andere belanghebbende</em> wordt verfijnd met eigenaar, houder van een recht op het goed, opdrachtgever, aannemer, architect, bedrijfsleider, burgerrechtelijk aansprakelijke onderneming, klager, exploitant, vergunninghouder en <em>andere</em> (vrije tekst); die waarde gaat als tekst naar het VHP-veld <code>hoedanigheid</code> (max. 100 tekens).</td>
+<td>~~Welke hoedanigheden horen in de lijst, en met welke omschrijving?~~ Beslist (03/12/2026): twee lagen. De VHP-rollen (vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie, herstelinstantie, andere belanghebbende) volgen we; <em>parket</em> en <em>andere belanghebbende</em> zijn nieuwe begrippen. <em>Andere belanghebbende</em> wordt verfijnd met eigenaar, houder van een recht op het goed, opdrachtgever, ~~aannemer~~ (geschrapt 08/12/2026), architect, bedrijfsleider, burgerrechtelijk aansprakelijke onderneming, klager, exploitant, vergunninghouder en <em>andere</em> (vrije tekst); die waarde gaat als tekst naar het VHP-veld <code>hoedanigheid</code> (max. 100 tekens).</td>
 </tr>
 <tr>
 <td>handhavingsbeslissing</td>
@@ -1655,7 +1663,15 @@ fase 2 (03/12/2026).</p>
 <td><em>seveso: hogedrempel / lagedrempel</em></td>
 <td>attribuut van de IIOA</td>
 <td></td>
-<td>niet als apart begrip (03/12/2026): een inrichting is volgens het Seveso-samenwerkingsakkoord (art. 2, 1°) altijd een lage- of een hogedrempelinrichting; ze is het hele gebied van één exploitant, niet de inrichting van het DABM</td>
+<td>niet als apart begrip (03/12/2026): een inrichting is volgens het Seveso-samenwerkingsakkoord (art. 2, 1°) altijd een lage- of een hogedrempelinrichting; ze is het hele gebied van één exploitant, niet de inrichting van het DABM. Het attribuut <em>seveso</em> heet in de thesaurus <em>Seveso-indeling</em> (08/12/2026)</td>
+<td></td>
+</tr>
+<tr>
+<td>Seveso-indeling</td>
+<td>attribuut <em>seveso: hogedrempel / lagedrempel</em></td>
+<td>attribuut van de IIOA</td>
+<td></td>
+<td>in de thesaurus (definitie afgeleid, 08/12/2026): indeling volgens de hoeveelheid gevaarlijke stoffen (bijlage 1 van het Seveso-samenwerkingsakkoord), met <em>lagedrempelinrichting</em> en <em>hogedrempelinrichting</em> als engere begrippen</td>
 <td></td>
 </tr>
 <tr>
@@ -1983,7 +1999,10 @@ naar het artikel en naar de ELI van het decreet:</p>
 <li><strong><a href="https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel">DABM</a></strong> (6): exploitant, GPBV-installatie, indelingslijst, ingedeelde inrichting of activiteit,
   inrichting (art. 5.1.1); milieuvoorschrift (art. 16.1.2, 7°).</li>
 </ul>
-<p>Op 02/12/2026 toegevoegd uit de <strong><a href="https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel">VCRO</a></strong> (30):</p>
+<p>Op 02/12/2026 toegevoegd uit de <strong><a href="https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel">VCRO</a></strong> (30).
+Geschrapt op 08/12/2026 (business): bouwvolume, herbouwen, hoofdzakelijk vergund, onderhoudswerk,
+publiciteitsinrichting, stabiliteitswerk, verbouwen, verkavelen, verkrot, zonevreemde constructie,
+vergunningenregister, en de hoedanigheid aannemer.</p>
 <ul>
 <li>geldend (22): handeling, functie, ruimtelijk kwetsbaar gebied, stedenbouwkundige ambtenaar,
   stedenbouwkundig voorschrift (art. 1.1.2); bestemmingsvoorschrift, bouwvolume, constructie,
