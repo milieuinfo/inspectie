@@ -1,0 +1,68 @@
+# UC27 — VHP-notificatie verwerken
+
+| | |
+|---|---|
+| Context | systeem |
+| Primaire actor | DBS (de applicatie) |
+| Andere actoren | VHP (notificatie-module), toezichthouder, HHM |
+| Trigger | het VHP meldt een gebeurtenis over een dossier of stuk van ons |
+
+Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
+
+## Doel
+
+Wat in het VHP gebeurt door anderen (parket, beboetingsinstantie, de kennisgevingsdienst) bij onze
+dossiers inlezen, zodat de toezichthouder weet wanneer hij moet handelen en wanneer een feit afgehandeld
+is.
+
+## Begintoestand
+
+Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk of kennisgeving van ons.
+
+## Hoofdscenario
+
+1. Het systeem haalt de notificatie op en zoekt het betrokken dossier op de VHP-id.
+2. Volgens het soort notificatie:
+   - **handhavingsbeslissing** (sepot, opsporingsonderzoek, bestuurlijke vervolging, …) of stuk
+     toegevoegd aan een beslissing: het systeem bewaart de VHP-id en de soort, en markeert het feit als
+     **afgehandeld** als het een definitieve beslissing of sepot is;
+   - **kennisgeving gefaald**: status per ontvanger bijwerken (UC23) en een taak maken;
+   - **stuk toegevoegd** door een andere instantie: verwijzing bewaren en de toezichthouder melden.
+3. Het systeem maakt een taak of melding in de werkvoorraad als er actie nodig is.
+
+## Alternatieve en uitzonderingsscenario's
+
+- **Beslissingen van het parket** worden nu nog niet in het VHP geregistreerd: dan komt er geen
+  notificatie, en sluit de HHM het dossier manueel af (UC28).
+
+## Eindtoestanden
+
+| Eindtoestand | Volgende use case |
+|---|---|
+| **T25 feit afgehandeld** | UC28 handhavingsdossier afsluiten |
+| **T20 kennisgeving mislukt** | UC23 |
+| taak in de werkvoorraad | UC94 |
+
+## Gegevens
+
+Notificatie (soort, tijdstip), VHP-id van de handhavingsbeslissing (VHP-domein: alleen de identificator
+bewaren), status van de feiten.
+
+## Regelgeving
+
+Kaderdecreet, art. 4: de entiteit van de auteur van een pv of verslag van vaststelling kan steeds in
+kennis gesteld worden van navolgende beslissingen van beboetings- of herstelinstanties. Art. 38: info van
+het openbaar ministerie bij seponering.
+
+## VHP
+
+Notificatie-module; handhavingsbeslissing en sanctiedossier zijn **VHP-domein**: alleen de identificator
+bewaren en opzoeken, niet nabouwen (`vhp-afstemming.md`, zone 3).
+
+## Bron
+
+`vhp-afstemming.md` §1 (handhavingsbeslissing, kennisgeving).
+
+## Open vragen
+
+Geen.

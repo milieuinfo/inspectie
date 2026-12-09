@@ -1,0 +1,103 @@
+# UC09 — Vaststelling registreren
+
+| | |
+|---|---|
+| Context | beide |
+| Primaire actor | toezichthouder (TH1 of TH2) |
+| Andere actoren | — |
+| Trigger | de toezichthouder stelt iets vast: een schending, een dreigende schending, naleving, of de (niet-)uitvoering van een actiepunt |
+
+Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
+
+## Doel
+
+Een vaststelling vastleggen met het oordeel van de toezichthouder, de betrokken belanghebbenden, de
+rechtsgrond en de bewijsstukken. Vaststellingen met een schending zijn de bron van de vastgestelde
+feiten die later naar het VHP gaan.
+
+## Begintoestand
+
+De controle is **open**: T05, T06, T07, T08, T09, T10 of T11. Vaststellingen kunnen geregistreerd
+worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (afspraak 9/12/2026).
+
+## Hoofdscenario
+
+1. De toezichthouder kiest *registreer vaststelling* (vanuit de controle of vanuit een inspectietype).
+2. Hij geeft een **omschrijving**.
+3. Hij geeft het **oordeel**: naleving, dreigende schending, normschending, inbreuk, misdrijf, of *nog
+   te bepalen*.
+4. Hij koppelt de **belanghebbende(n) en hun hoedanigheid**. Standaard: de belanghebbenden van de
+   controle, met hoedanigheid *vermoedelijke overtreder* bij een schending.
+5. Hij koppelt de vaststelling optioneel aan het **inspectietype** en de themagegevens waaruit ze volgt.
+6. Hij koppelt een **rechtsbrononderdeel** (regelgeving en artikel; bij VLAREM ook de rubriek).
+   Verplicht bij normschending, inbreuk of misdrijf; optioneel anders. Bij een vaststelling op een
+   actiepunt is het rechtsbrononderdeel van de eerdere vaststelling de standaard.
+7. Hij koppelt een **locatie** (optioneel; standaard de locatie van de themagegevens, anders die van de
+   controle).
+8. Hij koppelt **stukken** (optioneel): foto's, opnames, documenten, analyseresultaten.
+9. Optioneel: **koppel aan een openstaand actiepunt** (de lijst toont de openstaande actiepunten van het
+   stamdossier):
+   1. **actiepunt afsluiten**: de uitvoering is vastgesteld; datum van afsluiting. Volgt het actiepunt
+      uit een beslissing in het VHP, dan levert dit een vervolgstap *attest van uitvoering of
+      doorhaling* op (UC26);
+   2. **niet uitgevoerd**: het actiepunt blijft open of wordt gesloten met een **opvolgend actiepunt**
+      (omschrijving, uitvoeringstermijn); dit kan een vervolgstap *attest van niet-uitvoering* opleveren
+      (optioneel, UC26).
+10. Hij registreert een taak (optioneel, UC92).
+
+## Alternatieve en uitzonderingsscenario's
+
+- **3a. Oordeel later**: *nog te bepalen* mag, maar het oordeel is verplicht om de controle af te sluiten
+  (UC12).
+- **6a. Rechtsbrononderdeel later**: mag, maar is verplicht om de controle af te sluiten.
+- **4a. Ketentoezicht, meerdere belanghebbenden**: elke vaststelling noemt alleen de belanghebbenden die
+  bij dat feit betrokken zijn. Dat is de scheidingslijn voor het pv (UC16): wie niet bij hetzelfde feit
+  betrokken is, ontvangt elkaars pv niet.
+- **Nieuwe feiten bij een opvolgcontrole** horen in een nieuwe vaststelling, die later een nieuw
+  handhavingsdossier opent; aanvullende inlichtingen over oudere feiten gaan in een navolgend pv in het
+  oude dossier.
+
+## Eindtoestanden
+
+| Eindtoestand | Volgende use case |
+|---|---|
+| **T08 vaststelling geregistreerd** | UC09 (volgende), UC07, UC10 terreinwerk beëindigen, UC12 controle afsluiten |
+| **T25 feit afgehandeld** (actiepunt afgesloten, herstel nagegaan) | UC26 vervolgstap registreren, UC28 handhavingsdossier afsluiten |
+
+## Gegevens
+
+Vaststelling (omschrijving, oordeel, tijdstip), belanghebbende met hoedanigheid, rechtsbrononderdeel
+(ELI én Vlaamse Codex document en artikel), locatie (identificator uit het basisregister of
+niet-gespecificeerd), stukken, actiepunt (status, datum afsluiting, opvolgend actiepunt).
+
+## Regelgeving
+
+- Kaderdecreet, art. 2 (definities van misdrijf, inbreuk, normschending), art. 9, §1 (vermoeden van een
+  misdrijf, inbreuk of normschending), art. 16 (audiovisuele middelen), art. 17 (bewijs verzekeren).
+- Kaderdecreet, art. 72: de uitvoering van maatregelen wordt gemeld en door de toezichthouder of
+  herstelinstantie gecontroleerd.
+
+## VHP
+
+Nog niet doorgegeven: dat gebeurt bij het opladen van het bestuursdocument (UC22). Wat hier moet
+ontstaan, zodat het later kan:
+
+| VHP-veld (`PostVastgesteldFeitDto` e.a.) | Uit deze use case |
+|---|---|
+| `vastgesteldFeit.omschrijving` | omschrijving |
+| `vastgesteldFeit.soort` | oordeel: misdrijf, inbreuk, normschending; *dreigende schending* → *controle geen schending* (`broadMatch`). Naleving gaat niet als feit naar het VHP |
+| `vastgesteldFeit.datumVaststelling` | datum van het tijdstip van vaststelling |
+| rollen (`/vermoedelijke-overtreders`, `/andere-belanghebbenden`, …) | belanghebbenden met hoedanigheid |
+| `PostLocatieDto` | locatie |
+| `PostRechtsbrononderdeelDto` (`referentieVlaamseCodexDocument`, `…Artikel`) | rechtsbrononderdeel |
+
+## Bron
+
+Userflow *controle registreren*: "registreer vaststellingen → koppel belanghebbenden → koppel aan
+actiepunten (optioneel) → actiepunt afsluiten? → opvolgend actiepunt formuleren → koppel
+rechtsbrononderdeel → koppel locatie → koppel stukken", met de regels voor oordeel en
+rechtsbrononderdeel uit de notities. Vervolgstappen: `vhp-afstemming.md` §5, vraag 7.
+
+## Open vragen
+
+Geen.
