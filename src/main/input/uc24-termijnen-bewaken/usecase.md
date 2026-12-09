@@ -1,0 +1,78 @@
+# UC24 — Termijnen bewaken
+
+| | |
+|---|---|
+| Context | systeem |
+| Primaire actor | DBS (de applicatie) |
+| Andere actoren | toezichthouder (ontvangt de opvolgtaak) |
+| Trigger | dagelijks; of een gebeurtenis die een termijn doet beginnen of eindigen |
+
+Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
+
+## Doel
+
+De schakel tussen "de termijn loopt" en de volgende stap: bij het verstrijken van een termijn, of bij een
+melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergeten wordt.
+
+## Begintoestand
+
+- **T19 kennisgeving geslaagd**: een actiepunt met een uitvoeringstermijn als duur;
+- **T10 wacht op analyseresultaten**: opvolgtaak "analyseverslag over X dagen" (UC04);
+- **T22 uitvoering gemeld** (UC25);
+- een gevraagde informatie met termijn (UC06), een herstelprocedure (beslissing binnen 180 dagen, art. 54).
+
+## Hoofdscenario
+
+1. Na een geslaagde kennisgeving berekent het systeem per ontvanger en per actiepunt de **einddatum**:
+   termijn als duur + aanvang volgens art. 7 (de dag na de kennisgeving; bij een aangetekende zending de
+   derde werkdag na afgifte). Het systeem vult de `einddatum` in het VHP aan waar die bestaat (UC18,
+   UC19).
+2. Het systeem bewaakt dagelijks alle lopende termijnen.
+3. Een termijn nadert: het systeem toont hem in de werkvoorraad (UC94).
+4. Een termijn verstrijkt **zonder** melding van uitvoering: het systeem maakt een **opvolgtaak** voor de
+   toezichthouder, met een voorstel voor de volgende stap:
+
+   | Herkomst van het actiepunt | Voorstel |
+   |---|---|
+   | waarschuwing | opvolgcontrole (UC02); is de termijn genegeerd, een aanvankelijk pv of verslag van vaststelling in hetzelfde dossier (UC16) |
+   | aanmaning, herstelschikking | opvolgcontrole (UC02); daarna herstelprocedure (UC18) |
+   | beveiligings- of herstelbeslissing | opvolgcontrole (UC02); ambtshalve uitvoering (art. 71), dwangsom |
+   | raadgeving, controleverslag, intern | opvolgcontrole (UC02) |
+
+5. Bij een **melding van uitvoering** (T22): een opvolgtaak om de uitvoering te controleren (UC02, of een
+   administratieve controle UC06).
+
+## Alternatieve en uitzonderingsscenario's
+
+- **Termijn verlengd** in een schriftelijke overeenkomst: de einddatum schuift mee; vervolgstap
+  *overeenkomst verlenging termijn* (UC26).
+- **Kennisgeving aan een van de ontvangers mislukt**: voor die ontvanger loopt er geen termijn.
+
+## Eindtoestanden
+
+| Eindtoestand | Volgende use case |
+|---|---|
+| **T21 termijn verstreken** (met opvolgtaak) | UC02 controle plannen, UC16 pv opmaken, UC18 beslissing over publieke schade |
+| opvolgtaak na **T22** | UC02 / UC06 |
+
+## Gegevens
+
+Termijnen (aanvang, duur, einddatum per ontvanger), opvolgtaken.
+
+## Regelgeving
+
+Kaderdecreet, art. 7 (berekening van termijnen), art. 10, §2 (waarschuwing), art. 49 (aanmaning),
+art. 54 (beslissing binnen 180 dagen), art. 72 (melding van uitvoering).
+
+## VHP
+
+`einddatum` van een beslissing (optioneel) waar die pas na de kennisgeving bekend is.
+
+## Bron
+
+Afspraak 9/12/2026 (opvolging van dossiers en taken). Userflow *voorbereiding*: "opvolging
+analyseverslag monsternamenummer over X dagen".
+
+## Open vragen
+
+<!-- TODO: hoeveel dagen vooraf moet een naderende termijn in de werkvoorraad verschijnen? -->
