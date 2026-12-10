@@ -15,6 +15,9 @@ from repo import ROOT, absolute_links  # noqa: E402
 
 # bronbestand in de repo -> pagina op de site
 PAGES = {
+    "analyse/beslisdocument.md": "analyse/beslisdocument.md",
+    "analyse/use-cases.md": "analyse/use-cases.md",
+    "analyse/regelgevend-kader.md": "analyse/regelgevend-kader.md",
     "analyse/thesaurus-voorstel.md": "analyse/begrippenvoorstel.md",
     "analyse/bronnen/regelgeving/README.md": "analyse/regelgeving.md",
     "analyse/vhp-afstemming.md": "analyse/vhp-afstemming.md",

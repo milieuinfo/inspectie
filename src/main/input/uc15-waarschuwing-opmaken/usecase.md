@@ -44,12 +44,13 @@ handhavingsdossier**.
 
 Verder in de keten: na de kennisgeving loopt de termijn (UC24). Wordt de termijn of de bewijsvoering
 genegeerd, dan volgt een **aanvankelijk pv of verslag van vaststelling in hetzelfde handhavingsdossier**
-(UC16).
+(UC16). Stelt de overtreder zich binnen de termijn in regel, dan sluit het spoor sanctie van het feit
+zonder pv (beslisdocument, A3).
 
 ## Gegevens
 
 Waarschuwing (nummer, inhoud), vastgestelde feiten, actiepunten (omschrijving, termijn als duur),
-belanghebbenden met hoedanigheid, nieuw handhavingsdossier.
+belanghebbenden met rol en hoedanigheden, nieuw handhavingsdossier.
 
 ## Regelgeving
 
@@ -64,9 +65,9 @@ Bij het opladen (UC22): een nieuw **handhavingsdossier** (`internNummerInspectie
 dossiernummer), de **vastgestelde feiten** met hun rollen, locaties en rechtsbrononderdelen (zie UC09),
 en een **stuk** met `typeBestuursdocument` = `WAARSCHUWING`, gekoppeld aan de feiten.
 
-**Afwijking van een eerdere beslissing:** volgens de beslissing van 3/12/2026 begint een
-handhavingsdossier met een aanvankelijk pv of verslag van vaststelling. Op 9/12/2026 is afgesproken dat
-ook een waarschuwing een dossier opent (naar het beslisdocument).
+Beslist op 08/12/2026 (beslisdocument, A1): een handhavingsdossier begint met het eerste stuk over
+nieuwe feiten, ook een waarschuwing; een pv na een genegeerde waarschuwing komt als aanvankelijk pv in
+hetzelfde dossier.
 
 ## Bron
 
@@ -76,4 +77,4 @@ het pv; volgens art. 10 is ze een apart bestuursdocument dat het pv vervangt.
 
 ## Open vragen
 
-<!-- TODO: hoe is het waarschuwingsnummer opgebouwd ("waarschuwings-nr. na datum (controle)")? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, B9.

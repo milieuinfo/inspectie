@@ -69,5 +69,4 @@ emissiepunten staan nog niet consequent in TOBE; het monsternameverslag is niet 
 
 ## Open vragen
 
-<!-- TODO: wordt het monsternameverslag in DBS of in TOBE gemaakt en ondertekend? De flow vraagt "liever in TOBE? Quid handtekening?" -->
-<!-- TODO: hoeveel dagen is "X dagen" voor de opvolging van het analyseverslag, en hangt dat af van het inspectietype? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B4, B5.

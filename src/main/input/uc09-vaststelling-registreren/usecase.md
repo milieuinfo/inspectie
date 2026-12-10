@@ -26,8 +26,9 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
 2. Hij geeft een **omschrijving**.
 3. Hij geeft het **oordeel**: naleving, dreigende schending, normschending, inbreuk, misdrijf, of *nog
    te bepalen*.
-4. Hij koppelt de **belanghebbende(n) en hun hoedanigheid**. Standaard: de belanghebbenden van de
-   controle, met hoedanigheid *vermoedelijke overtreder* bij een schending.
+4. Hij koppelt de **belanghebbende(n)**, elk per feit met precies één VHP-rol en nul of meer
+   hoedanigheden. Standaard: de belanghebbenden van de controle, met de rol *vermoedelijke overtreder*
+   bij een schending.
 5. Hij koppelt de vaststelling optioneel aan het **inspectietype** en de themagegevens waaruit ze volgt.
 6. Hij koppelt een **rechtsbrononderdeel** (regelgeving en artikel; bij VLAREM ook de rubriek).
    Verplicht bij normschending, inbreuk of misdrijf; optioneel anders. Bij een vaststelling op een
@@ -53,20 +54,24 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
 - **4a. Ketentoezicht, meerdere belanghebbenden**: elke vaststelling noemt alleen de belanghebbenden die
   bij dat feit betrokken zijn. Dat is de scheidingslijn voor het pv (UC16): wie niet bij hetzelfde feit
   betrokken is, ontvangt elkaars pv niet.
-- **Nieuwe feiten bij een opvolgcontrole** horen in een nieuwe vaststelling, die later een nieuw
-  handhavingsdossier opent; aanvullende inlichtingen over oudere feiten gaan in een navolgend pv in het
-  oude dossier.
+- **9a. Een feit dat blijft duren** (bv. exploiteren zonder vergunning, nog steeds bij een opvolgcontrole):
+  de vaststelling wordt gekoppeld aan het bestaande vastgesteld feit. Eén vastgesteld feit kan zo
+  meerdere vaststellingen op verschillende tijdstippen hebben; ze gaan met een navolgend pv of verslag
+  van vaststelling in het bestaande dossier (UC16).
+- **9b. Nieuw feit**: alleen als het feit stopte en opnieuw begint, als er een andere vermoedelijke
+  overtreder is (bv. na een overname), of als er al een beslissing is over het vorige feit. Een nieuw
+  feit komt in een waarschuwing of een aanvankelijk pv of verslag van vaststelling en opent een nieuw handhavingsdossier (beslisdocument, A2).
 
 ## Eindtoestanden
 
 | Eindtoestand | Volgende use case |
 |---|---|
 | **T08 vaststelling geregistreerd** | UC09 (volgende), UC07, UC10 terreinwerk beëindigen, UC12 controle afsluiten |
-| **T25 feit afgehandeld** (actiepunt afgesloten, herstel nagegaan) | UC26 vervolgstap registreren, UC28 handhavingsdossier afsluiten |
+| **T25 feit afgehandeld** (een actiepunt afgesloten waardoor het laatste open spoor sluit: herstel via het attest (UC26), of sanctie bij regularisatie binnen de termijn van een waarschuwing) | UC26 vervolgstap registreren, UC28 handhavingsdossier afsluiten |
 
 ## Gegevens
 
-Vaststelling (omschrijving, oordeel, tijdstip), belanghebbende met hoedanigheid, rechtsbrononderdeel
+Vaststelling (omschrijving, oordeel, tijdstip, vastgesteld feit: nieuw of bestaand), belanghebbende met VHP-rol en hoedanigheden, rechtsbrononderdeel
 (ELI én Vlaamse Codex document en artikel), locatie (identificator uit het basisregister of
 niet-gespecificeerd), stukken, actiepunt (status, datum afsluiting, opvolgend actiepunt).
 
@@ -85,9 +90,9 @@ ontstaan, zodat het later kan:
 | VHP-veld (`PostVastgesteldFeitDto` e.a.) | Uit deze use case |
 |---|---|
 | `vastgesteldFeit.omschrijving` | omschrijving |
-| `vastgesteldFeit.soort` | oordeel: misdrijf, inbreuk, normschending; *dreigende schending* → *controle geen schending* (`broadMatch`). Naleving gaat niet als feit naar het VHP |
+| `vastgesteldFeit.soort` | oordeel: misdrijf, inbreuk, normschending; *dreigende schending* en naleving gaan niet als feit naar het VHP (beslisdocument, A1) |
 | `vastgesteldFeit.datumVaststelling` | datum van het tijdstip van vaststelling |
-| rollen (`/vermoedelijke-overtreders`, `/andere-belanghebbenden`, …) | belanghebbenden met hoedanigheid |
+| rollen (`/vermoedelijke-overtreders`, `/andere-belanghebbenden`, …) | belanghebbenden met VHP-rol (en hoedanigheden) |
 | `PostLocatieDto` | locatie |
 | `PostRechtsbrononderdeelDto` (`referentieVlaamseCodexDocument`, `…Artikel`) | rechtsbrononderdeel |
 
@@ -96,8 +101,8 @@ ontstaan, zodat het later kan:
 Userflow *controle registreren*: "registreer vaststellingen → koppel belanghebbenden → koppel aan
 actiepunten (optioneel) → actiepunt afsluiten? → opvolgend actiepunt formuleren → koppel
 rechtsbrononderdeel → koppel locatie → koppel stukken", met de regels voor oordeel en
-rechtsbrononderdeel uit de notities. Vervolgstappen: `vhp-afstemming.md` §5, vraag 7.
+rechtsbrononderdeel uit de notities. Vervolgstappen: `analyse/beslisdocument.md`, deel E.
 
 ## Open vragen
 
-Geen.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, A2.

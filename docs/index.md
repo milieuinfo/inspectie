@@ -18,7 +18,7 @@ het applicatieprofiel.
 
 -   **Analyse**
 
-    De bronnen (domeinmodel, regelgeving) en de werkdocumenten met de open vragen.
+    De bronnen (domeinmodel, regelgeving), de werkdocumenten en het beslisdocument met de open vragen.
 
     [:octicons-arrow-right-24: Naar de analyse](analyse/index.md)
 

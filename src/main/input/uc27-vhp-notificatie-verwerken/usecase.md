@@ -24,8 +24,10 @@ Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk 
 1. Het systeem haalt de notificatie op en zoekt het betrokken dossier op de VHP-id.
 2. Volgens het soort notificatie:
    - **handhavingsbeslissing** (sepot, opsporingsonderzoek, bestuurlijke vervolging, …) of stuk
-     toegevoegd aan een beslissing: het systeem bewaart de VHP-id en de soort, en markeert het feit als
-     **afgehandeld** als het een definitieve beslissing of sepot is;
+     toegevoegd aan een beslissing: het systeem bewaart de VHP-id en de soort, en sluit het spoor
+     **sanctie** van het feit bij een definitieve beslissing. Een sepot sluit niets: het bestuurlijk
+     sepot is voorlopig en herroepbaar (Kaderdecreet, art. 2, 8°). Het feit is afgehandeld als ook het
+     spoor herstel gesloten is (UC28);
    - **kennisgeving gefaald**: status per ontvanger bijwerken (UC23) en een taak maken;
    - **stuk toegevoegd** door een andere instantie: verwijzing bewaren en de toezichthouder melden.
 3. Het systeem maakt een taak of melding in de werkvoorraad als er actie nodig is.

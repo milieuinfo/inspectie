@@ -49,8 +49,7 @@ art. 72 (melding aan de toezichthouder of herstelinstantie, die controleert en h
 
 ## VHP
 
-Optioneel: vervolgstap `MELDING_VAN_UITVOERING` bij een beslissing (UC26). Zie `vhp-afstemming.md` §5,
-vraag 7.
+Optioneel: vervolgstap `MELDING_VAN_UITVOERING` bij een beslissing (UC26). Zie `analyse/beslisdocument.md`, deel E.
 
 ## Bron
 
@@ -58,4 +57,4 @@ Afspraak 9/12/2026; niet in de userflows.
 
 ## Open vragen
 
-<!-- TODO: langs welk kanaal komen meldingen binnen (mail, e-loket)? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B13.

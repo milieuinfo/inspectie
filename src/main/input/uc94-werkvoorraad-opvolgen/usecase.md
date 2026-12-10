@@ -29,6 +29,7 @@ Elke toestand.
    - **mislukte kennisgevingen** en **mislukte opladingen** (UC22, UC23);
    - controles die nog **open** staan of op **analyseresultaten** wachten;
    - bestuursdocumenten om **na te lezen** of te **ondertekenen** (HHM, TH1);
+   - **voorstellen tot afsluiten** van een handhavingsdossier, te bevestigen door de HHM (UC28);
    - **dossiers waarvan alle feiten afgehandeld lijken** (kandidaat voor manueel afsluiten, UC28).
 2. De gebruiker filtert (eigen of team, inspectietype, termijn) en kiest een item.
 3. Het systeem opent de use case die bij het item hoort.
@@ -63,4 +64,4 @@ Afspraak 9/12/2026 (opvolging van dossiers en taken).
 
 ## Open vragen
 
-<!-- TODO: welke indicatoren wil de HHM op teamniveau zien (aantal open dossiers, gemiddelde doorlooptijd, …)? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A3, B14.

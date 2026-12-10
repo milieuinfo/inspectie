@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Context | systeem (automatisch) + kantoor (manueel) |
-| Primaire actor | DBS; handhavingsmanager (HHM) bij manueel afsluiten |
+| Context | systeem (voorstel) + kantoor (bevestiging of manueel) |
+| Primaire actor | DBS (voorstel); handhavingsmanager (HHM) bevestigt of sluit manueel |
 | Andere actoren | toezichthouder |
-| Trigger | alle feiten van het dossier zijn afgehandeld, of de HHM beslist het dossier te sluiten |
+| Trigger | alle feiten van het dossier zijn afgehandeld in beide sporen, of de HHM beslist het dossier te sluiten |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
 
@@ -16,14 +16,23 @@ groeien. Dit is het **einde van de keten**.
 
 ## Begintoestand
 
-**T25 feit afgehandeld** voor het laatste feit van het dossier (herstel nagegaan, definitieve beslissing
-of sepot), of een manuele beslissing van de HHM.
+**T25 feit afgehandeld** voor het laatste feit van het dossier, of een manuele beslissing van de HHM.
+Een feit is afgehandeld als twee sporen gesloten zijn (beslisdocument, A3):
 
-## Hoofdscenario (automatisch)
+- **sanctie**: een definitieve beslissing; verval van de mogelijkheid tot een bestuurlijke sanctie na
+  5 jaar (misdrijf) of 3 jaar (inbreuk), vanaf de afsluiting van het pv of verslag van vaststelling,
+  met stuiting en schorsing (Kaderdecreet, art. 35); of regularisatie binnen de termijn van een
+  waarschuwing;
+- **herstel**: geen publieke schade, een attest, overdracht, of verjaring (art. 50).
 
-1. Het systeem stelt vast dat **elk vastgesteld feit** in het dossier afgehandeld is.
+Een sepot sluit niets.
+
+## Hoofdscenario (voorstel van het systeem)
+
+1. Het systeem stelt vast dat **elk vastgesteld feit** in het dossier afgehandeld is, in beide sporen.
 2. Het systeem controleert dat er geen actiepunt, termijn of kennisgeving meer open staat.
-3. Het systeem **sluit het dossier** en meldt dat aan de toezichthouder en de HHM.
+3. Het systeem **stelt voor het dossier te sluiten**, in de werkvoorraad van de HHM (UC94).
+4. De HHM **bevestigt**; het systeem sluit het dossier en meldt dat aan de toezichthouder.
 
 ## Alternatieve en uitzonderingsscenario's
 
@@ -43,12 +52,13 @@ of sepot), of een manuele beslissing van de HHM.
 
 ## Gegevens
 
-Status van het handhavingsdossier, datum en wijze van afsluiten (automatisch of manueel), reden, wie.
+Status van het handhavingsdossier, datum en wijze van afsluiten (op voorstel of manueel), reden, wie.
 
 ## Regelgeving
 
-Geen specifieke bepaling. De afspraak volgt de beslissing van 3/12/2026: een handhavingsdossier eindigt
-wanneer de vastgestelde feiten erin afgehandeld zijn.
+Kaderdecreet, art. 35 (verval van de sanctie), art. 50 (verjaring van het herstel) en art. 2, 8°
+(het bestuurlijk sepot is voorlopig en herroepbaar). Het afsluiten zelf regelt de wet niet; de afspraak
+volgt de beslissing van 8/12/2026 (beslisdocument, A3).
 
 ## VHP
 
@@ -58,8 +68,8 @@ dossierverantwoordelijke).
 
 ## Bron
 
-`vhp-afstemming.md` §1 en §5, vraag 1; afspraken van 9/12/2026 (automatisch en manueel).
+`vhp-afstemming.md` §1 en `analyse/beslisdocument.md`, deel E; afspraken van 9/12/2026 (voorstel en manueel); beslisdocument, A3.
 
 ## Open vragen
 
-<!-- TODO: moet de HHM een automatisch gesloten dossier kunnen terugdraaien als het systeem zich vergiste? Afgesproken is "niet heropenen". -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A3.

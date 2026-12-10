@@ -65,4 +65,4 @@ vaststellingen"; userflow *voorbereiding*: "tenzij TOBE in toekomst analysedata 
 
 ## Open vragen
 
-<!-- TODO: gebeurt de toetsing aan de norm in TOBE of in DBS? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B8.

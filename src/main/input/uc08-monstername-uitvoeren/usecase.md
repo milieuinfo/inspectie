@@ -68,4 +68,4 @@ Teken monsternameverslag → verzend monsternameverslag en analyse-opdracht".
 
 ## Open vragen
 
-<!-- TODO: gebeurt de handtekening op het monsternameverslag elektronisch op het toestel, en geldt art. 4 (gekwalificeerde handtekening) ervoor? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B4.

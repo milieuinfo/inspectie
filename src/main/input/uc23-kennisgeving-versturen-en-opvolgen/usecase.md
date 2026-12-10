@@ -80,4 +80,4 @@ krijgen. Opvolging per ontvanger: `vhp-afstemming.md` §1 (stuk).
 
 ## Open vragen
 
-Geen.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A9, A10.

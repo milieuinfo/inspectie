@@ -23,8 +23,11 @@ VHP-identificatoren bewaren.
 Het systeem voert de calls uit in deze volgorde, en bewaart na elke geslaagde call de VHP-id
 (`adms:Identifier` met het VHP als `schemaAgency`):
 
-1. **handhavingsdossier** aanmaken, als het document een dossier opent (waarschuwing, aanvankelijk pv
-   of verslag van vaststelling); anders het bestaande dossier gebruiken;
+1. **handhavingsdossier** aanmaken, als het document een dossier opent (waarschuwing; aanvankelijk pv
+   of verslag van vaststelling, behalve na een waarschuwing); anders het bestaande dossier gebruiken.
+   Vooraf zoekt het systeem (`handhavingsdossiers/zoeken`) of er al een dossier over dezelfde feiten
+   bestaat, bv. van de politie; dat wordt gebruikt, niet opnieuw aangemaakt (beslisdocument, A2; de
+   uitwerking hangt af van C5);
 2. **belanghebbenden** aanmaken of opzoeken (INSZ, ondernemingsnummer, OVO-code);
 3. **vastgestelde feiten** aanmaken (`PostVastgesteldFeitDto`), met de **rollen**: vermoedelijke
    overtreder(s), inspectiedienst, **parket alleen bij een pv**, **beboetingsinstantie bij pv en verslag

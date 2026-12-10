@@ -67,4 +67,4 @@ toezichthouder en 2de toezichthouder (evt. externe TH), korte omschrijving".
 
 ## Open vragen
 
-<!-- TODO: moet de applicatie een agenda of beschikbaarheid van toezichthouders tonen, of volstaat de geplande dag? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B2.

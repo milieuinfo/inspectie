@@ -33,3 +33,6 @@ site/
 .venv/
 .gh-pages-deploy/
 .pip-artifactory.conf
+
+# IntelliJ-modulebestand
+*.iml

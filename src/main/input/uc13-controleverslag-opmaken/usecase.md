@@ -31,6 +31,8 @@ een controle hoeft geen verslag te hebben.
 
 - **Met schending**: het controleverslag bevat dan alleen wat *niet* tot een schending leidde (art. 9,
   §2); de schendingen gaan in een waarschuwing, pv of verslag van vaststelling.
+- **Dreigende schending**: komt als bevinding in het controleverslag, zo nodig met een raadgeving
+  (UC14; beslisdocument, A1).
 
 ## Eindtoestanden
 
@@ -51,7 +53,7 @@ aan de controle en het stamdossier.
 
 ## VHP
 
-Opladen is **optioneel** (afspraak 9/12/2026; zie *Naar het beslisdocument* in het overzicht). Wordt het
+Opladen is **optioneel** (afspraak 9/12/2026; zie het beslisdocument, A7). Wordt het
 opgeladen, dan als **los stuk** (`PostStukDtoV4`, `typeBestuursdocument` = `CONTROLEVERSLAG`), zonder
 handhavingsdossier of vastgesteld feit.
 
@@ -64,4 +66,4 @@ niet op VHP opgeladen".
 
 ## Open vragen
 
-<!-- TODO: wie beslist of een controleverslag wordt opgeladen, en volgens welk criterium? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A7.

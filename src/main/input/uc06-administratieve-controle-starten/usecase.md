@@ -70,4 +70,4 @@ controle* had "vraag informatie op" en "opvolging opvraging informatie" in de vo
 
 ## Open vragen
 
-<!-- TODO: hoe komen zelfcontroledata binnen (upload, koppeling met een ander systeem)? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B6.

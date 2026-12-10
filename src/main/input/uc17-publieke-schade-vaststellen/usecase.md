@@ -26,7 +26,9 @@ VHP-id's van vastgestelde feiten.
 
 1. De toezichthouder kiest de vastgestelde feiten (uit één handhavingsdossier).
 2. Het systeem maakt een **maatregelendossier** of kiest een bestaand dossier bij dezelfde feiten (nul,
-   één of meer per handhavingsdossier).
+   één of meer per handhavingsdossier). Een maatregelendossier bevat alleen feiten uit dat
+   handhavingsdossier en wordt pas aangemaakt als de feiten voor die publieke schade vastliggen: in het
+   VHP liggen ze vast bij het aanmaken.
 3. Hij beschrijft de **publieke schade**: omschrijving, datum van vaststelling.
 4. Hij duidt aan of er **rechtstreekse impact op onroerende goederen** is (ja/nee) en, bij ja, of het een
    specifieke **gebouweenheid** betreft (dan een locatie van het soort gebouweenheid).

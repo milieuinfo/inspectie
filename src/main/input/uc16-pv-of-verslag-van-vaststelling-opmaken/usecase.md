@@ -17,7 +17,8 @@ normschending, gericht aan de beboetingsinstantie).
 
 ## Begintoestand
 
-- **T13 controle afgesloten met schending** (nieuwe feiten → *aanvankelijk*), of
+- **T13 controle afgesloten met schending** (nieuwe feiten → *aanvankelijk*; een feit dat blijft duren
+  → *navolgend*, 1a), of
 - **T21 termijn verstreken** van een waarschuwing (aanvankelijk pv in het dossier van de waarschuwing),
   of
 - aanvullende inlichtingen over feiten in een bestaand handhavingsdossier (→ *navolgend*), of
@@ -34,7 +35,7 @@ normschending, gericht aan de beboetingsinstantie).
 4. Hij **omschrijft het pv kort**.
 5. Het systeem **genereert het pv-nummer** (notitienummer), volgens de opbouw van het parket, die ook
    afhangt van de locatie van de controle (bv. `HV64.H1.0104-2026`).
-6. Hij **selecteert de vaststellingen** (oordeel, omschrijving, belanghebbenden en hoedanigheid,
+6. Hij **selecteert de vaststellingen** (oordeel, omschrijving, belanghebbenden met rol en hoedanigheden,
    rechtsbrononderdelen, stukken, notities). Het systeem stelt een tekst voor uit de omschrijvingen en
    rechtsbrononderdelen.
 7. Bevat een inspectietype een analyseopdracht, dan **haalt het systeem de analyseresultaten op**.
@@ -47,15 +48,23 @@ normschending, gericht aan de beboetingsinstantie).
 ## Alternatieve en uitzonderingsscenario's
 
 - **1a. Navolgend**: de toezichthouder kiest het bestaande **handhavingsdossier**; het stuk bevat alleen
-  aanvullende inlichtingen over feiten in dat dossier, **nooit nieuwe feiten**.
+  aanvullende inlichtingen over feiten in dat dossier, **nooit nieuwe feiten**. Ook een feit dat blijft
+  duren, gaat zo met een navolgend pv of verslag van vaststelling naar het bestaande dossier
+  (beslisdocument, A2).
 - **1b. Na een genegeerde waarschuwing**: *aanvankelijk*, in het handhavingsdossier van de waarschuwing,
   over dezelfde feiten.
 - **1c. Navolgend besloten communicatie OM**: uitzonderlijk type, voor een stuk dat echt vertrouwelijk
   moet blijven (bv. een functiehouder met toegang tot de handhavingsbibliotheek is zelf vermoedelijke
   overtreder).
+- **1d. Bestaand dossier**: een dossier over dezelfde feiten, bv. van de politie, wordt niet opnieuw
+  aangemaakt; het systeem zoekt het op bij het opladen (UC22, stap 1).
 - **2a. Ketentoezicht met belanghebbenden die niets met elkaar te maken hebben**: één controle levert
   **meerdere pv's** op, één per groep belanghebbenden die bij dezelfde vastgestelde feiten betrokken
   zijn, en dus meerdere handhavingsdossiers.
+- **Correctie na het opladen**: soort, omschrijving, datum en periode van een feit worden met een
+  wijziging verbeterd. Staat een feit in het verkeerde dossier, dan wordt het verwijderd en opnieuw
+  aangemaakt, alleen zolang er geen maatregelendossier aan hangt en het pv niet verstuurd is; anders
+  volgt een navolgend pv (beslisdocument, A2).
 - **Toezicht verhinderd**: altijd een pv mogelijk (art. 9, §3, laatste lid).
 
 ## Eindtoestanden
@@ -86,7 +95,7 @@ Bij het opladen (UC22):
 
 | Payload | Verplichte velden | Uit |
 |---|---|---|
-| `PostHandhavingsdossierDto` (aanvankelijk, nieuw dossier) | geen; `internNummerInspectiedienst` | ons dossiernummer |
+| `PostHandhavingsdossierDto` (aanvankelijk, nieuw dossier; niet na een waarschuwing en niet als het dossier al bestaat, 1d) | geen; `internNummerInspectiedienst` | ons dossiernummer |
 | `PostBelanghebbendeDto` | INSZ of naam + identificatie; ondernemingsnummer; of `ovoCode` | belanghebbende |
 | `PostVastgesteldFeitDto` | `handhavingsdossierId`, `omschrijving`, `soort`, `datumVaststelling` | vaststelling (UC09) |
 | rollen bij het feit | `belanghebbendeId` | vermoedelijke overtreder, inspectiedienst; **parket alleen bij een pv**; beboetingsinstantie bij pv en verslag van vaststelling |
@@ -99,9 +108,9 @@ Bij het opladen (UC22):
 Userflow *pv opmaken*: "Maak PV → selecteer type PV → selecteer stamdossier → selecteer controles →
 omschrijf PV kort → genereer PV-nr. → selecteer vaststellingen → inspectiecode bevat analyseopdracht? →
 selecteer themagegevens, stukken → bewerk tekst → valideer PV → stuur naar HHM". Waarschuwing en
-aanmaning uit deze flow zijn aparte use cases (UC15, UC18). Aanvankelijk/navolgend en één dossier per
-aanvankelijk stuk: `vhp-afstemming.md` §1.
+aanmaning uit deze flow zijn aparte use cases (UC15, UC18). Aanvankelijk/navolgend en het begin van een
+handhavingsdossier: beslisdocument, A1 en A2.
 
 ## Open vragen
 
-<!-- TODO: genereert de applicatie het pv-nummer zelf volgens de opbouw van het parket, of vraagt ze het aan? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, A2, A10, B10.
