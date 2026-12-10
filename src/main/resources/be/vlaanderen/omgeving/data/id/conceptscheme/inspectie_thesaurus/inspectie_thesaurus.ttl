@@ -46,7 +46,14 @@
 #   skos:narrowMatch   hetzelfde soort ding, de VHP-waarde is enger;
 #   skos:relatedMatch  een ander soort ding: een instantie en een rol, een handeling (beslissing)
 #                      en een documenttype.
-# skos:closeMatch wordt niet gebruikt. De codelijsten van het VHP staan in ../vhp/vhp.ttl
+# skos:closeMatch wordt niet gebruikt.
+#
+# Instrumenten van de business (10/12/2026, beslisdocument D9): voor de instrumenten op de lijst
+# van de business (één template per instrument) is de term van de business uitzonderlijk de
+# voorkeursterm, ook als de wet een andere term gebruikt. De wettelijke term en de VHP-term staan
+# als altLabel, en de scopeNote zegt welke term waar vandaan komt ("Wettelijke term: … VHP: …").
+# Een combinatie (herstelbevel met dwangsom, …) is een eigen, smaller begrip. De IRI blijft bij
+# een nieuwe voorkeursterm ongewijzigd. De codelijsten van het VHP staan in ../vhp/vhp.ttl
 # (gegenereerd); de afstemming in analyse/vhp-afstemming.md.
 
 @prefix skos:          <http://www.w3.org/2004/02/skos/core#> .
@@ -120,27 +127,27 @@ begrip:bestuurlijke_herstelbeslissing a skos:Concept ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:bestuurlijk_herstelbevel a skos:Concept ;
-    skos:prefLabel "bestuurlijk herstelbevel"@nl ;
-    skos:altLabel "herstelbevel"@nl ;
+    skos:prefLabel "herstelbevel"@nl ;
+    skos:altLabel "bestuurlijk herstelbevel"@nl ;
     skos:definition "bestuurlijke herstelbeslissing waarin aan de overtreder een hersteltermijn wordt toegekend om de opgelegde publieke herstelmaatregel zelf uit te voeren en om daarvan het bewijs te leveren."@nl ;
-    skos:scopeNote "Het Kaderdecreet definieert het herstelbevel niet in art. 2; de definitie volgt uit art. 52: \"Dat gebeurt via een bestuurlijke herstelbeslissing in de vorm van bestuursdwang of een bestuurlijk herstelbevel. [...] In een bestuurlijk herstelbevel wordt aan de overtreder een hersteltermijn toegekend om de opgelegde publieke herstelmaatregel zelf uit te voeren en om daarvan het bewijs te leveren.\" De overschrijding van de termijn geeft aanleiding tot het verbeuren van een dwangsom of de toepassing van bestuursdwang."@nl ;
+    skos:scopeNote "Het Kaderdecreet definieert het herstelbevel niet in art. 2; de definitie volgt uit art. 52: \"Dat gebeurt via een bestuurlijke herstelbeslissing in de vorm van bestuursdwang of een bestuurlijk herstelbevel. [...] In een bestuurlijk herstelbevel wordt aan de overtreder een hersteltermijn toegekend om de opgelegde publieke herstelmaatregel zelf uit te voeren en om daarvan het bewijs te leveren.\" De overschrijding van de termijn geeft aanleiding tot het verbeuren van een dwangsom of de toepassing van bestuursdwang. Instrument 6 van de business (herstelinstantie); de combinaties met een eigen template zijn smallere begrippen (herstelbevel met dwangsom, met dwangsom en bestuursdwang, met inperkende maatregelen). Wettelijke term: bestuurlijk herstelbevel. VHP: hersteldossierbeslissing herstelbevel. Voorkeursterm van de business (beslisdocument, D9; 10/12/2026)."@nl ;
     skos:broader begrip:bestuurlijke_herstelbeslissing ;
     skos:related begrip:publieke_herstelmaatregel , begrip:bestuursdwang ;
     skos:exactMatch vhp-herstelbeslissing:HERSTELBEVEL ;
-    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026)"@nl ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 6), 10/12/2026"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:bestuursdwang a skos:Concept ;
     skos:prefLabel "bestuursdwang"@nl ;
-    skos:definition "bestuurlijke herstelbeslissing die de herstelinstantie toelaat om onmiddellijk tot de ambtshalve uitvoering van de publieke herstelmaatregel over te gaan, in de plaats en op kosten van de overtreder."@nl ;
-    skos:scopeNote "Het Kaderdecreet definieert bestuursdwang niet in art. 2; de definitie volgt uit art. 52: \"Bestuursdwang laat de herstelinstantie toe om onmiddellijk tot de ambtshalve uitvoering van de publieke herstelmaatregel over te gaan, in de plaats en op kosten van de overtreder.\" Buiten een bestuurlijk herstelbevel alleen bij urgentie of als de aard van het herstel het vereist."@nl ;
+    skos:definition "vorm van een bestuurlijke herstel- of beveiligingsbeslissing die de herstelinstantie of de toezichthouder toelaat om onmiddellijk tot de uitvoering van de opgelegde maatregel over te gaan."@nl ;
+    skos:scopeNote "Het Kaderdecreet definieert bestuursdwang niet in art. 2; de definitie volgt uit art. 52, tweede lid (herstel: onmiddellijk tot de ambtshalve uitvoering van de publieke herstelmaatregel, in de plaats en op kosten van de overtreder), en art. 65, §2 (beveiliging: onmiddellijk tot de uitvoering van de beveiligingsmaatregel). Herzien op 10/12/2026: ruimer gemaakt, voor herstel en beveiliging; de instrumenten van de business zijn de smallere begrippen bestuursdwang herstel en bestuursdwang beveiliging (beslisdocument, D9). Bestuursdwang kan ook volgen uit de overschrijding van de termijn van een herstel- of beveiligingsbevel."@nl ;
     skos:historyNote "Tot 31/3/2026 regelde de VCRO bestuursdwang voor stedenbouwkundige misdrijven en inbreuken zelf (oud art. 6.4.7): \"Bestuursdwang houdt in dat bestuurlijke maatregelen aan overtreders worden opgelegd door middel van een bestuurlijke beslissing die onmiddellijk uitvoerbaar is en steeds het recht op ambtshalve uitvoering insluit.\" Sinds 1/4/2026 geldt het Kaderdecreet (VCRO, art. 6.1.2)."@nl ;
-    skos:broader begrip:bestuurlijke_herstelbeslissing ;
-    skos:related begrip:publieke_herstelmaatregel , begrip:herstelinstantie ;
-    skos:exactMatch vhp-herstelbeslissing:BESTUURSDWANG ;
-    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026)"@nl ;
+    skos:related begrip:publieke_herstelmaatregel , begrip:beveiligingsmaatregel , begrip:herstelinstantie , begrip:toezichthouder ;
+    skos:narrowMatch vhp-herstelbeslissing:BESTUURSDWANG ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 en 65 (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:bestuurlijke_sanctie a skos:Concept ;
@@ -201,9 +208,9 @@ begrip:handhavingsdossier a skos:Concept ;
 begrip:maatregelendossier a skos:Concept ;
     skos:prefLabel "maatregelendossier"@nl ;
     skos:definition "dossier in het Vlaams Handhavingsplatform dat aangemaakt wordt naar aanleiding van het vaststellen van publieke schade die voortvloeit uit vastgestelde feiten, en dat die publieke schade bevat met alle beslissingen die daarover genomen worden, met uitzondering van het gevolg van de herstelprocedure."@nl ;
-    skos:scopeNote "Zelfde betekenis als in het VHP (PostMaatregelendossierDto): het verwijst naar de vastgestelde feiten waaruit de publieke schade voortvloeit, met optioneel het dossiernummer van de herstelinstantie en van het parket. Beslist (03/12/2026): de VHP-term volgen; nul, één of meer maatregelendossiers per handhavingsdossier. Het gevolg van de herstelprocedure hoort er niet bij: dat zit in het hersteldossier. Een maatregelendossier bevat alleen feiten uit zijn eigen handhavingsdossier en wordt pas aangemaakt als de feiten voor die publieke schade vastliggen: in het VHP liggen de feiten van een maatregelendossier vast bij het aanmaken (08/12/2026)."@nl ;
-    skos:related begrip:publieke_schade , begrip:vastgesteld_feit , begrip:handhavingsdossier , begrip:hersteldossier ;
-    dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Proces - Toevoegen maatregelendossier (geraadpleegd op 03/12/2026)"@nl ;
+    skos:scopeNote "Zelfde betekenis als in het VHP (PostMaatregelendossierDto): het verwijst naar de vastgestelde feiten waaruit de publieke schade voortvloeit, met optioneel het dossiernummer van de herstelinstantie en van het parket. Beslist (03/12/2026): de VHP-term volgen; nul, één of meer maatregelendossiers per handhavingsdossier. Het gevolg van de herstelprocedure hoort er niet bij: dat zit in het hersteldossier. Een maatregelendossier heeft precies één publieke schade; de feiten waaruit ze voortvloeit, kunnen uit meerdere handhavingsdossiers komen, ook van andere entiteiten waartoe we toegang hebben (10/12/2026, vervangt de regel van 08/12/2026 dat alleen feiten uit het eigen handhavingsdossier mogen). Het wordt pas aangemaakt als de feiten voor die publieke schade vastliggen: in het VHP liggen de feiten van een maatregelendossier vast bij het aanmaken (08/12/2026). Een inspectiedienst kan het overdragen aan een herstelinstantie (zie overdracht van een maatregelendossier)."@nl ;
+    skos:related begrip:publieke_schade , begrip:vastgesteld_feit , begrip:handhavingsdossier , begrip:hersteldossier , begrip:overdracht_van_een_maatregelendossier ;
+    dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Proces - Toevoegen maatregelendossier (geraadpleegd op 03/12/2026); training invoeren van maatregelen (dia's 28–30, 61–71)"@nl ;
     dct:source <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/585269250> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -637,13 +644,14 @@ begrip:handhavingsverzoek a skos:Concept ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:bestuurlijk_beveiligingsbevel a skos:Concept ;
-    skos:prefLabel "bestuurlijk beveiligingsbevel"@nl ;
-    skos:altLabel "beveiligingsbevel"@nl ;
+    skos:prefLabel "beveiligingsbevel"@nl ;
+    skos:altLabel "bestuurlijk beveiligingsbevel"@nl ;
     skos:definition "bestuurlijke beveiligingsbeslissing waarin aan de adressant een termijn wordt toegekend om de opgelegde beveiligingsmaatregel zelf uit te voeren."@nl ;
-    skos:scopeNote "Het Kaderdecreet definieert het beveiligingsbevel niet in art. 2; de definitie volgt uit art. 65, §1 en §3: een beveiligingsmaatregel wordt opgelegd in een bestuurlijke beveiligingsbeslissing, in de vorm van bestuursdwang of een bestuurlijk beveiligingsbevel. De overschrijding van de termijn leidt tot het verbeuren van een dwangsom of de toepassing van bestuursdwang. Een bevel dat een verbod tot handelen inhoudt, hoeft bij spoed geen termijn te geven. Voorstel: de opvolger van het stakingsbevel uit de VCRO (beslisdocument, A12)."@nl ;
+    skos:scopeNote "Het Kaderdecreet definieert het beveiligingsbevel niet in art. 2; de definitie volgt uit art. 65, §1 en §3: een beveiligingsmaatregel wordt opgelegd in een bestuurlijke beveiligingsbeslissing, in de vorm van bestuursdwang of een bestuurlijk beveiligingsbevel. De overschrijding van de termijn leidt tot het verbeuren van een dwangsom of de toepassing van bestuursdwang. Een bevel dat een verbod tot handelen inhoudt, hoeft bij spoed geen termijn te geven. Voorstel: de opvolger van het stakingsbevel uit de VCRO (beslisdocument, A12). Instrument 19 van de business (toezichthouder en herstelinstantie); de combinaties met een eigen template zijn smallere begrippen (beveiligingsbevel met dwangsom, met dwangsom en bestuursdwang). Wettelijke term: bestuurlijk beveiligingsbevel. VHP: beslissing bestuurlijke beveiligingsbeslissing, zonder bestuursdwang. Voorkeursterm van de business (beslisdocument, D9; 10/12/2026)."@nl ;
     skos:broader begrip:bestuurlijke_beveiligingsbeslissing ;
     skos:related begrip:beveiligingsmaatregel , begrip:bestuursdwang , begrip:dwangsom , begrip:adressant ;
-    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 65, §1 en §3 (Codex, versie 30/11/2026)"@nl ;
+    skos:broadMatch vhp-beslissing:bestuurlijkeBeveiligingsbeslissing ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 65, §1 en §3 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 19), 10/12/2026"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
@@ -1474,6 +1482,407 @@ begrip:analyseverslag a skos:Concept ;
     skos:related begrip:analyseopdracht , begrip:laboratorium , begrip:stuk ;
     dc:source "VLAREL, art. 50, §2 (Codex, versie 02/12/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
+# Maatregelen: de instrumenten van de business en de keten van het maatregelenregister
+# (10/12/2026, beslisdocument D9, D10, A14, A15). Bronnen: de lijst van instrumenten die de business
+# gebruikt (één instrument per template, met de instantie en het artikel), het Kaderdecreet, de API
+# van het VHP en de VHP-training *invoeren van maatregelen*.
+# Uitzondering op de volgorde van de bronnen (D9): voor een instrument van die lijst is de term van
+# de business de voorkeursterm; de wettelijke term en de VHP-term staan als altLabel, en de scopeNote
+# zegt welke term waar vandaan komt ("Wettelijke term: … VHP: …"). Een combinatie met een eigen
+# template (herstelbevel met dwangsom, …) is een eigen begrip, smaller dan de bouwsteen. Voor de
+# andere begrippen in dit deel geldt de gewone volgorde: wet, business, VHP.
+# Niet opgenomen: *herinnering* (instrument 28): geen wettelijke grondslag en nog geen omschrijving
+# (beslisdocument, B15).
+# ---------------------------------------------------------------------------
+
+begrip:intentiebrief a skos:Concept ;
+    skos:prefLabel "intentiebrief"@nl ;
+    skos:altLabel "kennisgeving / intentiebrief"@nl , "kennisgeving herstelinstantie"@nl , "start herstelprocedure"@nl ;
+    skos:definition "kennisgeving met een beveiligde zending waarmee de herstelinstantie een vermoedelijke overtreder met herstelplicht op de hoogte brengt van haar voornemen om publieke herstelmaatregelen bestuurlijk op te leggen."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 53, §1 en §2, van het Kaderdecreet. Instrument 4 van de business (\"kennisgeving / intentiebrief\", herstelinstantie). Wettelijke term: kennisgeving (art. 53, §1; art. 82, 4°, c). VHP: beslissing herstelprocedure, stuktype kennisgeving herstelinstantie. De kennisgeving bevat een beschrijving van de feiten en de juridische grondslag, en meldt de mogelijkheid om binnen dertig dagen een schriftelijk verweer mee te delen of te vragen om mondeling gehoord te worden, en de toegang tot het hersteldossier. Ze start de bestuurlijke herstelprocedure: per adressant volgt een hersteldossier (UC18, UC19). Niet te verwarren met de kennisgeving van het VHP, het bezorgen van een stuk aan ontvangers (UC23)."@nl ;
+    skos:broader begrip:bestuursdocument ;
+    skos:related begrip:herstelinstantie , begrip:hersteldossier , begrip:schriftelijk_verweer , begrip:hoorzitting , begrip:publieke_herstelmaatregel ;
+    skos:exactMatch vhp-beslissing:herstelprocedure ;
+    skos:relatedMatch vhp-bestuursdocument:KENNISGEVING_HERSTELINSTANTIE ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 53 en 82, 4°, c (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 4), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:hoorzitting a skos:Concept ;
+    skos:prefLabel "hoorzitting"@nl ;
+    skos:definition "zitting waarin een vermoedelijke overtreder of adressant mondeling gehoord wordt, in persoon of via videoconferentie, voordat de herstelinstantie of toezichthouder een herstel- of beveiligingsbeslissing neemt."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 53, §2, eerste lid, 4° en 5°, en §3, en art. 67, §1, derde lid, van het Kaderdecreet, die de term gebruiken zonder hem in art. 2 te definiëren. Instrument 5 van de business (herstelinstantie). Bij een bestuurlijke herstelprocedure op vraag van de betrokkene, met een beveiligde zending binnen dertig dagen na de kennisgeving; vóór een beveiligingsbeslissing in principe altijd, tenzij de spoed dat verhindert, ook ter plaatse. In het VHP een onderdeel van het hersteldossier (of van een beveiligingsbeslissing), met hoogstens één stuk: het verslag van de hoorzitting of, later, een opname."@nl ;
+    skos:related begrip:intentiebrief , begrip:schriftelijk_verweer , begrip:hersteldossier , begrip:bestuurlijke_beveiligingsbeslissing ;
+    skos:relatedMatch vhp-bestuursdocument:VERSLAG_HOORZITTING , vhp-bestuursdocument:OPNAME_HOORZITTING_OF_VERHOOR ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 53, §2 en §3, en art. 67, §1 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 5), 10/12/2026; Vlaams Handhavingsplatform, training invoeren van maatregelen (dia's 53, 106)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:schriftelijk_verweer a skos:Concept ;
+    skos:prefLabel "schriftelijk verweer"@nl ;
+    skos:altLabel "verweer"@nl ;
+    skos:definition "schriftelijke reactie van een vermoedelijke overtreder op de kennisgeving van het voornemen om publieke herstelmaatregelen op te leggen, binnen dertig dagen na de kennisgeving."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 53, §2, eerste lid, 1°, van het Kaderdecreet. In het VHP een onderdeel van het hersteldossier, met een datum en een stuk; verplicht te registreren als het er is."@nl ;
+    skos:broader begrip:stuk ;
+    skos:related begrip:intentiebrief , begrip:hoorzitting , begrip:hersteldossier ;
+    skos:exactMatch vhp-bestuursdocument:SCHRIFTELIJK_VERWEER ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 53, §2 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:herstelbevel_met_dwangsom a skos:Concept ;
+    skos:prefLabel "herstelbevel met dwangsom"@nl ;
+    skos:definition "herstelbevel waarin de overschrijding van de hersteltermijn aanleiding geeft tot het verbeuren van een dwangsom."@nl ;
+    skos:scopeNote "Instrument 7 van de business (herstelinstantie), met een eigen template; definitie afgeleid uit art. 52, derde en vierde lid, van het Kaderdecreet: het herstelbevel vermeldt het bedrag van de dwangsom en of die op een bedrag ineens, per tijdseenheid of per overtreding is vastgesteld. VHP: hersteldossierbeslissing herstelbevel, met dwangsom.aanwezig = true en bestuursdwang = false."@nl ;
+    skos:broader begrip:bestuurlijk_herstelbevel ;
+    skos:related begrip:dwangsom ;
+    skos:broadMatch vhp-herstelbeslissing:HERSTELBEVEL ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 7), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:herstelbevel_met_dwangsom_en_bestuursdwang a skos:Concept ;
+    skos:prefLabel "herstelbevel met dwangsom en bestuursdwang"@nl ;
+    skos:definition "herstelbevel waarin de overschrijding van de hersteltermijn aanleiding geeft tot het verbeuren van een dwangsom en tot de toepassing van bestuursdwang."@nl ;
+    skos:scopeNote "Instrument 8 van de business (herstelinstantie), met een eigen template; definitie afgeleid uit art. 52, derde lid, van het Kaderdecreet. VHP: hersteldossierbeslissing herstelbevel, met dwangsom.aanwezig = true en bestuursdwang = true."@nl ;
+    skos:broader begrip:bestuurlijk_herstelbevel ;
+    skos:related begrip:dwangsom , begrip:bestuursdwang ;
+    skos:broadMatch vhp-herstelbeslissing:HERSTELBEVEL ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 8), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:herstelbevel_met_inperkende_maatregelen a skos:Concept ;
+    skos:prefLabel "herstelbevel met inperkende maatregelen"@nl ;
+    skos:definition "herstelbevel waarin de publieke herstelmaatregelen aangevuld worden met inperkende maatregelen."@nl ;
+    skos:scopeNote "Instrument 9 van de business (herstelinstantie), met een eigen template; definitie afgeleid uit art. 52, eerste lid, van het Kaderdecreet (\"zo nodig aangevuld met inperkende maatregelen\"). VHP: hersteldossierbeslissing herstelbevel; de inperkende maatregel als soort maatregel INPERKEND."@nl ;
+    skos:broader begrip:bestuurlijk_herstelbevel ;
+    skos:related begrip:inperkende_maatregel ;
+    skos:broadMatch vhp-herstelbeslissing:HERSTELBEVEL ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 9), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuursdwang_herstel a skos:Concept ;
+    skos:prefLabel "bestuursdwang herstel"@nl ;
+    skos:definition "bestuurlijke herstelbeslissing die de herstelinstantie toelaat om onmiddellijk tot de ambtshalve uitvoering van de publieke herstelmaatregel over te gaan, in de plaats en op kosten van de overtreder."@nl ;
+    skos:scopeNote "Instrument 10 van de business (herstelinstantie). Wettelijke term: bestuursdwang (art. 52, tweede lid, van het Kaderdecreet, waaruit de definitie komt). VHP: hersteldossierbeslissing bestuursdwang. Buiten een bestuurlijk herstelbevel wordt alleen tot bestuursdwang besloten als het herstel door de urgentie of de aard ervan niet aan de herstelplichtige kan worden overgelaten en alleen door de herstelinstantie zelf kan worden gerealiseerd."@nl ;
+    skos:broader begrip:bestuursdwang , begrip:bestuurlijke_herstelbeslissing ;
+    skos:related begrip:publieke_herstelmaatregel , begrip:herstelinstantie ;
+    skos:exactMatch vhp-herstelbeslissing:BESTUURSDWANG ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 52 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 10), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beveiligingsbevel_met_dwangsom a skos:Concept ;
+    skos:prefLabel "beveiligingsbevel met dwangsom"@nl ;
+    skos:definition "beveiligingsbevel waarin de overschrijding van de termijn, of de miskenning van een verbod, aanleiding geeft tot het verbeuren van een dwangsom."@nl ;
+    skos:scopeNote "Instrument 20 van de business (toezichthouder en herstelinstantie), met een eigen template; definitie afgeleid uit art. 65, §3, van het Kaderdecreet: het bevel vermeldt het bedrag van de dwangsom en hoe die is vastgesteld; een dwangsom kan alleen aan een individueel geïdentificeerde adressant worden opgelegd (§4). VHP: beslissing bestuurlijke beveiligingsbeslissing, met dwangsom.aanwezig = true en bestuursdwang = false."@nl ;
+    skos:broader begrip:bestuurlijk_beveiligingsbevel ;
+    skos:related begrip:dwangsom ;
+    skos:broadMatch vhp-beslissing:bestuurlijkeBeveiligingsbeslissing ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 63 en 65 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 20), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beveiligingsbevel_met_dwangsom_en_bestuursdwang a skos:Concept ;
+    skos:prefLabel "beveiligingsbevel met dwangsom en bestuursdwang"@nl ;
+    skos:definition "beveiligingsbevel waarin de overschrijding van de termijn, of de miskenning van een verbod, aanleiding geeft tot het verbeuren van een dwangsom en tot de toepassing van bestuursdwang."@nl ;
+    skos:scopeNote "Instrument 21 van de business (toezichthouder en herstelinstantie), met een eigen template; definitie afgeleid uit art. 65, §2 en §3, van het Kaderdecreet. VHP: beslissing bestuurlijke beveiligingsbeslissing, met dwangsom.aanwezig = true en bestuursdwang = true."@nl ;
+    skos:broader begrip:bestuurlijk_beveiligingsbevel ;
+    skos:related begrip:dwangsom , begrip:bestuursdwang ;
+    skos:broadMatch vhp-beslissing:bestuurlijkeBeveiligingsbeslissing ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 65, §2 en §3 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 21), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuursdwang_beveiliging a skos:Concept ;
+    skos:prefLabel "bestuursdwang beveiliging"@nl ;
+    skos:definition "bestuurlijke beveiligingsbeslissing die de toezichthouder of de herstelinstantie toelaat om onmiddellijk tot de uitvoering van de beveiligingsmaatregel over te gaan."@nl ;
+    skos:scopeNote "Instrument 22 van de business (toezichthouder en herstelinstantie). Wettelijke term: bestuursdwang (art. 65, §1 en §2, van het Kaderdecreet, waaruit de definitie komt). VHP: beslissing bestuurlijke beveiligingsbeslissing, met bestuursdwang = true. Een beslissing van een toezichthouder vervalt zonder bekrachtiging binnen veertien dagen (art. 67, §2)."@nl ;
+    skos:broader begrip:bestuursdwang , begrip:bestuurlijke_beveiligingsbeslissing ;
+    skos:related begrip:beveiligingsmaatregel , begrip:toezichthouder , begrip:herstelinstantie ;
+    skos:broadMatch vhp-beslissing:bestuurlijkeBeveiligingsbeslissing ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 65 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 22), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:opheffing_herstelmaatregel a skos:Concept ;
+    skos:prefLabel "opheffing herstelmaatregel"@nl ;
+    skos:altLabel "beslissing tot opheffing"@nl ;
+    skos:definition "beslissing van een bevoegde herstelinstantie van hetzelfde bestuursniveau als de herstelinstantie die de maatregel oplegde, waarmee een bestuurlijk opgelegde publieke herstelmaatregel wordt opgeheven."@nl ;
+    skos:scopeNote "Instrument 15 van de business (herstelinstantie). Definitie afgeleid uit art. 51 van het Kaderdecreet. Wettelijke term: beslissing tot opheffing (art. 82, 4°, j). VHP: vervolgstap opheffing of hervorming herstel- of beveiligingsbeslissing. Is de beslissing niet meer vatbaar voor beroep, dan alleen als de maatregel niet werkzaam blijkt, niet langer actueel is of aangepast moet worden aan gewijzigde omstandigheden."@nl ;
+    skos:related begrip:publieke_herstelmaatregel , begrip:herstelinstantie , begrip:wijziging_herstelmaatregel ;
+    skos:broadMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OPHEFFING_OF_HERVORMING_HERSTEL_OF_BEVEILIGINGSBESLISSING> ;
+    skos:relatedMatch vhp-bestuursdocument:OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 51 en 82, 4°, j (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 15), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:wijziging_herstelmaatregel a skos:Concept ;
+    skos:prefLabel "wijziging herstelmaatregel"@nl ;
+    skos:altLabel "beslissing tot hervorming"@nl ;
+    skos:definition "beslissing van een bevoegde herstelinstantie van hetzelfde bestuursniveau als de herstelinstantie die de maatregel oplegde, waarmee een bestuurlijk opgelegde publieke herstelmaatregel wordt gewijzigd."@nl ;
+    skos:scopeNote "Instrument 16 van de business (herstelinstantie). Definitie afgeleid uit art. 51 van het Kaderdecreet. Wettelijke term: beslissing tot hervorming (art. 82, 4°, j). VHP: vervolgstap opheffing of hervorming herstel- of beveiligingsbeslissing. Zelfde voorwaarden als de opheffing."@nl ;
+    skos:related begrip:publieke_herstelmaatregel , begrip:herstelinstantie , begrip:opheffing_herstelmaatregel ;
+    skos:broadMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OPHEFFING_OF_HERVORMING_HERSTEL_OF_BEVEILIGINGSBESLISSING> ;
+    skos:relatedMatch vhp-bestuursdocument:OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 51 en 82, 4°, j (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 16), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:opheffen_beveiligingsmaatregel a skos:Concept ;
+    skos:prefLabel "opheffen beveiligingsmaatregel"@nl ;
+    skos:altLabel "beslissing tot opheffing"@nl ;
+    skos:definition "beslissing van een bevoegde toezichthouder of herstelinstantie van hetzelfde bestuursniveau als wie de maatregel oplegde of bekrachtigde, waarmee een bestuurlijk opgelegde beveiligingsmaatregel wordt opgeheven."@nl ;
+    skos:scopeNote "Instrument 25 van de business (toezichthouder en herstelinstantie). Definitie afgeleid uit art. 64 van het Kaderdecreet: kan op elk moment, en moet onmiddellijk als de maatregel niet langer noodzakelijk of actueel is of niet langer aan de vereisten van art. 63 beantwoordt. Wettelijke term: beslissing tot opheffing (art. 82, 4°, j). VHP: vervolgstap opheffing of hervorming herstel- of beveiligingsbeslissing."@nl ;
+    skos:related begrip:beveiligingsmaatregel , begrip:wijzigen_beveiligingsmaatregel ;
+    skos:broadMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OPHEFFING_OF_HERVORMING_HERSTEL_OF_BEVEILIGINGSBESLISSING> ;
+    skos:relatedMatch vhp-bestuursdocument:OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 64 en 82, 4°, j (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 25), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:wijzigen_beveiligingsmaatregel a skos:Concept ;
+    skos:prefLabel "wijzigen beveiligingsmaatregel"@nl ;
+    skos:altLabel "beslissing tot hervorming"@nl ;
+    skos:definition "beslissing van een bevoegde toezichthouder of herstelinstantie van hetzelfde bestuursniveau als wie de maatregel oplegde of bekrachtigde, waarmee een bestuurlijk opgelegde beveiligingsmaatregel wordt gewijzigd."@nl ;
+    skos:scopeNote "Instrument 26 van de business (toezichthouder en herstelinstantie). Definitie afgeleid uit art. 64 van het Kaderdecreet. Wettelijke term: beslissing tot hervorming (art. 82, 4°, j). VHP: vervolgstap opheffing of hervorming herstel- of beveiligingsbeslissing."@nl ;
+    skos:related begrip:beveiligingsmaatregel , begrip:opheffen_beveiligingsmaatregel ;
+    skos:broadMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OPHEFFING_OF_HERVORMING_HERSTEL_OF_BEVEILIGINGSBESLISSING> ;
+    skos:relatedMatch vhp-bestuursdocument:OPHEFFING_OF_HERVORMING_HERSTEL_BEVEILIGINGSBESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 64 en 82, 4°, j (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 26), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:inning_dwangsom a skos:Concept ;
+    skos:prefLabel "inning dwangsom"@nl ;
+    skos:altLabel "dwangbevel"@nl ;
+    skos:definition "invordering van een verbeurde dwangsom op grond van een beslissing die de herstelinstantie als uitvoerbaar heeft gewaarmerkt."@nl ;
+    skos:scopeNote "Instrument 17 van de business (herstelinstantie). Definitie afgeleid uit art. 70, §1, van het Kaderdecreet: voor de individueel geïdentificeerde adressanten geldt de uitvoerbaar gewaarmerkte beslissing zelf als titel voor de inning van verbeurde dwangsommen; voor bedragen van niet individueel geïdentificeerde adressanten (art. 65, §5) of van derden (art. 71, §2) gebeurt de inning bij een gemotiveerd dwangbevel, dat de herstelinstantie uitvoerbaar waarmerkt. Een dwangsom wordt nooit verbeurd vóór de betekening van de uitvoerbaar gewaarmerkte titel (§4). De herstelinstantie kan beslissen een dwangsom niet, gedeeltelijk of later in te vorderen (art. 99). De invordering zelf doet de gerechtsdeurwaarder; de applicatie volgt de betaling niet op (beslisdocument, A15). Niet te verwarren met de onmiddellijke inning van een geldsom door de toezichthouder (art. 87). Het VHP kent geen stuktype dwangbevel (beslisdocument, C8)."@nl ;
+    skos:related begrip:dwangsom , begrip:uitvoerbaar_gewaarmerkte_beslissing , begrip:herstelinstantie ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 70 en 99 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 17), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:uitvoerbaar_gewaarmerkte_beslissing a skos:Concept ;
+    skos:prefLabel "uitvoerbaar gewaarmerkte beslissing"@nl ;
+    skos:altLabel "uitvoerbare titel"@nl ;
+    skos:definition "schriftelijke bestuurlijke herstel- of beveiligingsbeslissing, bekrachtigde herstelschikking of schriftelijke neerslag van een mondelinge beveiligingsbeslissing, die de toezichthouder of herstelinstantie die ze nam of bekrachtigde als uitvoerbaar heeft gewaarmerkt, en die daardoor geldt als titel voor de toepassing van bestuursdwang en van herstel- en beveiligingsbevelen."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 70, §1, van het Kaderdecreet. Voor de individueel geïdentificeerde adressanten is ze ook titel voor de inning van verbeurde dwangsommen, uitvoeringskosten en andere bedragen. Ze kan pas worden uitgevoerd na betekening bij gerechtsdeurwaardersexploot of beveiligde zending (§2); termijnen gaan in op de dag na de betekening (§3). In het VHP: uitvoerbaar waarmerken van een beslissing, met een stuk van het type uitvoerbaar gewaarmerkte beslissing en de datum; daarna een kennisgeving aan de gerechtsdeurwaarder (UC26)."@nl ;
+    skos:broader begrip:stuk ;
+    skos:related begrip:inning_dwangsom , begrip:bestuursdwang ;
+    skos:exactMatch vhp-bestuursdocument:UITVOERBAAR_GEWAARMERKTE_BESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 70 (Codex, versie 30/11/2026); Vlaams Handhavingsplatform, training invoeren van maatregelen (dia 54)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beroep a skos:Concept ;
+    skos:prefLabel "beroep"@nl ;
+    skos:definition "rechtsmiddel waarmee een betrokkene of een derde een bestuurlijke herstelbeslissing, een herstelschikking of een bestuurlijke beveiligingsbeslissing aanvecht bij een beroepsinstantie."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 68, 98 en 102/2 van het Kaderdecreet, die de term gebruiken zonder hem te definiëren. Ingedeeld naar de beslissing waartegen het beroep loopt, omdat de wet daaraan de instantie en de termijn verbindt (beslisdocument, D10). Wie in beroep gaat (de exploitant of een derde) is een gegeven bij het beroep, geen soort; de business onderscheidt het wel in haar instrumenten 12–14, 23 en 24. Het VHP deelt in naar instantie: administratief of gerechtelijk beroep aangetekend, een vervolgstap, waarna de beroepsbeslissing volgt. Bij het DABM eerst een administratief beroep, daarna een gerechtelijk beroep."@nl ;
+    skos:related begrip:beroepsbeslissing ;
+    skos:narrowMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ADMINISTRATIEF_BEROEP_AANGETEKEND> , <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/GERECHTELIJK_BEROEP_AANGETEKEND> ;
+    skos:relatedMatch vhp-bestuursdocument:ADMINISTRATIEF_BEROEP , vhp-bestuursdocument:GERECHTELIJK_BEROEP ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 68, 98 en 102/2 (Codex, versie 30/11/2026); Vlaams Handhavingsplatform, training invoeren van maatregelen (dia's 97, 120–121)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beroep_tegen_herstelbeslissing a skos:Concept ;
+    skos:prefLabel "beroep tegen herstelbeslissing"@nl ;
+    skos:altLabel "beroep tegen een bestuurlijke herstelbeslissing"@nl ;
+    skos:hiddenLabel "beroep tegen herstelbeslissing exploitant"@nl , "beroep tegen herstelbeslissing derden"@nl ;
+    skos:definition "beroep tegen een bestuurlijke herstelbeslissing."@nl ;
+    skos:scopeNote "Instrumenten 12 en 13 van de business (beroep van de exploitant, beroep van derden), samengenomen (beslisdocument, D10). Wettelijke regeling: beroep bij de bevoegde minister of een instantie die de Vlaamse Regering aanwijst (art. 98); bij het Handhavingscollege binnen een vervaltermijn van 45 dagen vanaf de kennisgeving, of voor derden die in hun rechtmatige belangen geschaad worden, nadat ze er kennis van konden nemen (art. 102/2)."@nl ;
+    skos:broader begrip:beroep ;
+    skos:related begrip:bestuurlijke_herstelbeslissing ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 98 en 102/2 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrumenten 12 en 13), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beroep_tegen_herstelschikking a skos:Concept ;
+    skos:prefLabel "beroep tegen herstelschikking"@nl ;
+    skos:altLabel "beroep van derden tegen de herstelschikking"@nl ;
+    skos:definition "beroep van een derde die in zijn rechtmatige belangen geschaad wordt, tegen een herstelschikking."@nl ;
+    skos:scopeNote "Instrument 14 van de business. Definitie afgeleid uit art. 102/2 van het Kaderdecreet: bij het Handhavingscollege, binnen een vervaltermijn van 45 dagen nadat de derde er kennis van kon nemen."@nl ;
+    skos:broader begrip:beroep ;
+    skos:related begrip:herstelschikking ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 102/2 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrument 14), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beroep_tegen_beveiligingsmaatregel a skos:Concept ;
+    skos:prefLabel "beroep tegen beveiligingsmaatregel"@nl ;
+    skos:altLabel "beroep tegen een bestuurlijke beveiligingsbeslissing"@nl ;
+    skos:hiddenLabel "beroep tegen beveiligingsmaatregel exploitant"@nl , "beroep tegen beveiligingsmaatregel derden"@nl ;
+    skos:definition "beroep tegen een bestuurlijke beveiligingsbeslissing."@nl ;
+    skos:scopeNote "Instrumenten 23 en 24 van de business (beroep van de exploitant, beroep van derden), samengenomen (beslisdocument, D10). Wettelijke regeling: de Raad van State oordeelt met volle rechtsmacht (art. 68); in afwijking daarvan het Handhavingscollege, binnen een vervaltermijn van 45 dagen vanaf de kennisgeving van de beslissing of van de bekrachtigingsbeslissing (art. 102/2)."@nl ;
+    skos:broader begrip:beroep ;
+    skos:related begrip:bestuurlijke_beveiligingsbeslissing , begrip:bekrachtiging ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 68 en 102/2 (Codex, versie 30/11/2026); business, lijst van instrumenten (instrumenten 23 en 24), 10/12/2026"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:beroepsbeslissing a skos:Concept ;
+    skos:prefLabel "beroepsbeslissing"@nl ;
+    skos:definition "beslissing van een beroepsinstantie over een beroep, die de bestreden beslissing bevestigt of aanpast."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 82, 4°, d, en art. 98 van het Kaderdecreet, die de term gebruiken zonder hem te definiëren, en uit het VHP (bevestiging of aanpassing). In het VHP een beslissing in het maatregelendossier of een hersteldossierbeslissing met als beslissingsinstantie de beroepsinstantie (administratieve beroepsinstantie, Handhavingscollege, Raad van State, hof); ze volgt op de vervolgstap beroep aangetekend. De herstelinstantie registreert ze (UC30); een attest van uitvoering komt bij de laatste beslissing."@nl ;
+    skos:related begrip:beroep ;
+    skos:exactMatch vhp-beslissing:beroepsbeslissing ;
+    skos:relatedMatch vhp-bestuursdocument:ADMINISTRATIEVE_BEROEPSBESLISSING , vhp-bestuursdocument:GERECHTELIJKE_BEROEPSBESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 82 en 98 (Codex, versie 30/11/2026); Vlaams Handhavingsplatform, training invoeren van maatregelen (dia's 108, 120–125)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:publieke_herstelvordering a skos:Concept ;
+    skos:prefLabel "publieke herstelvordering"@nl ;
+    skos:altLabel "herstelvordering"@nl ;
+    skos:definition "vordering van de herstelinstantie bij de rechter om publieke herstelmaatregelen, zo nodig aangevuld met inperkende maatregelen, op te leggen aan overtreders met een herstelplicht."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 56 van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Voor de strafrechter ingeleid met een gewone brief bij het parket, voor de burgerlijke rechter met een dagvaarding. Voor publieke schade aan belangen die de VCRO beschermt, wint de stedenbouwkundige inspecteur of de burgemeester vooraf het bindend advies van de Vlaamse herstelraad in (Omgevingshandhavingsbesluit, art. 16). In het VHP een beslissing in het maatregelendossier; de kennisgeving aan het parket gebeurt vanuit dat dossier."@nl ;
+    skos:related begrip:herstelinstantie , begrip:parket , begrip:dagvaarding , begrip:vlaamse_herstelraad , begrip:gerechtelijke_herstelbeslissing ;
+    skos:exactMatch vhp-beslissing:publiekeHerstelvordering ;
+    skos:relatedMatch vhp-bestuursdocument:HERSTELVORDERING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 56 en 82, 4°, b (Codex, versie 30/11/2026); Omgevingshandhavingsbesluit van 23 mei 2025, art. 16 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:dagvaarding a skos:Concept ;
+    skos:prefLabel "dagvaarding"@nl ;
+    skos:definition "gedinginleidende akte waarmee een publieke herstelvordering of een vordering tot herstel bij de rechter aanhangig wordt gemaakt."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 56, 82, 4°, g, en 85, §1, van het Kaderdecreet, die de term gebruiken zonder hem te definiëren. Burgerlijk (de herstelinstantie dagvaardt) of strafrechtelijk (het parket dagvaardt; voor de herstelinstantie een extern stuk). Een dagvaarding met rechtstreekse impact op specifieke onroerende goederen wordt op straffe van onontvankelijkheid overgeschreven (art. 85, §1). In het VHP een beslissing in het maatregelendossier (UC18, UC30)."@nl ;
+    skos:related begrip:publieke_herstelvordering , begrip:parket , begrip:gerechtelijke_herstelbeslissing ;
+    skos:exactMatch vhp-beslissing:dagvaarding ;
+    skos:relatedMatch vhp-bestuursdocument:BURGERLIJKE_DAGVAARDING , vhp-bestuursdocument:STRAFRECHTELIJKE_DAGVAARDING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 56, 82 en 85 (Codex, versie 30/11/2026); Vlaams Handhavingsplatform, training invoeren van maatregelen (dia's 115–116)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:gerechtelijke_herstelbeslissing a skos:Concept ;
+    skos:prefLabel "gerechtelijke herstelbeslissing"@nl ;
+    skos:altLabel "rechterlijke beslissing over een publieke herstelvordering"@nl ;
+    skos:definition "beslissing van de strafrechter of de burgerlijke rechter die publieke herstelmaatregelen, zo nodig aangevuld met inperkende maatregelen, oplegt aan overtreders met een herstelplicht."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 56 van het Kaderdecreet. Het Kaderdecreet spreekt van een rechterlijke beslissing (art. 82, 4°, g); gerechtelijke herstelbeslissing is de term van het VHP. De rechter kent een hersteltermijn toe, kan een dwangsom opleggen en machtigt de herstelinstantie tot ambtshalve uitvoering. De herstelinstantie registreert ze als ze nog niet in het VHP staat (UC30)."@nl ;
+    skos:related begrip:publieke_herstelvordering , begrip:publieke_herstelmaatregel , begrip:dwangsom ;
+    skos:exactMatch vhp-beslissing:gerechtelijkeHerstelbeslissing ;
+    skos:relatedMatch vhp-bestuursdocument:GERECHTELIJKE_HERSTELBESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 56 en 82, 4°, g (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:gerechtelijke_beveiligingsbeslissing a skos:Concept ;
+    skos:prefLabel "gerechtelijke beveiligingsbeslissing"@nl ;
+    skos:definition "beslissing van de voorzitter van de rechtbank van eerste aanleg die op verzoek van de herstelinstantie beveiligingsmaatregelen beveelt, als ernstige schade aan publieke belangen die door Vlaamse regelgeving zijn beschermd, imminent is."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 69 van het Kaderdecreet (gerechtelijke beveiligingsprocedure). Gerechtelijke beveiligingsbeslissing is de term van het VHP; uitzonderlijk. De herstelinstantie registreert ze als ze nog niet in het VHP staat (UC30)."@nl ;
+    skos:related begrip:beveiligingsmaatregel , begrip:herstelinstantie ;
+    skos:exactMatch vhp-beslissing:gerechtelijkeBeveiligingsbeslissing ;
+    skos:relatedMatch vhp-bestuursdocument:GERECHTELIJKE_BEVEILIGINGSBESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 69 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:afzonderlijke_akte a skos:Concept ;
+    skos:prefLabel "afzonderlijke akte"@nl ;
+    skos:altLabel "akte 85§4"@nl , "afzonderlijke notariële akte"@nl ;
+    skos:definition "akte waarin de instrumenterende ambtenaar, bij een authentieke akte die strekt tot de overdracht van een zakelijk recht, er melding van maakt dat er definitieve publieke herstelmaatregelen rusten op het over te dragen goed of recht."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 85, §4, van het Kaderdecreet. Verplicht zolang er geen attest van doorhaling is ingeschreven; na een attest van uitvoering of doorhaling komt er geen akte meer. De akte geeft de bevoegde herstelinstantie het recht de maatregelen uit te voeren in de plaats en op kosten van de nieuwe titularis. De herstelinstantie krijgt een afschrift en registreert de akte als beslissing in het VHP (UC30); ze heeft geen rol bij het opstellen ervan."@nl ;
+    skos:related begrip:attest_van_doorhaling , begrip:publieke_herstelmaatregel , begrip:herstelinstantie ;
+    skos:exactMatch vhp-beslissing:akte85Paragraaf4 ;
+    skos:relatedMatch vhp-bestuursdocument:AFZONDERLIJKE_NOTARIELE_AKTE ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 85, §4 (Codex, versie 30/11/2026); Vlaams Handhavingsplatform, training invoeren van maatregelen (dia's 37, 57)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:geintegreerde_beslissing a skos:Concept ;
+    skos:prefLabel "geïntegreerde beslissing"@nl ;
+    skos:definition "beslissing van de beboetingsinstantie en de herstelinstantie waarin gelijktijdig wordt geoordeeld over de bestuurlijke vervolging en het bestuurlijk herstel."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 57 van het Kaderdecreet. In het VHP een stuktype, dat zowel bij de sanctiebeslissing als bij de hersteldossierbeslissing kan dienen."@nl ;
+    skos:related begrip:bestuurlijke_herstelbeslissing , begrip:beboetingsinstantie , begrip:herstelinstantie ;
+    skos:relatedMatch vhp-bestuursdocument:GEINTEGREERDE_BESLISSING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 57 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:maatregelenregister a skos:Concept ;
+    skos:prefLabel "maatregelenregister"@nl ;
+    skos:definition "register over de gerechtelijke en de bestuurlijke publieke herstel- en beveiligingsmaatregelen, dat de entiteit bevoegd voor Justitie en Handhaving bijhoudt."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 81 van het Kaderdecreet; de inhoud staat in art. 82. Een deel van het VHP, samengesteld uit de gegevens van de toezichthouders, de herstelinstanties en het openbaar ministerie. Het voedt onder meer het Vastgoedinformatieplatform, waar notarissen en vastgoedmakelaars de maatregelen op een perceel zien. Daarom staan maatregelen altijd in een eigen beslissing en bestuursdocument, niet alleen in een waarschuwing, pv of verslag van vaststelling (beslisdocument, deel E)."@nl ;
+    skos:related begrip:maatregel , begrip:maatregelendossier , begrip:hersteldossier ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 81 en 82 (Codex, versie 30/11/2026); Vlaams Handhavingsplatform, training invoeren van maatregelen (dia's 5–6, 76, 79)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:melding_van_uitvoering a skos:Concept ;
+    skos:prefLabel "melding van uitvoering"@nl ;
+    skos:definition "melding aan de toezichthouder of herstelinstantie door wie de opgelegde publieke herstel- en beveiligingsmaatregelen heeft uitgevoerd, dat ze uitgevoerd zijn."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 72 van het Kaderdecreet; voor een aanmaning ook art. 49 (melden en bewijzen leveren). De toezichthouder of herstelinstantie controleert de melding en deelt het resultaat mee. In het VHP een vervolgstap bij een beslissing, optioneel door te geven (UC25, UC26). Niet te verwarren met de melding als aanleiding."@nl ;
+    skos:related begrip:attest_van_uitvoering , begrip:actiepunt , begrip:aanmaning ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/MELDING_VAN_UITVOERING> ;
+    skos:relatedMatch vhp-bestuursdocument:MELDING_VAN_UITVOERING ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 49 en 72 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:attest_van_niet-uitvoering a skos:Concept ;
+    skos:prefLabel "attest van niet-uitvoering"@nl ;
+    skos:definition "attest waarin de toezichthouder of herstelinstantie na een controle vaststelt dat de opgelegde publieke herstel- of beveiligingsmaatregelen niet volledig zijn uitgevoerd."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het VHP (soort vervolgstap en stuktype); het Kaderdecreet kent dit attest niet, alleen het attest van uitvoering (art. 72) en het attest van doorhaling (art. 85, §3). Optioneel door te geven (UC26)."@nl ;
+    skos:broader begrip:stuk ;
+    skos:related begrip:attest_van_uitvoering , begrip:actiepunt ;
+    skos:relatedMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_NIET_UITVOERING> ;
+    skos:exactMatch vhp-bestuursdocument:ATTEST_VAN_NIET_UITVOERING ;
+    dc:source "Vlaams Handhavingsplatform, API dossier-module (SoortVervolgstapEnum, TypeBestuursdocumentEnumV3, release R115); training invoeren van maatregelen (dia 55)"@nl ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:overeenkomst_verlenging_termijn a skos:Concept ;
+    skos:prefLabel "overeenkomst verlenging termijn"@nl ;
+    skos:altLabel "verlenging uitvoeringstermijn"@nl ;
+    skos:definition "schriftelijke overeenkomst tussen de herstelplichtigen die in de titel zijn aangewezen, of hun rechtsopvolgers, en de herstelinstantie die de titel heeft verkregen, waarin de uitvoeringstermijn van publieke herstel- en beveiligingsmaatregelen wordt verlengd of vervangen door een nieuwe uitvoeringstermijn."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 100 van het Kaderdecreet, dat de overeenkomst geen naam geeft; de term komt uit het VHP. De overeenkomst vermeldt waarom de oorspronkelijke termijn is overschreden en kan een waarborgsom en ontbindende voorwaarden bevatten; tijdens de verlenging is de verjaring van het recht om de titel uit te voeren geschorst. In het VHP een vervolgstap, verplicht door te geven; de einddatum schuift mee (UC24, UC26)."@nl ;
+    skos:related begrip:actiepunt , begrip:herstelinstantie ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/OVEREENKOMST_VERLENGING_TERMIJN> ;
+    skos:relatedMatch vhp-bestuursdocument:VERLENGING_UITVOERINGSTERMIJN ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 100 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:overdracht_van_een_maatregelendossier a skos:Concept ;
+    skos:prefLabel "overdracht van een maatregelendossier"@nl ;
+    skos:definition "handeling waarmee een inspectiedienst een maatregelendossier aan een bevoegde herstelinstantie aanbiedt, die de overdracht aanvaardt of weigert, waarna de herstelinstantie bij aanvaarding eigenaar van het dossier wordt."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het VHP; de regelgeving kent de term niet. Bedoeld voor een beveiligingsbeslissing van een toezichthouder die een herstelinstantie moet bekrachtigen (Kaderdecreet, art. 67, §2): na aanvaarding kan de inspectiedienst het dossier niet meer wijzigen en houdt ze alleen leesrechten; de herstelinstantie aanvaardt best alleen als ze ook bekrachtigt. Tot de aanvaarding kan de inspectiedienst de overdracht annuleren. Niet nodig als de toezichthouder zelf herstelinstantie is (beslisdocument, A14; UC29). Niet te verwarren met de overdracht van een vergunning."@nl ;
+    skos:related begrip:maatregelendossier , begrip:herstelinstantie , begrip:bekrachtiging ;
+    dc:source "Vlaams Handhavingsplatform, API dossier-module (PostOverdrachtDto, PatchOverdrachtDto, release R115); training invoeren van maatregelen (dia's 61–71)"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vlaamse_herstelraad a skos:Concept ;
+    skos:prefLabel "Vlaamse herstelraad"@nl ;
+    skos:definition "raad, opgericht bij het departement, die advies geeft voordat een stedenbouwkundige inspecteur of een burgemeester een publieke herstelvordering inleidt of een ambtshalve uitvoering opstart voor publieke schade aan belangen die de Vlaamse Codex Ruimtelijke Ordening beschermt, of beslist over de invordering van verbeurde dwangsommen, en die bepaalde herstelschikkingen bekrachtigt."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 16 van het Omgevingshandhavingsbesluit. Het advies is bindend; een positief advies is twee jaar geldig en is een ontvankelijkheidsvoorwaarde voor de publieke herstelvordering. Het wordt gevraagd via het maatregelenregister of bij beveiligde zending; de raad adviseert binnen zestig dagen. In het VHP komt het advies als extern stuk bij de publieke schade (positief of negatief advies), vóór de herstelvordering (UC17). Opgericht bij het Omgevingshandhavingsbesluit; geen rechtstreekse opvolger van de Hoge Raad voor de Handhavingsuitvoering."@nl ;
+    skos:related begrip:publieke_herstelvordering , begrip:herstelschikking ;
+    skos:relatedMatch vhp-bestuursdocument:VLAAMSE_HERSTELRAAD_POSITIEF_ADVIES , vhp-bestuursdocument:VLAAMSE_HERSTELRAAD_NEGATIEF_ADVIES ;
+    dc:source "Omgevingshandhavingsbesluit van 23 mei 2025, art. 16 (Codex, versie 03/12/2026); Vlaams Handhavingsplatform, training invoeren van maatregelen (dia 112)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 

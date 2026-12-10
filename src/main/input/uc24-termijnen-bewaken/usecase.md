@@ -19,7 +19,10 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
 - **T19 kennisgeving geslaagd**: een actiepunt met een uitvoeringstermijn als duur;
 - **T10 wacht op analyseresultaten**: opvolgtaak "analyseverslag over X dagen" (UC04);
 - **T22 uitvoering gemeld** (UC25);
-- een gevraagde informatie met termijn (UC06), een herstelprocedure (beslissing binnen 180 dagen, art. 54).
+- een gevraagde informatie met termijn (UC06), een herstelprocedure (beslissing binnen 180 dagen, art. 54);
+- een beveiligingsbeslissing van een toezichthouder die een herstelinstantie moet bekrachtigen (binnen
+  veertien dagen, art. 67, §2), een ontvangen of eigen overdracht (UC29), een bekrachtigingsbeslissing
+  (afschrift aan de adressanten binnen twee werkdagen).
 
 ## Hoofdscenario
 
@@ -36,7 +39,7 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
    |---|---|
    | waarschuwing | opvolgcontrole (UC02); is de termijn genegeerd, een aanvankelijk pv of verslag van vaststelling in hetzelfde dossier (UC16); tijdig in regel: spoor sanctie gesloten |
    | aanmaning, herstelschikking | opvolgcontrole (UC02); daarna herstelprocedure (UC18) |
-   | beveiligings- of herstelbeslissing | opvolgcontrole (UC02); ambtshalve uitvoering (art. 71), dwangsom |
+   | beveiligings- of herstelbeslissing | opvolgcontrole (UC02); uitvoerbaar waarmerken en bezorgen aan de gerechtsdeurwaarder, ook voor de inning van een verbeurde dwangsom (UC26); ambtshalve uitvoering (art. 71) |
    | raadgeving, controleverslag, intern | opvolgcontrole (UC02) |
 
 5. Bij een **melding van uitvoering** (T22): een opvolgtaak om de uitvoering te controleren (UC02, of een
@@ -67,7 +70,9 @@ Termijnen (aanvang, duur, einddatum per ontvanger), opvolgtaken.
 ## Regelgeving
 
 Kaderdecreet, art. 7 (berekening van termijnen), art. 10, §2 (waarschuwing), art. 49 (aanmaning),
-art. 54 (beslissing binnen 180 dagen), art. 72 (melding van uitvoering).
+art. 54 (beslissing binnen 180 dagen), art. 67, §2 (bekrachtiging binnen veertien dagen), art. 70, §3
+(termijnen van een uitvoerbaar gewaarmerkte beslissing lopen vanaf de dag na de betekening), art. 72
+(melding van uitvoering).
 
 ## VHP
 
@@ -80,4 +85,5 @@ analyseverslag monsternamenummer over X dagen".
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A3, A11, B12.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A3, A11, A14, B12, B15 (de
+*herinnering* als mogelijke volgende stap).

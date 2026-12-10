@@ -23,7 +23,8 @@ Een feit is afgehandeld als twee sporen gesloten zijn (beslisdocument, A3):
   5 jaar (misdrijf) of 3 jaar (inbreuk), vanaf de afsluiting van het pv of verslag van vaststelling,
   met stuiting en schorsing (Kaderdecreet, art. 35); of regularisatie binnen de termijn van een
   waarschuwing;
-- **herstel**: geen publieke schade, een attest, overdracht, of verjaring (art. 50).
+- **herstel**: geen publieke schade, een attest, een aanvaarde overdracht aan een andere herstelinstantie
+  (UC29), of verjaring (art. 50).
 
 Een sepot sluit niets.
 
