@@ -56,8 +56,10 @@ normschending, gericht aan de beboetingsinstantie).
 - **1c. Navolgend besloten communicatie OM**: uitzonderlijk type, voor een stuk dat echt vertrouwelijk
   moet blijven (bv. een functiehouder met toegang tot de handhavingsbibliotheek is zelf vermoedelijke
   overtreder).
-- **1d. Bestaand dossier**: een dossier over dezelfde feiten, bv. van de politie, wordt niet opnieuw
-  aangemaakt; het systeem zoekt het op bij het opladen (UC22, stap 1).
+- **1d. Bestaand dossier**: een dossier over dezelfde feiten wordt niet opnieuw aangemaakt; het
+  systeem zoekt het op bij het opladen (UC22, stap 1), in de dossiers waartoe we toegang hebben. Kent
+  de toezichthouder een dossier van een andere entiteit (bv. de politie) waartoe we geen toegang
+  hebben, dan vraagt hij toegang aan of maakt hij een eigen dossier (beslisdocument, A2 en C5).
 - **2a. Ketentoezicht met belanghebbenden die niets met elkaar te maken hebben**: één controle levert
   **meerdere pv's** op, één per groep belanghebbenden die bij dezelfde vastgestelde feiten betrokken
   zijn, en dus meerdere handhavingsdossiers.
