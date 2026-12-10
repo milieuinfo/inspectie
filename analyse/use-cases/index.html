@@ -1,0 +1,2017 @@
+
+<!doctype html>
+<html lang="nl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Analyse van een nieuwe applicatie voor inspectie binnen het beleidsdomein Omgeving: datavoorbeelden als Linked Data, de afgeleide ontologie en de generatie van het datamodel.">
+      
+      
+      
+        <link rel="canonical" href="https://milieuinfo.github.io/inspectie/analyse/use-cases/">
+      
+      
+        <link rel="prev" href="../beslisdocument/">
+      
+      
+        <link rel="next" href="../regelgevend-kader/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/vlaanderen.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Use cases - Inspectie Omgeving</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#use-cases-van-de-inspectie-applicatie" class="md-skip">
+          Ga naar inhoud
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Inspectie Omgeving" class="md-header__button md-logo" aria-label="Inspectie Omgeving" data-md-component="logo">
+      
+  <img src="../../assets/vlaanderen.png" alt="Vlaamse overheid">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inspectie Omgeving
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Use cases
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Donker thema"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Donker thema" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Licht thema"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Licht thema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Zoeken" placeholder="Zoeken" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Zoeken">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Leegmaken" aria-label="Leegmaken" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Zoeken initialiseren
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/milieuinfo/inspectie" title="Ga naar repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    milieuinfo/inspectie
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Analyse
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../begrippen/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Begrippen
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../datavoorbeelden/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Datavoorbeelden
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ontologie/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ontologie
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatie" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Inspectie Omgeving" class="md-nav__button md-logo" aria-label="Inspectie Omgeving" data-md-component="logo">
+      
+  <img src="../../assets/vlaanderen.png" alt="Vlaamse overheid">
+
+    </a>
+    Inspectie Omgeving
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/milieuinfo/inspectie" title="Ga naar repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    milieuinfo/inspectie
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aanpak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aanpak
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyse
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analyse
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beslisdocument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beslisdocument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use cases
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#afspraken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Afspraken
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actoren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toestanden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toestanden
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#de-keten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De keten
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bestuursdocumenten-wie-leest-na-wie-ondertekent-wat-gaat-naar-het-vhp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bestuursdocumenten: wie leest na, wie ondertekent, wat gaat naar het VHP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-bevestigen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Te bevestigen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regelgevend-kader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regelgevend kader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../begrippenvoorstel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voorstel van begrippen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regelgeving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regelgeving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vhp-afstemming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afstemming met het VHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vhp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vlaams Handhavingsplatform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vhp-velden/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VHP-velden
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../begrippen/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Begrippen
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Begrippen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datavoorbeelden/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datavoorbeelden
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datavoorbeelden
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ontologie/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontologie
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ontologie
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#afspraken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Afspraken
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actoren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toestanden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toestanden
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#de-keten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De keten
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bestuursdocumenten-wie-leest-na-wie-ondertekent-wat-gaat-naar-het-vhp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bestuursdocumenten: wie leest na, wie ondertekent, wat gaat naar het VHP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-bevestigen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Te bevestigen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="use-cases-van-de-inspectie-applicatie">Use cases van de inspectie-applicatie<a class="headerlink" href="#use-cases-van-de-inspectie-applicatie" title="Permanent link">&para;</a></h1>
+<p>Dit werkdocument beschrijft de use cases van de nieuwe applicatie (DBS) voor de inspecteurs van het
+departement Omgeving: van de aanleiding tot het afsluiten van het handhavingsdossier. De use cases
+sluiten op elkaar aan: elke use case vertrekt van een <strong>toestand</strong> en eindigt in een of meer
+toestanden, en een eindtoestand is de begintoestand van een volgende use case. Zo vormen ze één
+keten, met vertakkingen en lussen.</p>
+<p>Per use case staat de beschrijving in <code>src/main/input/ucNN-&lt;naam&gt;/usecase.md</code>. Het datavoorbeeld dat
+later bij een use case hoort, komt in dezelfde map.</p>
+<p><strong>Bronnen:</strong> de userflows (To Be) in <a href="https://github.com/milieuinfo/inspectie/tree/main/analyse/bronnen/userflows"><code>bronnen/userflows/</code></a> (voorbereiding
+controle, controle registreren, pv opmaken), de regelgeving in
+<a href="../regelgeving/"><code>bronnen/regelgeving/</code></a>, de API-specificatie van het VHP in
+<a href="../vhp/"><code>bronnen/vhp/</code></a> met de <a href="../vhp-velden/">veldenlijst</a>, en de
+beslissingen in <a href="../vhp-afstemming/"><code>vhp-afstemming.md</code></a>. Afgesproken met de business op 9/12/2026.</p>
+<h2 id="afspraken">Afspraken<a class="headerlink" href="#afspraken" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Afspraak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Eén use case is één <strong>gebruikersdoel</strong>: één actor, één zitting, één resultaat dat de volgende use case overneemt. De stappen uit de userflows vormen het hoofdscenario.</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>De use cases sluiten aan via <strong>benoemde toestanden</strong> (zie hieronder).</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Scope: van de <strong>aanleiding</strong> tot het <strong>afsluiten van het handhavingsdossier</strong>, met bestuursdocumenten, maatregelen en de opvolging van actiepunten. Buiten scope: onmiddellijke inning, oude VCRO-dossiers van vóór 1/4/2026, het nabouwen van VHP-domein (handhavingsbeslissing, sanctiedossier, recidive), het gemeentelijk vergunningenregister.</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Voorrang bij tegenstrijdigheid: <strong>regelgeving &gt; API van het VHP &gt; beslissingen in <code>vhp-afstemming.md</code> &gt; userflows</strong>. Een afwijking van een userflow staat in de use case.</td>
+</tr>
+<tr>
+<td>A5</td>
+<td><strong>Context</strong> per use case: <em>terrein</em> (alleen mobiel, bv. een bedrijfsbezoek), <em>kantoor</em>, <em>beide</em> of <em>systeem</em>. Wat op beide kan, werkt mobiel en op kantoor gelijk; alleen de standaardwaarden verschillen (tijd en locatie van het toestel).</td>
+</tr>
+<tr>
+<td>A6</td>
+<td><strong>Systemen:</strong> DBS is de nieuwe applicatie; <strong>TOBE</strong> is het externe systeem voor monstername en analyse (emissiepunten, analyseopdracht, resultaten, nu per mail); het <strong>VHP</strong> is het Vlaams Handhavingsplatform.</td>
+</tr>
+<tr>
+<td>A7</td>
+<td><strong>Actoren:</strong> toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), <strong>handhavingsmanager (HHM)</strong>, belanghebbende. Elke inspecteur van het departement Omgeving is ook <strong>herstelinstantie</strong> (DABM, art. 16.1.3); dat geldt niet voor herstelinstanties van andere overheden.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="actoren">Actoren<a class="headerlink" href="#actoren" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Rol in de use cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toezichthouder 1 (TH1)</td>
+<td>Plant, voert de controle uit, registreert vaststellingen, maakt bestuursdocumenten op en ondertekent ze. Standaard de ingelogde gebruiker.</td>
+</tr>
+<tr>
+<td>Toezichthouder 2 (TH2)</td>
+<td>Tweede toezichthouder bij een controle; vervangt TH1 bij het ondertekenen als die er niet is.</td>
+</tr>
+<tr>
+<td>Handhavingsmanager (HHM)</td>
+<td>Leest bestuursdocumenten na (goedkeuren of terugsturen), ondertekent na TH1 waar de soort dat vraagt, bevestigt het voorstel om een handhavingsdossier te sluiten of sluit het manueel af.</td>
+</tr>
+<tr>
+<td>Belanghebbende</td>
+<td>Persoon of organisatie die bij een controle of vastgesteld feit betrokken is, per feit met één VHP-rol en nul of meer hoedanigheden (VHP-betekenis, <code>vhp-afstemming.md</code> §1). Tekent het monsternameverslag mee als hij aanwezig is.</td>
+</tr>
+<tr>
+<td>TOBE</td>
+<td>Extern systeem voor emissiepunten, analyseopdrachten en analyseresultaten.</td>
+</tr>
+<tr>
+<td>VHP</td>
+<td>Registreert handhavingsdossiers, vastgestelde feiten, stukken en beslissingen; verstuurt kennisgevingen; meldt notificaties.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="toestanden">Toestanden<a class="headerlink" href="#toestanden" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Toestand</th>
+<th>Betekenis</th>
+<th>Bereikt door</th>
+<th>Begin van</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T01 aanleiding geregistreerd</strong></td>
+<td>Een klacht, melding, incident of geplande opdracht staat in het stamdossier (of nog zonder stamdossier als de bron onbekend is), met een open taak</td>
+<td>UC01</td>
+<td>UC02</td>
+</tr>
+<tr>
+<td><strong>T02 controle gepland</strong></td>
+<td>Dag, toezichthouders, stamdossier en inspectietypes vastgelegd</td>
+<td>UC02</td>
+<td>UC03, UC05, UC06</td>
+</tr>
+<tr>
+<td><strong>T03 controle voorbereid</strong></td>
+<td>Informatie geselecteerd, printout gemaakt, meetapparatuur gereserveerd</td>
+<td>UC03</td>
+<td>UC04, UC05, UC06</td>
+</tr>
+<tr>
+<td><strong>T04 monstername voorbereid</strong></td>
+<td>Emissiepunt, analyseopdracht, monsternamenummer en monsternameverslag klaar</td>
+<td>UC04</td>
+<td>UC05, UC08</td>
+</tr>
+<tr>
+<td><strong>T05 controle gestart</strong></td>
+<td>Toezichthouders, inspectietypes, starttijd en locatie geregistreerd; de controle is open</td>
+<td>UC05, UC06, UC12 (heropenen)</td>
+<td>UC07, UC08, UC09, UC10, UC12</td>
+</tr>
+<tr>
+<td><strong>T06 inspectietype afgehandeld</strong></td>
+<td>Formulier, themagegevens en metingen voor één inspectietype ingevuld</td>
+<td>UC07</td>
+<td>UC07 (volgend type), UC09, UC10, UC12</td>
+</tr>
+<tr>
+<td><strong>T07 monster genomen</strong></td>
+<td>Monster genomen, monsternameverslag ondertekend, analyseopdracht naar TOBE verstuurd</td>
+<td>UC08</td>
+<td>UC07, UC10</td>
+</tr>
+<tr>
+<td><strong>T08 vaststelling geregistreerd</strong></td>
+<td>Een vaststelling met oordeel, belanghebbenden en (waar nodig) rechtsbrononderdeel</td>
+<td>UC09</td>
+<td>UC09, UC10, UC12</td>
+</tr>
+<tr>
+<td><strong>T09 terreinwerk beëindigd</strong></td>
+<td>Eindtijd op het terrein geregistreerd; de controle blijft open</td>
+<td>UC10</td>
+<td>UC12</td>
+</tr>
+<tr>
+<td><strong>T10 wacht op analyseresultaten</strong></td>
+<td>Terreinwerk beëindigd, er loopt nog een analyse</td>
+<td>UC10</td>
+<td>UC11</td>
+</tr>
+<tr>
+<td><strong>T11 analyseresultaten getoetst</strong></td>
+<td>Resultaten geregistreerd en aan de norm getoetst</td>
+<td>UC11</td>
+<td>UC09, UC12</td>
+</tr>
+<tr>
+<td><strong>T12 controle afgesloten zonder schending</strong></td>
+<td>Alle vaststellingen hebben een oordeel; geen schending, of alleen een dreigende schending</td>
+<td>UC12</td>
+<td>UC13, UC14, einde</td>
+</tr>
+<tr>
+<td><strong>T13 controle afgesloten met schending</strong></td>
+<td>Minstens één vaststelling met normschending, inbreuk of misdrijf (een dreigende schending alleen geeft T12)</td>
+<td>UC12</td>
+<td>UC13–UC17</td>
+</tr>
+<tr>
+<td><strong>T14 bestuursdocument opgemaakt</strong></td>
+<td>Tekst en gegevens van een bestuursdocument klaar, nog niet ondertekend</td>
+<td>UC13–UC16, UC18, UC19, UC20 (terug)</td>
+<td>UC20, UC21</td>
+</tr>
+<tr>
+<td><strong>T15 bestuursdocument goedgekeurd</strong></td>
+<td>De HHM heeft het nagelezen en goedgekeurd</td>
+<td>UC20</td>
+<td>UC21</td>
+</tr>
+<tr>
+<td><strong>T16 bestuursdocument ondertekend</strong></td>
+<td>Alle vereiste handtekeningen staan erop; de inhoud ligt vast</td>
+<td>UC21</td>
+<td>UC22, einde (niet opladen)</td>
+</tr>
+<tr>
+<td><strong>T17 geregistreerd in het VHP</strong></td>
+<td>Stuk (en waar nodig dossier, feiten, beslissing) in het VHP; VHP-id's bewaard</td>
+<td>UC22</td>
+<td>UC23, UC26</td>
+</tr>
+<tr>
+<td><strong>T18 opladen mislukt</strong></td>
+<td>Het VHP weigerde een of meer calls; er is een taak</td>
+<td>UC22</td>
+<td>UC22 (opnieuw)</td>
+</tr>
+<tr>
+<td><strong>T19 kennisgeving geslaagd</strong></td>
+<td>Per ontvanger: kennisgeving bezorgd; een termijn loopt</td>
+<td>UC23</td>
+<td>UC24</td>
+</tr>
+<tr>
+<td><strong>T20 kennisgeving mislukt</strong></td>
+<td>Per ontvanger: niet bezorgd; er is een taak</td>
+<td>UC23, UC27</td>
+<td>UC23 (opnieuw)</td>
+</tr>
+<tr>
+<td><strong>T21 termijn verstreken</strong></td>
+<td>De uitvoeringstermijn van een actiepunt is voorbij</td>
+<td>UC24</td>
+<td>UC02, UC16, UC18</td>
+</tr>
+<tr>
+<td><strong>T22 uitvoering gemeld</strong></td>
+<td>De overtreder meldt de uitvoering, met bewijs</td>
+<td>UC25</td>
+<td>UC24, UC02</td>
+</tr>
+<tr>
+<td><strong>T23 publieke schade vastgesteld</strong></td>
+<td>Publieke schade in een maatregelendossier</td>
+<td>UC17</td>
+<td>UC18</td>
+</tr>
+<tr>
+<td><strong>T24 vervolgstap geregistreerd</strong></td>
+<td>Vervolgstap bij een beslissing in het VHP</td>
+<td>UC26</td>
+<td>UC28</td>
+</tr>
+<tr>
+<td><strong>T25 feit afgehandeld</strong></td>
+<td>De sporen sanctie en herstel zijn allebei gesloten (beslisdocument A3)</td>
+<td>UC09, UC24, UC26, UC27</td>
+<td>UC28</td>
+</tr>
+<tr>
+<td><strong>T26 handhavingsdossier gesloten</strong></td>
+<td>Einde van de keten</td>
+<td>UC28</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="use-cases">Use cases<a class="headerlink" href="#use-cases" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Context</th>
+<th>Begin → eind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>Voorbereiding</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc01-aanleiding-registreren/usecase.md">UC01</a></td>
+<td>Aanleiding registreren</td>
+<td>kantoor</td>
+<td>— → T01</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc02-controle-plannen/usecase.md">UC02</a></td>
+<td>Controle plannen</td>
+<td>kantoor</td>
+<td>T01, T21, T22 → T02</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc03-controle-voorbereiden/usecase.md">UC03</a></td>
+<td>Controle inhoudelijk voorbereiden</td>
+<td>kantoor</td>
+<td>T02 → T03</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc04-monstername-voorbereiden/usecase.md">UC04</a></td>
+<td>Monstername voorbereiden</td>
+<td>kantoor</td>
+<td>T03 → T04</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Uitvoering</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc05-terreincontrole-starten/usecase.md">UC05</a></td>
+<td>Terreincontrole starten</td>
+<td>terrein</td>
+<td>T02, T03, T04 of — → T05</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc06-administratieve-controle-starten/usecase.md">UC06</a></td>
+<td>Administratieve controle starten</td>
+<td>kantoor</td>
+<td>T02 of — → T05</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc07-inspectietype-afhandelen/usecase.md">UC07</a></td>
+<td>Inspectietype afhandelen</td>
+<td>beide</td>
+<td>T05 → T06</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc08-monstername-uitvoeren/usecase.md">UC08</a></td>
+<td>Monstername uitvoeren</td>
+<td>terrein</td>
+<td>T05 (+T04) → T07</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc09-vaststelling-registreren/usecase.md">UC09</a></td>
+<td>Vaststelling registreren</td>
+<td>beide</td>
+<td>T05–T11 (controle open) → T08</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc10-terreinwerk-beeindigen/usecase.md">UC10</a></td>
+<td>Terreinwerk beëindigen</td>
+<td>terrein</td>
+<td>T05–T08 → T09 / T10</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc11-analyseresultaten-verwerken/usecase.md">UC11</a></td>
+<td>Analyseresultaten verwerken</td>
+<td>kantoor</td>
+<td>T10 → T11</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc12-controle-afsluiten/usecase.md">UC12</a></td>
+<td>Controle afsluiten (en heropenen)</td>
+<td>beide</td>
+<td>controle open → T12 / T13</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Bestuursdocumenten opmaken</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc13-controleverslag-opmaken/usecase.md">UC13</a></td>
+<td>Controleverslag opmaken</td>
+<td>kantoor</td>
+<td>T12, T13 → T14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc14-schriftelijke-raadgeving-opmaken/usecase.md">UC14</a></td>
+<td>Schriftelijke raadgeving opmaken</td>
+<td>kantoor</td>
+<td>T12, T13 → T14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc15-waarschuwing-opmaken/usecase.md">UC15</a></td>
+<td>Waarschuwing opmaken</td>
+<td>kantoor</td>
+<td>T13 → T14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc16-pv-of-verslag-van-vaststelling-opmaken/usecase.md">UC16</a></td>
+<td>Pv of verslag van vaststelling opmaken</td>
+<td>kantoor</td>
+<td>T13, T21 → T14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc17-publieke-schade-vaststellen/usecase.md">UC17</a></td>
+<td>Publieke schade vaststellen</td>
+<td>kantoor</td>
+<td>T13 / T17 → T23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc18-beslissing-publieke-schade-opmaken/usecase.md">UC18</a></td>
+<td>Beslissing over publieke schade opmaken</td>
+<td>kantoor</td>
+<td>T23, T21 → T14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc19-herstelbeslissing-nemen/usecase.md">UC19</a></td>
+<td>Herstelbeslissing nemen</td>
+<td>kantoor</td>
+<td>T17 (herstelprocedure) → T14</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Generieke documentketen</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc20-bestuursdocument-nalezen/usecase.md">UC20</a></td>
+<td>Bestuursdocument nalezen</td>
+<td>kantoor</td>
+<td>T14 → T15 / T14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc21-bestuursdocument-ondertekenen/usecase.md">UC21</a></td>
+<td>Bestuursdocument ondertekenen</td>
+<td>kantoor</td>
+<td>T14 / T15 → T16</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc22-bestuursdocument-opladen-vhp/usecase.md">UC22</a></td>
+<td>Bestuursdocument opladen in het VHP</td>
+<td>systeem</td>
+<td>T16 → T17 / T18</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc23-kennisgeving-versturen-en-opvolgen/usecase.md">UC23</a></td>
+<td>Kennisgeving versturen en opvolgen</td>
+<td>kantoor + systeem</td>
+<td>T17 → T19 / T20</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Opvolging en afsluiting</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc24-termijnen-bewaken/usecase.md">UC24</a></td>
+<td>Termijnen bewaken</td>
+<td>systeem</td>
+<td>T19, T10, T22 → T21 / T25 / taak</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc25-melding-van-uitvoering-registreren/usecase.md">UC25</a></td>
+<td>Melding van uitvoering registreren</td>
+<td>kantoor</td>
+<td>T19 → T22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc26-vervolgstap-registreren/usecase.md">UC26</a></td>
+<td>Vervolgstap registreren</td>
+<td>kantoor</td>
+<td>T17 (beslissing) → T24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc27-vhp-notificatie-verwerken/usecase.md">UC27</a></td>
+<td>VHP-notificatie verwerken</td>
+<td>systeem</td>
+<td>notificatie → T20 / T25 / taak</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc28-handhavingsdossier-afsluiten/usecase.md">UC28</a></td>
+<td>Handhavingsdossier afsluiten</td>
+<td>systeem + kantoor</td>
+<td>T25 → T26</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Ondersteunend</strong> (veranderen de toestand van de keten niet; starten vanuit elke use case)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc91-notitie-maken/usecase.md">UC91</a></td>
+<td>Notitie maken</td>
+<td>beide</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc92-taak-registreren/usecase.md">UC92</a></td>
+<td>Taak registreren</td>
+<td>beide</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc93-taak-afhandelen/usecase.md">UC93</a></td>
+<td>Taak afhandelen</td>
+<td>beide</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc94-werkvoorraad-opvolgen/usecase.md">UC94</a></td>
+<td>Werkvoorraad en dossiers opvolgen</td>
+<td>beide</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="de-keten">De keten<a class="headerlink" href="#de-keten" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    UC01["UC01 aanleiding registreren"] --&gt;|T01| UC02["UC02 controle plannen"]
+    UC02 --&gt;|T02| UC03["UC03 controle voorbereiden"]
+    UC03 --&gt;|T03| UC04["UC04 monstername voorbereiden"]
+    UC02 --&gt;|T02| UC05["UC05 terreincontrole starten"]
+    UC03 --&gt;|T03| UC05
+    UC04 --&gt;|T04| UC05
+    UC02 --&gt;|T02| UC06["UC06 administratieve controle starten"]
+    ADHOC(("ad hoc")) --&gt; UC05
+    ADHOC --&gt; UC06
+    UC05 --&gt;|T05| UC07["UC07 inspectietype afhandelen"]
+    UC06 --&gt;|T05| UC07
+    UC07 --&gt;|T06 volgend type| UC07
+    UC05 --&gt;|T05| UC08["UC08 monstername uitvoeren"]
+    UC08 --&gt;|T07| UC07
+    UC07 --&gt;|T06| UC09["UC09 vaststelling registreren"]
+    UC09 --&gt;|T08| UC09
+    UC07 --&gt;|T06| UC10["UC10 terreinwerk beëindigen"]
+    UC09 --&gt;|T08| UC10
+    UC10 --&gt;|T10| UC11["UC11 analyseresultaten verwerken"]
+    UC11 --&gt;|T11| UC09
+    UC10 --&gt;|T09| UC12["UC12 controle afsluiten"]
+    UC09 --&gt;|T08| UC12
+    UC11 --&gt;|T11| UC12
+    UC12 --&gt;|T12| UC13["UC13 controleverslag"]
+    UC12 --&gt;|T12 / T13| UC14["UC14 schriftelijke raadgeving"]
+    UC12 --&gt;|T13| UC13
+    UC12 --&gt;|T13| UC15["UC15 waarschuwing"]
+    UC12 --&gt;|T13| UC16["UC16 pv / verslag van vaststelling"]
+    UC12 --&gt;|T13| UC17["UC17 publieke schade vaststellen"]
+    UC17 --&gt;|T23| UC18["UC18 beslissing publieke schade"]
+    UC13 &amp; UC14 --&gt;|T14| UC21
+    UC15 &amp; UC16 &amp; UC18 &amp; UC19 --&gt;|T14| UC20["UC20 nalezen (HHM)"]
+    UC20 --&gt;|T14 teruggestuurd| UC16
+    UC20 --&gt;|T15| UC21["UC21 ondertekenen"]
+    UC21 --&gt;|T16| UC22["UC22 opladen in het VHP"]
+    UC22 --&gt;|T18| UC22
+    UC22 --&gt;|T17| UC23["UC23 kennisgeving"]
+    UC22 --&gt;|T17 herstelprocedure| UC19["UC19 herstelbeslissing"]
+    UC22 --&gt;|T17 beslissing| UC26["UC26 vervolgstap registreren"]
+    UC23 --&gt;|T20| UC23
+    UC23 --&gt;|T19| UC24["UC24 termijnen bewaken"]
+    UC24 --&gt;|T19| UC25["UC25 melding van uitvoering"]
+    UC25 --&gt;|T22| UC24
+    UC24 --&gt;|T21 / T22: opvolgcontrole| UC02
+    UC24 --&gt;|T21 waarschuwing genegeerd| UC16
+    UC24 --&gt;|T21 aanmaning genegeerd| UC18
+    UC27["UC27 VHP-notificatie verwerken"] --&gt;|T25| UC28["UC28 handhavingsdossier afsluiten"]
+    UC09 --&gt;|actiepunt afgesloten| UC26
+    UC24 --&gt;|T25 verval of verjaring| UC28
+    UC26 --&gt;|T24 / T25| UC28
+    UC28 --&gt;|T26| EINDE(("einde"))
+    UC12 --&gt;|T12 geen verslag| EINDE
+    style ADHOC fill:#f8b622,stroke:#2E5C8A,color:#000
+    style EINDE fill:#f8b622,stroke:#2E5C8A,color:#000</code></pre>
+<h2 id="bestuursdocumenten-wie-leest-na-wie-ondertekent-wat-gaat-naar-het-vhp">Bestuursdocumenten: wie leest na, wie ondertekent, wat gaat naar het VHP<a class="headerlink" href="#bestuursdocumenten-wie-leest-na-wie-ondertekent-wat-gaat-naar-het-vhp" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Soort (<code>TypeBestuursdocumentEnumV3</code>)</th>
+<th>Use case</th>
+<th>Nalezen door de HHM</th>
+<th>Ondertekenen</th>
+<th>Naar het VHP</th>
+<th>Opent of gebruikt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>controleverslag</td>
+<td>UC13</td>
+<td>nee</td>
+<td>TH1 (of TH2)</td>
+<td>optioneel</td>
+<td>geen handhavingsdossier; los stuk</td>
+</tr>
+<tr>
+<td>schriftelijke raadgeving</td>
+<td>UC14</td>
+<td>nee</td>
+<td>TH1 (of TH2)</td>
+<td>voorstel: als los stuk (beslisdocument A1)</td>
+<td>geen handhavingsdossier</td>
+</tr>
+<tr>
+<td>waarschuwing</td>
+<td>UC15</td>
+<td>ja</td>
+<td>TH1 (of TH2), dan HHM</td>
+<td>ja</td>
+<td><strong>opent</strong> een handhavingsdossier</td>
+</tr>
+<tr>
+<td>proces-verbaal (aanvankelijk / navolgend)</td>
+<td>UC16</td>
+<td>ja</td>
+<td>TH1 (of TH2), dan HHM</td>
+<td>ja</td>
+<td>aanvankelijk: opent, behalve na een genegeerde waarschuwing (dan het dossier van de waarschuwing); navolgend: bestaand dossier</td>
+</tr>
+<tr>
+<td>verslag van vaststelling (aanvankelijk / navolgend)</td>
+<td>UC16</td>
+<td>ja</td>
+<td>TH1 (of TH2), dan HHM</td>
+<td>ja</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>aanmaning, herstelschikking, bestuurlijke beveiligingsbeslissing, start herstelprocedure, …</td>
+<td>UC18</td>
+<td>ja</td>
+<td>TH1 (of TH2), dan HHM</td>
+<td>ja</td>
+<td>maatregelendossier</td>
+</tr>
+<tr>
+<td>bestuurlijke herstelbeslissing</td>
+<td>UC19</td>
+<td>ja</td>
+<td>TH1 (of TH2), dan HHM</td>
+<td>ja</td>
+<td>hersteldossier</td>
+</tr>
+</tbody>
+</table>
+<p>Elk bestuursdocument wordt elektronisch opgemaakt en gekwalificeerd elektronisch ondertekend
+(Kaderdecreet, art. 4, §1).</p>
+<h2 id="te-bevestigen">Te bevestigen<a class="headerlink" href="#te-bevestigen" title="Permanent link">&para;</a></h2>
+<p>Waar deze use cases afwijken van een eerdere beslissing of van de userflows, en de open vragen per
+use case: zie het <a href="../beslisdocument/">beslisdocument</a>, deel A en B.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Terug naar boven
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../beslisdocument/" class="md-footer__link md-footer__link--prev" aria-label="Vorige: Beslisdocument">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Vorige
+              </span>
+              <div class="md-ellipsis">
+                Beslisdocument
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../regelgevend-kader/" class="md-footer__link md-footer__link--next" aria-label="Volgende: Regelgevend kader">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Volgende
+              </span>
+              <div class="md-ellipsis">
+                Regelgevend kader
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-brand md-grid">
+    <img class="md-footer-brand__logo" src="../../assets/vlaanderen.svg"
+         alt="Vlaanderen verbeelding werkt" width="239" height="95">
+    <p class="md-footer-brand__text">
+      Analyse van het Departement Omgeving, Vlaamse overheid.
+      De datavoorbeelden volgen de modelleergids
+      <a href="https://github.com/milieuinfo/oslo-ld-kit">oslo-ld-kit</a>
+      en <a href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">SSN/SOSA in Vlaanderen</a>;
+      de bronnen staan in <a href="https://github.com/milieuinfo/inspectie">milieuinfo/inspectie</a>.
+    </p>
+  </div>
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Vlaamse overheid, Departement Omgeving
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/milieuinfo/inspectie" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Gekopieerd naar klembord", "clipboard.copy": "Kopi\u00ebren naar klembord", "search.result.more.one": "1 extra overeenkomst op deze pagina", "search.result.more.other": "# extra overeenkomsten op deze pagina", "search.result.none": "Geen overeenkomende documenten", "search.result.one": "1 overeenkomende document", "search.result.other": "# overeenkomende documenten", "search.result.placeholder": "Typ om te beginnen met zoeken", "search.result.term.missing": "Ontbreekt", "select.version": "Selecteer versie"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
