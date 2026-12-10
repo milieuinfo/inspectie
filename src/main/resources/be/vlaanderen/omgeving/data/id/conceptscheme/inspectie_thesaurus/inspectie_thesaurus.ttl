@@ -171,7 +171,7 @@ begrip:beveiligingsmaatregel a skos:Concept ;
     skos:definition "de inperkende maatregelen of maatregelen die moeten voorkomen dat misdrijven, inbreuken of normschendingen worden gepleegd of voortgezet."@nl ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 10° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
-    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:broader begrip:maatregel ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:gedraging a skos:Concept ;
@@ -299,7 +299,7 @@ begrip:publieke_herstelmaatregel a skos:Concept ;
         vhp-maatregel:FEITELIJK_HERSTEL_GEDEELTELIJK , vhp-maatregel:FINANCIEEL_HERSTEL ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 23° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
-    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:broader begrip:maatregel ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:publieke_schade a skos:Concept ;
@@ -1311,6 +1311,162 @@ begrip:attest_van_uitvoering a skos:Concept ;
     skos:relatedMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_UITVOERING_OF_DOORHALING> ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 72 (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
+# Begrippen uit het domeinmodel en de use cases, aangevuld op 10/12/2026. Definitie uit de
+# regelgeving of een bestaand model waar die er een geeft (letterlijk of afgeleid, de scopeNote zegt
+# welke); anders uit het domeinmodel. ELI's:
+#   Omgevingshandhavingsbesluit   https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel
+#   VLAREL                        https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel
+#   VLAREM II                     https://www.ejustice.just.fgov.be/eli/besluit/1995/06/01/1995035883/justel
+#   Omgevingsvergunningsdecreet   https://www.ejustice.just.fgov.be/eli/decreet/2014/04/25/2014036510/justel
+#   Wetboek van economisch recht  https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel
+# Niet opgenomen: natuurlijke persoon en rechtspersoon (algemene rechtsbegrippen, gegevens uit MAGDA
+# en de VKBO) en stukonderdeel (modelterm van OSLO Dossier); zie analyse/thesaurus-voorstel.md.
+# ---------------------------------------------------------------------------
+
+begrip:maatregel a skos:Concept ;
+    skos:prefLabel "maatregel"@nl ;
+    skos:definition "een beveiligingsmaatregel of een publieke herstelmaatregel."@nl ;
+    skos:scopeNote "Definitie afgeleid; het Kaderdecreet definieert de twee soorten (art. 2, 10° en 23°), niet de verzamelterm. Zelfde omvang als de soort maatregel van het VHP (SoortMaatregelEnum: vier soorten herstel, inperkend en andere). Een dwangsom is geen maatregel, maar een eigenschap van een beslissing."@nl ;
+    skos:related begrip:maatregelendossier , begrip:publieke_schade ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 10° en 23° (Codex, versie 30/11/2026); business-analyse, domeinmodel (versie 5), maatregelen"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vestigingseenheid a skos:Concept ;
+    skos:prefLabel "vestigingseenheid"@nl ;
+    skos:definition "een plaats die men geografisch gezien kan identificeren door een adres in België waar ten minste een activiteit van de geregistreerde entiteit wordt uitgeoefend of van waaruit de activiteit wordt uitgeoefend."@nl ;
+    skos:scopeNote "Letterlijk uit het Wetboek van economisch recht (definitie voor boek III, de Kruispuntbank van Ondernemingen). De gegevens (nummer, naam, adres) komen uit de VKBO. Niet hetzelfde als een exploitatielocatie: die volgt de exploitatie, een vestigingseenheid de registratie in de KBO."@nl ;
+    skos:related begrip:exploitatielocatie , begrip:locatie ;
+    dc:source "Wetboek van economisch recht, art. I.2, 16° (Justel, tekst bijgewerkt tot 04/08/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:vergunde_toestand a skos:Concept ;
+    skos:prefLabel "vergunde toestand"@nl ;
+    skos:definition "het geheel van rechten en plichten, voor wat betreft het toepassingsgebied van de omgevingsvergunningen, die op een bepaald moment in de tijd van toepassing zijn op het voorwerp van de vergunde toestand."@nl ;
+    skos:scopeNote "Letterlijk uit het AP Omgevingsvergunning. In het domeinmodel met een toestandsdatum en de waarden vergund, tijdelijk ingetrokken, verlopen en ingetrokken."@nl ;
+    skos:related begrip:vergunning , begrip:exploitatie ;
+    rdfs:seeAlso ov:VergundeToestand ;
+    dc:source "AP Omgevingsvergunning, klasse Vergunde Toestand"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:rubriek a skos:Concept ;
+    skos:prefLabel "rubriek"@nl ;
+    skos:definition "onderdeel van de indelingslijst met een omschrijving van inrichtingen en activiteiten die ernstige risico's of hinder voor de mens en het milieu kunnen inhouden."@nl ;
+    skos:scopeNote "Definitie afgeleid uit de definitie van indelingslijst; het DABM definieert de term niet apart. De rubrieken staan in bijlage 1 van VLAREM II, met een nummer en criteria (de VLAREM-rubrieken in src/main/resources)."@nl ;
+    skos:related begrip:indelingslijst , begrip:ingedeelde_inrichting_of_activiteit , begrip:klasse ;
+    dc:source "DABM, art. 5.1.1, 7° (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/1995/04/05/1995035716/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:advies a skos:Concept ;
+    skos:prefLabel "advies"@nl ;
+    skos:definition "advies dat een adviesinstantie over een vergunningsaanvraag verleent."@nl ;
+    skos:scopeNote "Definitie afgeleid; het Omgevingsvergunningsdecreet gebruikt de term zonder hem te definiëren. Voorstel: in het domeinmodel staat advies bij de voorwaarden en gebruikseisen van een vergunning, dus het advies in de vergunningsprocedure. Niet het advies van de Vlaamse Herstelraad (een bestuursdocument in het VHP) en niet een raadgeving van de toezichthouder."@nl ;
+    skos:related begrip:vergunning , begrip:bijzondere_milieuvoorwaarde ;
+    dc:source "Decreet van 25 april 2014 betreffende de omgevingsvergunning, art. 24 (Justel); business-analyse, domeinmodel (versie 5), voorwaarden / gebruikseisen / advies"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2014/04/25/2014036510/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:autorisatie a skos:Concept ;
+    skos:prefLabel "autorisatie"@nl ;
+    skos:definition "toelating die een fabrikant, importeur of downstreamgebruiker nodig heeft om een stof uit bijlage XIV van de REACH-verordening voor een bepaald gebruik te gebruiken."@nl ;
+    skos:scopeNote "Definitie afgeleid uit VLAREM II, art. 4.1.11.2, dat naar art. 56 van de REACH-verordening (verordening (EG) nr. 1907/2006, titel VII) verwijst. In het domeinmodel met de stof, een status (geldig, ingetrokken, verlopen), upstream of downstream en een begin- en einddatum."@nl ;
+    skos:related begrip:aanwezigheid_van_een_stof ;
+    dc:source "VLAREM II (besluit van de Vlaamse Regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne), art. 4.1.11.2 (Codex, versie 03/12/2026); business-analyse, domeinmodel (versie 5), autorisaties (REACH)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/1995/06/01/1995035883/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:aanwezigheid_van_een_stof a skos:Concept ;
+    skos:prefLabel "aanwezigheid van een stof"@nl ;
+    skos:definition "het gegeven dat bij een exploitatie een stof aanwezig is of gebruikt wordt waarvoor de REACH-verordening een beperking (bijlage XVII) of een autorisatie (bijlage XIV) oplegt, of die als intermediair wordt gebruikt."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het domeinmodel (aanwezigheid stof (REACH): soort restrictie, autorisatie of intermediair, stof, datum, voorwaarden) en VLAREM II, art. 4.1.11.1 en 4.1.11.2. De soort zegt welk van de drie."@nl ;
+    skos:related begrip:autorisatie , begrip:exploitatie ;
+    dc:source "Business-analyse, domeinmodel (versie 5), aanwezigheid stof (REACH); VLAREM II (besluit van de Vlaamse Regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne), art. 4.1.11.1 en 4.1.11.2 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/1995/06/01/1995035883/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:emissiegrenswaarde a skos:Concept ;
+    skos:prefLabel "emissiegrenswaarde"@nl ;
+    skos:definition "de massa, gerelateerd aan bepaalde specifieke parameters, de concentratie en/of het niveau van een emissie die gedurende een of meer vastgestelde perioden niet mogen worden overschreden."@nl ;
+    skos:scopeNote "Letterlijk uit VLAREM II. De emissiegrenswaarden voor de emissies van stoffen gelden op het punt waar de emissies de installatie verlaten, zonder rekening te houden met een eventuele verdunning."@nl ;
+    skos:related begrip:emissiepunt , begrip:milieuvoorwaarde ;
+    dc:source "VLAREM II (besluit van de Vlaamse Regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne), art. 1.1.2 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/1995/06/01/1995035883/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:lozingsnorm a skos:Concept ;
+    skos:prefLabel "lozingsnorm"@nl ;
+    skos:definition "emissiegrenswaarde voor een lozing van afvalwater."@nl ;
+    skos:scopeNote "Definitie afgeleid; VLAREM II gebruikt de term zonder hem te definiëren. Het definieert wel emissiegrenswaarde en lozing van afvalwater (art. 1.1.2: de emissie van afvalwater door daartoe bestemde afvoerkanalen). Opgelegd als sectorale milieuvoorwaarde of als bijzondere milieuvoorwaarde in de vergunning; getoetst aan de analyseresultaten (UC11)."@nl ;
+    skos:broader begrip:emissiegrenswaarde ;
+    skos:related begrip:emissiepunt ;
+    dc:source "VLAREM II (besluit van de Vlaamse Regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne), art. 1.1.2 (Codex, versie 03/12/2026); business-analyse, domeinmodel (versie 5), lozingsnormen"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/1995/06/01/1995035883/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:monsterneming a skos:Concept ;
+    skos:prefLabel "monsterneming"@nl ;
+    skos:altLabel "monstername"@nl , "staalname"@nl ;
+    skos:definition "het nemen van een monster door een toezichthouder of in zijn opdracht."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Kaderdecreet (art. 15, §1, 2°) en het Omgevingshandhavingsbesluit (bijlage 2, art. 10), die de term gebruiken zonder hem te definiëren. De toezichthouder bepaalt het tijdstip en de bedrijfsomstandigheden; de houder van de te bemonsteren stoffen stelt kosteloos technische middelen en personeel ter beschikking (bijlage 2, art. 11)."@nl ;
+    skos:related begrip:monster , begrip:verslag_van_monsterneming , begrip:controle ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 15, §1, 2° (Codex, versie 30/11/2026); Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 2, art. 10 en 11 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> , <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:monster a skos:Concept ;
+    skos:prefLabel "monster"@nl ;
+    skos:altLabel "staal"@nl ;
+    skos:definition "hoeveelheid van een stof die een toezichthouder neemt of laat nemen om ze te laten analyseren."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Omgevingshandhavingsbesluit, bijlage 2, art. 10 tot 13. Een monster bestaat in de regel uit twee identieke delen: één voor de analyse en één voor een eventuele tegenanalyse (art. 12, §1). De buitenverpakking van elk deel vermeldt een identificatiekenmerk (art. 13, §2), in de business-analyse het staalnummer of monsternamenummer."@nl ;
+    skos:related begrip:monsterneming , begrip:analyseopdracht , begrip:recipient ;
+    dc:source "Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 2, art. 10 tot 13 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:recipient a skos:Concept ;
+    skos:prefLabel "recipiënt"@nl ;
+    skos:definition "houder waarin een deel van een monster wordt verzameld, gepast voor de aard van de bemonsterde stof, de bewaring en de te verrichten analyses."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Omgevingshandhavingsbesluit, bijlage 2, art. 13, §1, dat de term gebruikt zonder hem te definiëren. In het domeinmodel een gegeven van de analyseopdracht."@nl ;
+    skos:related begrip:monster , begrip:analyseopdracht ;
+    dc:source "Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 2, art. 13, §1 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:verslag_van_monsterneming a skos:Concept ;
+    skos:prefLabel "verslag van monsterneming"@nl ;
+    skos:altLabel "monsternameverslag"@nl ;
+    skos:definition "verslag dat de toezichthouders over een monsterneming opstellen en ondertekenen, met de verrichtingen bij de monsterneming die nodig zijn voor een goede analyse."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Omgevingshandhavingsbesluit, bijlage 2, art. 12, §2, 14 en 15. Een andere toezichthouder of een getuige die bij de monsterneming aanwezig is, ondertekent mee; binnen vijf werkdagen gaat een kopie naar de persoon tegen wie het resultaat kan worden ingeroepen. Kan als stuk bij een proces-verbaal (UC04, UC08, UC16)."@nl ;
+    skos:related begrip:monsterneming , begrip:stuk , begrip:analyseverslag ;
+    dc:source "Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 2, art. 12, §2, 14 en 15 (Codex, versie 03/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:analyseverslag a skos:Concept ;
+    skos:prefLabel "analyseverslag"@nl ;
+    skos:definition "verslag dat een erkend laboratorium opstelt over de uitgevoerde monsternemingen, metingen, beproevingen en analyses, met ten minste de identificatie van de monsters en de resultaten met de gebruikte methode."@nl ;
+    skos:scopeNote "Definitie afgeleid uit VLAREL, art. 50, §2, dat de inhoud van het verslag vastlegt en het analyseverslag noemt. Het antwoord op een analyseopdracht; de toezichthouder toetst de resultaten en koppelt het verslag als stuk (UC11)."@nl ;
+    skos:related begrip:analyseopdracht , begrip:laboratorium , begrip:stuk ;
+    dc:source "VLAREL, art. 50, §2 (Codex, versie 02/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2010/11/19/2011035078/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
