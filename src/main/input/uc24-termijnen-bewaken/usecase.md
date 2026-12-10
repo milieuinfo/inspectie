@@ -75,4 +75,4 @@ analyseverslag monsternamenummer over X dagen".
 
 ## Open vragen
 
-<!-- TODO: hoeveel dagen vooraf moet een naderende termijn in de werkvoorraad verschijnen? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A3, A11, B12.

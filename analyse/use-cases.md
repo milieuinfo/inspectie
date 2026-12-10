@@ -186,28 +186,7 @@ flowchart TD
 Elk bestuursdocument wordt elektronisch opgemaakt en gekwalificeerd elektronisch ondertekend
 (Kaderdecreet, art. 4, §1).
 
-## Naar het beslisdocument
+## Te bevestigen
 
-Deze afspraken wijken af van een eerdere beslissing of van de userflows, en moeten bevestigd worden:
-
-1. **De waarschuwing opent een handhavingsdossier** (UC15). Het Kaderdecreet (art. 10, §2) laat een
-   waarschuwing *in de plaats van* een pv: pas als de termijn genegeerd wordt, volgt een pv of verslag
-   van vaststelling. Art. 4, §1, 1° vraagt de waarschuwing in het digitaal klassement. Bijsturing van
-   de beslissing van 3/12/2026: een handhavingsdossier begint met het eerste bestuursdocument over
-   nieuwe feiten (waarschuwing, aanvankelijk pv of verslag van vaststelling); een pv na een genegeerde
-   waarschuwing komt in hetzelfde dossier. De userflow *pv opmaken* had waarschuwing en aanmaning als
-   onderdeel van het pv; de aanmaning is een beslissing van de herstelinstantie (art. 49, UC18).
-2. **Controleverslag** (UC13): opmaken is optioneel (art. 9, §2), en opladen ook. Art. 4, §1, 2° noemt
-   het controleverslag bij de documenten van het digitaal klassement; de beslissing van 2/12/2026 en de
-   userflow lieten het buiten het VHP. Een opgeladen controleverslag is een los stuk, zonder
-   handhavingsdossier.
-3. **Handhavingsdossier afsluiten** (UC28): automatisch als alle feiten afgehandeld zijn, en manueel
-   door de HHM, omdat beslissingen van het parket nog niet in het VHP staan. Een gesloten dossier gaat
-   niet meer open.
-4. **Ondertekening per soort bestuursdocument** (UC21): zie de tabel hierboven.
-5. **Kennisgeving aan externe entiteiten via het VHP** (UC23): de userflow zei dat het VHP niet naar
-   externe entiteiten verstuurt. Elke ontvanger moet als belanghebbende in het VHP staan (een
-   overheidsdienst met OVO-code); de externe entiteit wordt niet aan het vastgesteld feit gekoppeld.
-6. **Ontvangers en privacy** (UC16, UC23): een belanghebbende ontvangt een stuk alleen als hij
-   betrokken is bij minstens één vastgesteld feit in dat stuk. Bij ketentoezicht kan één controle zo
-   meerdere pv's en handhavingsdossiers opleveren.
+Waar deze use cases afwijken van een eerdere beslissing of van de userflows, en de open vragen per
+use case: zie het [beslisdocument](beslisdocument.md), deel A en B.

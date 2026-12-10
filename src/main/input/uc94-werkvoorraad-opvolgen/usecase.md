@@ -63,4 +63,4 @@ Afspraak 9/12/2026 (opvolging van dossiers en taken).
 
 ## Open vragen
 
-<!-- TODO: welke indicatoren wil de HHM op teamniveau zien (aantal open dossiers, gemiddelde doorlooptijd, …)? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A3, B14.

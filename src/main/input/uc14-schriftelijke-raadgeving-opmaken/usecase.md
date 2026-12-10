@@ -51,9 +51,8 @@ Raadgeving (inhoud, ontvangers), vaststellingen, actiepunten.
 
 Een stuk met `typeBestuursdocument` = `SCHRIFTELIJKE_RAADGEVING`. Een vastgesteld feit van soort
 *controle geen schending* (de *dreigende schending*) vraagt een `handhavingsdossierId`; of een raadgeving
-een dossier opent of als los stuk gaat, is nog open (zie *Open vragen*). Actiepunten uit een raadgeving
-blijven intern: er is geen VHP-beslissing om een vervolgstap aan te hangen (`vhp-afstemming.md` §5,
-vraag 7).
+een dossier opent of als los stuk gaat, staat in het beslisdocument (A1). Actiepunten uit een raadgeving
+blijven intern: er is geen VHP-beslissing om een vervolgstap aan te hangen (`analyse/beslisdocument.md`, deel E).
 
 ## Bron
 
@@ -61,4 +60,4 @@ Kaderdecreet, art. 10; niet in de userflows.
 
 ## Open vragen
 
-<!-- TODO: opent een raadgeving met een dreigende schending een handhavingsdossier in het VHP, of gaat ze als los stuk? Art. 4 vraagt de raadgeving in het digitaal klassement. Voorstel: los stuk, geen dossier, zoals het controleverslag. -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1.

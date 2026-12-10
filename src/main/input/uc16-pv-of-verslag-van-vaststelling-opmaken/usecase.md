@@ -104,4 +104,4 @@ aanvankelijk stuk: `vhp-afstemming.md` §1.
 
 ## Open vragen
 
-<!-- TODO: genereert de applicatie het pv-nummer zelf volgens de opbouw van het parket, of vraagt ze het aan? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, A2, A10, B10.

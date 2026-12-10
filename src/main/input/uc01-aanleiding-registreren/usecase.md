@@ -68,4 +68,4 @@ een afspraak van 9/12/2026.
 
 ## Open vragen
 
-<!-- TODO: welke soorten aanleiding kent de business precies (lijst), en komen klachten ook binnen via een extern meldpunt dat we moeten koppelen? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A6, B1.

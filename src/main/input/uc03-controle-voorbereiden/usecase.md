@@ -69,4 +69,4 @@ voorbereiding?", "wizard voorbereiding openen", "reserveer meetapparatuur", "gen
 
 ## Open vragen
 
-<!-- TODO: wordt meetapparatuur in DBS of in TOBE gereserveerd? De flow schrijft "TOBE/DBS?". -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B3.

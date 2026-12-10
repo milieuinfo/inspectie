@@ -76,4 +76,4 @@ het pv; volgens art. 10 is ze een apart bestuursdocument dat het pv vervangt.
 
 ## Open vragen
 
-<!-- TODO: hoe is het waarschuwingsnummer opgebouwd ("waarschuwings-nr. na datum (controle)")? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, B9.

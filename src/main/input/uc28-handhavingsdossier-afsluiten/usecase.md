@@ -58,8 +58,8 @@ dossierverantwoordelijke).
 
 ## Bron
 
-`vhp-afstemming.md` §1 en §5, vraag 1; afspraken van 9/12/2026 (automatisch en manueel).
+`vhp-afstemming.md` §1 en `analyse/beslisdocument.md`, deel E; afspraken van 9/12/2026 (automatisch en manueel).
 
 ## Open vragen
 
-<!-- TODO: moet de HHM een automatisch gesloten dossier kunnen terugdraaien als het systeem zich vergiste? Afgesproken is "niet heropenen". -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A3.

@@ -68,10 +68,10 @@ De omkaderde zone met de labels *handhaving* en *VHP*.
 | dreigende schending | idem | | | in de thesaurus (business-analyse, 02/12/2026): soort vastgesteld feit, een dreigende normschending, inbreuk of misdrijf; aan het VHP doorgegeven als *controle geen schending* | |
 | inbreuk | idem | | | in de thesaurus (Kaderdecreet, art. 2, 17°); *milieu-inbreuk* (oude term, titel XVI DABM) als verborgen label (02/12/2026) | |
 | misdrijf | idem | | | in de thesaurus (Kaderdecreet, art. 2, 19°); *milieumisdrijf* (oude term, titel XVI DABM) als verborgen label (02/12/2026) | |
-| historiek van schendingen | `historiek schendingen` | titel, omschrijving, beoordeling; hangt aan een perceel | | niet overgenomen (03/12/2026): een overzicht van vroegere vastgestelde feiten, op te zoeken in de recidive-module van het VHP, ook op locatie (capakey, adres). Ook *vergunningenregister* (VCRO, art. 5.1.2) niet overgenomen: het houdt per perceel de pv's, aanmaningen en verslagen van vaststelling over ruimtelijke ordening bij, maar is een register van de gemeente (vhp-afstemming, vraag 10) | ~~Wat betekent *beoordeling* in het schema?~~ Beantwoord (03/12/2026): het attribuut hoort niet in het domeinmodel; de business wil alleen een historiek opbouwen van vroegere feiten, geen eigen beoordeling. ~~Wat is de rol van het *Vastgoedinformatieplatform (VIP)* in het domeinmodel?~~ Gesloten (03/12/2026): het VIP is een externe bron (§4), geen begrip; of de toepassing er gegevens aan doorgeeft of eruit ophaalt, is een vraag voor de koppelingen |
+| historiek van schendingen | `historiek schendingen` | titel, omschrijving, beoordeling; hangt aan een perceel | | niet overgenomen (03/12/2026): een overzicht van vroegere vastgestelde feiten, op te zoeken in de recidive-module van het VHP, ook op locatie (capakey, adres). Ook *vergunningenregister* (VCRO, art. 5.1.2) niet overgenomen: het houdt per perceel de pv's, aanmaningen en verslagen van vaststelling over ruimtelijke ordening bij, maar is een register van de gemeente ([beslisdocument](beslisdocument.md), deel E) | ~~Wat betekent *beoordeling* in het schema?~~ Beantwoord (03/12/2026): het attribuut hoort niet in het domeinmodel; de business wil alleen een historiek opbouwen van vroegere feiten, geen eigen beoordeling. ~~Wat is de rol van het *Vastgoedinformatieplatform (VIP)* in het domeinmodel?~~ Gesloten (03/12/2026): het VIP is een externe bron (§4), geen begrip; of de toepassing er gegevens aan doorgeeft of eruit ophaalt, is een vraag voor de koppelingen |
 | maatregel | `maatregelen` | type, titel, omschrijving, uitvoeringstermijn, verantwoordelijke, datum afsluiting; volgt uit een instrument | | | *type* wordt de soort maatregel van het VHP (`SoortMaatregelEnum`; 02/12/2026)
 | dwangsom | type *dwangsom* | waarde van *type* van maatregel | | in de thesaurus (Kaderdecreet, art. 52, 56, 60 en 65; definitie afgeleid): geen soort maatregel maar een eigenschap van een beslissing, zoals in het VHP (02/12/2026) | |
-| actiepunt | `actiepunten (opvolgingen)`; synoniem *opvolging* | titel, omschrijving, uitvoeringstermijn, ~~chronologie~~, verantwoordelijke, status *open / afgesloten*, datum afsluiting; volgt uit een instrument; kan naar een ander actiepunt verwijzen | | in de thesaurus (definitie afgeleid, voorstel, 03/12/2026); geen VHP-term; de chronologie *aanvankelijk / opvolgend* vervalt (03/12/2026): of een actiepunt op een eerder actiepunt volgt (bv. een nieuwe termijn na niet-uitvoering), zegt de verwijzing naar dat actiepunt al; een apart attribuut zou ervan kunnen afwijken; het afsluiten van een actiepunt bij een VHP-beslissing kan een vervolgstap opleveren (attest van uitvoering, overeenkomst verlenging termijn; optioneel melding van uitvoering, attest van niet-uitvoering), beslist 03/12/2026, zie [`vhp-afstemming.md`](vhp-afstemming.md), §5, vraag 7 | Notitie: een annex van actiepunten moet aan een instrument (stuk) toegevoegd kunnen worden. |
+| actiepunt | `actiepunten (opvolgingen)`; synoniem *opvolging* | titel, omschrijving, uitvoeringstermijn, ~~chronologie~~, verantwoordelijke, status *open / afgesloten*, datum afsluiting; volgt uit een instrument; kan naar een ander actiepunt verwijzen | | in de thesaurus (definitie afgeleid, voorstel, 03/12/2026); geen VHP-term; de chronologie *aanvankelijk / opvolgend* vervalt (03/12/2026): of een actiepunt op een eerder actiepunt volgt (bv. een nieuwe termijn na niet-uitvoering), zegt de verwijzing naar dat actiepunt al; een apart attribuut zou ervan kunnen afwijken; het afsluiten van een actiepunt bij een VHP-beslissing kan een vervolgstap opleveren (attest van uitvoering, overeenkomst verlenging termijn; optioneel melding van uitvoering, attest van niet-uitvoering), beslist 03/12/2026, zie het [beslisdocument](beslisdocument.md), deel E | Notitie: een annex van actiepunten moet aan een instrument (stuk) toegevoegd kunnen worden. |
 | bestuursdocument | `Instrument (Stuk/activiteitencontext)`; *instrument* was een eigen, bedachte term | auteur (1..\*), datum (1..\*), identificator; leidt tot actiepunten en maatregelen | Stuk (de activiteitencontext verbindt het met een activiteit, zie *aanleiding*) | in de thesaurus (business-analyse, 02/12/2026): zelfde betekenis als in het VHP; soorten: alle waarden van de VHP-codelijst `TypeBestuursdocumentEnumV3`, ook stukken van het gerecht, het parket en derden | Notities: ~~is het werk om een bestuursdocument te maken een activiteit? Is het een soort procedurestap?~~ Beslist (03/12/2026): het opmaken, het opladen in het VHP en de kennisgeving van een bestuursdocument zijn elk een activiteit (of het procedurestappen in de zin van OSLO Dossier worden, beslissen de datavoorbeelden). ~~Welke VHP-types tellen mee?~~ Bijna elk type van `TypeBestuursdocumentEnumV3` zal in de praktijk gebruikt worden: geen engere betekenis. |
 | taak | `taken (intern)` | titel, omschrijving, deadline, prioriteit, bijzondere opdracht/voorwaarden, status *open / gepland / afgerond*, datum open, datum afgesloten, toezichthouder | | in de thesaurus (definitie afgeleid, voorstel, 03/12/2026): interne werkopdracht voor een toezichthouder, met een deadline en een prioriteit; kan horen bij een aanleiding, een controle, een stamdossier, een handhavingsdossier, een maatregelendossier, … | ~~Is een relatie *aanleiding – taak* rechtstreeks nodig?~~ Beslist (03/12/2026): een taak kan aan elk van die dingen hangen, niet alleen aan het stamdossier. |
 | toezichthouder | `toezichthouder (Agent / sensor)`; in een attribuut ook *inspecteur* | naam, status *actief / niet-actief / uit dienst*, datum indiensttreding en uitdiensttreding, taken, hoedanigheid | Agent / Sensor | in de thesaurus (Kaderdecreet, art. 2, 30°); *inspecteur* als synoniem (02/12/2026) | |
@@ -137,7 +137,7 @@ De omkaderde zone bovenaan, met gegevens uit het omgevingsloket.
 | aanwezigheid van een stof (REACH) | `aanwezigheid stof (REACH)` | restrictie / autorisatie / intermediair, stof (bijlage XIV of XVII), datum, voorwaarden | | | |
 | risicoklasse | `risicoklasse` | relaties met de labels *RIE* (naar GPBV-installatie), *seveso* (naar vergunningsklasse) en *ander* (naar rechtspersoon) | in de thesaurus (definitie afgeleid, 03/12/2026): inschatting door de inspectie van het risico van een exploitatie, op basis van onder meer de gevolgen van de activiteiten, de naleving in het verleden (recidive, pv's) en EMAS; hangt aan de exploitatie (beslist 03/12/2026). Wettelijke basis voor GPBV en Seveso: Omgevingshandhavingsbesluit, bijlage 5, art. 4 en 5; Seveso-samenwerkingsakkoord, art. 33, §4 | Geen open vraag meer (03/12/2026). Niet te verwarren met de klasse uit de indelingslijst (klasse 1, 2 of 3): die volgt uit officiële gegevens en bepaalt mee wie toezicht houdt (Omgevingshandhavingsbesluit, art. 6, §4: geen lokale toezichthouders voor klasse 1). Ook niet met de biologische risicoklassen 1 tot 4 voor GGO's (VLAREM II, bijlage 5.51.3) |
 | kadastraal perceel | `KadastraalPatrimoniumperceel (Object)`, `KadastraalPlanperceel` | kadasternummer, datum bijwerking, geometrie | Object | in de thesaurus (MAGDA, domein kadaster; 03/12/2026): het planperceel, met geometrie en capakey; *planperceel* als synoniem. Eén begrip: de partitie (patrimonium- of administratief perceel, met gebruik en eigendom) wordt niet opgenomen, de eigenaars worden via MAGDA opgezocht | |
-| locatie | `locatie (OSLO-Adres::Adres)`, `locatie (duplicaat)` | punt, vector; bij IIOA, vestigingseenheid en installatie | Adres; `dct:Location` | in de thesaurus (DCTERMS, VHP; 03/12/2026): ruimtelijk gebied of benoemde plaats, aangeduid met een identificator uit een basisregister (gebouw, gebouweenheid, perceel, adres) of niet gespecificeerd (punt, begrenzing) | ~~Altijd een identificator vragen, of ook een punt of vlak toelaten?~~ Beslist (03/12/2026): de registratie in het VHP is leidend (vhp-afstemming, §5, vraag 8) |
+| locatie | `locatie (OSLO-Adres::Adres)`, `locatie (duplicaat)` | punt, vector; bij IIOA, vestigingseenheid en installatie | Adres; `dct:Location` | in de thesaurus (DCTERMS, VHP; 03/12/2026): ruimtelijk gebied of benoemde plaats, aangeduid met een identificator uit een basisregister (gebouw, gebouweenheid, perceel, adres) of niet gespecificeerd (punt, begrenzing) | ~~Altijd een identificator vragen, of ook een punt of vlak toelaten?~~ Beslist (03/12/2026): de registratie in het VHP is leidend ([beslisdocument](beslisdocument.md), deel E) |
 | ruimtelijke eenheid | `RuimtelijkeEenheid` | dimensie, geldigheidsperiode, geometrie, identificator, landgebruik, niveau, oppervlakte, type | `perceel:RuimtelijkeEenheid` (OSLO Perceel) | niet overgenomen (03/12/2026): een modelterm voor fase 2, geen businesstaal. Definitie in OSLO Perceel (naar ISO 19152, LADM): één of meer gebieden van land en/of water, of één of meer volumes ruimte, afgebakend voor een bepaald doel; superklasse van *Kadastraal Planperceel* | ~~Uit welk model komt deze klasse?~~ Beantwoord (03/12/2026): uit [OSLO Perceel](https://data.vlaanderen.be/doc/applicatieprofiel/perceel). Notitie voor de datavoorbeelden: het type van een ruimtelijke eenheid (o.a. vervuilingsperceel, openbaar domein) laat toe een gebied aan te duiden dat geen kadastraal perceel is |
 
 **Niet overgenomen als begrip:** *bijzonder terreinobject* (label in de zone *emissies*; vervalt,
@@ -174,44 +174,10 @@ van de thesaurus:
 *Gewestplan*, *RUP*, *vogelrichtlijngebied* en *overstromingsgebied* kunnen toch begrippen worden
 als een vastgesteld feit of een aanleiding ernaar verwijst.
 
-## 5. Vragen aan de business, samengevat
+## 5. Vragen en beslissingen
 
-1. ~~Definities voor alle begrippen hierboven: uit welke bron (regelgeving, interne handleiding,
-   workshop)?~~ Beantwoord (03/12/2026): eerst regelgeving, dan een bestaand model of register,
-   dan de business (zie de inleiding). Van de business is nog een definitie nodig voor de termen
-   waar regelgeving en bestaande modellen niets geven: *klacht, melding, incident, proactieve en
-   reactieve aanleiding, administratieve controle, terreincontrole, actiepunt, taak, analyseopdracht* en *labo*. Nagekeken (03/12/2026): de regelgeving in
-   `analyse/bronnen/regelgeving` (DABM, Kaderdecreet, VCRO, VLAREL, VLAREM II, Omgevingshandhavingsbesluit,
-   Seveso-samenwerkingsakkoord) definieert geen van deze termen; *klacht*, *melding* en *incident* komen
-   er alleen in andere of ongedefinieerde betekenissen in voor (bv. klachten bij een erkend
-   opleidingscentrum, de melding van een ingedeelde inrichting). ~~Ze blijven vragen aan de business.~~ Beslist (03/12/2026): we stellen zelf een definitie voor, afgeleid uit het domeinmodel en de regelgeving, en sturen geen open vragen naar de business; de scopeNote van elk begrip zegt dat de definitie afgeleid is. *Proactief* en *reactief* worden geen begrip: ze volgen uit de reden van een aanleiding. *Labo* staat als synoniem van *laboratorium* (VLAREL), en *attest van uitvoering* (Kaderdecreet, art. 72) is toegevoegd. Een eerste indeling van de andere termen
-   zonder definitie: uit de regelgeving *rubriek* (indelingslijst), *autorisatie* en *aanwezigheid van een stof* (REACH, Verordening (EG)
-   nr. 1907/2006); uit een bestaand model *natuurlijke persoon, rechtspersoon, vestigingseenheid*
-   (OSLO, KBO), *stuk* en *stukonderdeel* (OSLO Dossier) en *staal* (SOSA).
-2. ~~*Vastgesteld feit* en *vaststelling*: synoniemen?~~ Beantwoord (02/12/2026): nee. Een
-   vaststelling is wat een toezichthouder waarneemt; een vastgesteld feit is het oordeel daarover dat
-   naar het VHP gaat.
-3. ~~*Toezichthouder* en *inspecteur*: synoniemen?~~ Beantwoord (02/12/2026): ja; *inspecteur* is
-   een synoniem van *toezichthouder*, niet te verwarren met de stedenbouwkundige inspecteur.
-4. *Inspectiedossier* en *stamdossier*: hoe verhouden ze zich? Deels beantwoord (02/12/2026): een
-   stamdossier bundelt de gegevens over één exploitant, en taken hangen eraan. Het begrip
-   *inspectiedossier* is voorlopig niet opgenomen. Beantwoord (03/12/2026): het domeinmodel noemt
-   *inspectiedossier* wat het VHP een *handhavingsdossier* noemt; de VHP-term staat in de thesaurus. Het stamdossier draagt de
-   opvolging over jaren (aanleidingen, taken, controles, controleverslagen); een inspectiedossier omvat één
-   aanvankelijk pv of verslag van vaststelling met zijn navolgende stukken, één op één met een
-   handhavingsdossier in het VHP (vhp-afstemming, §5, vraag 1).
-5. ~~*Installatie* en *terreinobject*: wat is het verschil?~~ Beantwoord (02/12/2026): een
-   terreinobject is elk fysiek object op het terrein dat voor de inspectie telt; een installatie is er
-   één soort van.
-6. ~~*Vergunninghouder* en *exploitant*: wat is het verschil?~~ Beantwoord (02/12/2026): twee rollen,
-   vaak dezelfde persoon; de vergunninghouder heeft de vergunning op naam, de exploitant exploiteert.
-7. Welke soorten *maatregel*, *hoedanigheid*, *belanghebbende* en *beslissing van het
-   parket* zijn er? Deels beantwoord (02/12/2026): *maatregel* volgt de VHP-soort maatregel;
-   *hoedanigheid* is de rol van een andere belanghebbende (aannemer, architect, bedrijfsleider,
-   exploitant, vergunninghouder, eigenaar, klager, houder van een recht op het goed, …), de volledige
-   lijst staat nog open; *belanghebbende* volgt de rollen van het VHP; de *beslissing van het parket*
-   is de VHP-handhavingsbeslissing, met de soorten van het VHP.
-8. ~~Waar staat *VHP* voor?~~ Beantwoord: het Vlaams Handhavingsplatform, een extern systeem (§4).
+De vragen aan de business en de beslissingen erover staan in het
+[beslisdocument](beslisdocument.md) (deel E: beslist).
 
 ## 6. Uit de regelgeving
 
@@ -258,90 +224,4 @@ Bredere en verwante begrippen volgen alleen uit de tekst van de definities: *inb
 *normschending* zijn "gedragingen" (enger dan *gedraging*); *beveiligingsmaatregelen* omvatten
 *inperkende maatregelen*.
 
-### Nieuwe vragen aan de business
-
-1. ~~*Herstelactie* (type van maatregel in het domeinmodel): is dat een *publieke herstelmaatregel*?~~
-   Beantwoord (02/12/2026): nee; *herstelactie* was een verzamelterm voor alles binnen een
-   VHP-maatregelendossier. De term vervalt; de VHP-termen worden gevolgd (zie
-   [`vhp-afstemming.md`](vhp-afstemming.md), §2). *Maatregelendossier* staat sinds 03/12/2026 in de
-   thesaurus, met de VHP-definitie.
-2. ~~*Dwangsom*: het Kaderdecreet definieert de dwangsom niet, maar verbindt ze aan een bestuurlijk
-   herstelbevel en een herstelschikking (art. 52 en 60). Is een dwangsom in het domeinmodel een
-   soort maatregel, of hoort ze bij de herstelbeslissing?~~ Beantwoord (02/12/2026): een eigenschap
-   van een beslissing (herstel- of beveiligingsbevel, herstelschikking, rechterlijke beslissing), zoals
-   in het Kaderdecreet en het VHP. Het *type* van een maatregel wordt de soort maatregel van het VHP.
-3. ~~*Dreigende schending* (waarde van een vastgesteld feit): het Kaderdecreet spreekt van "dreigende
-   normschendingen, inbreuken of misdrijven" (art. 10) en kent ook de *normschending*, die in de
-   waardelijst ontbreekt. Moet *normschending* erbij?~~ Beantwoord (02/12/2026): ja, *normschending* is een soort
-   vastgesteld feit (VHP); *dreigende schending* blijft als eigen soort, doorgegeven als *controle geen
-   schending*; *naleving* is geen vastgesteld feit en gaat niet naar het VHP.
-4. ~~*Controle* in het domeinmodel en *toezicht* in het Kaderdecreet: is een controle één handeling
-   van toezicht?~~ Beantwoord (02/12/2026): ja, een controle is een afgebakende handeling van toezicht
-   door een toezichthouder (enger begrip, `skos:broader` *toezicht*). ~~Open: valt een zelfcontrole door
-   de exploitant (vraag bij *zelfcontrole*) en de controle van een herstelmelding door een
-   herstelinstantie (Kaderdecreet, art. 72) ook onder *controle*?~~ Beantwoord (03/12/2026): de
-   zelfcontrole van de exploitant (eigen metingen) is geen controle, het nakijken van de resultaten
-   door een toezichthouder wel; het nagaan van een herstelmelding (art. 72) is een controle als een
-   toezichthouder het doet. Een definitie van *zelfcontrole* is afgeleid uit VLAREM II (03/12/2026; §2, rij *zelfcontrole*).
-5. ~~*Installatie* in het domeinmodel en *inrichting* in het DABM: hoe verhouden ze zich?~~
-   Beantwoord (02/12/2026): ze overlappen, zonder hiërarchie. Een installatie is een inrichting als de
-   indelingslijst ze omschrijft; niet elke inrichting is een installatie. De *installatie* van het
-   domeinmodel is een GPBV-installatie. De lezing uit de
-   bronnen:
-   - het DABM noemt installaties als één soort inrichting: *inrichtingen* zijn "de bedrijven,
-     werkplaatsen, opslagplaatsen, installaties, machines en toestellen, als omschreven in de
-     indelingslijst" (art. 5.1.1, 9°). Een installatie is dan een inrichting zodra de
-     indelingslijst ze omschrijft, en *installatie* is enger dan *inrichting*;
-   - de *ingedeelde inrichting of activiteit* is het samenhangend technisch geheel op één locatie
-     (art. 5.1.1, 8°); in het domeinmodel hoort een installatie bij een IIOA;
-   - RIEPR definieert `riepr:Installatie` als "infrastructuur of een verzameling van infrastructuur
-     op een bepaalde locatie die een specifieke functie vervult" en hangt de rubriek niet aan de
-     installatie maar aan het proces (`riepr:rubriek`, domein `riepr:Proces`).
-
-   ~~Wat is een *terreinobject*?~~ Beantwoord (02/12/2026): elk fysiek object op het terrein dat
-   voor de inspectie telt, breder dan installatie.
-6. ~~Instrumenten: zijn de documenten uit het Kaderdecreet de instrumenten uit het domeinmodel?~~
-   Beantwoord (02/12/2026): *instrument* was een bedachte term en vervalt. Het begrip heet
-   *bestuursdocument*, in dezelfde betekenis als in het VHP: alle 42 waarden van
-   `TypeBestuursdocumentEnumV3`, ook stukken van het gerecht, het parket en derden (bv. een
-   beslissingsfiche of een schriftelijk verweer), want toezichthouders en herstelinstanties laden
-   die op in het VHP.
-7. **Waarvoor wordt een vergunning verleend: voor een activiteit, of voor een installatie of
-   inrichting?** Beantwoord (02/12/2026): voor de exploitatie van een IIOA (lezing A). *Vergund* is een
-   eigenschap van de exploitatie; de toezichthouder toetst aan de vergunde toestand zowel wat er staat
-   als wat er gebeurt. *Exploitatie* en *vergunning* staan in de thesaurus. Toelichting: Het AP Omgevingsvergunning kent geen installatie of inrichting: het voorwerp van
-   een vergunning is een *Activiteit*, "geheel van handelingen die een of meerdere Rechtssubjecten
-   binnen een welbepaald tijdsbestek en op een welbepaalde locatie ten uitvoer (willen) (laten)
-   brengen […]", getypeerd met een *Juridische Categorie* (de rubriek). De analist van dat model
-   leest "een vergunning voor een installatie of inrichting" als "een vergunning voor het uitbaten
-   ervan". Het DABM formuleert het zo:
-   - "Voor de **exploitatie** van een ingedeelde inrichting of activiteit van de eerste of de tweede
-     klasse of voor de verandering ervan is een omgevingsvergunning vereist" (art. 5.2.1; derde
-     klasse: een meldingsakte);
-   - *exploiteren*: "het installeren, in werking stellen, gebruiken of in stand houden van
-     ingedeelde inrichtingen of het aanvangen en uitvoeren van ingedeelde activiteiten"
-     (art. 5.1.1, 5°).
-
-   De wet verbindt de vergunning dus met de exploitatie, een handeling, van een inrichting of
-   activiteit. Vragen aan de business: klopt die lezing ook in de praktijk van de inspectie? Toetst
-   een toezichthouder een vaststelling aan de vergunde *exploitatie* (wat er gebeurt) of aan de
-   vergunde *inrichting* (wat er staat)? En is *vergund* dan een eigenschap van de installatie, van
-   de IIOA of van de exploitatie?
-8. ~~*Overtreder*: de VCRO definieerde de overtreder tot 31/3/2026 (oud art. 6.1.1, 6°: wie het
-   stedenbouwkundige misdrijf of de inbreuk heeft uitgevoerd, er opdracht toe heeft gegeven of er
-   zijn medewerking aan heeft verleend). Het Kaderdecreet gebruikt de term zonder definitie, het VHP
-   kent de *vermoedelijke overtreder*. Welke definitie geldt voor de toepassing?~~ Beantwoord
-   (03/12/2026): beide begrippen in de thesaurus. *Overtreder*, met een definitie afgeleid uit het
-   Kaderdecreet (art. 47: betrokken bij een misdrijf, een inbreuk of een normschending) en de
-   VCRO-definitie als historyNote. *Vermoedelijke overtreder* (Kaderdecreet, art. 53, 58 en 96) is wat
-   de toepassing vastlegt, gelijk aan de rol in het VHP (`skos:exactMatch`).
-9. *Opgeheven procedures*: moeten oude dossiers (stakingsbevel, last onder dwangsom, minnelijke
-   schikking van vóór 1/4/2026) in de toepassing worden opgenomen of omgezet, en hoe worden ze aan
-   het VHP doorgegeven? Deels beantwoord (03/12/2026): opnemen met hun oude soort, niet omzetten.
-   Volgens het Kaderdecreet worden procedures die vóór 1/4/2026 formeel waren opgestart afgehandeld
-   volgens de oude regels (art. 105, §2), en behouden oude beslissingen hun rechtskracht; de huidige
-   herstelinstantie voert ze uit (art. 106). Uitzondering: een herstelvordering die al bij het parket
-   of de rechter lag, wordt beoordeeld volgens het Kaderdecreet (art. 105, §4). Wie vroeger verbaliseerde,
-   is vijf jaar lang van rechtswege toezichthouder (art. 107). Beslist (03/12/2026): oude dossiers
-   vallen voorlopig buiten scope; de nieuwe applicatie maakt alleen nieuwe dossiers en geeft geen
-   oude dossiers aan het VHP door (vhp-afstemming, §5, vraag 9).
+Vragen over deze begrippen en de beslissingen erover: zie het [beslisdocument](beslisdocument.md).

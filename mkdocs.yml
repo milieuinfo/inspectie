@@ -108,6 +108,9 @@ nav:
       - Aanpak: aanpak.md
   - Analyse:
       - analyse/index.md
+      - Beslisdocument: analyse/beslisdocument.md
+      - Use cases: analyse/use-cases.md
+      - Regelgevend kader: analyse/regelgevend-kader.md
       - Voorstel van begrippen: analyse/begrippenvoorstel.md
       - Regelgeving: analyse/regelgeving.md
       - Afstemming met het VHP: analyse/vhp-afstemming.md

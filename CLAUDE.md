@@ -57,7 +57,9 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 
 | Pad | Rol |
 |---|---|
-| `src/main/input/<casus>/` | Eén directory per datavoorbeeld |
+| `src/main/input/<casus>/` | Eén directory per use case (`usecase.md`) en het datavoorbeeld dat erbij hoort |
+| `analyse/beslisdocument.md` | **De enige plaats voor open vragen en beslissingen** (skill `decision-document`): per punt een voorstel, gegroepeerd naar wie beslist. Werkdocumenten en use cases verwijzen naar een punt (bv. *beslisdocument, A3*) en bevatten zelf geen vragen of TODO's |
+| `analyse/*.md` | Werkdocumenten: `use-cases.md`, `regelgevend-kader.md`, `thesaurus-voorstel.md`, `vhp-afstemming.md` (stand van zaken, geen vragenlijsten) |
 | `src/main/resources/` | Thesaurus (`…/id/conceptscheme/inspectie_thesaurus/`), ontologieën en codelijsten: SSN/SOSA 2023 (+ uitlijningen sosa-prov, sosa-saref), PROV-O, P-PLAN, QUDT, OWL-Time, DCAT 3, DQV, ORG, LOCN, ADMS, Web Annotation, SKOS, DCTERMS, DC Elements 1.1, ELI 1.5 (`eu/europa/data/eli/ontology/`, van <http://data.europa.eu/eli/ontology>), CPSV-AP 3.2.0, AP Omgevingsvergunning (met alignering `ov-pplan-prov.ttl`), OSLO Dossier (`be/vlaanderen/data/ns/dossier/`, van <https://data.vlaanderen.be/ns/dossier.ttl>), RIEPR (`be/vlaanderen/omgeving/data/ns/riepr/`, kopie uit RIE-IEPR), CSOR, VLAREM-rubrieken, gewestelijke handhavingsprioriteiten; `ontologies/qudt-unit-register.ttl` (versoepeling van `qudt:Unit` voor CSOR-eenheden, R3; gaat op in `inspectie.ttl`) |
 | `src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules` | Jena-inferentieregels voor `validate_file` (`--rules`) |
 | `src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/csor/parameteraspect/parameteraspect-uittreksel.nt` | Uittreksel uit het CSOR-register van parameteraspecten ([codelijst-csor-parameteraspect](https://github.com/milieuinfo/codelijst-csor-parameteraspect), vaste commit): alleen de parameteraspecten die de voorbeelden gebruiken; ontstaat zodra een voorbeeld er een gebruikt. Gegenereerd, niet met de hand bewerken (§5) |
@@ -102,8 +104,8 @@ kleine `.ttl` als validatiesubset.
 
 Elke `bespreking.md` vermeldt onder de modelleerkeuzes welke **nieuwe termen** (`insp:`) het
 voorbeeld nodig had en waarom geen bestaande term volstond. Die lijst is de invoer voor fase 2. De
-keuzes die een werkgroep of de business moet maken, gaan naar `beslisdocument.md` (skill
-`decision-document`).
+keuzes die een werkgroep of de business moet maken, gaan naar `analyse/beslisdocument.md` (skill
+`decision-document`); een bespreking verwijst ernaar in plaats van zelf vragen te herhalen.
 
 **Valideren** — één bestand: `mcp__ld-vocab__validate_file`. Alle voorbeelden in één keer:
 

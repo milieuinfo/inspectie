@@ -51,7 +51,7 @@ aan de controle en het stamdossier.
 
 ## VHP
 
-Opladen is **optioneel** (afspraak 9/12/2026; zie *Naar het beslisdocument* in het overzicht). Wordt het
+Opladen is **optioneel** (afspraak 9/12/2026; zie het beslisdocument, A7). Wordt het
 opgeladen, dan als **los stuk** (`PostStukDtoV4`, `typeBestuursdocument` = `CONTROLEVERSLAG`), zonder
 handhavingsdossier of vastgesteld feit.
 
@@ -64,4 +64,4 @@ niet op VHP opgeladen".
 
 ## Open vragen
 
-<!-- TODO: wie beslist of een controleverslag wordt opgeladen, en volgens welk criterium? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A7.

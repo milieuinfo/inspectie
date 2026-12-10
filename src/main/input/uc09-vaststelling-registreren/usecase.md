@@ -96,8 +96,8 @@ ontstaan, zodat het later kan:
 Userflow *controle registreren*: "registreer vaststellingen → koppel belanghebbenden → koppel aan
 actiepunten (optioneel) → actiepunt afsluiten? → opvolgend actiepunt formuleren → koppel
 rechtsbrononderdeel → koppel locatie → koppel stukken", met de regels voor oordeel en
-rechtsbrononderdeel uit de notities. Vervolgstappen: `vhp-afstemming.md` §5, vraag 7.
+rechtsbrononderdeel uit de notities. Vervolgstappen: `analyse/beslisdocument.md`, deel E.
 
 ## Open vragen
 
-Geen.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, A2.

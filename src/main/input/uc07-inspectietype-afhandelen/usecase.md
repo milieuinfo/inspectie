@@ -78,4 +78,4 @@ inspectieformulier → … → Alle inspectie-types behandeld?".
 
 ## Open vragen
 
-<!-- TODO: wie beheert de inspectieformulieren en de OHP-codes (flow: "nadenken over beheer van OHP-codes")? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B7.

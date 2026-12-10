@@ -75,10 +75,10 @@ Optioneel: `soortMaatregelen`, `einddatum` (de einddatum is pas bekend na de ken
 
 ## Bron
 
-`vhp-afstemming.md` §2 en §5, vraag 6. Userflow *pv opmaken*: "Maak aanmaning → formuleer actiepunten →
+`vhp-afstemming.md` §2 en `analyse/beslisdocument.md`, deel E. Userflow *pv opmaken*: "Maak aanmaning → formuleer actiepunten →
 koppel aan vaststelling (optioneel)"; in de flow een onderdeel van het pv, volgens art. 49 een beslissing
 van de herstelinstantie.
 
 ## Open vragen
 
-<!-- TODO: welke soorten gebruikt de inspectie zelf, en welke (dagvaarding, publieke herstelvordering) gaan via een andere dienst? -->
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A12, B11.

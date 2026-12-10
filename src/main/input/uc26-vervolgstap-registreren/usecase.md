@@ -65,7 +65,7 @@ over publieke schade of in een hersteldossier.
 
 ## Bron
 
-`vhp-afstemming.md` §2 (vervolgstap) en §5, vraag 7.
+`vhp-afstemming.md` §2 (vervolgstap) en `analyse/beslisdocument.md`, deel E.
 
 ## Open vragen
 
