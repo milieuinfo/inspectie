@@ -454,7 +454,7 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
   stamdossier en wordt later gekoppeld. Nieuw begrip *exploitatielocatie*, met de definitie uit RIEPR. Waaraan het stamdossier hangt, blijft open (A4).
 
 Verwerkt uit de review van 07/12/2026 (08/12/2026): Seveso-indeling als breder begrip van hoge- en
-lagedrempelinrichting; geschrapte VCRO-bouwtermen en *aannemer*.
+lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en *aannemer* (deel E).
 
 ---
 
@@ -491,6 +491,7 @@ Kort, met de datum. De volledige afweging staat in de git-geschiedenis van het
 | 08/12/2026 | *Handhavingsdossier* heeft één betekenis, die van het VHP (D6). *Dreigende schending* is geen soort vastgesteld feit (A1). |
 | 08/12/2026 | Het stamdossier is een eigen soort dossier dat nooit sluit; een klacht zonder gekende bron bestaat zonder stamdossier en wordt later gekoppeld; nieuw begrip *exploitatielocatie* (D8). Waaraan het hangt, blijft open (A4). |
 | 08/12/2026 | Belanghebbende, VHP-rol en hoedanigheid zijn drie aparte dingen: één VHP-rol per feit, 0..n hoedanigheden (A5). |
+| 08/12/2026 | Voorlopig geschrapt (review van 07/12/2026): de VCRO-termen *bouwvolume*, *herbouwen*, *hoofdzakelijk vergund*, *onderhoudswerk*, *publiciteitsinrichting*, *stabiliteitswerk*, *verbouwen*, *verkavelen*, *verkrot*, *zonevreemde constructie* en *vergunningenregister*, en de hoedanigheid *aannemer*. Ze komen terug zodra een use case of datavoorbeeld ze nodig heeft. |
 | 10/12/2026 | Nieuwe begrippen uit het Kaderdecreet, met een definitie afgeleid uit het artikel dat ze regelt: *stuk*, *proces-verbaal*, *verslag van vaststelling*, *controleverslag*, *administratief verslag*, *raadgeving*, *waarschuwing*, *aanmaning*, *hoedanigheid van agent of officier van gerechtelijke politie* (D1), *handhavingsverzoek* (A6), *bestuurlijk beveiligingsbevel* en *bekrachtiging* (A12), *adressant* (D5) en *attest van doorhaling* (D7). |
 | 10/12/2026 | Begrippen uit het domeinmodel en de use cases toegevoegd, met een definitie uit de regelgeving of een model (letterlijk of afgeleid): *maatregel* (breder dan *beveiligingsmaatregel* en *publieke herstelmaatregel*), *vestigingseenheid*, *vergunde toestand*, *rubriek*, *advies* (voorstel: het advies in de vergunningsprocedure), *autorisatie* en *aanwezigheid van een stof* (REACH), *emissiegrenswaarde*, *lozingsnorm*, *monsterneming*, *monster* (synoniem *staal*), *recipiënt*, *verslag van monsterneming* (synoniem *monsternameverslag*) en *analyseverslag*. Niet opgenomen: *natuurlijke persoon*, *rechtspersoon* (gegevens uit MAGDA en de VKBO) en *stukonderdeel* (modelterm). |
 
