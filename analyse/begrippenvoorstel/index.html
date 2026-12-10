@@ -1474,7 +1474,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td><code>maatregelen</code></td>
 <td>type, titel, omschrijving, uitvoeringstermijn, verantwoordelijke, datum afsluiting; volgt uit een instrument</td>
 <td></td>
-<td></td>
+<td>in de thesaurus (Kaderdecreet, art. 2, 10° en 23°; definitie afgeleid, 10/12/2026): een beveiligingsmaatregel of een publieke herstelmaatregel; die twee zijn nu engere begrippen. Zelfde omvang als <code>SoortMaatregelEnum</code></td>
 <td><em>type</em> wordt de soort maatregel van het VHP (<code>SoortMaatregelEnum</code>; 02/12/2026)</td>
 </tr>
 <tr>
@@ -1514,7 +1514,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td><code>toezichthouder (Agent / sensor)</code>; in een attribuut ook <em>inspecteur</em></td>
 <td>naam, status <em>actief / niet-actief / uit dienst</em>, datum indiensttreding en uitdiensttreding, taken, hoedanigheid</td>
 <td>Agent / Sensor</td>
-<td>in de thesaurus (Kaderdecreet, art. 2, 30°); <em>inspecteur</em> als synoniem (02/12/2026)</td>
+<td>in de thesaurus (Kaderdecreet, art. 2, 30°); <em>inspecteur</em> als synoniem (02/12/2026), sinds 10/12/2026 als verborgen label (<a href="../beslisdocument/">beslisdocument</a> D7)</td>
 <td></td>
 </tr>
 <tr>
@@ -1522,7 +1522,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td><code>Hoedanigheid (AgentInRol)</code></td>
 <td>rol</td>
 <td>AgentInRol</td>
-<td>in de thesaurus (business-analyse, 02/12/2026): rol van een andere belanghebbende bij een vastgesteld feit of publieke schade (aannemer, architect, bedrijfsleider, …); scherper dan de vrije <code>hoedanigheid</code> van het VHP</td>
+<td>in de thesaurus (business-analyse, 02/12/2026): rol van een andere belanghebbende bij een vastgesteld feit of publieke schade (architect, bedrijfsleider, opdrachtgever, …); scherper dan de vrije <code>hoedanigheid</code> van het VHP</td>
 <td>~~Welke hoedanigheden horen in de lijst, en met welke omschrijving?~~ Beslist (03/12/2026): twee lagen. De VHP-rollen (vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie, herstelinstantie, andere belanghebbende) volgen we; <em>parket</em> en <em>andere belanghebbende</em> zijn nieuwe begrippen. <em>Andere belanghebbende</em> wordt verfijnd met eigenaar, houder van een recht op het goed, opdrachtgever, ~~aannemer~~ (geschrapt 08/12/2026), architect, bedrijfsleider, burgerrechtelijk aansprakelijke onderneming, klager, exploitant, vergunninghouder en <em>andere</em> (vrije tekst); die waarde gaat als tekst naar het VHP-veld <code>hoedanigheid</code> (max. 100 tekens). <strong>Herzien (08/12/2026, <a href="../beslisdocument/">beslisdocument</a> A5):</strong> de VHP-rol is per feit precies één waarde uit de VHP-lijst, zonder eigen lijst; de hoedanigheid is een eigen lijst met 0..n waarden per betrokkenheid, ook bij een vermoedelijke overtreder, en hangt niet onder <em>andere belanghebbende</em>.</td>
 </tr>
 <tr>
@@ -1530,7 +1530,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td><code>beslissing parket</code>; <em>beslissing van het parket</em> als synoniem</td>
 <td>beslissing, datum kennisgeving, commentaar; hangt aan een vastgesteld feit en aan een taak</td>
 <td></td>
-<td>in de thesaurus (VHP, 02/12/2026): beslissing van het parket of de beboetingsinstantie; soorten volgens het VHP (sepot, opsporingsonderzoek, bestuurlijke vervolging, onmiddellijke inning)</td>
+<td>in de thesaurus (VHP, 02/12/2026; herzien 10/12/2026, <a href="../beslisdocument/">beslisdocument</a> D6): beslissing van de beboetingsinstantie (bestuurlijke vervolging, bestuurlijk sepot of opsporingsonderzoek) of van de toezichthouder bij een onmiddellijke inning, zoals in het VHP; <em>beslissing van het parket</em> is geen label meer (A13)</td>
 <td>~~Zijn alleen de beslissingen van het parket van belang, of ook die van de beboetingsinstantie?~~ Beslist (03/12/2026): beide; voor de toezichthouder telt het gevolg van het vastgesteld feit, wie er ook over beslist. <em>Beslissing van het parket</em> wordt een verborgen label (enger). Aanvulling (03/12/2026): in de meeste gevallen beslist de beboetingsinstantie (Kaderdecreet, art. 38). De onmiddellijke inning beslist een gemachtigde toezichthouder ter plaatse (art. 87); dat valt voorlopig buiten scope, omdat het in de praktijk niet gebeurt.</td>
 </tr>
 <tr>
@@ -1538,7 +1538,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td><code>Stukken</code></td>
 <td>auteur, naam, datum, identificator (informatieclassificatie), inhoud, tags, omschrijving</td>
 <td></td>
-<td></td>
+<td>in de thesaurus (VHP, glossarium; 10/12/2026): eenheid van bewijs ter ondersteuning van een feit; <em>proces-verbaal</em>, <em>verslag van vaststelling</em>, <em>controleverslag</em> en <em>administratief verslag</em> als bestuursdocumenten (Kaderdecreet, art. 9)</td>
 <td>~~Notitie: <em>inhoud = omschrijving?</em>~~ Beslist (03/12/2026): ja, één veld <em>inhoud</em> in de betekenis van het VHP (<code>metadata.inhoud</code>, verplicht): een korte beschrijving van waarover het stuk gaat; het bestand zelf is <code>documentinhoud</code>. <em>Omschrijving</em> vervalt. De VHP-API beschrijft het veld niet; de lezing volgt uit de naam en het onderscheid met <code>documentinhoud</code>.</td>
 </tr>
 <tr>
@@ -1546,7 +1546,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td><code>Stukonderdeel</code></td>
 <td>geen attributen</td>
 <td></td>
-<td></td>
+<td>niet opgenomen (10/12/2026): een modelterm van OSLO Dossier (<em>een apart onderdeel van een groter stuk</em>), geen businesstaal, zoals <em>representatie</em></td>
 <td></td>
 </tr>
 <tr>
@@ -1623,7 +1623,7 @@ fase 2 (03/12/2026).</p>
 <td><code>natuurlijke persoon (OSLO-Persoon::Persoon)</code></td>
 <td>rijksregisternummer, voornaam, naam, nationaliteit; gegevens uit MAGDA</td>
 <td>Persoon</td>
-<td></td>
+<td>niet opgenomen (10/12/2026): een algemeen rechtsbegrip, gegevens uit MAGDA; in fase 2 gemodelleerd met OSLO Persoon (dat zelf alleen <em>natuurlijk persoon</em> als beschrijving geeft)</td>
 <td></td>
 </tr>
 <tr>
@@ -1631,7 +1631,7 @@ fase 2 (03/12/2026).</p>
 <td><code>rechtspersoon (OSLO-Organisatie::Organisatie)</code></td>
 <td>ondernemingsnummer, rechtsvorm, naam, status, datum status, nationaliteit; gegevens uit de VKBO</td>
 <td>Organisatie</td>
-<td></td>
+<td>niet opgenomen (10/12/2026): een algemeen rechtsbegrip, gegevens uit de VKBO; in fase 2 gemodelleerd met OSLO Organisatie (<em>geregistreerde organisatie</em>)</td>
 <td>Notitie: nog ontbrekend volgens OSLO Organisatie: veranderingsgebeurtenissen (oprichting, fusie, splitsing, vervanging, stopzetting).</td>
 </tr>
 <tr>
@@ -1639,7 +1639,7 @@ fase 2 (03/12/2026).</p>
 <td><code>vestigingseenheden (AdresseerbaarObject)</code></td>
 <td>nummer, naam, adres</td>
 <td>AdresseerbaarObject</td>
-<td></td>
+<td>in de thesaurus (Wetboek van economisch recht, art. I.2, 16°; 10/12/2026): plaats met een adres in België waar een activiteit van de geregistreerde entiteit wordt uitgeoefend; gegevens uit de VKBO</td>
 <td></td>
 </tr>
 <tr>
@@ -1687,7 +1687,7 @@ fase 2 (03/12/2026).</p>
 <td><code>VergundeToestand</code>; waarden <em>vergund / tijdelijk ingetrokken / verlopen / ingetrokken</em></td>
 <td>voorwerp (locatie), toestandsdatum</td>
 <td>VergundeToestand (AP Omgevingsvergunning)</td>
-<td></td>
+<td>in de thesaurus (AP Omgevingsvergunning; 10/12/2026): het geheel van rechten en plichten dat op een bepaald moment van toepassing is op het voorwerp van de vergunde toestand</td>
 <td></td>
 </tr>
 <tr>
@@ -1751,7 +1751,7 @@ fase 2 (03/12/2026).</p>
 <td><code>rubrieken</code></td>
 <td>rubrieknummer, start, in gebruik (datum)</td>
 <td>VLAREM-rubriek</td>
-<td></td>
+<td>in de thesaurus (DABM, art. 5.1.1, 7°; definitie afgeleid, 10/12/2026): onderdeel van de indelingslijst met een omschrijving van inrichtingen en activiteiten</td>
 <td></td>
 </tr>
 <tr>
@@ -1823,7 +1823,7 @@ fase 2 (03/12/2026).</p>
 <td>idem</td>
 <td>—</td>
 <td></td>
-<td></td>
+<td>in de thesaurus (Omgevingsvergunningsdecreet, art. 24; definitie afgeleid, voorstel, 10/12/2026): advies van een adviesinstantie over een vergunningsaanvraag; niet het advies van de Vlaamse Herstelraad</td>
 <td></td>
 </tr>
 <tr>
@@ -1847,7 +1847,7 @@ fase 2 (03/12/2026).</p>
 <td><code>Authorisaties (REACH)</code></td>
 <td>stof (bijlage XIV), status <em>expired / withdrawn / valid</em>, upstream/downstream, start, eind</td>
 <td></td>
-<td></td>
+<td>in de thesaurus als <em>autorisatie</em> (VLAREM II, art. 4.1.11.2, naar REACH, art. 56; definitie afgeleid, 10/12/2026)</td>
 <td></td>
 </tr>
 <tr>
@@ -1855,7 +1855,7 @@ fase 2 (03/12/2026).</p>
 <td><code>aanwezigheid stof (REACH)</code></td>
 <td>restrictie / autorisatie / intermediair, stof (bijlage XIV of XVII), datum, voorwaarden</td>
 <td></td>
-<td></td>
+<td>in de thesaurus als <em>aanwezigheid van een stof</em> (domeinmodel en VLAREM II, art. 4.1.11.1 en 4.1.11.2; definitie afgeleid, 10/12/2026)</td>
 <td></td>
 </tr>
 <tr>
@@ -1921,7 +1921,7 @@ fase 2 (03/12/2026).</p>
 <td><code>lozingsnormen</code></td>
 <td>geen attributen</td>
 <td></td>
-<td></td>
+<td>in de thesaurus (VLAREM II, art. 1.1.2; definitie afgeleid, 10/12/2026): emissiegrenswaarde voor een lozing van afvalwater; <em>emissiegrenswaarde</em> (letterlijk uit VLAREM II) als breder begrip</td>
 <td></td>
 </tr>
 <tr>
@@ -1937,7 +1937,7 @@ fase 2 (03/12/2026).</p>
 <td><em>staalnummer</em></td>
 <td>attribuut van analyseopdracht</td>
 <td></td>
-<td></td>
+<td>in de thesaurus als <em>monster</em>, met <em>staal</em> als synoniem (Omgevingshandhavingsbesluit, bijlage 2, art. 10 tot 13; definitie afgeleid, 10/12/2026); ook <em>monsterneming</em> (<em>staalname</em>), <em>verslag van monsterneming</em> (<em>monsternameverslag</em>) en <em>analyseverslag</em> (VLAREL, art. 50, §2)</td>
 <td></td>
 </tr>
 <tr>
@@ -1945,7 +1945,7 @@ fase 2 (03/12/2026).</p>
 <td>attribuut</td>
 <td></td>
 <td></td>
-<td></td>
+<td>in de thesaurus (Omgevingshandhavingsbesluit, bijlage 2, art. 13, §1; definitie afgeleid, 10/12/2026): houder waarin een deel van een monster wordt verzameld</td>
 <td></td>
 </tr>
 <tr>
@@ -2020,15 +2020,15 @@ naar het artikel en naar de ELI van het decreet:</p>
   inrichting (art. 5.1.1); milieuvoorschrift (art. 16.1.2, 7°).</li>
 </ul>
 <p>Op 02/12/2026 toegevoegd uit de <strong><a href="https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel">VCRO</a></strong> (30).
-Geschrapt op 08/12/2026 (business): bouwvolume, herbouwen, hoofdzakelijk vergund, onderhoudswerk,
-publiciteitsinrichting, stabiliteitswerk, verbouwen, verkavelen, verkrot, zonevreemde constructie,
-vergunningenregister, en de hoedanigheid aannemer.</p>
+Voorlopig geschrapt op 08/12/2026 (business, review van 07/12/2026; <a href="../beslisdocument/">beslisdocument</a>,
+deel E): bouwvolume, herbouwen, hoofdzakelijk vergund, onderhoudswerk, publiciteitsinrichting,
+stabiliteitswerk, verbouwen, verkavelen, verkrot, zonevreemde constructie (VCRO, art. 4.1.1),
+vergunningenregister (art. 5.1.2) en de hoedanigheid aannemer. Ze komen terug zodra een use case
+of datavoorbeeld ze nodig heeft. Na de schrapping blijven er 19 VCRO-begrippen:</p>
 <ul>
-<li>geldend (22): handeling, functie, ruimtelijk kwetsbaar gebied, stedenbouwkundige ambtenaar,
-  stedenbouwkundig voorschrift (art. 1.1.2); bestemmingsvoorschrift, bouwvolume, constructie,
-  herbouwen, hoofdzakelijk vergund, onderhoudswerk, publiciteitsinrichting, stabiliteitswerk,
-  verbouwen, verkavelen, verkrot, zonevreemde constructie (art. 4.1.1); vergunningenregister
-  (art. 5.1.2); gewestelijke en gemeentelijke stedenbouwkundige inspecteur (art. 1.4.9, enger dan
+<li>geldend (11): handeling, functie, ruimtelijk kwetsbaar gebied, stedenbouwkundige ambtenaar,
+  stedenbouwkundig voorschrift (art. 1.1.2); bestemmingsvoorschrift, constructie (art. 4.1.1);
+  gewestelijke en gemeentelijke stedenbouwkundige inspecteur (art. 1.4.9, enger dan
   <em>herstelinstantie</em>); stedenbouwkundig misdrijf en stedenbouwkundige inbreuk (art. 6.2.1 en 6.2.2,
   verwijsdefinities, enger dan <em>misdrijf</em> en <em>inbreuk</em>);</li>
 <li>uit het Kaderdecreet, art. 52, als opvolger van VCRO-procedures (2): bestuursdwang en bestuurlijk
