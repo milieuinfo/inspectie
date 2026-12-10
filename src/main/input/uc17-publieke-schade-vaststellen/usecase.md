@@ -20,25 +20,45 @@ herstelprocedure). Elke inspecteur van het departement Omgeving is ook herstelin
 
 **T13 controle afgesloten met schending**, met vastgestelde feiten die al in een handhavingsdossier in
 het VHP staan (**T17**), of tegelijk opgeladen worden. Een maatregelendossier verwijst naar de
-VHP-id's van vastgestelde feiten.
+VHP-id's van vastgestelde feiten. Ook **T27 overdracht aanvaard** (UC29): dan bestaat het
+maatregelendossier al en vult de herstelinstantie het verder aan.
 
 ## Hoofdscenario
 
-1. De toezichthouder kiest de vastgestelde feiten (uit één handhavingsdossier).
-2. Het systeem maakt een **maatregelendossier** of kiest een bestaand dossier bij dezelfde feiten (nul,
-   één of meer per handhavingsdossier). Een maatregelendossier bevat alleen feiten uit dat
-   handhavingsdossier en wordt pas aangemaakt als de feiten voor die publieke schade vastliggen: in het
-   VHP liggen ze vast bij het aanmaken.
-3. Hij beschrijft de **publieke schade**: omschrijving, datum van vaststelling.
-4. Hij duidt aan of er **rechtstreekse impact op onroerende goederen** is (ja/nee) en, bij ja, of het een
-   specifieke **gebouweenheid** betreft (dan een locatie van het soort gebouweenheid).
-5. Het systeem registreert de publieke schade.
+1. De toezichthouder kiest de vastgestelde feiten die tot dezelfde publieke schade leiden. Ze mogen
+   uit meerdere handhavingsdossiers komen, ook van een andere entiteit, als we er in het VHP toegang toe
+   hebben (de interne referentie van het feit; beslisdocument, C1).
+2. Het systeem maakt een **maatregelendossier** of kiest een bestaand dossier bij dezelfde publieke
+   schade. Een maatregelendossier heeft **precies één publieke schade**; nul, één of meer
+   maatregelendossiers per handhavingsdossier. Het wordt pas aangemaakt als de feiten voor die publieke
+   schade vastliggen: in het VHP liggen ze vast bij het aanmaken. Het systeem vult ons dossiernummer als
+   herstelinstantie in; het VHP neemt het niet over uit het handhavingsdossier.
+3. Hij beschrijft de **publieke schade**: omschrijving (nieuw, of een kopie van de omschrijving van de
+   feiten die hij aanpast) en datum van vaststelling. De publieke schade valt vaak samen met het feit,
+   maar niet altijd: het feit kan ook de oorzaak van de schade zijn, of tot meer schade kunnen leiden.
+4. Hij duidt aan of er **rechtstreekse impact op onroerende goederen** is (ja/nee) en, bij ja, of het
+   alleen om een of enkele **gebouweenheden** gaat (ja) of om het perceel, de gemeenschappelijke delen
+   of het hele gebouw (nee). Bij impact is minstens één **locatie** verplicht. Met impact verschijnt
+   het dossier in het Vastgoedinformatieplatform, voor notarissen en vastgoedmakelaars.
+5. Hij vult de publieke schade aan, standaard met een kopie uit de feiten die hij kan aanpassen:
+   - de **vermoedelijke overtreders** en **andere belanghebbenden** (de latere adressanten);
+   - de **parketten**;
+   - de **rechtsbrononderdelen**;
+   - de **locaties**;
+   - de **stukken**: een handhavingsverzoek, een bestuursdocument, of het **advies van de Vlaamse
+     Herstelraad** (positief of negatief) vóór een herstelvordering. Andere stukken (bv. een
+     aanmaning) horen bij een beslissing, niet bij de publieke schade (UC18).
+6. Het systeem registreert de publieke schade.
 
 ## Alternatieve en uitzonderingsscenario's
 
 - **Dringend** (beveiliging): de toezichthouder kan een mondelinge beveiligingsbeslissing ter plaatse
   nemen en die binnen vijf werkdagen schriftelijk bevestigen (art. 67, UC18). De publieke schade wordt
   dan achteraf beschreven.
+- **Feit van een andere entiteit zonder toegang**: de toezichthouder vraagt toegang aan, of het feit
+  blijft buiten dit maatregelendossier (beslisdocument, A2 en C5).
+- **Geen impact op onroerende goederen**: bv. een beveiligingsbevel aan een persoon, los van een plaats
+  (het illegaal vangen van wilde dieren). Een locatie is dan niet verplicht.
 
 ## Eindtoestanden
 
@@ -48,8 +68,10 @@ VHP-id's van vastgestelde feiten.
 
 ## Gegevens
 
-Maatregelendossier, publieke schade (omschrijving, datum, impact op onroerende goederen,
-gebouweenheid), vastgestelde feiten.
+Maatregelendossier (ons dossiernummer), publieke schade (omschrijving, datum, impact op onroerende
+goederen, gebouweenheid), vastgestelde feiten (ook uit andere handhavingsdossiers), vermoedelijke
+overtreders, andere belanghebbenden, parketten, rechtsbrononderdelen, locaties, stukken (advies van de
+Vlaamse Herstelraad, handhavingsverzoek).
 
 ## Regelgeving
 
@@ -65,13 +87,17 @@ gebouweenheid), vastgestelde feiten.
 | `PostMaatregelendossierDto` | `vastgesteldFeitIds` |
 | `PostPubliekeSchadeDto` | `maatregelendossierId`, `omschrijving`, `rechtstreekseImpactOnroerendeGoederen`, `datumVaststelling` (+ `impactSpecifiekeGebouweenheid` bij impact) |
 
+Aanvullen: `POST /aansluiter/v1/publieke-schades/{publiekeSchadeId}/…` met `vermoedelijke-overtreders`,
+`andere-belanghebbenden`, `parketten`, `rechtsbrononderdelen`, `locaties` en `stukken`.
+
 De publieke schade gaat naar het VHP samen met de eerste beslissing erover (UC18 → UC22); ze krijgt geen
 eigen bestuursdocument.
 
 ## Bron
 
 `vhp-afstemming.md` §2 (keten van maatregelen). Userflow *pv opmaken*: "Bijkomstige instrumenten
-opstellen: aanmaningen, herstelschikking, herstelbeslissing".
+opstellen: aanmaningen, herstelschikking, herstelbeslissing". VHP-training *invoeren van maatregelen* (dia's 14–20,
+35–47); schema *Maatregelendossier* van de business (niet gevalideerd).
 
 ## Open vragen
 

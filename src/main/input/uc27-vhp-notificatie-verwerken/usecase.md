@@ -29,7 +29,17 @@ Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk 
      sepot is voorlopig en herroepbaar (Kaderdecreet, art. 2, 8°). Het feit is afgehandeld als ook het
      spoor herstel gesloten is (UC28);
    - **kennisgeving gefaald**: status per ontvanger bijwerken (UC23) en een taak maken;
-   - **stuk toegevoegd** door een andere instantie: verwijzing bewaren en de toezichthouder melden.
+   - **stuk toegevoegd** door een andere instantie: verwijzing bewaren en de toezichthouder melden;
+     gaat het om een beslissing of beroep bij een van onze maatregelen- of hersteldossiers, dan hoeft
+     UC30 die niet meer te registreren;
+   - **overdracht toegevoegd** aan onze herstelinstantie: een taak *overdracht evalueren* met de einddatum
+     van de bekrachtiging (T27, UC29); **overdracht geannuleerd**: die taak vervalt;
+   - **overdracht geaccepteerd** of **geweigerd** bij een overdracht van ons (UC29, variant): bij
+     aanvaarding is het spoor herstel van de feiten in dat maatregelendossier gesloten (beslisdocument,
+     A3); bij weigering een taak om een andere herstelinstantie aan te spreken;
+   - **stuk toegevoegd aan een herstel- of beveiligingsbeslissing** van het type
+     *bekrachtigingsbeslissing*: de bekrachtiging van onze beveiligingsbeslissing bewaren; de termijn van
+     veertien dagen stopt (UC24).
 3. Het systeem maakt een taak of melding in de werkvoorraad als er actie nodig is.
 
 ## Alternatieve en uitzonderingsscenario's
@@ -43,6 +53,7 @@ Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk 
 |---|---|
 | **T25 feit afgehandeld** | UC28 handhavingsdossier afsluiten |
 | **T20 kennisgeving mislukt** | UC23 |
+| **T27 overdracht ontvangen** | UC29 |
 | taak in de werkvoorraad | UC94 |
 
 ## Gegevens

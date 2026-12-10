@@ -25,7 +25,7 @@ beslissingen in [`vhp-afstemming.md`](vhp-afstemming.md). Afgesproken met de bus
 | A4 | Voorrang bij tegenstrijdigheid: **regelgeving > API van het VHP > beslissingen in `vhp-afstemming.md` > userflows**. Een afwijking van een userflow staat in de use case. |
 | A5 | **Context** per use case: *terrein* (alleen mobiel, bv. een bedrijfsbezoek), *kantoor*, *beide* of *systeem*. Wat op beide kan, werkt mobiel en op kantoor gelijk; alleen de standaardwaarden verschillen (tijd en locatie van het toestel). |
 | A6 | **Systemen:** DBS is de nieuwe applicatie; **TOBE** is het externe systeem voor monstername en analyse (emissiepunten, analyseopdracht, resultaten, nu per mail); het **VHP** is het Vlaams Handhavingsplatform. |
-| A7 | **Actoren:** toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), **handhavingsmanager (HHM)**, belanghebbende. Elke inspecteur van het departement Omgeving is ook **herstelinstantie** (DABM, art. 16.1.3); dat geldt niet voor herstelinstanties van andere overheden. |
+| A7 | **Actoren:** toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), **handhavingsmanager (HHM)**, belanghebbende. Een toezichthouder kan ook **herstelinstantie** zijn (DABM, art. 16.1.3); of dat voor elke inspecteur van het departement geldt, en in welke rol de applicatie in het VHP registreert, is beslisdocument A14. |
 
 ## Actoren
 
@@ -64,10 +64,12 @@ beslissingen in [`vhp-afstemming.md`](vhp-afstemming.md). Afgesproken met de bus
 | **T20 kennisgeving mislukt** | Per ontvanger: niet bezorgd; er is een taak | UC23, UC27 | UC23 (opnieuw) |
 | **T21 termijn verstreken** | De uitvoeringstermijn van een actiepunt is voorbij | UC24 | UC02, UC16, UC18 |
 | **T22 uitvoering gemeld** | De overtreder meldt de uitvoering, met bewijs | UC25 | UC24, UC02 |
-| **T23 publieke schade vastgesteld** | Publieke schade in een maatregelendossier | UC17 | UC18 |
+| **T23 publieke schade vastgesteld** | Publieke schade in een maatregelendossier (één per dossier) | UC17 | UC18, UC30 |
 | **T24 vervolgstap geregistreerd** | Vervolgstap bij een beslissing in het VHP | UC26 | UC28 |
 | **T25 feit afgehandeld** | De sporen sanctie en herstel zijn allebei gesloten (beslisdocument A3) | UC09, UC24, UC26, UC27 | UC28 |
 | **T26 handhavingsdossier gesloten** | Einde van de keten | UC28 | — |
+| **T27 overdracht ontvangen** | Een inspectiedienst draagt een maatregelendossier met een beveiligingsbeslissing aan ons over; de bekrachtiging moet binnen veertien dagen | UC27 | UC29 |
+| **T28 overdracht aanvaard** | Het maatregelendossier is van ons | UC29 | UC17, UC18 |
 
 ## Use cases
 
@@ -106,6 +108,8 @@ beslissingen in [`vhp-afstemming.md`](vhp-afstemming.md). Afgesproken met de bus
 | [UC26](../src/main/input/uc26-vervolgstap-registreren/usecase.md) | Vervolgstap registreren | kantoor | T17 (beslissing) → T24 |
 | [UC27](../src/main/input/uc27-vhp-notificatie-verwerken/usecase.md) | VHP-notificatie verwerken | systeem | notificatie → T20 / T25 / taak |
 | [UC28](../src/main/input/uc28-handhavingsdossier-afsluiten/usecase.md) | Handhavingsdossier afsluiten | systeem + kantoor | T25 → T26 |
+| [UC29](../src/main/input/uc29-overdracht-evalueren-en-bekrachtigen/usecase.md) | Overdracht evalueren en beslissing bekrachtigen | kantoor | T27 → T28, T14 |
+| [UC30](../src/main/input/uc30-externe-beslissing-registreren/usecase.md) | Externe beslissing of extern stuk registreren | kantoor | maatregelen- of hersteldossier → T17 / T24 |
 | | **Ondersteunend** (veranderen de toestand van de keten niet; starten vanuit elke use case) | | |
 | [UC91](../src/main/input/uc91-notitie-maken/usecase.md) | Notitie maken | beide | |
 | [UC92](../src/main/input/uc92-taak-registreren/usecase.md) | Taak registreren | beide | |
@@ -166,6 +170,12 @@ flowchart TD
     UC09 -->|actiepunt afgesloten| UC26
     UC24 -->|T25 verval of verjaring| UC28
     UC26 -->|T24 / T25| UC28
+    UC27 -->|T27| UC29["UC29 overdracht evalueren en bekrachtigen"]
+    UC29 -->|T28| UC17
+    UC29 -->|T14 bekrachtiging| UC20
+    UC17 -->|T23| UC30["UC30 externe beslissing registreren"]
+    UC30 -->|T17| UC24
+    UC30 -->|T24 beroep| UC30
     UC28 -->|T26| EINDE(("einde"))
     UC12 -->|T12 geen verslag| EINDE
     style ADHOC fill:#f8b622,stroke:#2E5C8A,color:#000
@@ -183,6 +193,12 @@ flowchart TD
 | verslag van vaststelling (aanvankelijk / navolgend) | UC16 | ja | TH1 (of TH2), dan HHM | ja | idem |
 | aanmaning, herstelschikking, bestuurlijke beveiligingsbeslissing, start herstelprocedure, … | UC18 | ja | TH1 (of TH2), dan HHM | ja | maatregelendossier |
 | bestuurlijke herstelbeslissing | UC19 | ja | TH1 (of TH2), dan HHM | ja | hersteldossier |
+| bekrachtigingsbeslissing | UC29 | ja | TH1 (of TH2), dan HHM | ja (vervolgstap) | maatregelendossier van een andere inspectiedienst |
+| uitvoerbaar gewaarmerkte beslissing | UC26 | nee: de inhoud is al nagelezen | wie de beslissing nam of bekrachtigde (Kaderdecreet, art. 70, §1) | ja | bestaande beslissing |
+
+Maatregelen staan altijd in een eigen beslissing en bestuursdocument, nooit alleen in een waarschuwing,
+pv of verslag van vaststelling (beslisdocument, deel E). Stukken van anderen (dagvaarding, vonnis,
+beroepsbeslissing, akte van art. 85, §4) maakt de applicatie niet op: ze worden geregistreerd in UC30.
 
 Elk bestuursdocument wordt elektronisch opgemaakt en gekwalificeerd elektronisch ondertekend
 (Kaderdecreet, art. 4, §1).

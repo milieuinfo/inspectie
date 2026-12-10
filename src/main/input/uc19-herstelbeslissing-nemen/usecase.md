@@ -21,17 +21,33 @@ kennisgeving aan de adressant.
 
 ## Hoofdscenario
 
-1. Het systeem maakt het **hersteldossier** per adressant, met de stukken van de herstelprocedure.
-2. De toezichthouder voegt het verweer en eventueel het verslag van de hoorzitting toe als stuk.
-3. Hij kiest het **type** beslissing: bestuurlijk herstelbevel, bestuursdwang, geen maatregelen.
-4. Hij formuleert de maatregelen als actiepunten met termijn, en vult dwangsom, kosten, waarborg en
-   bedrag in.
-5. Het systeem genereert de bestuurlijke herstelbeslissing.
+1. Het systeem maakt het **hersteldossier** per adressant, met de stukken van de herstelprocedure. De
+   toezichthouder kiest per adressant welke stukken meegaan, of dezelfde voor allemaal.
+2. Hij registreert het **schriftelijk verweer** van de adressant: datum en stuk (art. 53, §2).
+3. Vraagt de adressant een **hoorzitting** (art. 53, §3), dan registreert hij de datum van de aanvraag
+   en het aanvraagstuk, en na de hoorzitting de datum, de plaats en het **verslag van de hoorzitting**
+   (één stuk). Verweer en hoorzitting worden geregistreerd in het hersteldossier, niet in het
+   maatregelendossier; ze zijn verplicht als ze voorkomen.
+4. Hij kiest het **type** beslissing: herstelbevel, bestuursdwang, geen maatregelen, en het
+   **instrument** van de business (bv. *herstelbevel met dwangsom*, *herstelbevel met inperkende
+   maatregelen*, *bestuursdwang herstel*; beslisdocument, D9).
+5. Hij formuleert de maatregelen als actiepunten met termijn, en vult dwangsom, kosten, waarborg en
+   bedrag in. Het instrument bepaalt de standaardwaarden.
+6. Het systeem genereert de bestuurlijke herstelbeslissing, met de herstelinstantie als
+   beslissingsinstantie.
 
 ## Alternatieve en uitzonderingsscenario's
 
 - **Termijn overschreden**: de herstelinstantie beslist binnen honderdtachtig dagen na de kennisgeving
   (art. 54); UC24 bewaakt die termijn.
+- **Geen verweer, geen hoorzitting**: de termijn voor het verweer is voorbij zonder reactie; de
+  toezichthouder gaat meteen naar stap 4.
+- **Advies gevraagd**: wordt vóór de beslissing advies gevraagd (bv. aan de Vlaamse Herstelraad), dan
+  komt het als stuk in het hersteldossier.
+- **Beroepsbeslissing**: na een vervolgstap *beroep aangetekend* (UC26) neemt de beroepsinstantie een
+  beslissing in hetzelfde hersteldossier; die registreert de herstelinstantie in UC30, met de
+  beroepsinstantie als beslissingsinstantie, *bevestiging* of *aanpassing*, en bij aanpassing het
+  nieuwe type.
 
 ## Eindtoestanden
 
@@ -41,8 +57,9 @@ kennisgeving aan de adressant.
 
 ## Gegevens
 
-Hersteldossier (adressant, stukken), herstelbeslissing (type, datum, beslissingsinstantie, dwangsom,
-kosten, waarborg, maatregelen), actiepunten.
+Hersteldossier (adressant, stukken), schriftelijk verweer (datum, stuk), hoorzitting (datum aanvraag,
+datum, plaats, aanvraagstuk, verslag), herstelbeslissing (type, instrument, datum,
+beslissingsinstantie, dwangsom, kosten, waarborg, maatregelen), actiepunten.
 
 ## Regelgeving
 
@@ -57,10 +74,13 @@ Kaderdecreet, art. 52 (bestuurlijke herstelbeslissing: bestuursdwang of herstelb
 | `PostHersteldossierDtoV2` | `herstelprocedureId`, `adressantId`, `stukIds` |
 | `PostHersteldossierBeslissingDto` | `type`, `beslissingsinstantie`, `datumBeslissing`, `dwangsom.aanwezig`, `stukId` |
 | `PostHersteldossierStukDto` | `stukId` (extra stukken) |
+| `PostSchriftelijkVerweerDto` | `datum`, `stukId` |
+| `PostHoorzittingDtoV2` | geen verplichte velden; `datumAangevraagd`, `datum`, `tijdstip`, `locatie`, `aanvraagStukId`, `verslagStukId` |
 
 ## Bron
 
-`vhp-afstemming.md` §2 (hersteldossier, beslissing in het hersteldossier).
+`vhp-afstemming.md` §2 (hersteldossier, beslissing in het hersteldossier). VHP-training *invoeren van
+maatregelen* (dia's 102–109); lijst van instrumenten van de business.
 
 ## Open vragen
 
