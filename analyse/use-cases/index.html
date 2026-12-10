@@ -1298,7 +1298,7 @@ beslissingen in <a href="../vhp-afstemming/"><code>vhp-afstemming.md</code></a>.
 </tr>
 <tr>
 <td>A7</td>
-<td><strong>Actoren:</strong> toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), <strong>handhavingsmanager (HHM)</strong>, belanghebbende. Elke inspecteur van het departement Omgeving is ook <strong>herstelinstantie</strong> (DABM, art. 16.1.3); dat geldt niet voor herstelinstanties van andere overheden.</td>
+<td><strong>Actoren:</strong> toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), <strong>handhavingsmanager (HHM)</strong>, belanghebbende. Een toezichthouder kan ook <strong>herstelinstantie</strong> zijn (DABM, art. 16.1.3); of dat voor elke inspecteur van het departement geldt, en in welke rol de applicatie in het VHP registreert, is beslisdocument A14.</td>
 </tr>
 </tbody>
 </table>
@@ -1482,9 +1482,9 @@ beslissingen in <a href="../vhp-afstemming/"><code>vhp-afstemming.md</code></a>.
 </tr>
 <tr>
 <td><strong>T23 publieke schade vastgesteld</strong></td>
-<td>Publieke schade in een maatregelendossier</td>
+<td>Publieke schade in een maatregelendossier (één per dossier)</td>
 <td>UC17</td>
-<td>UC18</td>
+<td>UC18, UC30</td>
 </tr>
 <tr>
 <td><strong>T24 vervolgstap geregistreerd</strong></td>
@@ -1503,6 +1503,18 @@ beslissingen in <a href="../vhp-afstemming/"><code>vhp-afstemming.md</code></a>.
 <td>Einde van de keten</td>
 <td>UC28</td>
 <td>—</td>
+</tr>
+<tr>
+<td><strong>T27 overdracht ontvangen</strong></td>
+<td>Een inspectiedienst draagt een maatregelendossier met een beveiligingsbeslissing aan ons over; de bekrachtiging moet binnen veertien dagen</td>
+<td>UC27</td>
+<td>UC29</td>
+</tr>
+<tr>
+<td><strong>T28 overdracht aanvaard</strong></td>
+<td>Het maatregelendossier is van ons</td>
+<td>UC29</td>
+<td>UC17, UC18</td>
 </tr>
 </tbody>
 </table>
@@ -1716,6 +1728,18 @@ beslissingen in <a href="../vhp-afstemming/"><code>vhp-afstemming.md</code></a>.
 <td>T25 → T26</td>
 </tr>
 <tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc29-overdracht-evalueren-en-bekrachtigen/usecase.md">UC29</a></td>
+<td>Overdracht evalueren en beslissing bekrachtigen</td>
+<td>kantoor</td>
+<td>T27 → T28, T14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc30-externe-beslissing-registreren/usecase.md">UC30</a></td>
+<td>Externe beslissing of extern stuk registreren</td>
+<td>kantoor</td>
+<td>maatregelen- of hersteldossier → T17 / T24</td>
+</tr>
+<tr>
 <td></td>
 <td><strong>Ondersteunend</strong> (veranderen de toestand van de keten niet; starten vanuit elke use case)</td>
 <td></td>
@@ -1799,6 +1823,12 @@ beslissingen in <a href="../vhp-afstemming/"><code>vhp-afstemming.md</code></a>.
     UC09 --&gt;|actiepunt afgesloten| UC26
     UC24 --&gt;|T25 verval of verjaring| UC28
     UC26 --&gt;|T24 / T25| UC28
+    UC27 --&gt;|T27| UC29["UC29 overdracht evalueren en bekrachtigen"]
+    UC29 --&gt;|T28| UC17
+    UC29 --&gt;|T14 bekrachtiging| UC20
+    UC17 --&gt;|T23| UC30["UC30 externe beslissing registreren"]
+    UC30 --&gt;|T17| UC24
+    UC30 --&gt;|T24 beroep| UC30
     UC28 --&gt;|T26| EINDE(("einde"))
     UC12 --&gt;|T12 geen verslag| EINDE
     style ADHOC fill:#f8b622,stroke:#2E5C8A,color:#000
@@ -1872,8 +1902,27 @@ beslissingen in <a href="../vhp-afstemming/"><code>vhp-afstemming.md</code></a>.
 <td>ja</td>
 <td>hersteldossier</td>
 </tr>
+<tr>
+<td>bekrachtigingsbeslissing</td>
+<td>UC29</td>
+<td>ja</td>
+<td>TH1 (of TH2), dan HHM</td>
+<td>ja (vervolgstap)</td>
+<td>maatregelendossier van een andere inspectiedienst</td>
+</tr>
+<tr>
+<td>uitvoerbaar gewaarmerkte beslissing</td>
+<td>UC26</td>
+<td>nee: de inhoud is al nagelezen</td>
+<td>wie de beslissing nam of bekrachtigde (Kaderdecreet, art. 70, §1)</td>
+<td>ja</td>
+<td>bestaande beslissing</td>
+</tr>
 </tbody>
 </table>
+<p>Maatregelen staan altijd in een eigen beslissing en bestuursdocument, nooit alleen in een waarschuwing,
+pv of verslag van vaststelling (beslisdocument, deel E). Stukken van anderen (dagvaarding, vonnis,
+beroepsbeslissing, akte van art. 85, §4) maakt de applicatie niet op: ze worden geregistreerd in UC30.</p>
 <p>Elk bestuursdocument wordt elektronisch opgemaakt en gekwalificeerd elektronisch ondertekend
 (Kaderdecreet, art. 4, §1).</p>
 <h2 id="te-bevestigen">Te bevestigen<a class="headerlink" href="#te-bevestigen" title="Permanent link">&para;</a></h2>

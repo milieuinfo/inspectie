@@ -801,6 +801,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a14-rol-in-het-vhp-toezichthouder-of-herstelinstantie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A14. Rol in het VHP: toezichthouder of herstelinstantie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a15-opvolging-van-de-betaling-van-een-dwangsom-orafin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A15. Opvolging van de betaling van een dwangsom (Orafin)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a13-beslissing-van-het-parket" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1511,6 +1533,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a14-rol-in-het-vhp-toezichthouder-of-herstelinstantie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A14. Rol in het VHP: toezichthouder of herstelinstantie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a15-opvolging-van-de-betaling-van-een-dwangsom-orafin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A15. Opvolging van de betaling van een dwangsom (Orafin)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a13-beslissing-van-het-parket" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1758,7 +1802,7 @@ hieronder &gt; userflows.</p>
 <tr>
 <td>A12</td>
 <td>Beveiliging door de toezichthouder</td>
-<td>voorstel</td>
+<td>voorstel (rechtgezet op 10/12/2026)</td>
 <td>business</td>
 </tr>
 <tr>
@@ -1768,21 +1812,33 @@ hieronder &gt; userflows.</p>
 <td>business</td>
 </tr>
 <tr>
-<td>B1–B14</td>
-<td>Praktische vragen uit de use cases</td>
-<td>5 met voorstel, 9 open</td>
+<td>A14</td>
+<td>Rol in het VHP: toezichthouder of herstelinstantie</td>
+<td>voorstel</td>
 <td>business</td>
 </tr>
 <tr>
-<td>C1–C7</td>
+<td>A15</td>
+<td>Opvolging van de betaling van een dwangsom (Orafin)</td>
+<td>uitgesteld</td>
+<td>business en IT</td>
+</tr>
+<tr>
+<td>B1–B15</td>
+<td>Praktische vragen uit de use cases</td>
+<td>5 met voorstel, 10 open</td>
+<td>business</td>
+</tr>
+<tr>
+<td>C1–C8</td>
 <td>Vragen aan het VHP</td>
-<td>C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4 en C7 open</td>
+<td>C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7 en C8 open</td>
 <td>VHP</td>
 </tr>
 <tr>
-<td>D1–D8</td>
+<td>D1–D10</td>
 <td>Thesaurus en model</td>
-<td>beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen</td>
+<td>beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2</td>
 <td>analyse (wijzelf)</td>
 </tr>
 <tr>
@@ -2050,8 +2106,20 @@ hieronder &gt; userflows.</p>
 <td>Omgevingshandhavingsbesluit, bijlage 5, art. 7</td>
 </tr>
 <tr>
-<td>mondelinge beveiligingsbeslissing: binnen 5 werkdagen schriftelijk, vervalt na 14 dagen zonder bekrachtiging</td>
-<td>Kaderdecreet, art. 67</td>
+<td>mondelinge beveiligingsbeslissing: binnen 5 werkdagen schriftelijk bevestigd</td>
+<td>Kaderdecreet, art. 67, §1</td>
+</tr>
+<tr>
+<td>beveiligingsbeslissing van een toezichthouder: vervalt na 14 dagen zonder bekrachtiging door een herstelinstantie (zie A12, A14)</td>
+<td>Kaderdecreet, art. 67, §2</td>
+</tr>
+<tr>
+<td>bekrachtigingsbeslissing: afschrift aan de adressanten binnen 2 werkdagen</td>
+<td>Kaderdecreet, art. 67, §2</td>
+</tr>
+<tr>
+<td>beroep bij het Handhavingscollege: 45 dagen na de kennisgeving</td>
+<td>Kaderdecreet, art. 102/2</td>
 </tr>
 <tr>
 <td>verval van de bestuurlijke sanctie: 5 jaar (misdrijf), 3 jaar (inbreuk), vanaf de afsluiting van het pv of verslag van vaststelling; stuiting en schorsing mogelijk</td>
@@ -2081,17 +2149,73 @@ hieronder &gt; userflows.</p>
 <li><em>Bestuursdwang</em> is ook een vorm van de beveiligingsbeslissing, naast het <em>bestuurlijk
     beveiligingsbevel</em> (Kaderdecreet, art. 65, §1 en §3); in die vorm mag de toezichthouder ze zelf
     toepassen (§2). Het VHP vraagt daarvoor de verplichte boolean <code>bestuursdwang</code>.</li>
-<li>Een mondelinge beslissing wordt binnen 5 werkdagen schriftelijk bevestigd en vervalt na 14 dagen
-    zonder <strong>bekrachtiging</strong> (art. 67): beide worden termijnen in UC24 (A11).</li>
+<li>Een mondelinge beslissing wordt binnen 5 werkdagen schriftelijk bevestigd (art. 67, §1).</li>
+<li>Een beveiligingsbeslissing <strong>van een toezichthouder</strong> vervalt als een bevoegde herstelinstantie ze
+    niet binnen 14 dagen <strong>bekrachtigt</strong> (art. 67, §2). Dat geldt voor elke beveiligingsbeslissing
+    van een toezichthouder, niet alleen voor een mondelinge. Wie zelf ook herstelinstantie is, neemt de
+    beslissing als herstelinstantie en hoeft niet te bekrachtigen (VHP-training <em>invoeren van
+    maatregelen</em>, dia 74). Of dat voor al onze toezichthouders geldt: A14. Beide termijnen bewaakt UC24
+    (A11).</li>
+<li>Wie de beslissing krijgt, wordt vooraf gehoord, tenzij de spoed dat verhindert (art. 67, §1). In
+    het VHP wordt dat een hoorzitting bij de beveiligingsbeslissing, ook als het horen ter plaatse
+    gebeurde.</li>
 <li>Het <em>stakingsbevel</em> (VCRO, oude dossiers) heeft als opvolger het bestuurlijk beveiligingsbevel.</li>
 <li><strong>Open.</strong> DABM art. 16.1.4 laat een beveiligingsmaatregel toe bij een aanzienlijk risico "ongeacht
   of er een misdrijf, inbreuk of een normschending bestaat of dreigt". Dat past niet in de keten
   <em>vastgesteld feit → maatregelendossier</em> van het VHP. Voorstel: voorlopig buiten scope, tot het VHP
   zegt hoe zo'n beslissing geregistreerd wordt (C4).</li>
-<li><strong>Gevolg.</strong> Begrippen <em>bestuurlijk beveiligingsbevel</em> en <em>bekrachtiging</em> in de thesaurus (opgenomen
-  op 10/12/2026); UC18 aanvullen.</li>
-<li><strong>Bron.</strong> Review 07/12/2026, B1.</li>
+<li><strong>Afgewezen lezing.</strong> <em>Alleen een mondelinge beslissing vervalt zonder bekrachtiging</em> (eerste
+  versie van dit punt): art. 67, §2 gaat over elke beveiligingsbeslissing van een toezichthouder.</li>
+<li><strong>Gevolg.</strong> Begrippen <em>beveiligingsbevel</em> en <em>bekrachtiging</em> in de thesaurus (opgenomen op
+  10/12/2026); UC18 aangevuld; een ontvangen beslissing bekrachtigen: UC29.</li>
+<li><strong>Bron.</strong> Review 07/12/2026, B1; Kaderdecreet, art. 67; VHP-training <em>invoeren van maatregelen</em>
+  (dia's 53, 61, 71, 74).</li>
+<li><strong>Status:</strong> voorstel; rechtgezet op 10/12/2026.</li>
+</ul>
+<h3 id="a14-rol-in-het-vhp-toezichthouder-of-herstelinstantie">A14. Rol in het VHP: toezichthouder of herstelinstantie<a class="headerlink" href="#a14-rol-in-het-vhp-toezichthouder-of-herstelinstantie" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Vraag.</strong> Registreert de applicatie maatregelen in het VHP als <strong>herstelinstantie</strong> of als
+  <strong>inspectiedienst</strong>? En is elke toezichthouder van het departement ook herstelinstantie?</li>
+<li><strong>Achtergrond.</strong> Het VHP laat een inspectiedienst alleen beveiligingsbeslissingen ingeven; een
+  herstelinstantie kan elke beslissing over publieke schade ingeven (VHP-training <em>invoeren van
+  maatregelen</em>, dia 49). De lijst van instrumenten van de business wijst de beveiliging toe aan
+  toezichthouder en herstelinstantie (<em>th &amp; hi</em>), het herstel (aanmaning, herstelprocedure,
+  herstelbevel, herstelschikking, …) alleen aan de herstelinstantie (<em>hi</em>). DABM, art. 16.1.3 bepaalt
+  wie herstelinstantie is; de use cases gingen ervan uit dat elke inspecteur van het departement dat is
+  (use cases, <em>Afspraken</em> A7), maar dat is niet zeker.</li>
+<li><strong>Voorstel.</strong></li>
+<li>De applicatie registreert als <strong>herstelinstantie</strong> wanneer de ingelogde toezichthouder die
+    bevoegdheid heeft, en anders als <strong>inspectiedienst</strong>. De bevoegdheid is een gegeven per gebruiker.</li>
+<li>Als herstelinstantie: geen bekrachtiging en geen overdracht voor eigen beslissingen; dezelfde
+    persoon kan van beveiliging naar herstel gaan (UC18, UC19).</li>
+<li>Als inspectiedienst: alleen een beveiligingsbeslissing (UC18); daarna een <strong>overdracht</strong> van het
+    maatregelendossier aan een bevoegde herstelinstantie, die binnen 14 dagen bekrachtigt (art. 67,
+    §2; UC29, variant <em>zelf overdragen</em>). Na de aanvaarding kan de inspectiedienst het dossier niet
+    meer wijzigen (dia 71).</li>
+<li><strong>Waarom.</strong> Zonder dit onderscheid gaat een herstelbeslissing van iemand die geen herstelinstantie
+  is naar het VHP, of vervalt een beveiligingsbeslissing omdat niemand ze bekrachtigt.</li>
+<li><strong>Afgewezen alternatief.</strong> <em>Altijd als herstelinstantie</em> (use cases, A7): alleen juist als elke
+  toezichthouder die bevoegdheid heeft.</li>
+<li><strong>Gevolg.</strong> Bevestigt de business dat elke toezichthouder herstelinstantie is, dan vervalt de
+  variant <em>zelf overdragen</em> in UC29 grotendeels en geldt de termijn van 14 dagen niet voor eigen
+  beslissingen. B11 hangt hiervan af.</li>
+<li><strong>Bron.</strong> Bespreking van het schema <em>Maatregelendossier</em> en de VHP-training, 10/12/2026; lijst van
+  instrumenten van de business.</li>
 <li><strong>Status:</strong> voorstel.</li>
+</ul>
+<h3 id="a15-opvolging-van-de-betaling-van-een-dwangsom-orafin">A15. Opvolging van de betaling van een dwangsom (Orafin)<a class="headerlink" href="#a15-opvolging-van-de-betaling-van-een-dwangsom-orafin" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Vraag.</strong> Volgt de applicatie op of een verbeurde dwangsom betaald is?</li>
+<li><strong>Beslist (10/12/2026).</strong> Binnen de scope: de titel opmaken, uitvoerbaar waarmerken en bezorgen
+  aan de gerechtsdeurwaarder (Kaderdecreet, art. 70; UC26). Voor individueel geïdentificeerde
+  adressanten is de uitvoerbaar gewaarmerkte beslissing zelf de titel voor de inning van verbeurde
+  dwangsommen; een dwangbevel is alleen nodig voor niet individueel geïdentificeerde adressanten of
+  derden (art. 70, §1, tweede lid). De invordering zelf doet de deurwaarder.</li>
+<li><strong>Voorstel.</strong> De applicatie geeft de uitvoerbaar gewaarmerkte titel en het verschuldigde bedrag door
+  aan <strong>Orafin</strong> (het boekhoudsysteem) en leest de betaalstatus terug, zodat UC24 een feit pas als afgehandeld ziet als
+  ook de dwangsom betaald is. Tot de beslissing staat Orafin niet als systeem in de use cases
+  (<em>Afspraken</em>, A6).</li>
+<li><strong>Status:</strong> uitgesteld: de keuze volgt na de eerste release.</li>
 </ul>
 <h3 id="a13-beslissing-van-het-parket">A13. Beslissing van het parket<a class="headerlink" href="#a13-beslissing-van-het-parket" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2201,8 +2325,8 @@ hieronder &gt; userflows.</p>
 <td>B11</td>
 <td>UC18</td>
 <td>Welke beslissingen over publieke schade neemt de inspectie zelf, en welke (dagvaarding, publieke herstelvordering) gaan via een andere dienst?</td>
-<td>—</td>
-<td>open</td>
+<td>Volgt uit A14: een herstelinstantie kan ze allemaal ingeven, ook de herstelvordering, de dagvaarding en een ontvangen gerechtelijke beslissing (UC30).</td>
+<td>voorstel</td>
 </tr>
 <tr>
 <td>B12</td>
@@ -2223,6 +2347,13 @@ hieronder &gt; userflows.</p>
 <td>UC94</td>
 <td>Welke indicatoren wil de HHM op teamniveau zien (aantal open dossiers, gemiddelde doorlooptijd, …)?</td>
 <td>—</td>
+<td>open</td>
+</tr>
+<tr>
+<td>B15</td>
+<td>UC24</td>
+<td>Wat is een <em>herinnering</em> (instrument 28 in de lijst van de business, zonder wettelijke grondslag, voor toezichthouder en herstelinstantie)? Waaraan herinnert ze, doet ze een termijn lopen, en gaat ze als stuk naar het VHP?</td>
+<td>Vermoeden: een brief na het verstrijken van de termijn van een waarschuwing of aanmaning, zonder nieuwe termijn met rechtsgevolg; een bestuursdocument zonder soort in het VHP, dat intern blijft.</td>
 <td>open</td>
 </tr>
 </tbody>
@@ -2248,7 +2379,7 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).</p>
 <tr>
 <td>C1</td>
 <td>Mag <code>vastgesteldFeitIds</code> van een maatregelendossier feiten uit meerdere handhavingsdossiers, of van een andere entiteit, bevatten?</td>
-<td>Ja, technisch wel. Bij <em>post Maatregelendossier</em> controleert het VHP alleen dat elk feit bestaat en dat onze entiteit toegang heeft tot alle feiten. Het hoeven geen feiten uit hetzelfde handhavingsdossier te zijn. Een feit van een andere entiteit kan erin als we er toegang toe hebben (zie C5). Verder moeten de belanghebbenden in de beslissingen ook op die feiten staan (<em>Proces – Toevoegen maatregelendossier</em>). De FAQ over maatregelen raadt bij één feit met meerdere pv's en overtreders één handhavingsdossier en één maatregelendossier aan. <strong>Gevolg:</strong> onze beperking tot feiten uit hetzelfde dossier (E, 08/12/2026) is een eigen keuze, geen regel van het VHP. Beslist op 10/12/2026: we houden die beperking.</td>
+<td>Ja, technisch wel. Bij <em>post Maatregelendossier</em> controleert het VHP alleen dat elk feit bestaat en dat onze entiteit toegang heeft tot alle feiten. Het hoeven geen feiten uit hetzelfde handhavingsdossier te zijn. Een feit van een andere entiteit kan erin als we er toegang toe hebben (zie C5). Verder moeten de belanghebbenden in de beslissingen ook op die feiten staan (<em>Proces – Toevoegen maatregelendossier</em>). De FAQ over maatregelen raadt bij één feit met meerdere pv's en overtreders één handhavingsdossier en één maatregelendossier aan. <strong>Gevolg:</strong> onze beperking tot feiten uit hetzelfde dossier (E, 08/12/2026) is een eigen keuze, geen regel van het VHP. Beslist op 10/12/2026: we houden die beperking. <strong>Herzien op 10/12/2026:</strong> we volgen het VHP; een maatregelendossier heeft één publieke schade, met feiten uit een of meer handhavingsdossiers, ook van een andere entiteit waartoe we toegang hebben (VHP-training <em>invoeren van maatregelen</em>, dia's 19–20; UC17).</td>
 <td>beantwoord, beslist</td>
 </tr>
 <tr>
@@ -2285,6 +2416,12 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).</p>
 <td>C7</td>
 <td>Hoe registreren we een beslissing op een onontvankelijk handhavingsverzoek als er geen vastgesteld feit is?</td>
 <td>Gedeeltelijk beantwoord. <em>Beslissing op handhavingsverzoek</em> is een beslissing over publieke schade. Daarvoor gelden deze voorwaarden: het stuk heeft het type <em>Beslissing op handhavingsverzoek</em>, er is minstens één adressant (als vermoedelijke overtreder of andere belanghebbende gekoppeld aan de publieke schade), elke publieke schade heeft een stuk van het type <em>Handhavingsverzoek</em> en minstens één rechtsbrononderdeel, en alleen een entiteit met het recht <em>Herstelinstantie</em> mag de beslissing toevoegen (<em>post PubliekeSchadeBeslissingen v2</em>; <em>Mogelijke stuktypes per concept</em>). Een beslissing zonder vastgesteld feit en zonder publieke schade is niet beschreven. <strong>Rest van de vraag:</strong> hoe registreren we een onontvankelijk verzoek als er geen feit is? En registreert de toezichthouder de beslissing, of de herstelinstantie (de FAQ meldt dat het departement die twee bevoegdheden opsplitst)? Zie A6.</td>
+<td>open</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Hoe registreren en bezorgen we een uitvoerbaar gewaarmerkt <strong>dwangbevel</strong> (Kaderdecreet, art. 70, §1, tweede lid: voor bedragen van niet individueel geïdentificeerde adressanten of derden)? Het VHP heeft stuktypes voor een <em>uitvoerbaar gewaarmerkte beslissing</em>, maar niet voor een dwangbevel, en een dwangbevel is geen beslissing over publieke schade.</td>
+<td>Niet nagekeken op Confluence. <strong>Voorstel:</strong> vragen of een dwangbevel als stuk bij de beslissing met de dwangsom kan, zodat de kennisgeving aan de gerechtsdeurwaarder via het VHP loopt (UC23, UC26); anders bezorgt de applicatie het buiten het VHP.</td>
 <td>open</td>
 </tr>
 </tbody>
@@ -2405,6 +2542,39 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
   dossier, geen <code>dossier:Dossier</code> (OSLO Dossier groepeert stukken; het stamdossier groepeert
   activiteiten en andere dossiers) en geen zaak, en het sluit nooit. Een klacht zonder gekende bron bestaat zonder
   stamdossier en wordt later gekoppeld. Nieuw begrip <em>exploitatielocatie</em>, met de definitie uit RIEPR. Waaraan het stamdossier hangt, blijft open (A4).</li>
+<li><strong>D9. Instrumenten van de business.</strong> De business werkt met een lijst van 28 instrumenten, één per
+  template (raadgeving, waarschuwing, aanmaning, herstelbevel met dwangsom, beveiligingsbevel met
+  dwangsom en bestuursdwang, …), met per instrument de instantie (toezichthouder, herstelinstantie of
+  beide) en het artikel. Die termen wijken soms af van de wet (<em>intentiebrief</em> voor de kennisgeving van
+  het voornemen, art. 53) en van het VHP (dat een herstelbevel met dwangsom doorgeeft als
+  hersteldossierbeslissing <em>herstelbevel</em> met <code>dwangsom.aanwezig</code>).
+  <strong>Beslist op 10/12/2026:</strong></li>
+<li>Voor de <strong>instrumenten van deze lijst</strong> is de term van de business de voorkeursterm
+    (<code>skos:prefLabel</code>), bij uitzondering op de regel van 03/12/2026 (eerst regelgeving). Voor alle
+    andere begrippen blijft de volgorde wet, business, VHP.</li>
+<li>De wettelijke term en de VHP-term worden <code>skos:altLabel</code>; de scopeNote zegt welke term uit de wet
+    en welke uit het VHP komt ("Wettelijke term: … VHP: …"). Het artikel staat in <code>dc:source</code>, de
+    koppeling naar het VHP-begrip in een SKOS-mapping (D2).</li>
+<li>Elke combinatie met een eigen template wordt een eigen begrip, smaller dan de bouwsteen
+    (<em>herstelbevel met dwangsom</em> <code>broader</code> <em>herstelbevel</em>, <code>related</code> <em>dwangsom</em>). De scopeNote zegt hoe
+    de combinatie naar het VHP gaat (beslissing en kenmerken).</li>
+<li><em>Bestuurlijk herstelbevel</em> en <em>bestuurlijk beveiligingsbevel</em> (de wettelijke termen) worden
+    <em>herstelbevel</em> en <em>beveiligingsbevel</em>; de IRI blijft.</li>
+<li>Of de lijst in het model een <strong>codelijst van de applicatie</strong> wordt (soort instrument of template),
+    volgt in fase 2. Het VHP heeft deze indeling niet, dus een eigen lijst is te verantwoorden, zolang
+    de doorgifte de VHP-codes en -kenmerken gebruikt. Dat is geen terugkeer van het begrip
+    <em>instrument</em> (vervallen op 02/12/2026): de lijst blijft een indeling van beslissingen en
+    bestuursdocumenten.</li>
+<li>Afgewezen: <em>alleen de bouwstenen opnemen</em> (herstelbevel, dwangsom, bestuursdwang): de business
+    moet in één oogopslag zien welke combinatie, en dus welk template, gebruikt is. <em>De wettelijke
+    term als voorkeursterm voor alle begrippen</em>: de business herkent haar instrumenten dan niet.</li>
+<li><strong>D10. Beroep.</strong> <strong>Beslist op 10/12/2026:</strong> één begrip <em>beroep</em>, met een smaller begrip per soort
+  beslissing waartegen het loopt, omdat de wet daar de instantie en de termijn aan hangt: tegen een
+  bestuurlijke herstelbeslissing (art. 98, 102/2), tegen een herstelschikking (art. 102/2) en tegen een
+  bestuurlijke beveiligingsbeslissing (art. 68, 102/2). Wie in beroep gaat (exploitant of derde) is een
+  gegeven bij het beroep, geen soort. De VHP-indeling (<em>administratief</em> of <em>gerechtelijk beroep
+  aangetekend</em>, <code>SoortVervolgstapEnum</code>) komt als mapping; <em>beroepsbeslissing</em> is een eigen begrip.
+  Afgewezen: de indeling van de business naar wie in beroep gaat (exploitant of derden) als soort.</li>
 </ul>
 <p>Verwerkt uit de review van 07/12/2026 (08/12/2026): Seveso-indeling als breder begrip van hoge- en
 lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en <em>aannemer</em> (deel E).</p>
@@ -2531,6 +2701,10 @@ lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en <em>aannemer</em>
 </tr>
 <tr>
 <td>10/12/2026</td>
+<td>Instrumenten van de business: hun term is de voorkeursterm, met de wettelijke en de VHP-term als synoniem; een begrip per combinatie met een eigen template (D9). Beroep: een begrip per soort beslissing waartegen het loopt (D10).</td>
+</tr>
+<tr>
+<td>10/12/2026</td>
 <td>D3, D4, D6 en D7 beslist en verwerkt: nieuwe definities van <em>vastgesteld feit</em>, <em>overtreder</em> en <em>handhavingsbeslissing</em> (VHP-betekenis, zonder het verborgen label <em>beslissing van het parket</em>); hoedanigheden als hoedanigheid, <em>vermoedelijke overtreder</em> en <em>andere belanghebbende</em> als rol; <em>zelfcontrole</em> topconcept; <em>stedenbouwkundige handeling</em> voorkeursterm; <em>inspecteur</em> verborgen label (vervangt het synoniem van 02/12/2026); vormregel voor definities.</td>
 </tr>
 </tbody>
@@ -2586,7 +2760,7 @@ lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en <em>aannemer</em>
 </tr>
 <tr>
 <td>08/12/2026</td>
-<td>Een maatregelendossier bevat alleen feiten uit zijn eigen handhavingsdossier en wordt pas aangemaakt als de feiten voor die publieke schade vastliggen. Bevestigd op 10/12/2026: het VHP laat feiten uit meerdere dossiers toe, de beperking is onze keuze (C1).</td>
+<td>Een maatregelendossier bevat alleen feiten uit zijn eigen handhavingsdossier en wordt pas aangemaakt als de feiten voor die publieke schade vastliggen. Bevestigd op 10/12/2026: het VHP laat feiten uit meerdere dossiers toe, de beperking is onze keuze (C1). (<em>Vervangen op 10/12/2026</em>, zie hieronder.)</td>
 </tr>
 <tr>
 <td>08/12/2026</td>
@@ -2603,6 +2777,14 @@ lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en <em>aannemer</em>
 <tr>
 <td>10/12/2026</td>
 <td>Locaties: een perceel met de capakey als <code>objectId</code>, adres, gebouw en gebouweenheid met de id's van het Gebouwen- en Adressenregister; coördinaten in Lambert 72 (EPSG:31370) (C2, C3).</td>
+</tr>
+<tr>
+<td>10/12/2026</td>
+<td>Een maatregelendossier heeft één publieke schade, met feiten uit een of meer handhavingsdossiers, ook van een andere entiteit waartoe we toegang hebben; het wordt pas aangemaakt als de feiten voor die publieke schade vastliggen (C1, herzien; UC17).</td>
+</tr>
+<tr>
+<td>10/12/2026</td>
+<td>Maatregelen staan altijd in een eigen beslissing en bestuursdocument, nooit alleen in een waarschuwing, pv of verslag van vaststelling, omdat ze in het maatregelenregister moeten verschijnen (VHP-training, dia 79; UC18).</td>
 </tr>
 <tr>
 <td>10/12/2026</td>
@@ -2670,6 +2852,22 @@ lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en <em>aannemer</em>
 <tr>
 <td>09/12/2026</td>
 <td>De tabel <em>Afspraken</em> in de <a href="../use-cases/">use cases</a>: één gebruikersdoel per use case, aansluiting via toestanden, scope van aanleiding tot het afsluiten van het handhavingsdossier, voorrangsregel, context, systemen en actoren.</td>
+</tr>
+<tr>
+<td>10/12/2026</td>
+<td>Een overdracht van een maatregelendossier ontvangen, aanvaarden of weigeren en de beslissing bekrachtigen wordt een use case (UC29); zelf overdragen is een variant (A14).</td>
+</tr>
+<tr>
+<td>10/12/2026</td>
+<td>Beslissingen en stukken van anderen (dagvaarding, gerechtelijke beslissing, beroep van een derde, beroepsbeslissing, akte van art. 85, §4) registreren we in één generieke use case: nakijken of ze al in het VHP staan, anders opladen (UC30).</td>
+</tr>
+<tr>
+<td>10/12/2026</td>
+<td>Uitvoering afdwingen: de titel uitvoerbaar waarmerken (en waar nodig een dwangbevel opmaken) en bezorgen aan de gerechtsdeurwaarder binnen de scope (UC26); de ambtshalve uitvoering en de invordering zelf erbuiten; de betaling opvolgen: A15.</td>
+</tr>
+<tr>
+<td>10/12/2026</td>
+<td>Hoorzitting en verweer zijn eigen stappen in het hersteldossier, het advies van de Vlaamse Herstelraad een stuk bij de publieke schade (UC19, UC18). Beroep: eerst de vervolgstap <em>beroep aangetekend</em>, daarna de beroepsbeslissing (UC26, UC30).</td>
 </tr>
 </tbody>
 </table>
