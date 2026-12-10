@@ -49,9 +49,9 @@ Raadgeving (inhoud, ontvangers), vaststellingen, actiepunten.
 
 ## VHP
 
-Een stuk met `typeBestuursdocument` = `SCHRIFTELIJKE_RAADGEVING`. Een vastgesteld feit van soort
-*controle geen schending* (de *dreigende schending*) vraagt een `handhavingsdossierId`; of een raadgeving
-een dossier opent of als los stuk gaat, staat in het beslisdocument (A1). Actiepunten uit een raadgeving
+Een stuk met `typeBestuursdocument` = `SCHRIFTELIJKE_RAADGEVING`. Een dreigende schending is geen
+vastgesteld feit en gaat niet naar het VHP; de raadgeving opent geen handhavingsdossier. Of ze als los
+stuk naar het VHP gaat, staat in het beslisdocument (A1). Actiepunten uit een raadgeving
 blijven intern: er is geen VHP-beslissing om een vervolgstap aan te hangen (`analyse/beslisdocument.md`, deel E).
 
 ## Bron

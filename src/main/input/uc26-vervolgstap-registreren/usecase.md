@@ -35,7 +35,8 @@ Een vervolgstap toevoegen aan een beslissing over publieke schade of een herstel
 | uitvoering niet vastgesteld | attest van niet-uitvoering | optioneel |
 | beroep, bekrachtiging, opheffing of hervorming | de overeenkomstige soort | ja |
 
-4. Als alle actiepunten van een feit uitgevoerd zijn: het feit is **afgehandeld** (herstel nagegaan).
+4. Met een attest van uitvoering of doorhaling is het spoor **herstel** van het feit gesloten. Het feit
+   is afgehandeld (T25) als ook het spoor sanctie gesloten is (UC27, UC28; beslisdocument, A3).
 
 ## Alternatieve en uitzonderingsscenario's
 
@@ -47,7 +48,7 @@ Een vervolgstap toevoegen aan een beslissing over publieke schade of een herstel
 | Eindtoestand | Volgende use case |
 |---|---|
 | **T24 vervolgstap geregistreerd** | UC28 (als het feit daarmee afgehandeld is) |
-| **T25 feit afgehandeld** | UC28 handhavingsdossier afsluiten |
+| **T25 feit afgehandeld** (als ook het spoor sanctie gesloten is) | UC28 handhavingsdossier afsluiten |
 
 ## Gegevens
 

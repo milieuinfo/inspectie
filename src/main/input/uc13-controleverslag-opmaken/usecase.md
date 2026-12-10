@@ -31,6 +31,8 @@ een controle hoeft geen verslag te hebben.
 
 - **Met schending**: het controleverslag bevat dan alleen wat *niet* tot een schending leidde (art. 9,
   §2); de schendingen gaan in een waarschuwing, pv of verslag van vaststelling.
+- **Dreigende schending**: komt als bevinding in het controleverslag, zo nodig met een raadgeving
+  (UC14; beslisdocument, A1).
 
 ## Eindtoestanden
 

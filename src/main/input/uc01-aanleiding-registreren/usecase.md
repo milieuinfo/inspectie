@@ -20,22 +20,26 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 
 ## Hoofdscenario
 
-1. De toezichthouder kiest het soort aanleiding: **proactief** (volgens planning, op basis van
-   voorgeschiedenis) of **reactief** (klacht, melding, incident).
+1. De toezichthouder kiest het soort aanleiding: **volgens planning** (op basis van voorgeschiedenis),
+   **klacht**, **melding** of **incident**. Of de controle die eruit volgt routinematig (proactief) of
+   niet-routinematig (reactief) is, leidt het systeem later af uit de aanleidingen van de controle.
 2. Hij zoekt het **stamdossier** op rechtspersoon (ondernemingsnummer), natuurlijke persoon of
    perceel. Bestaat het niet, dan maakt hij het aan (zie *alternatieven*).
 3. Hij registreert de gegevens van de aanleiding: datum van ontvangst, omschrijving, melder of klager
    (als belanghebbende met hoedanigheid *klager*), locatie, eventuele stukken (mail, foto).
 4. Hij duidt de inspectietypes aan die vermoedelijk nodig zijn (optioneel).
-5. Het systeem maakt een **taak** (UC92) aan het stamdossier en de aanleiding, met deadline en
+5. Het systeem maakt een **taak** (UC92) aan de aanleiding en, als dat er is, het stamdossier, met deadline en
    prioriteit, toegewezen aan een toezichthouder.
 
 ## Alternatieve en uitzonderingsscenario's
 
 - **2a. Geen stamdossier**: bv. een lozing zonder vergunning of een natuurlijke persoon. De
   toezichthouder maakt een nieuw stamdossier voor de rechtspersoon, natuurlijke persoon of het perceel.
+- **2b. Bron onbekend** (bv. een geurklacht zonder gekende bron): de aanleiding wordt zonder
+  stamdossier geregistreerd en later gekoppeld (beslisdocument, D8).
 - **3a. Aanleiding over een lopend dossier**: de aanleiding wordt gekoppeld aan het stamdossier; ze
-  wordt *geen* deel van een bestaand handhavingsdossier (nieuwe feiten openen altijd een nieuw dossier).
+  wordt *geen* deel van een bestaand handhavingsdossier. Of een vaststelling die eruit volgt een nieuw
+  feit is of bij een feit hoort dat blijft duren, beslist de toezichthouder bij de vaststelling (UC09).
 - **5a. Geen controle nodig** (bv. onterechte klacht): de taak wordt meteen afgehandeld (UC93) met een
   reden; de keten stopt.
 
@@ -54,7 +58,7 @@ Aanleiding (soort, datum, omschrijving), stamdossier, belanghebbende (klager), l
 - Kaderdecreet Vlaamse Handhaving, art. 96: *handhavingsverzoek* door derden die rechtstreeks in hun
   belangen geraakt worden. Een handhavingsverzoek is een bijzondere aanleiding; de beslissing erop
   is een beslissing over publieke schade (UC18).
-- Omgevingshandhavingsbesluit, bijlage 5: controleplan voor GPBV-installaties (proactieve aanleiding).
+- Omgevingshandhavingsbesluit, bijlage 5: controleplan voor GPBV-installaties (routinematige controle, aanleiding volgens planning).
 
 ## VHP
 
