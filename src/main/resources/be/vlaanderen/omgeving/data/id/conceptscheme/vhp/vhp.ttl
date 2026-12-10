@@ -1215,6 +1215,29 @@
     skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_regres_of_retentie> ;
     skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_regres_of_retentie> .
 
+# --- TypeSepotEnum -----------------------------------------------------------------------------
+
+<https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_sepot> a skos:ConceptScheme , owl:Ontology ;
+    skos:prefLabel "VHP: TypeSepotEnum"@nl ;
+    skos:definition "Waarden van TypeSepotEnum in de API van het Vlaams Handhavingsplatform."@nl ;
+    skos:scopeNote "Gebruikt in PostHandhavingsbeslissingSepotDto.type."@nl ;
+    dct:source <https://handhaving.api.test-vlaanderen.be/docs/dossier-module.yaml> ;
+    owl:versionInfo "R115" ;
+    skos:hasTopConcept <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_sepot/TECHNISCHE_SEPOT> ,
+        <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_sepot/OPPORTUNITEITSSEPOT> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_sepot/TECHNISCHE_SEPOT> a skos:Concept ;
+    skos:notation "TECHNISCHE_SEPOT" ;
+    skos:prefLabel "technische sepot"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_sepot> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_sepot> .
+
+<https://data.omgeving.vlaanderen.be/id/concept/vhp_type_sepot/OPPORTUNITEITSSEPOT> a skos:Concept ;
+    skos:notation "OPPORTUNITEITSSEPOT" ;
+    skos:prefLabel "opportuniteitssepot"@nl ;
+    skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_sepot> ;
+    skos:topConceptOf <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_type_sepot> .
+
 # --- PubliekeSchadeBeslissingType (afgeleid) ----------------------------------------------------
 
 <https://data.omgeving.vlaanderen.be/id/conceptscheme/vhp_publieke_schade_beslissing_type> a skos:ConceptScheme , owl:Ontology ;

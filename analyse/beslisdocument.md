@@ -20,6 +20,7 @@ heeft.
 | *beslist* | bevestigd, met datum (deel E) |
 | *deels beslist* | een deel is bevestigd; de statusregel zegt welk deel |
 | *uitgesteld* | besproken, de keuze volgt later |
+| *beantwoord* | een vraag aan het VHP, beantwoord uit zijn documentatie (bron en datum bij het punt) |
 
 Na een beslissing: het punt gaat met datum naar deel E, de thesaurus, de werkdocumenten en de use
 cases worden aangepast, en de afgewezen alternatieven blijven hier staan.
@@ -47,9 +48,10 @@ hieronder > userflows.
 | A10 | Ontvangers en privacy | voorstel | business |
 | A11 | Planning en wettelijke termijnen | voorstel | business |
 | A12 | Beveiliging door de toezichthouder | voorstel | business |
+| A13 | Beslissing van het parket | voorstel | business |
 | B1–B14 | Praktische vragen uit de use cases | 5 met voorstel, 9 open | business |
-| C1–C7 | Vragen aan het VHP | open | VHP |
-| D1–D8 | Thesaurus en model | D2 en D8 beslist; D1, D3, D5 en D6 deels; de rest voorstel | analyse (wijzelf) |
+| C1–C7 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4 en C7 open | VHP |
+| D1–D8 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen | analyse (wijzelf) |
 | E | Beslist | — | — |
 
 ---
@@ -106,8 +108,11 @@ hieronder > userflows.
     - er een andere vermoedelijke overtreder is (bv. na een overname);
     - er al een beslissing is over het vorige feit.
   - Vóór het aanmaken van een dossier zoekt de applicatie in het VHP (`handhavingsdossiers/zoeken`)
-    of er al een dossier over dezelfde feiten bestaat, bv. van de politie; dat maken we niet
-    opnieuw aan.
+    of er al een dossier over dezelfde feiten bestaat; dat maken we niet opnieuw aan. Die zoekactie
+    vindt alleen dossiers waartoe we toegang hebben: onze eigen dossiers, en dossiers waaraan een
+    andere entiteit (bv. de politie) ons toevoegde. Wordt een dossier van een andere entiteit buiten
+    de applicatie gevonden (bv. in de handhavingsbibliotheek), dan vraagt de toezichthouder toegang
+    aan of maakt hij een eigen dossier (C5, beslist op 10/12/2026).
   - **Correcties.** Soort, omschrijving, datum en periode van een feit worden met een wijziging
     verbeterd. Staat een feit in het verkeerde dossier, dan wordt het verwijderd en opnieuw
     aangemaakt, alleen zolang er geen maatregelendossier aan hangt en het pv niet verstuurd is;
@@ -124,7 +129,7 @@ hieronder > userflows.
   kan, en niet meer mogelijk zodra een maatregelendossier of een verstuurd pv eraan hangt.
 - **Gevolg.** Verfijnt de beslissing van 03/12/2026 (E, *nieuwe feiten altijd in een aanvankelijk
   stuk*): een feit dat nog loopt, is geen nieuw feit. UC16 en UC09 krijgen een stap *bestaand dossier
-  zoeken*; de uitwerking daarvan hangt af van C5. Eén vastgesteld feit met meerdere vaststellingen:
+  zoeken*, uitgewerkt na C5 (10/12/2026). Eén vastgesteld feit met meerdere vaststellingen:
   zie D3.
 - **Bron.** Review 07/12/2026, A4; bespreeklijst thesaurus 08/12/2026, K4 en punten 8, 9 en 13.
 - **Status:** beslist op 08/12/2026.
@@ -224,7 +229,8 @@ hieronder > userflows.
 - **Waarom.** Een handhavingsverzoek heeft eigen voorwaarden voor ontvankelijkheid, een
   beslistermijn, een eigen beslissing in het VHP en een plaats in het maatregelenregister. Als klacht
   geregistreerd wordt de termijn niet opgevolgd.
-- **Gevolg.** Nieuw begrip in de thesaurus; UC01 en UC24 aanvullen. De andere punten over de
+- **Gevolg.** Nieuw begrip in de thesaurus (opgenomen op 10/12/2026, met de definitie uit art. 96;
+  als soort aanleiding pas na de beslissing over dit punt); UC01 en UC24 aanvullen. De andere punten over de
   aanleiding uit de review zijn verwerkt op 08/12/2026 (soort, meerdere aanleidingen per controle,
   *geplande controle* geschrapt).
 - **Bron.** Review 07/12/2026, B4.
@@ -316,9 +322,30 @@ hieronder > userflows.
   of er een misdrijf, inbreuk of een normschending bestaat of dreigt". Dat past niet in de keten
   *vastgesteld feit → maatregelendossier* van het VHP. Voorstel: voorlopig buiten scope, tot het VHP
   zegt hoe zo'n beslissing geregistreerd wordt (C4).
-- **Gevolg.** Begrippen *bestuurlijk beveiligingsbevel* en *bekrachtiging* in de thesaurus; UC18
-  aanvullen.
+- **Gevolg.** Begrippen *bestuurlijk beveiligingsbevel* en *bekrachtiging* in de thesaurus (opgenomen
+  op 10/12/2026); UC18 aanvullen.
 - **Bron.** Review 07/12/2026, B1.
+- **Status:** voorstel.
+
+### A13. Beslissing van het parket
+
+- **Vraag.** Wil de toezichthouder de beslissing van het parket over een vastgesteld feit zien, en
+  waar komt die vandaan?
+- **Achtergrond.** Een *handhavingsbeslissing* heeft sinds 10/12/2026 de betekenis van het VHP (D6):
+  een bestuurlijke vervolging, een (bestuurlijk) sepot of een opsporingsonderzoek kan alleen een
+  beboetingsinstantie invoeren, een onmiddellijke inning alleen een inspectiedienst (VHP-documentatie,
+  post Handhavingsbeslissing, geraadpleegd op 10/12/2026). Het parket voert er geen in. Het domeinmodel
+  noemt de entiteit wel *beslissing parket*. Het parket zit in de keten vóór de beboetingsinstantie:
+  een misdrijf dat het openbaar ministerie niet strafrechtelijk afhandelt of niet binnen de termijn
+  meldt, gaat naar de beboetingsinstantie (Kaderdecreet, art. 38).
+- **Voorstel.** De toezichthouder volgt het gevolg van een vastgesteld feit via de
+  handhavingsbeslissingen van het VHP (UC27). Een beslissing van het parket om zelf strafrechtelijk
+  te vervolgen komt alleen binnen als stuk in het VHP (een bestuursdocument van het parket, D1), niet
+  als handhavingsbeslissing; de applicatie leest dat stuk zoals elk ander. Geen eigen begrip of
+  registratie voor de beslissing van het parket.
+- **Gevolg.** Bevestigt de business het voorstel, dan blijft UC27 zoals het is. Wil ze de beslissing
+  van het parket apart zien, dan eerst nagaan of het VHP die doorgeeft (deel C).
+- **Bron.** D6, 10/12/2026.
 - **Status:** voorstel.
 
 ---
@@ -349,17 +376,20 @@ dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen 
 
 ## 4. Deel C: vragen aan het VHP
 
-| Punt | Vraag | Waarom |
-|---|---|---|
-| C1 | Mag `vastgesteldFeitIds` van een maatregelendossier feiten uit meerdere handhavingsdossiers, of van een andere entiteit, bevatten? | Publieke schade door feiten in meerdere dossiers, bv. een nieuw feit na een overname of een feit van de politie (A2). Wij beperken ons intussen tot feiten uit hetzelfde dossier (E, 08/12/2026). |
-| C2 | Welk basisregister hoort bij `perceel.objectId` in `PostLocatieDto`? | Locaties volgen de registratie in het VHP (E, 03/12/2026, *locaties*). |
-| C3 | In welk coördinatenstelsel staan de coördinaten van een `PointDto`? | Idem. |
-| C4 | Hoe wordt een beveiligingsmaatregel zonder vastgesteld feit (DABM, art. 16.1.4) geregistreerd? Is *controle geen schending* bedoeld als drager van zo'n beslissing? | A12. |
-| C5 | Mogen wij een stuk koppelen aan een feit dat een andere entiteit (bv. de politie) aanmaakte? Geven de zoekfuncties ook dossiers van andere entiteiten terug? | Bestaand dossier eerst opzoeken (A2). |
-| C6 | Is `referentieVlaamseCodexArtikel` het artikel-id van de Codex? | Tabel van ELI naar Codex-artikel (D5). |
-| C7 | Hoe registreren we een beslissing op een onontvankelijk handhavingsverzoek als er geen vastgesteld feit is? | A6. |
+Nagekeken op 10/12/2026 in de API-specificatie (release R115, `analyse/bronnen/vhp/`) en op
+[Confluence](https://vo-ajh.atlassian.net/wiki/spaces/VH/overview?homepageId=12550999). Vijf vragen
+zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. De voorstellen die volgden uit C1, C5
+en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 
-Status: open.
+| Punt | Vraag | Antwoord uit de documentatie | Status |
+|---|---|---|---|
+| C1 | Mag `vastgesteldFeitIds` van een maatregelendossier feiten uit meerdere handhavingsdossiers, of van een andere entiteit, bevatten? | Ja, technisch wel. Bij *post Maatregelendossier* controleert het VHP alleen dat elk feit bestaat en dat onze entiteit toegang heeft tot alle feiten. Het hoeven geen feiten uit hetzelfde handhavingsdossier te zijn. Een feit van een andere entiteit kan erin als we er toegang toe hebben (zie C5). Verder moeten de belanghebbenden in de beslissingen ook op die feiten staan (*Proces – Toevoegen maatregelendossier*). De FAQ over maatregelen raadt bij één feit met meerdere pv's en overtreders één handhavingsdossier en één maatregelendossier aan. **Gevolg:** onze beperking tot feiten uit hetzelfde dossier (E, 08/12/2026) is een eigen keuze, geen regel van het VHP. Beslist op 10/12/2026: we houden die beperking. | beantwoord, beslist |
+| C2 | Welk basisregister hoort bij `perceel.objectId` in `PostLocatieDto`? | Bij een perceel is `objectId` de **capakey**, in de vorm `00000A0000-00A000` of `00000A0000/00A000`. Het VHP controleert dat het perceel bestaat en niet gehistoreerd is (via de Capakey-dienst en het Gebouwen- en Adressenregister). Adres, gebouw en gebouweenheid gebruiken de object-id's van het **Gebouwen- en Adressenregister**. Een locatie in Brussel kan alleen als niet-gespecificeerde locatie (*post VastgesteldFeitLocaties*; Release 27; *Geïntegreerde Vlaamse Bouwstenen*). | beantwoord |
+| C3 | In welk coördinatenstelsel staan de coördinaten van een `PointDto`? | **Lambert 72** (EPSG:31370). Bij `center` moeten x en y tussen 20000 en 300000 liggen, met een punt of een komma voor de decimalen. Een `boundingBox` heeft minstens vier punten, en het eerste punt is gelijk aan het laatste (*post VastgesteldFeitLocaties*). De GET-dto's geven ook `boundingBoxWkt` terug als `SRID=31370;POLYGON(…)`. **Gevolg:** in de data een `geo:wktLiteral` met de CRS-IRI van EPSG:31370 (R11). | beantwoord |
+| C4 | Hoe wordt een beveiligingsmaatregel zonder vastgesteld feit (DABM, art. 16.1.4) geregistreerd? Is *controle geen schending* bedoeld als drager van zo'n beslissing? | Gedeeltelijk beantwoord. Een *bestuurlijke beveiligingsbeslissing* is een beslissing over publieke schade, en een inspectiedienst mag ze toevoegen (*post PubliekeSchadeBeslissingen v2*). Daarvoor is een publieke schade nodig in een maatregelendossier, en dat dossier ontstaat "steeds op basis van reeds vastgestelde feiten" (*Proces – Toevoegen maatregelendossier*). Een beveiliging zonder plaats kan wel, met *rechtstreekse impact op onroerende goederen* = nee; de FAQ over maatregelen geeft een stakingsbevel aan een persoon als voorbeeld. Over *Controle – geen schending* zegt het VHP alleen dat zo'n feit nooit in een handhavingsbeslissing komt (Release 21), niet dat het een beveiliging kan dragen. **Rest van de vraag:** mag een maatregelendossier steunen op een feit van het type *Controle – geen schending*? `vastgesteldFeitIds` is verplicht, maar de specificatie geeft geen minimum. Zie A12. | open |
+| C5 | Mogen wij een stuk koppelen aan een feit dat een andere entiteit (bv. de politie) aanmaakte? Geven de zoekfuncties ook dossiers van andere entiteiten terug? | Alleen als we toegang hebben. In de aansluitertoepassing ziet een entiteit de dossiers die ze zelf aanmaakte, en de dossiers waaraan ze werd toegevoegd als beboetings- of herstelinstantie of als `dossierverantwoordelijke` (*Structuur van het VHP*). Een stuk koppelen aan een feit vraagt toegang tot het feit en tot het stuk (*post VastgesteldFeitStuk*). Toegang tot een stuk krijgen we via het eigen dossier of via een kennisgeving (*get Stukken v3*). Dossiers van andere entiteiten raadpleeg je in de handhavingsbibliotheek: een venster in de gebruikersinterface, per besluit van de Vlaamse Regering en op basis van *need to know*. Afgeleid: de zoekfuncties van de aansluiter-API (`…/zoeken`) geven alleen dossiers terug waartoe we toegang hebben. Confluence zegt dat niet letterlijk. **Gevolg:** de stap *bestaand dossier zoeken* (A2, UC22 stap 1) vindt een dossier van de politie alleen als de politie ons eraan toevoegde. Beslist op 10/12/2026: die stap zoekt in onze eigen dossiers. Wordt een dossier van een andere entiteit buiten de applicatie gevonden, dan vraagt de toezichthouder toegang aan of maakt hij een eigen dossier (A2). | beantwoord, beslist |
+| C6 | Is `referentieVlaamseCodexArtikel` het artikel-id van de Codex? | Ja. `artikelId` en `documentId` moeten bestaan in de Vlaamse Codex: het VHP controleert ze sinds v2 bij de Codex-API (`codex.opendata.api.vlaanderen.be/api/WetgevingArtikel/<id>`). Het VHP verwacht een artikel met de strafbepaling én het inhoudelijke artikel, waarvan minstens één uit een basisdecreet (DABM = 1002838, VCRO = 1018245). Lokale regelgeving: verwijs naar het artikel van het decreet dat erover gaat, en zet de lokale bepaling als tekst in `omschrijving` (*post VastgesteldFeitRechtsbrononderdeel V2*; *FAQ – gebruik van het VHP*). **Gevolg voor D5:** voor een bijzondere vergunningsvoorwaarde of een RUP-voorschrift volgen we dezelfde werkwijze. Beslist op 10/12/2026: we verwijzen naar het artikel van het decreet dat de voorwaarde of het voorschrift afdwingbaar maakt, en de voorwaarde komt als tekst in `omschrijving` (D5). | beantwoord, beslist |
+| C7 | Hoe registreren we een beslissing op een onontvankelijk handhavingsverzoek als er geen vastgesteld feit is? | Gedeeltelijk beantwoord. *Beslissing op handhavingsverzoek* is een beslissing over publieke schade. Daarvoor gelden deze voorwaarden: het stuk heeft het type *Beslissing op handhavingsverzoek*, er is minstens één adressant (als vermoedelijke overtreder of andere belanghebbende gekoppeld aan de publieke schade), elke publieke schade heeft een stuk van het type *Handhavingsverzoek* en minstens één rechtsbrononderdeel, en alleen een entiteit met het recht *Herstelinstantie* mag de beslissing toevoegen (*post PubliekeSchadeBeslissingen v2*; *Mogelijke stuktypes per concept*). Een beslissing zonder vastgesteld feit en zonder publieke schade is niet beschreven. **Rest van de vraag:** hoe registreren we een onontvankelijk verzoek als er geen feit is? En registreert de toezichthouder de beslissing, of de herstelinstantie (de FAQ meldt dat het departement die twee bevoegdheden opsplitst)? Zie A6. | open |
 
 ---
 
@@ -380,7 +410,10 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
   documenttype (D2). Elk heeft eigen regels (Kaderdecreet, art. 9, §2–§5 voor het pv en de verslagen; art. 10 voor de
   raadgeving en de waarschuwing; art. 49 voor de aanmaning), dus wellicht klassen (R18).
   De *hoedanigheid van agent of officier van gerechtelijke politie* (art. 8) wordt een apart begrip,
-  los van de hoedanigheid in de VHP-betekenis.
+  los van de hoedanigheid in de VHP-betekenis. Beslist op 10/12/2026: de begrippen staan in de
+  thesaurus, met een definitie afgeleid uit het artikel dat ze regelt (*stuk* uit het glossarium
+  van het VHP); *proces-verbaal* en de drie verslagen met `broader` *bestuursdocument*. Of ze klassen
+  worden (R18), volgt in fase 2. **Status:** beslist.
 - **D2. SKOS-mappings.** Beslist op 08/12/2026: `exactMatch` voor hetzelfde soort ding met dezelfde
   omvang; `broadMatch` of `narrowMatch` voor hetzelfde soort ding, ruimer of enger; `relatedMatch`
   voor een ander soort ding (een instantie en een rol, een handeling en een documenttype);
@@ -393,16 +426,31 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
   *Vaststelling* scheiden in de handeling (waarnemen) en het vastgelegde resultaat. Beslist op
   08/12/2026 (K4): meerdere vaststellingen, op verschillende tijdstippen, kunnen bij hetzelfde
   vastgesteld feit horen (A2).
+  **Beslist op 10/12/2026:** de voorgestelde definitie, met de doorgifte aan het VHP in de scopeNote;
+  geen eigen codelijst voor de soort, die is de VHP-waarde (`VastgesteldFeitSoortEnum`), en misdrijf,
+  inbreuk en normschending blijven onder *gedraging* zoals in de wet; *vaststelling* blijft één
+  begrip, de scopeNote zegt dat het woord zowel het waarnemen als het vastgelegde aanduidt, en het
+  model scheidt die twee in de datavoorbeelden (observatie en resultaat). Afgewezen: een eigen
+  codelijst; een tweede begrip voor het resultaat (*bevinding*), dat een eigen vondst zou zijn.
 - **D4. Controle en zelfcontrole.** *Zelfcontrole* heeft twee betekenissen: de metingen van de
   exploitant (het begrip) en het nakijken ervan door de toezichthouder (een soort controle in het
   domeinmodel, zonder begrip). *Zelfcontrole* heeft geen `broader` en geen `topConceptOf`. Voorstel
   voor de datavoorbeelden: één controle per exploitatie, met een of meer aanleidingen en
   inspectietypes.
+  **Beslist op 10/12/2026:** *zelfcontrole* wordt een topconcept; het nakijken ervan krijgt geen
+  eigen begrip, het is een controle met dat kenmerk (of het een inspectietype wordt, volgt bij de
+  datavoorbeelden); uitgangspunt voor de datavoorbeelden is één controle per bezoek aan een
+  exploitatie, met een of meer aanleidingen en inspectietypes. Afgewezen: één controle per
+  inspectietype of per installatie.
 - **D5. Afwijkingen tegenover het VHP.** Beslist op 08/12/2026: een hersteldossier heeft in het VHP
   precies één `adressantId`, dus bij meerdere overtreders meerdere hersteldossiers; dat komt in de
-  scopeNote. Voorstel voor de rest: het begrip *adressant* ontbreekt. Het VHP vraagt bij een rechtsbrononderdeel een Codex-document en
-  -artikel: een bijzondere vergunningsvoorwaarde of een RUP-voorschrift heeft er geen; een tabel van
-  ELI naar Codex-artikel aanleggen en beslissen naar welke bepaling die verwijzen.
+  scopeNote. Het begrip *adressant* staat in de thesaurus, met de definitie uit het glossarium van het VHP (10/12/2026). Het VHP vraagt bij een rechtsbrononderdeel een Codex-document en
+  -artikel (C6). Een tabel van ELI naar Codex-artikel aanleggen. Beslist op 10/12/2026 (C6): een
+  bijzondere vergunningsvoorwaarde of een RUP-voorschrift heeft geen Codex-artikel; we verwijzen naar
+  het artikel van het decreet dat de voorwaarde of het voorschrift afdwingbaar maakt, en de voorwaarde
+  of het voorschrift komt als tekst in `omschrijving`, zoals het VHP vraagt voor lokale regelgeving.
+  **Status:** beslist; de tabel van ELI naar Codex-artikel wordt aangelegd bij het eerste datavoorbeeld
+  met een rechtsbrononderdeel.
 - **D6. Definities.**
   - *Overtreder*: "betrokken bij" dekt ook de klager; liever art. 27, §1: wie het feit "uitgevoerd, er
     opdracht toe gegeven of er medewerking aan verleend" heeft.
@@ -419,6 +467,17 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
     `exactMatch` naar een VHP-rol terwijl hun definitie een belanghebbende beschrijft; dat klopt pas
     met de definitie "rol van een belanghebbende die …". *Stamdossier*: zie A4.
   - *GPBV-installatie* `broader` *installatie*: indeling tussen definities uit twee bronnen.
+  - **Beslist op 10/12/2026:** *overtreder* naar art. 27, §1 (uitgevoerd, opdracht gegeven of
+    medewerking verleend), uitgebreid tot de normschending (art. 47). *Handhavingsbeslissing* in de
+    betekenis van het VHP: een beslissing van de beboetingsinstantie (bestuurlijke vervolging,
+    bestuurlijk sepot of opsporingsonderzoek) of van de toezichthouder bij een onmiddellijke inning;
+    het verborgen label *beslissing van het parket* vervalt (zie A13). Het sepot van het VHP is het
+    bestuurlijk sepot (`exactMatch`), technisch of opportuniteitssepot (`TypeSepotEnum`, nu ook in
+    `vhp.ttl`). De zeven engere begrippen van *hoedanigheid* zijn als hoedanigheid gedefinieerd;
+    *vermoedelijke overtreder* en *andere belanghebbende* als rol van een belanghebbende.
+    *GPBV-installatie* blijft onder *installatie*, de scopeNote noemt de twee bronnen. Afgewezen: de
+    ruimere betekenis van *handhavingsbeslissing* (parket en beboetingsinstantie); `relatedMatch` in
+    plaats van een nieuwe definitie voor de rollen.
 - **D7. Kleine punten.**
   - *Kadastraal perceel* is `related` *hoedanigheid*: bedoeld is wellicht *locatie*.
   - *Vergunninghouder*: "van een begin- tot een einddatum", terwijl een omgevingsvergunning voor
@@ -431,17 +490,28 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
   - *Inperkende maatregel*: `related` *publieke herstelmaatregel* (art. 48, §4, art. 52).
   - *Normschending*: de lokale teksten duiden er geen aan; vermelden in de scopeNote.
   - *Hoge- en lagedrempelinrichting*: de definities staan als letterlijk, maar zijn licht herschreven.
-  - *Attest van doorhaling* (art. 85, §3) ontbreekt naast het attest van uitvoering.
+  - *Attest van doorhaling* (art. 85, §3) naast het attest van uitvoering: opgenomen op 10/12/2026.
   - DABM art. 16.1.1: de lokale kopie geldt tot 02/12/2026; opnieuw ophalen.
   - Vorm: definities nu eens met, dan zonder lidwoord; altLabels die alleen een meervoud zijn;
     `narrower` bij slechts enkele hiërarchieën.
+  - **Beslist op 10/12/2026:** *klasse* blijft de voorkeursterm (*indelingsklasse* staat in geen
+    enkele regelgeving en zou een eigen term zijn; afgewezen); *stedenbouwkundige handeling* wordt
+    de voorkeursterm, met *handeling* als synoniem (de IRI blijft); *inspecteur* een verborgen label
+    van *toezichthouder*; hoge- en lagedrempelinrichting woord voor woord uit het
+    samenwerkingsakkoord; *kadastraal perceel* `related` *locatie*; *vergunninghouder* zonder begin-
+    en einddatum (art. 68 en 79 in de scopeNote); *inperkende maatregel* `related` *publieke
+    herstelmaatregel*; *normschending*: nagekeken, geen tekst in onze bronnen wijst normschendingen
+    aan. Vorm: een letterlijke definitie blijft zoals de bron ze schrijft, een afgeleide begint
+    zonder lidwoord, in het enkelvoud (regel in de kop van de TTL); geen `narrower` meer. Het DABM
+    is op 10/12/2026 opnieuw opgehaald: alleen art. 16.1.1 is gewijzigd, de gebruikte definities
+    niet.
 - **D8. Stamdossier in het model.** Beslist op 08/12/2026: het stamdossier is een eigen soort
   dossier, geen `dossier:Dossier` (OSLO Dossier groepeert stukken; het stamdossier groepeert
   activiteiten en andere dossiers) en geen zaak, en het sluit nooit. Een klacht zonder gekende bron bestaat zonder
   stamdossier en wordt later gekoppeld. Nieuw begrip *exploitatielocatie*, met de definitie uit RIEPR. Waaraan het stamdossier hangt, blijft open (A4).
 
 Verwerkt uit de review van 07/12/2026 (08/12/2026): Seveso-indeling als breder begrip van hoge- en
-lagedrempelinrichting; geschrapte VCRO-bouwtermen en *aannemer*.
+lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en *aannemer* (deel E).
 
 ---
 
@@ -478,6 +548,10 @@ Kort, met de datum. De volledige afweging staat in de git-geschiedenis van het
 | 08/12/2026 | *Handhavingsdossier* heeft één betekenis, die van het VHP (D6). *Dreigende schending* is geen soort vastgesteld feit (A1). |
 | 08/12/2026 | Het stamdossier is een eigen soort dossier dat nooit sluit; een klacht zonder gekende bron bestaat zonder stamdossier en wordt later gekoppeld; nieuw begrip *exploitatielocatie* (D8). Waaraan het hangt, blijft open (A4). |
 | 08/12/2026 | Belanghebbende, VHP-rol en hoedanigheid zijn drie aparte dingen: één VHP-rol per feit, 0..n hoedanigheden (A5). |
+| 08/12/2026 | Voorlopig geschrapt (review van 07/12/2026): de VCRO-termen *bouwvolume*, *herbouwen*, *hoofdzakelijk vergund*, *onderhoudswerk*, *publiciteitsinrichting*, *stabiliteitswerk*, *verbouwen*, *verkavelen*, *verkrot*, *zonevreemde constructie* en *vergunningenregister*, en de hoedanigheid *aannemer*. Ze komen terug zodra een use case of datavoorbeeld ze nodig heeft. |
+| 10/12/2026 | Nieuwe begrippen uit het Kaderdecreet, met een definitie afgeleid uit het artikel dat ze regelt: *stuk*, *proces-verbaal*, *verslag van vaststelling*, *controleverslag*, *administratief verslag*, *raadgeving*, *waarschuwing*, *aanmaning*, *hoedanigheid van agent of officier van gerechtelijke politie* (D1), *handhavingsverzoek* (A6), *bestuurlijk beveiligingsbevel* en *bekrachtiging* (A12), *adressant* (D5) en *attest van doorhaling* (D7). |
+| 10/12/2026 | Begrippen uit het domeinmodel en de use cases toegevoegd, met een definitie uit de regelgeving of een model (letterlijk of afgeleid): *maatregel* (breder dan *beveiligingsmaatregel* en *publieke herstelmaatregel*), *vestigingseenheid*, *vergunde toestand*, *rubriek*, *advies* (voorstel: het advies in de vergunningsprocedure), *autorisatie* en *aanwezigheid van een stof* (REACH), *emissiegrenswaarde*, *lozingsnorm*, *monsterneming*, *monster* (synoniem *staal*), *recipiënt*, *verslag van monsterneming* (synoniem *monsternameverslag*) en *analyseverslag*. Niet opgenomen: *natuurlijke persoon*, *rechtspersoon* (gegevens uit MAGDA en de VKBO) en *stukonderdeel* (modelterm). |
+| 10/12/2026 | D3, D4, D6 en D7 beslist en verwerkt: nieuwe definities van *vastgesteld feit*, *overtreder* en *handhavingsbeslissing* (VHP-betekenis, zonder het verborgen label *beslissing van het parket*); hoedanigheden als hoedanigheid, *vermoedelijke overtreder* en *andere belanghebbende* als rol; *zelfcontrole* topconcept; *stedenbouwkundige handeling* voorkeursterm; *inspecteur* verborgen label (vervangt het synoniem van 02/12/2026); vormregel voor definities. |
 
 ### Afstemming met het VHP
 
@@ -493,8 +567,12 @@ Kort, met de datum. De volledige afweging staat in de git-geschiedenis van het
 | 08/12/2026 | Een handhavingsdossier begint met het eerste stuk over nieuwe feiten: een waarschuwing, een aanvankelijk pv of een verslag van vaststelling. Een dreigende schending gaat niet naar het VHP (A1). |
 | 08/12/2026 | Een feit dat blijft duren, is één vastgesteld feit; wanneer een nieuw feit ontstaat en hoe we corrigeren (A2). |
 | 08/12/2026 | Afsluiten per feit in twee sporen, sanctie en herstel; de applicatie stelt de afsluiting voor, de gebruiker bevestigt (A3). |
-| 08/12/2026 | Een maatregelendossier bevat alleen feiten uit zijn eigen handhavingsdossier en wordt pas aangemaakt als de feiten voor die publieke schade vastliggen (zie ook C1). |
+| 08/12/2026 | Een maatregelendossier bevat alleen feiten uit zijn eigen handhavingsdossier en wordt pas aangemaakt als de feiten voor die publieke schade vastliggen. Bevestigd op 10/12/2026: het VHP laat feiten uit meerdere dossiers toe, de beperking is onze keuze (C1). |
 | 08/12/2026 | Een hersteldossier heeft in het VHP één adressant: bij meerdere overtreders meerdere hersteldossiers (D5). |
+| 10/12/2026 | *Bestaand dossier zoeken* zoekt in de dossiers waartoe we in het VHP toegang hebben; een dossier van een andere entiteit buiten de applicatie gevonden: toegang aanvragen of een eigen dossier maken (C5, A2). |
+| 10/12/2026 | Een bijzondere vergunningsvoorwaarde of een RUP-voorschrift: rechtsbrononderdeel naar het artikel van het decreet dat ze afdwingbaar maakt, de voorwaarde als tekst in `omschrijving` (C6, D5). |
+| 10/12/2026 | Locaties: een perceel met de capakey als `objectId`, adres, gebouw en gebouweenheid met de id's van het Gebouwen- en Adressenregister; coördinaten in Lambert 72 (EPSG:31370) (C2, C3). |
+| 10/12/2026 | *Handhavingsbeslissing* in de betekenis van het VHP: bestuurlijke vervolging, sepot en opsporingsonderzoek voert alleen een beboetingsinstantie in, een onmiddellijke inning alleen een inspectiedienst (Confluence, post Handhavingsbeslissing). Het sepot van het VHP is het bestuurlijk sepot (`exactMatch`), technisch of opportuniteitssepot; `TypeSepotEnum` nu ook in `vhp.ttl` (D6). De beslissing van het parket: A13. |
 
 Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 

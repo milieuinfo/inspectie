@@ -52,6 +52,8 @@ ENUMS = [
     "BevestigingOfAanpassingEnum",
     "RechtbankTypeEnum",
     "RegresOfRetentieEnum",
+    # handhavingsbeslissing (VHP-domein: de applicatie leest ze, beslisdocument D6, 10/12/2026)
+    "TypeSepotEnum",
 ]
 
 # Lijsten die de API niet als enum geeft, maar als keuze tussen eigenschappen van één object

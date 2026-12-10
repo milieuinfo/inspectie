@@ -26,8 +26,9 @@ Het systeem voert de calls uit in deze volgorde, en bewaart na elke geslaagde ca
 1. **handhavingsdossier** aanmaken, als het document een dossier opent (waarschuwing; aanvankelijk pv
    of verslag van vaststelling, behalve na een waarschuwing); anders het bestaande dossier gebruiken.
    Vooraf zoekt het systeem (`handhavingsdossiers/zoeken`) of er al een dossier over dezelfde feiten
-   bestaat, bv. van de politie; dat wordt gebruikt, niet opnieuw aangemaakt (beslisdocument, A2; de
-   uitwerking hangt af van C5);
+   bestaat; dat wordt gebruikt, niet opnieuw aangemaakt. De zoekactie vindt alleen dossiers waartoe
+   we toegang hebben: onze eigen dossiers en dossiers waaraan een andere entiteit (bv. de politie) ons
+   toevoegde (beslisdocument, A2 en C5);
 2. **belanghebbenden** aanmaken of opzoeken (INSZ, ondernemingsnummer, OVO-code);
 3. **vastgestelde feiten** aanmaken (`PostVastgesteldFeitDto`), met de **rollen**: vermoedelijke
    overtreder(s), inspectiedienst, **parket alleen bij een pv**, **beboetingsinstantie bij pv en verslag
