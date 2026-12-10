@@ -509,6 +509,174 @@ begrip:bijzondere_milieuvoorwaarde a skos:Concept ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 # ---------------------------------------------------------------------------
+# Begrippen die het Kaderdecreet Vlaamse Handhaving regelt zonder ze in art. 2 te definiëren
+# (10/12/2026, beslisdocument D1, D5, D7, A6 en A12). De definitie is afgeleid uit het artikel dat
+# het begrip regelt, zo dicht mogelijk bij de tekst; de scopeNote zegt dat. Waar het VHP een
+# begrip in zijn glossarium definieert, staat dat als tweede bron. Afstemming met het VHP volgens
+# D2: een documenttype (neerslag) met exactMatch, een handeling met relatedMatch naar het
+# documenttype en exactMatch naar het beslissingstype.
+# ---------------------------------------------------------------------------
+
+begrip:stuk a skos:Concept ;
+    skos:prefLabel "stuk"@nl ;
+    skos:definition "een eenheid van bewijs ter ondersteuning van een feit."@nl ;
+    skos:scopeNote "Definitie uit het glossarium van het VHP; het Kaderdecreet definieert de term niet. Voorbeelden zijn een proces-verbaal, een verslag van vaststelling, een verstuurde brief of een foto van een vastgesteld feit. In het VHP krijgt elk stuk een type bestuursdocument; een bijlage (bv. een foto) wordt onder het hoofdstuk opgeladen (10/12/2026)."@nl ;
+    skos:related begrip:bestuursdocument , begrip:vastgesteld_feit , begrip:handhavingsdossier ;
+    dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Glossarium (geraadpleegd op 10/12/2026)"@nl ;
+    dct:source <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/19006291/Glossarium> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:proces-verbaal a skos:Concept ;
+    skos:prefLabel "proces-verbaal"@nl ;
+    skos:hiddenLabel "pv"@nl ;
+    skos:definition "bestuursdocument waarin een toezichthouder vaststellingen en inlichtingen met betrekking tot misdrijven opneemt, gericht aan het openbaar ministerie, met een afschrift aan de beboetingsinstantie."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 9, §2, van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Een proces-verbaal over zowel misdrijven als inbreuken of normschendingen geldt ook als verslag van vaststelling. Het geldt tot bewijs van het tegendeel voor de feitelijke vaststellingen die erin zijn opgenomen (art. 9, §4). Na een waarschuwing wordt het alleen opgesteld als de termijn tot regularisatie wordt genegeerd (art. 10, §2). Aanvankelijk of navolgend is een eigenschap van het proces-verbaal (VHP, TypePvEnum; 03/12/2026)."@nl ;
+    skos:broader begrip:bestuursdocument ;
+    skos:related begrip:verslag_van_vaststelling , begrip:misdrijf , begrip:parket , begrip:beboetingsinstantie , begrip:vaststelling ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/PROCES_VERBAAL> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 9, §2 en §4 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:verslag_van_vaststelling a skos:Concept ;
+    skos:prefLabel "verslag van vaststelling"@nl ;
+    skos:hiddenLabel "VvV"@nl ;
+    skos:definition "bestuursdocument waarin een toezichthouder vaststellingen en inlichtingen met betrekking tot inbreuken of normschendingen opneemt, gericht aan de beboetingsinstantie."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 9, §2, van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Het geldt tot bewijs van het tegendeel voor de feitelijke vaststellingen die erin zijn opgenomen (art. 9, §4). Aanvankelijk of navolgend is een eigenschap van het verslag van vaststelling (VHP, TypePvEnum; 03/12/2026)."@nl ;
+    skos:broader begrip:bestuursdocument ;
+    skos:related begrip:proces-verbaal , begrip:inbreuk , begrip:normschending , begrip:beboetingsinstantie , begrip:vaststelling ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/VERSLAG_VAN_VASTSTELLING> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 9, §2 en §4 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:controleverslag a skos:Concept ;
+    skos:prefLabel "controleverslag"@nl ;
+    skos:definition "bestuursdocument waarin een toezichthouder vaststellingen en inlichtingen opneemt die hij met de inzet van toezichtrechten heeft bekomen en die niet tot de vaststelling van een misdrijf, inbreuk of normschending hebben geleid."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 9, §2, laatste lid, van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Een dreigende schending is een bevinding in het controleverslag (08/12/2026). Het opmaken en opladen in het VHP is optioneel en wordt door de toezichthouder beslist, behalve na elk bezoek aan een GPBV-installatie, waar het verplicht is (beslisdocument, A7; 09/12/2026)."@nl ;
+    skos:broader begrip:bestuursdocument ;
+    skos:related begrip:controle , begrip:toezicht , begrip:dreigende_schending ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/CONTROLEVERSLAG> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 9, §2 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:administratief_verslag a skos:Concept ;
+    skos:prefLabel "administratief verslag"@nl ;
+    skos:definition "bestuursdocument waarin een toezichthouder misdrijven, inbreuken of normschendingen opneemt die hij vaststelt zonder er zelf een proces-verbaal of verslag van vaststelling over te kunnen opmaken, gericht aan een bevoegde toezichthouder."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 9, §3, van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Het geldt in twee gevallen: een toezichthouder zonder hoedanigheid van agent van gerechtelijke politie stelt misdrijven vast, of een toezichthouder stelt feiten vast die buiten zijn toezicht- en opsporingsopdracht vallen. De bevoegde toezichthouder kan het verslag opnemen in een proces-verbaal of een verslag van vaststelling."@nl ;
+    skos:broader begrip:bestuursdocument ;
+    skos:related begrip:proces-verbaal , begrip:verslag_van_vaststelling , begrip:hoedanigheid_van_agent_of_officier_van_gerechtelijke_politie ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ADMINISTRATIEF_VERSLAG> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 9, §3 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:raadgeving a skos:Concept ;
+    skos:prefLabel "raadgeving"@nl ;
+    skos:altLabel "schriftelijke raadgeving"@nl ;
+    skos:definition "advies dat een toezichthouder of herstelinstantie geeft om dreigende normschendingen, inbreuken, misdrijven of dreigende publieke schade te voorkomen."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 10, §1, en art. 66 van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren; het VHP noemt het een preventief advies, dat per definitie voorafgaat aan een misdrijf, inbreuk of normschending. Een handeling; de schriftelijke raadgeving is het document (beslisdocument, D1). Een dreigende schending gaat niet naar het VHP (08/12/2026); of de schriftelijke raadgeving als los stuk naar het VHP gaat, is nog een voorstel (beslisdocument, A1)."@nl ;
+    skos:related begrip:dreigende_schending , begrip:toezichthouder , begrip:herstelinstantie , begrip:waarschuwing ;
+    skos:relatedMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/SCHRIFTELIJKE_RAADGEVING> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 10, §1, en art. 66 (Codex, versie 30/11/2026); Vlaams Handhavingsplatform, Glossarium (geraadpleegd op 10/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> , <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/19006291/Glossarium> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:waarschuwing a skos:Concept ;
+    skos:prefLabel "waarschuwing"@nl ;
+    skos:definition "verzoek van een toezichthouder aan de overtreder om zich binnen een bepaalde termijn in regel te stellen, de schadelijke gevolgen van het misdrijf, de inbreuk of de normschending te herstellen en het bewijs daarvan te verschaffen."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 10, §2, van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Na een waarschuwing wordt alleen een proces-verbaal of verslag van vaststelling opgesteld als de termijn tot regularisatie of de bewijsvoering wordt genegeerd. Niet te verwarren met een aanmaning, die van de herstelinstantie uitgaat (VHP, Glossarium). Een handeling; het document heeft in het VHP hetzelfde type (beslisdocument, D1). Een waarschuwing over nieuwe feiten opent een handhavingsdossier (08/12/2026)."@nl ;
+    skos:related begrip:toezichthouder , begrip:overtreder , begrip:aanmaning , begrip:raadgeving , begrip:handhavingsdossier ;
+    skos:relatedMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/WAARSCHUWING> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 10, §2 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:aanmaning a skos:Concept ;
+    skos:prefLabel "aanmaning"@nl ;
+    skos:definition "verzoek van de herstelinstantie aan een overtreder met herstelplicht om binnen een termijn over te gaan tot administratieve regularisatie, de uitvoering van maatregelen gericht op feitelijk herstel of de uitvoering van inperkende maatregelen."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 49 van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. De aanmaning vermeldt de termijn en de administratieve formaliteiten; tijdens die termijn kan de herstelinstantie geen herstel vorderen of een herstelbeslissing nemen. De aangemaande overtreder meldt de regularisatie of de uitvoering, met bewijzen (art. 72). Niet te verwarren met een waarschuwing, die van de toezichthouder uitgaat. Een handeling; in het VHP een beslissing over publieke schade en een type bestuursdocument (beslisdocument, D1)."@nl ;
+    skos:related begrip:herstelinstantie , begrip:overtreder , begrip:administratieve_regularisatie , begrip:inperkende_maatregel , begrip:publieke_schade , begrip:waarschuwing ;
+    skos:exactMatch vhp-beslissing:aanmaning ;
+    skos:relatedMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/AANMANING> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 49 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:hoedanigheid_van_agent_of_officier_van_gerechtelijke_politie a skos:Concept ;
+    skos:prefLabel "hoedanigheid van agent of officier van gerechtelijke politie"@nl ;
+    skos:definition "bevoegdheid waarin een toezichthouder optreedt bij de opsporing van misdrijven: als agent van gerechtelijke politie, of, als de Vlaamse Regering hem daartoe aanwijst, als officier van gerechtelijke politie of officier van gerechtelijke politie-hulpofficier van de procureur des Konings."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 8, §1, van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. De Vlaamse Regering kan categorieën van toezichthouders de hoedanigheid van agent van gerechtelijke politie ontzeggen (art. 8, §3); een toezichthouder zonder die hoedanigheid maakt over misdrijven een administratief verslag op (art. 9, §3). Een eigenschap van de toezichthouder, los van de hoedanigheid van een belanghebbende bij een vastgesteld feit (beslisdocument, D1)."@nl ;
+    skos:related begrip:toezichthouder , begrip:opsporing , begrip:administratief_verslag , begrip:proces-verbaal ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 8, §1 en §3 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:handhavingsverzoek a skos:Concept ;
+    skos:prefLabel "handhavingsverzoek"@nl ;
+    skos:definition "verzoek van een derde die rechtstreeks in zijn belangen geschaad wordt door een misdrijf, inbreuk of normschending, aan de bevoegde herstelinstantie om publieke herstel- en beveiligingsmaatregelen te nemen of te doen opleggen."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 96 van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Het verzoek is alleen ontvankelijk als het het misdrijf, de inbreuk of de normschending met rechtstreekse schade en het nut van maatregelen aannemelijk maakt, de eerdere verzoeken over dezelfde schade opsomt en niet strijdig is met bestaande beslissingen; een overheid of een rechtspersoon die voldoet aan de voorwaarden van de wet van 12 januari 1993 betreffende een vorderingsrecht inzake bescherming van het leefmilieu, hoeft geen rechtstreekse schade aan te tonen. Een inwilliging verplicht de herstelinstantie een procedure te starten. In het VHP is het een type bestuursdocument, en de beslissing erover een beslissing over publieke schade (beslisdocument, C7). Voorstel: een soort aanleiding (beslisdocument, A6)."@nl ;
+    skos:related begrip:herstelinstantie , begrip:aanleiding , begrip:publieke_herstelmaatregel , begrip:beveiligingsmaatregel , begrip:klacht ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/HANDHAVINGSVERZOEK> ;
+    skos:relatedMatch vhp-beslissing:beslissingOpHandhavingsverzoek ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 96 (Codex, versie 30/11/2026); Vlaams Handhavingsplatform, Glossarium (geraadpleegd op 10/12/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> , <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/19006291/Glossarium> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bestuurlijk_beveiligingsbevel a skos:Concept ;
+    skos:prefLabel "bestuurlijk beveiligingsbevel"@nl ;
+    skos:altLabel "beveiligingsbevel"@nl ;
+    skos:definition "een bestuurlijke beveiligingsbeslissing waarin aan de adressant een termijn wordt toegekend om de opgelegde beveiligingsmaatregel zelf uit te voeren."@nl ;
+    skos:scopeNote "Het Kaderdecreet definieert het beveiligingsbevel niet in art. 2; de definitie volgt uit art. 65, §1 en §3: een beveiligingsmaatregel wordt opgelegd in een bestuurlijke beveiligingsbeslissing, in de vorm van bestuursdwang of een bestuurlijk beveiligingsbevel. De overschrijding van de termijn leidt tot het verbeuren van een dwangsom of de toepassing van bestuursdwang. Een bevel dat een verbod tot handelen inhoudt, hoeft bij spoed geen termijn te geven. Voorstel: de opvolger van het stakingsbevel uit de VCRO (beslisdocument, A12)."@nl ;
+    skos:broader begrip:bestuurlijke_beveiligingsbeslissing ;
+    skos:related begrip:beveiligingsmaatregel , begrip:bestuursdwang , begrip:dwangsom , begrip:adressant ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 65, §1 en §3 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:bekrachtiging a skos:Concept ;
+    skos:prefLabel "bekrachtiging"@nl ;
+    skos:altLabel "bekrachtigingsbeslissing"@nl ;
+    skos:definition "beslissing van een bevoegde herstelinstantie waardoor een beveiligingsbeslissing van een toezichthouder als haar eigen beslissing wordt beschouwd."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 67, §2, van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Een beveiligingsbeslissing van een toezichthouder vervalt als ze niet binnen veertien dagen na de datum waarop ze is genomen, wordt bekrachtigd, behalve voor categorieën van toezichthouders die de Vlaamse Regering aanduidt. Een afschrift van de bekrachtigingsbeslissing gaat binnen twee werkdagen met een beveiligde zending naar de individueel geïdentificeerde adressanten. Een mondelinge beveiligingsbeslissing wordt binnen vijf werkdagen schriftelijk bevestigd (art. 67, §1). Beide termijnen volgt de applicatie op (beslisdocument, A11 en A12). In het VHP een vervolgstap en een type bestuursdocument."@nl ;
+    skos:related begrip:bestuurlijke_beveiligingsbeslissing , begrip:herstelinstantie , begrip:toezichthouder ;
+    skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/BEKRACHTIGINGSBESLISSING> ;
+    skos:relatedMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BEKRACHTIGINGSBESLISSING> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 67 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:adressant a skos:Concept ;
+    skos:prefLabel "adressant"@nl ;
+    skos:definition "belanghebbende in een maatregelendossier of hersteldossier aan wie de maatregelen worden opgelegd."@nl ;
+    skos:scopeNote "Definitie uit het glossarium van het VHP; het Kaderdecreet gebruikt de term zonder hem te definiëren (art. 65 en 67: de adressant van een beveiligingsbeslissing, al dan niet individueel geïdentificeerd). In het VHP kan een adressant ook de verzoeker zijn voor wie een beslissing op een handhavingsverzoek wordt ingegeven; een adressant moet als vermoedelijke overtreder of andere belanghebbende aan de publieke schade gekoppeld zijn. Een hersteldossier heeft precies één adressant: bij meerdere overtreders meerdere hersteldossiers (08/12/2026, beslisdocument D5)."@nl ;
+    skos:related begrip:belanghebbende , begrip:vermoedelijke_overtreder , begrip:andere_belanghebbende , begrip:maatregelendossier , begrip:hersteldossier , begrip:handhavingsverzoek ;
+    dc:source "Vlaams Handhavingsplatform, documentatie op Confluence: Glossarium en post PubliekeSchadeBeslissingen v2 (geraadpleegd op 10/12/2026); Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 65 en 67 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/19006291/Glossarium> , <https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/2064842753> , <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:attest_van_doorhaling a skos:Concept ;
+    skos:prefLabel "attest van doorhaling"@nl ;
+    skos:definition "attest dat de bevoegde herstelinstantie, ambtshalve of op vraag van een belanghebbende of een instrumenterende ambtenaar, aflevert wanneer de in een bestuurlijke of gerechtelijke eindbeslissing opgelegde publieke herstelmaatregelen uitgevoerd, ingetrokken of niet langer uitvoerbaar zijn."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 85, §3, van het Kaderdecreet, dat de term gebruikt zonder hem in art. 2 te definiëren. Het attest kan worden ingeschreven onder de kantmelding van de eindbeslissing; zolang dat niet is gebeurd, maakt de notaris bij de overdracht van een zakelijk recht in een afzonderlijke akte melding van de publieke herstelmaatregelen (art. 85, §4). Het attest van uitvoering wordt ermee gelijkgesteld. In het VHP is het attest van uitvoering of doorhaling één soort vervolgstap en één type bestuursdocument."@nl ;
+    skos:related begrip:attest_van_uitvoering , begrip:herstelinstantie , begrip:publieke_herstelmaatregel ;
+    skos:broadMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/ATTEST_VAN_UITVOERING_OF_DOORHALING> ;
+    skos:relatedMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/ATTEST_VAN_UITVOERING_OF_DOORHALING> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 85, §3 en §4 (Codex, versie 30/11/2026)"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+# ---------------------------------------------------------------------------
 # Vlaamse Codex Ruimtelijke Ordening (VCRO), geldende tekst (Codex, versie 02/12/2026).
 # Begrippen uit art. 1.1.2 en 4.1.1 die nodig zijn om stedenbouwkundige handelingen, vergunningen
 # en schendingen te beschrijven. Niet opgenomen: definities over planning, grondbeleid en

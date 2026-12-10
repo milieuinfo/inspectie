@@ -228,7 +228,8 @@ hieronder > userflows.
 - **Waarom.** Een handhavingsverzoek heeft eigen voorwaarden voor ontvankelijkheid, een
   beslistermijn, een eigen beslissing in het VHP en een plaats in het maatregelenregister. Als klacht
   geregistreerd wordt de termijn niet opgevolgd.
-- **Gevolg.** Nieuw begrip in de thesaurus; UC01 en UC24 aanvullen. De andere punten over de
+- **Gevolg.** Nieuw begrip in de thesaurus (opgenomen op 10/12/2026, met de definitie uit art. 96;
+  als soort aanleiding pas na de beslissing over dit punt); UC01 en UC24 aanvullen. De andere punten over de
   aanleiding uit de review zijn verwerkt op 08/12/2026 (soort, meerdere aanleidingen per controle,
   *geplande controle* geschrapt).
 - **Bron.** Review 07/12/2026, B4.
@@ -320,8 +321,8 @@ hieronder > userflows.
   of er een misdrijf, inbreuk of een normschending bestaat of dreigt". Dat past niet in de keten
   *vastgesteld feit → maatregelendossier* van het VHP. Voorstel: voorlopig buiten scope, tot het VHP
   zegt hoe zo'n beslissing geregistreerd wordt (C4).
-- **Gevolg.** Begrippen *bestuurlijk beveiligingsbevel* en *bekrachtiging* in de thesaurus; UC18
-  aanvullen.
+- **Gevolg.** Begrippen *bestuurlijk beveiligingsbevel* en *bekrachtiging* in de thesaurus (opgenomen
+  op 10/12/2026); UC18 aanvullen.
 - **Bron.** Review 07/12/2026, B1.
 - **Status:** voorstel.
 
@@ -387,7 +388,10 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
   documenttype (D2). Elk heeft eigen regels (Kaderdecreet, art. 9, §2–§5 voor het pv en de verslagen; art. 10 voor de
   raadgeving en de waarschuwing; art. 49 voor de aanmaning), dus wellicht klassen (R18).
   De *hoedanigheid van agent of officier van gerechtelijke politie* (art. 8) wordt een apart begrip,
-  los van de hoedanigheid in de VHP-betekenis.
+  los van de hoedanigheid in de VHP-betekenis. Beslist op 10/12/2026: de begrippen staan in de
+  thesaurus, met een definitie afgeleid uit het artikel dat ze regelt (*stuk* uit het glossarium
+  van het VHP); *proces-verbaal* en de drie verslagen met `broader` *bestuursdocument*. Of ze klassen
+  worden (R18), volgt in fase 2.
 - **D2. SKOS-mappings.** Beslist op 08/12/2026: `exactMatch` voor hetzelfde soort ding met dezelfde
   omvang; `broadMatch` of `narrowMatch` voor hetzelfde soort ding, ruimer of enger; `relatedMatch`
   voor een ander soort ding (een instantie en een rol, een handeling en een documenttype);
@@ -407,7 +411,7 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
   inspectietypes.
 - **D5. Afwijkingen tegenover het VHP.** Beslist op 08/12/2026: een hersteldossier heeft in het VHP
   precies één `adressantId`, dus bij meerdere overtreders meerdere hersteldossiers; dat komt in de
-  scopeNote. Voorstel voor de rest: het begrip *adressant* ontbreekt. Het VHP vraagt bij een rechtsbrononderdeel een Codex-document en
+  scopeNote. Het begrip *adressant* staat in de thesaurus, met de definitie uit het glossarium van het VHP (10/12/2026). Het VHP vraagt bij een rechtsbrononderdeel een Codex-document en
   -artikel (C6). Een tabel van ELI naar Codex-artikel aanleggen. Beslist op 10/12/2026 (C6): een
   bijzondere vergunningsvoorwaarde of een RUP-voorschrift heeft geen Codex-artikel; we verwijzen naar
   het artikel van het decreet dat de voorwaarde of het voorschrift afdwingbaar maakt, en de voorwaarde
@@ -440,7 +444,7 @@ eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D
   - *Inperkende maatregel*: `related` *publieke herstelmaatregel* (art. 48, §4, art. 52).
   - *Normschending*: de lokale teksten duiden er geen aan; vermelden in de scopeNote.
   - *Hoge- en lagedrempelinrichting*: de definities staan als letterlijk, maar zijn licht herschreven.
-  - *Attest van doorhaling* (art. 85, §3) ontbreekt naast het attest van uitvoering.
+  - *Attest van doorhaling* (art. 85, §3) naast het attest van uitvoering: opgenomen op 10/12/2026.
   - DABM art. 16.1.1: de lokale kopie geldt tot 02/12/2026; opnieuw ophalen.
   - Vorm: definities nu eens met, dan zonder lidwoord; altLabels die alleen een meervoud zijn;
     `narrower` bij slechts enkele hiërarchieën.
@@ -487,6 +491,7 @@ Kort, met de datum. De volledige afweging staat in de git-geschiedenis van het
 | 08/12/2026 | *Handhavingsdossier* heeft één betekenis, die van het VHP (D6). *Dreigende schending* is geen soort vastgesteld feit (A1). |
 | 08/12/2026 | Het stamdossier is een eigen soort dossier dat nooit sluit; een klacht zonder gekende bron bestaat zonder stamdossier en wordt later gekoppeld; nieuw begrip *exploitatielocatie* (D8). Waaraan het hangt, blijft open (A4). |
 | 08/12/2026 | Belanghebbende, VHP-rol en hoedanigheid zijn drie aparte dingen: één VHP-rol per feit, 0..n hoedanigheden (A5). |
+| 10/12/2026 | Nieuwe begrippen uit het Kaderdecreet, met een definitie afgeleid uit het artikel dat ze regelt: *stuk*, *proces-verbaal*, *verslag van vaststelling*, *controleverslag*, *administratief verslag*, *raadgeving*, *waarschuwing*, *aanmaning*, *hoedanigheid van agent of officier van gerechtelijke politie* (D1), *handhavingsverzoek* (A6), *bestuurlijk beveiligingsbevel* en *bekrachtiging* (A12), *adressant* (D5) en *attest van doorhaling* (D7). |
 
 ### Afstemming met het VHP
 
