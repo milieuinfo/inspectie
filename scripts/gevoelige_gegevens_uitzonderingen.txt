@@ -1,0 +1,5 @@
+# Uitzonderingen voor scripts/controle_gevoelige_gegevens.py
+#
+# Eén per regel: de tekst zoals de controle hem meldt (exact, hoofdlettergevoelig), of het pad van
+# een bestand dat niet als tekst te controleren is (foto, pdf, …). Zet achter " #" waarom hij mag.
+# Nooit een echte bedrijfs- of persoonsnaam toestaan: maak die fictief.

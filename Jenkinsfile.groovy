@@ -36,7 +36,8 @@ pipeline {
             container('maven') {
               // De pod heeft geen route naar de publieke PyPI: pip gaat via de PyPI-remote van
               // Artifactory met de alleen-lezen-credentials van de maven-container. Python draait in
-              // een apart image via de dind-daemon.
+              // een apart image via de dind-daemon. Eerst de controle op echte bedrijven, personen en
+              // dossiers (scripts/controle_gevoelige_gegevens.py): bij een treffer stopt de build.
               sh '''
                 set -e
                 ROOT="$(pwd)"
@@ -67,7 +68,7 @@ pipeline {
                     -e PIP_DISABLE_PIP_VERSION_CHECK=1 \
                     -e PIP_ROOT_USER_ACTION=ignore \
                     acd-docker.repository.milieuinfo.be/library/python:3.12-alpine \
-                    sh -c 'pip install --quiet -r requirements-docs.txt && mkdocs build --strict'
+                    sh -c 'python3 scripts/controle_gevoelige_gegevens.py --zonder-git && pip install --quiet -r requirements-docs.txt && mkdocs build --strict'
 
                 touch site/.nojekyll
               '''

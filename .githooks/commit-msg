@@ -1,0 +1,3 @@
+#!/bin/sh
+# Dezelfde controle op de commitboodschap.
+exec python3 "$(git rev-parse --show-toplevel)/scripts/controle_gevoelige_gegevens.py" --bericht "$1"
