@@ -12,8 +12,8 @@ later bij een use case hoort, komt in dezelfde map.
 **Bronnen:** de userflows (To Be) in [`bronnen/userflows/`](bronnen/userflows/) (voorbereiding
 controle, controle registreren, pv opmaken), de regelgeving in
 [`bronnen/regelgeving/`](bronnen/regelgeving/README.md), de API-specificatie van het VHP in
-[`bronnen/vhp/`](bronnen/vhp/README.md) met de [veldenlijst](bronnen/vhp/velden.md), en de
-beslissingen in [`vhp-afstemming.md`](vhp-afstemming.md). Afgesproken met de business op 9/12/2026.
+[`bronnen/vhp/`](bronnen/vhp/README.md) met de [veldenlijst](bronnen/vhp/velden.md), de
+[afstemming met het VHP](vhp-afstemming.md) en de beslissingen in het [beslisdocument](beslisdocument.md). Afgesproken met de business op 9/12/2026.
 
 ## Afspraken
 
@@ -22,7 +22,7 @@ beslissingen in [`vhp-afstemming.md`](vhp-afstemming.md). Afgesproken met de bus
 | A1 | Eén use case is één **gebruikersdoel**: één actor, één zitting, één resultaat dat de volgende use case overneemt. De stappen uit de userflows vormen het hoofdscenario. |
 | A2 | De use cases sluiten aan via **benoemde toestanden** (zie hieronder). |
 | A3 | Scope: van de **aanleiding** tot het **afsluiten van het handhavingsdossier**, met bestuursdocumenten, maatregelen en de opvolging van actiepunten. Buiten scope: onmiddellijke inning, oude VCRO-dossiers van vóór 1/4/2026, het nabouwen van VHP-domein (handhavingsbeslissing, sanctiedossier, recidive), het gemeentelijk vergunningenregister. |
-| A4 | Voorrang bij tegenstrijdigheid: **regelgeving > API van het VHP > beslissingen in `vhp-afstemming.md` > userflows**. Een afwijking van een userflow staat in de use case. |
+| A4 | Voorrang bij tegenstrijdigheid: **regelgeving > API van het VHP > beslissingen in het beslisdocument > userflows**. Een afwijking van een userflow staat in de use case. |
 | A5 | **Context** per use case: *terrein* (alleen mobiel, bv. een bedrijfsbezoek), *kantoor*, *beide* of *systeem*. Wat op beide kan, werkt mobiel en op kantoor gelijk; alleen de standaardwaarden verschillen (tijd en locatie van het toestel). |
 | A6 | **Systemen:** DBS is de nieuwe applicatie; **TOBE** is het externe systeem voor monstername en analyse (emissiepunten, analyseopdracht, resultaten, nu per mail); het **VHP** is het Vlaams Handhavingsplatform. |
 | A7 | **Actoren:** toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), **handhavingsmanager (HHM)**, belanghebbende. Een toezichthouder kan ook **herstelinstantie** zijn (DABM, art. 16.1.3); of dat voor elke inspecteur van het departement geldt, en in welke rol de applicatie in het VHP registreert, is beslisdocument A14. |
@@ -201,7 +201,8 @@ pv of verslag van vaststelling (beslisdocument, deel E). Stukken van anderen (da
 beroepsbeslissing, akte van art. 85, §4) maakt de applicatie niet op: ze worden geregistreerd in UC30.
 
 Elk bestuursdocument wordt elektronisch opgemaakt en gekwalificeerd elektronisch ondertekend
-(Kaderdecreet, art. 4, §1).
+(Kaderdecreet, art. 4, §1; beslisdocument A8). Voor raadgevingen, waarschuwingen en controleverslagen
+is dat geen verplichting (Aansluitersbesluit, art. 1) maar een keuze van de inspectie.
 
 ## Te bevestigen
 

@@ -78,4 +78,4 @@ bewaren en opzoeken, niet nabouwen (`vhp-afstemming.md`, zone 3).
 
 ## Open vragen
 
-Geen.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A13 (de beslissing van het parket).

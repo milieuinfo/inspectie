@@ -9,8 +9,9 @@ anker op de slug van zijn IRI, zodat andere pagina's ernaar kunnen linken
 Controles (een fout breekt `mkdocs build --strict`): elk begrip heeft een voorkeursterm en een
 definitie in het Nederlands en een bron (`dc:source` als tekst, `dct:source` als IRI; een tekst in
 `dct:source` is een fout), elke `skos:broader`/`skos:related` wijst naar een
-begrip in de thesaurus, en elke `skos:exactMatch`/`closeMatch`/`narrowMatch` naar het Vlaams
-Handhavingsplatform wijst naar een waarde in de gegenereerde codelijsten (`vhp/vhp.ttl`).
+begrip in de thesaurus, en elke `skos:exactMatch`/`broadMatch`/`narrowMatch`/`relatedMatch` naar het
+Vlaams Handhavingsplatform wijst naar een waarde in de gegenereerde codelijsten (`vhp/vhp.ttl`).
+`skos:closeMatch` wordt niet gebruikt (beslisdocument, D2) en is een fout.
 Een opgeheven begrip (`owl:deprecated true`) krijgt de vermelding *opgeheven*, zijn
 `skos:historyNote` en een link naar het begrip dat het vervangt (`dct:isReplacedBy`, dat ook naar
 een begrip in de thesaurus moet wijzen).
@@ -29,8 +30,8 @@ SOURCE = (ROOT / "src/main/resources/be/vlaanderen/omgeving/data/id/conceptschem
           / "inspectie_thesaurus/inspectie_thesaurus.ttl")
 VHP = SOURCE.parents[1] / "vhp/vhp.ttl"
 VHP_CONCEPT = "https://data.omgeving.vlaanderen.be/id/concept/vhp_"
-MATCHES = ((SKOS.exactMatch, "gelijk aan"), (SKOS.closeMatch, "bijna gelijk aan"),
-           (SKOS.narrowMatch, "enger"))
+MATCHES = ((SKOS.exactMatch, "gelijk aan"), (SKOS.broadMatch, "ruimer in het VHP:"),
+           (SKOS.narrowMatch, "enger in het VHP:"), (SKOS.relatedMatch, "verwant aan"))
 REPO_URL = "https://github.com/milieuinfo/inspectie"
 SCHEME = URIRef("https://data.omgeving.vlaanderen.be/id/conceptscheme/inspectie_thesaurus")
 CONCEPT = Namespace("https://data.omgeving.vlaanderen.be/id/concept/inspectie_thesaurus/")
@@ -79,6 +80,9 @@ def _check(graph, concepts):
                 if target not in concepts:
                     log.error("Begrip '%s': %s wijst naar %s, dat niet in de thesaurus staat",
                               label, graph.namespace_manager.qname(prop), target)
+        for target in graph.objects(c, SKOS.closeMatch):
+            log.error("Begrip '%s': skos:closeMatch naar %s; gebruik exact-, broad-, narrow- of relatedMatch "
+                      "(beslisdocument, D2)", label, target)
         for prop, _ in MATCHES:
             for target in graph.objects(c, prop):
                 if str(target).startswith(VHP_CONCEPT) and (target, RDF.type, SKOS.Concept) not in graph:
