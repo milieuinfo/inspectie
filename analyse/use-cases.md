@@ -46,13 +46,13 @@ controle, controle registreren, pv opmaken), de regelgeving in
 | **T02 controle gepland** | Dag, toezichthouders, stamdossier en inspectietypes vastgelegd | UC02 | UC03, UC05, UC06 |
 | **T03 controle voorbereid** | Informatie geselecteerd, printout gemaakt, meetapparatuur gereserveerd | UC03 | UC04, UC05, UC06 |
 | **T04 monstername voorbereid** | Emissiepunt, analyseopdracht, monsternamenummer en monsternameverslag klaar | UC04 | UC05, UC08 |
-| **T05 controle gestart** | Toezichthouders, inspectietypes, starttijd en locatie geregistreerd; de controle is open | UC05, UC06, UC12 (heropenen) | UC07, UC08, UC09, UC10, UC12 |
+| **T05 controle gestart** | Soort, toezichthouders, inspectietypes, starttijd en locatie geregistreerd; de controle is open | UC05, UC12 (heropenen) | UC06, UC07, UC08, UC09, UC10, UC12 |
 | **T06 inspectietype afgehandeld** | Formulier, themagegevens en metingen voor één inspectietype ingevuld | UC07 | UC07 (volgend type), UC09, UC10, UC12 |
 | **T07 monster genomen** | Monster genomen, monsternameverslag ondertekend, analyseopdracht naar TOBE verstuurd | UC08 | UC07, UC09, UC10 |
 | **T08 vaststelling geregistreerd** | Een vaststelling met oordeel, belanghebbenden en (waar nodig) rechtsbrononderdeel | UC09 | UC09, UC10, UC12 |
-| **T09 terreinwerk beëindigd** | Eindtijd op het terrein geregistreerd; de controle blijft open | UC10 | UC09, UC12 |
-| **T10 wacht op analyseresultaten** | Terreinwerk beëindigd, er loopt nog een analyse | UC10 | UC09, UC11, UC24 |
-| **T11 analyseresultaten getoetst** | Resultaten geregistreerd en aan de norm getoetst | UC11 | UC09, UC12 |
+| **T09 terreinwerk beëindigd** | Einde van het terreinbezoek geregistreerd; de controle blijft open | UC10 | UC05 (volgend terreinbezoek), UC06, UC09, UC12 |
+| **T10 wacht op analyseresultaten** | Terreinwerk beëindigd, er loopt nog een analyse | UC10 | UC05 (volgend terreinbezoek), UC06, UC09, UC11, UC24 |
+| **T11 analyseresultaten getoetst** | Resultaten geregistreerd en aan de norm getoetst | UC11 | UC05 (volgend terreinbezoek), UC06, UC09, UC12 |
 | **T12 controle afgesloten zonder schending** | Alle vaststellingen hebben een oordeel; geen schending, of alleen een dreigende schending | UC12 | UC13, UC14, einde |
 | **T13 controle afgesloten met schending** | Minstens één vaststelling met normschending, inbreuk of misdrijf (een dreigende schending alleen geeft T12) | UC12 | UC13–UC17 |
 | **T14 bestuursdocument opgemaakt** | Tekst en gegevens van een bestuursdocument klaar, nog niet ondertekend | UC13–UC16, UC18, UC19, UC29, UC20 (terug) | UC20, UC21, UC16 (terug) |
@@ -77,12 +77,12 @@ controle, controle registreren, pv opmaken), de regelgeving in
 |---|---|---|---|
 | | **Voorbereiding** | | |
 | [UC01](../src/main/input/uc01-aanleiding-registreren/usecase.md) | Aanleiding registreren | kantoor | — → T01 |
-| [UC02](../src/main/input/uc02-controle-plannen/usecase.md) | Controle plannen | kantoor | T01, T21, T22 → T02 |
+| [UC02](../src/main/input/uc02-controle-plannen/usecase.md) | Controle plannen | kantoor | T01, T21, T22 of geen (eigen initiatief) → T02 |
 | [UC03](../src/main/input/uc03-controle-voorbereiden/usecase.md) | Controle inhoudelijk voorbereiden | kantoor | T02 → T03 |
 | [UC04](../src/main/input/uc04-monstername-voorbereiden/usecase.md) | Monstername voorbereiden | kantoor | T03 → T04 |
 | | **Uitvoering** | | |
-| [UC05](../src/main/input/uc05-terreincontrole-starten/usecase.md) | Terreincontrole starten | terrein | T02, T03, T04 of — → T05 |
-| [UC06](../src/main/input/uc06-administratieve-controle-starten/usecase.md) | Administratieve controle starten | kantoor | T02, T03 of — → T05 |
+| [UC05](../src/main/input/uc05-controle-starten/usecase.md) | Controle starten (terreincontrole of administratieve controle) | beide | T02, T03, T04 of —, of T09–T11 (volgend terreinbezoek) → T05 |
+| [UC06](../src/main/input/uc06-informatie-opvragen/usecase.md) | Informatie opvragen en stukken koppelen | beide | T02–T11 (gepland of open) → ongewijzigd (+ opvolgtaak) |
 | [UC07](../src/main/input/uc07-inspectietype-afhandelen/usecase.md) | Inspectietype afhandelen | beide | T05–T07 → T06 |
 | [UC08](../src/main/input/uc08-monstername-uitvoeren/usecase.md) | Monstername uitvoeren | terrein | T05 (+T04) → T07 |
 | [UC09](../src/main/input/uc09-vaststelling-registreren/usecase.md) | Vaststelling registreren | beide | T05–T11 (controle open) → T08 / T25 |
@@ -123,14 +123,13 @@ flowchart TD
     UC01["UC01 aanleiding registreren"] -->|T01| UC02["UC02 controle plannen"]
     UC02 -->|T02| UC03["UC03 controle voorbereiden"]
     UC03 -->|T03| UC04["UC04 monstername voorbereiden"]
-    UC02 -->|T02| UC05["UC05 terreincontrole starten"]
+    UC02 -->|T02| UC05["UC05 controle starten"]
     UC03 -->|T03| UC05
     UC04 -->|T04| UC05
-    UC02 -->|T02| UC06["UC06 administratieve controle starten"]
     ADHOC(("ad hoc")) --> UC05
-    ADHOC --> UC06
+    UC05 -->|T05| UC06["UC06 informatie opvragen en stukken koppelen"]
     UC05 -->|T05| UC07["UC07 inspectietype afhandelen"]
-    UC06 -->|T05| UC07
+    UC06 -.->|controle open| UC07
     UC07 -->|T06 volgend type| UC07
     UC05 -->|T05| UC08["UC08 monstername uitvoeren"]
     UC08 -->|T07| UC07

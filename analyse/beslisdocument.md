@@ -51,7 +51,7 @@ hieronder > userflows.
 | A13 | Beslissing van het parket | voorstel | business |
 | A14 | Rol in het VHP: toezichthouder of herstelinstantie | voorstel | business |
 | A15 | Opvolging van de betaling van een dwangsom (Orafin) | uitgesteld | business en IT |
-| B1–B16 | Praktische vragen uit de use cases | 6 met voorstel, 10 open | business |
+| B1–B20 | Praktische vragen uit de use cases | 8 met voorstel, 10 open, 2 beslist (B18, B19) | business |
 | C1–C8 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7 en C8 open | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | E | Beslist | — | — |
@@ -436,6 +436,10 @@ hieronder > userflows.
 | B14 | UC94 | Welke indicatoren wil de HHM op teamniveau zien (aantal open dossiers, gemiddelde doorlooptijd, …)? | — | open |
 | B15 | UC24 | Wat is een *herinnering* (instrument 28 in de lijst van de business, zonder wettelijke grondslag, voor toezichthouder en herstelinstantie)? Waaraan herinnert ze, doet ze een termijn lopen, en gaat ze als stuk naar het VHP? | Vermoeden: een brief na het verstrijken van de termijn van een waarschuwing of aanmaning, zonder nieuwe termijn met rechtsgevolg; een bestuursdocument zonder soort in het VHP, dat intern blijft. | open |
 | B16 | UC09 | Hoe registreert de applicatie het in bewaring nemen of in zekerheid brengen van dieren, voorwerpen, dragers of documenten als bewijs, met of zonder verzegeling (Kaderdecreet, art. 17)? | Een stap bij de vaststelling (UC09, 8a): de **akte van bewaring** als stuk, met wat in bewaring genomen is, bij wie, waar het bewaard wordt, of het verzegeld is, en of de houder kennis nam en akkoord ging (art. 17, §2); het afschrift voor de houder volgt uit dat stuk. De teruggave (art. 17, §3) wordt een taak (UC92). | voorstel |
+| B17 | UC02 | Plant een toezichthouder ook een controle op eigen initiatief, zonder aanleiding of opvolgtaak? | Ja: de taak is optioneel (nul of één per controle). Zonder taak kiest de toezichthouder het stamdossier en de inspectietypes zelf (UC02, 1a). Een ad-hoccontrole op het terrein heeft al geen taak (UC05). | voorstel |
+| B18 | UC05, UC10 | Hoe verhoudt het terreinbezoek zich tot de controle? Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle (afspraak 11/12/2026), maar UC05 legt een starttijd vast bij aankomst en UC10 een eindtijd bij vertrek. Kan één controle meerdere terreinbezoeken hebben (bv. een inspectie over twee dagen)? | Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05, of een volgend bezoek bij een open controle) en einde (UC10). Een terreincontrole heeft één of meer terreinbezoeken; de controle zelf begint bij het starten (UC05) en eindigt bij het afsluiten (UC12). Een administratieve controle heeft geen terreinbezoek. | beslist (11/12/2026) |
+| B19 | UC05, UC06 | Is *nakijken zelfcontrole* een derde soort controle (zoals in `vhp-afstemming.md` §3), of een manier van werken binnen een controle? | Een manier van werken: de soorten zijn *terreincontrole* en *administratieve controle*. Zelfcontroledata nakijken kan in beide (UC06); gebeurt het volledig op kantoor, dan is het een administratieve controle. De thesaurus houdt *zelfcontrole* als begrip, niet als soort controle. | beslist (11/12/2026) |
+| B20 | UC02, UC05 | De soort ligt vast bij het plannen. Wat als een geplande administratieve controle toch een terreinbezoek krijgt, of een geplande terreincontrole volledig op kantoor afgehandeld wordt? | De soort volgt de regel van B18: een controle met minstens één terreinbezoek is een terreincontrole, een zonder is een administratieve controle. Zolang er geen terreinbezoek is, past de toezichthouder de soort aan bij het starten (UC05, stap 2). Start hij een terreinbezoek bij een open administratieve controle, dan wordt ze een terreincontrole (zoals UC05, 1c); de vaststellingen en stukken blijven eraan hangen. Een controle met een terreinbezoek kan niet meer administratief worden. Afgewezen: de controle afsluiten en een nieuwe starten, omdat voorbereiding en verwerking bij één controle horen (B18). | voorstel |
 
 De vragen bij UC13 (wie beslist over het opladen van een controleverslag), UC14 (raadgeving en
 dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen in A7, A1 en A3.
@@ -512,6 +516,10 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
   datavoorbeelden); uitgangspunt voor de datavoorbeelden is één controle per bezoek aan een
   exploitatie, met een of meer aanleidingen en inspectietypes. Afgewezen: één controle per
   inspectietype of per installatie.
+  **Verfijnd op 11/12/2026** (B18, B19): voorbereiding, terreinbezoek en verwerking op kantoor zijn
+  één controle, en een terreincontrole kan meer dan één bezoek hebben; het nakijken van de
+  zelfcontrole is geen soort controle, maar gebeurt binnen een administratieve controle of een
+  terreincontrole.
 - **D5. Afwijkingen tegenover het VHP.** Beslist op 08/12/2026: een hersteldossier heeft in het VHP
   precies één `adressantId`, dus bij meerdere overtreders meerdere hersteldossiers; dat komt in de
   scopeNote. Het begrip *adressant* staat in de thesaurus, met de definitie uit het glossarium van het VHP (10/12/2026). Het VHP vraagt bij een rechtsbrononderdeel een Codex-document en
@@ -702,3 +710,6 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | 10/12/2026 | Beslissingen en stukken van anderen (dagvaarding, gerechtelijke beslissing, beroep van een derde, beroepsbeslissing, akte van art. 85, §4) registreren we in één generieke use case: nakijken of ze al in het VHP staan, anders opladen (UC30). |
 | 10/12/2026 | Uitvoering afdwingen: de titel uitvoerbaar waarmerken (en waar nodig een dwangbevel opmaken) en bezorgen aan de gerechtsdeurwaarder binnen de scope (UC26); de ambtshalve uitvoering en de invordering zelf erbuiten; de betaling opvolgen: A15. |
 | 10/12/2026 | Hoorzitting en verweer zijn eigen stappen in het hersteldossier, het advies van de Vlaamse Herstelraad een stuk bij de publieke schade (UC19, UC18). Beroep: eerst de vervolgstap *beroep aangetekend*, daarna de beroepsbeslissing (UC26, UC30). |
+| 11/12/2026 | Eén manier om een controle te starten, voor elke soort (UC05 *controle starten*); de soort ligt vast bij het plannen. Informatie opvragen en stukken of zelfcontrole nakijken is een stap binnen de controle, bij elke soort (UC06). |
+| 11/12/2026 | Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle. Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05) en einde (UC10); een terreincontrole heeft een of meer terreinbezoeken, een administratieve controle geen (B18). |
+| 11/12/2026 | De soorten controle zijn *terreincontrole* en *administratieve controle*; *nakijken zelfcontrole* is geen soort, maar een manier van werken binnen een controle (B19). |

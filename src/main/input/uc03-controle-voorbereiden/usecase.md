@@ -37,14 +37,14 @@ volledig kan verlopen. Deze use case is optioneel: een controle kan ook zonder v
 ## Alternatieve en uitzonderingsscenario's
 
 - **5a. Geen inspectieformulier of voorbereiding voor het inspectietype**: overslaan.
-- **5b. Informatie opvragen bij externen** nodig vóór het bezoek: dit gebeurt binnen een
-  administratieve controle (UC06), niet in de voorbereiding.
+- **5b. Informatie opvragen bij externen** nodig vóór het bezoek: dit gebeurt bij dezelfde controle
+  (UC06), niet als aparte controle.
 
 ## Eindtoestanden
 
 | Eindtoestand | Volgende use case |
 |---|---|
-| **T03 controle voorbereid** | UC04 monstername voorbereiden, UC05 terreincontrole starten, UC06 administratieve controle starten |
+| **T03 controle voorbereid** | UC04 monstername voorbereiden, UC06 informatie opvragen, UC05 controle starten |
 
 ## Gegevens
 

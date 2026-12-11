@@ -46,8 +46,8 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
    | beveiligings- of herstelbeslissing | opvolgcontrole (UC02); uitvoerbaar waarmerken en bezorgen aan de gerechtsdeurwaarder, ook voor de inning van een verbeurde dwangsom (UC26); ambtshalve uitvoering (art. 71) |
    | raadgeving, controleverslag, intern | opvolgcontrole (UC02) |
 
-5. Bij een **melding van uitvoering** (T22): een opvolgtaak om de uitvoering te controleren (UC02, of een
-   administratieve controle UC06).
+5. Bij een **melding van uitvoering** (T22): een opvolgtaak om de uitvoering te controleren (UC02, of
+   meteen een administratieve controle starten, UC05).
 6. Het systeem bewaakt per vastgesteld feit het verval van de mogelijkheid tot een bestuurlijke sanctie
    (Kaderdecreet, art. 35) en de verjaring van het herstel (art. 50). Verstrijkt een van beide, dan is
    het betrokken spoor gesloten; zijn beide sporen gesloten, dan is het feit afgehandeld (T25;
@@ -64,7 +64,7 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
 | Eindtoestand | Volgende use case |
 |---|---|
 | **T21 termijn verstreken** (met opvolgtaak) | UC02 controle plannen, UC16 pv opmaken, UC18 beslissing over publieke schade |
-| opvolgtaak na **T22** | UC02 / UC06 |
+| opvolgtaak na **T22** | UC02 / UC05 (administratieve controle) |
 | **T25 feit afgehandeld** (verval of verjaring) | UC28 handhavingsdossier afsluiten |
 
 ## Gegevens

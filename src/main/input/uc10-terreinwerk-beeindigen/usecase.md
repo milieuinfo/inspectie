@@ -11,8 +11,10 @@ Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.m
 
 ## Doel
 
-Het bedrijfsbezoek beëindigen zonder de controle af te sluiten: verdere vaststellingen en de
-analyseresultaten kunnen nog op kantoor volgen.
+Het terreinbezoek beëindigen zonder de controle af te sluiten: verdere vaststellingen, opgevraagde
+informatie en de analyseresultaten kunnen nog op kantoor volgen, en een volgend terreinbezoek bij
+dezelfde controle blijft mogelijk (UC05, 1c). Het terreinbezoek is een deel van de terreincontrole,
+met een eigen begin en einde (beslisdocument, B18).
 
 ## Begintoestand
 
@@ -23,7 +25,8 @@ Controle van soort *terrein*, open: T05, T06, T07 of T08.
 1. De toezichthouder kiest *einde controle op terrein*.
 2. Het systeem toont de inspectietypes die nog niet behandeld zijn en de vaststellingen zonder oordeel
    of rechtsbrononderdeel (ter info, niet blokkerend).
-3. Het systeem registreert de **eindtijd** (standaard nu; overgeslagen als ze al ingevuld was).
+3. Het systeem registreert het **einde van het terreinbezoek** (standaard nu; overgeslagen als het al
+   ingevuld was). Het einde van de controle zelf volgt bij het afsluiten (UC12).
 4. Het systeem bepaalt de toestand: loopt er een analyse (T07), dan *wacht op analyseresultaten*.
 
 ## Alternatieve en uitzonderingsscenario's
@@ -35,12 +38,12 @@ Controle van soort *terrein*, open: T05, T06, T07 of T08.
 
 | Eindtoestand | Volgende use case |
 |---|---|
-| **T09 terreinwerk beëindigd** | UC09 vaststelling registreren (kantoor), UC12 controle afsluiten |
+| **T09 terreinwerk beëindigd** | UC09 vaststelling registreren (kantoor), UC06 informatie opvragen, UC05 volgend terreinbezoek, UC12 controle afsluiten |
 | **T10 wacht op analyseresultaten** | UC11 analyseresultaten verwerken (bewaakt door UC24) |
 
 ## Gegevens
 
-Eindtijd van het terreinbezoek, status van de controle.
+Terreinbezoek (einde), status van de controle.
 
 ## Regelgeving
 

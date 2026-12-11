@@ -127,7 +127,7 @@ beveiligingsbeslissing, …) met **vervolgstappen** → bij een herstelprocedure
 ## 3. Enkel bij ons
 
 Niet in het VHP en dus vrij te modelleren: **aanleiding** (klacht, melding,
-incident, volgens planning), **controle** (administratief, terrein; routinematig of niet-routinematig, afgeleid uit de aanleidingen; nakijken van de zelfcontrole van de exploitant), **taak**,
+incident, volgens planning), **controle** (administratief of terrein, met een of meer terreinbezoeken; routinematig of niet-routinematig, afgeleid uit de aanleidingen; het nakijken van de zelfcontrole van de exploitant gebeurt binnen een controle, [beslisdocument](beslisdocument.md), B18 en B19), **taak**,
 **inspectietype**, **actiepunt** (het afsluiten ervan kan een vervolgstap opleveren, [beslisdocument](beslisdocument.md), deel E), **toezichthouder** met zijn
 hoedanigheid, de **waarnemingen** en meetresultaten (SSN/SOSA), en de context: exploitant,
 exploitatie, IIOA, installatie, vergunning, voorwaarde, erkenning, rubriek.

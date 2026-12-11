@@ -42,7 +42,7 @@ op het terrein (UC08).
 
 | Eindtoestand | Volgende use case |
 |---|---|
-| **T04 monstername voorbereid** | UC05 terreincontrole starten, daarna UC08 monstername uitvoeren |
+| **T04 monstername voorbereid** | UC05 controle starten (terreincontrole), daarna UC08 monstername uitvoeren |
 
 ## Gegevens
 
