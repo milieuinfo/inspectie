@@ -1,3 +1,8 @@
+---
+begin: [T01, T21, T22]
+eind: [T02]
+---
+
 # UC02 — Controle plannen
 
 | | |
@@ -34,6 +39,9 @@ Een controle inplannen: wanneer, waar, door wie, bij welk stamdossier en voor we
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **Actiepunten van vóór DBS**: er wordt niets gemigreerd (beslisdocument, A18). DBS stelt alleen
+  actiepunten voor uit controles in DBS; oudere staan in de huidige systemen, of als feit in het VHP
+  (UC96).
 - **4a. Meerdere locaties** (bv. een geurroute): de toezichthouder geeft meerdere locaties of een route op
   een kaart.
 - **5a. Ketentoezicht of erkenningen**: de controle wordt aan meerdere belanghebbenden gekoppeld

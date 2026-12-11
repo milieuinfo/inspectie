@@ -21,6 +21,15 @@ Per fase overlopen we met de business:
 
 De volledige beschrijving staat telkens in de use case zelf (`src/main/input/ucNN-…/usecase.md`).
 
+## Volgorde
+
+We valideren in de volgorde van het [releaseplan](releaseplan.yml) (een voorstel, beslisdocument A16):
+eerst de use cases van release 1, dan die van release 2, enzovoort. Zo is wat het eerst gebouwd wordt
+ook het eerst bevestigd. Op de site staat bij elke use case de release, en hieronder per release welke
+use cases erbij komen.
+
+<!-- releaseplan: volgorde -->
+
 ## Wat er bij de toets van 11/12/2026 veranderde
 
 De toets bracht deze aanvullingen, die de business best ook bekijkt:
@@ -93,6 +102,7 @@ Daarnaast zijn de begin- en eindtoestanden van de use cases en het overzicht in
 | UC28 Handhavingsdossier afsluiten | de HHM bevestigt of sluit manueel, met een reden | stelt de afsluiting voor als alle feiten afgehandeld zijn | — | A3 |
 | UC29 Overdracht evalueren en bekrachtigen | aanvaardt of weigert een overdracht, maakt de bekrachtiging op | toont de termijn van veertien dagen | — | A14 |
 | UC30 Externe beslissing registreren | registreert een dagvaarding, vonnis, beroep of akte van een ander | kijkt eerst na of het al in het VHP staat | — | — |
+| UC31 Handhavingsdossiers uit het VHP inlezen (voorstel) | — | leest vanaf release 0 alle dossiers van onze entiteit in en houdt ze bij, ook na de uitrol; leidt de provincie af uit de locatie van de feiten; maakt geen taken | nieuw (11/12/2026) | A16, A17, C9, A10 |
 
 ## 6. Ondersteunend
 
@@ -102,6 +112,17 @@ Daarnaast zijn de begin- en eindtoestanden van de use cases en het overzicht in
 | UC92 Taak registreren | maakt een taak met deadline en prioriteit | — |
 | UC93 Taak afhandelen | voert een taak uit of sluit ze af | — |
 | UC94 Werkvoorraad opvolgen | ziet wat moet gebeuren, voor zichzelf of het team | A3, B14 |
+| UC95 Stuk opladen en beheren (voorstel) | laadt stukken en foto's op, ordent ze en koppelt ze aan waar ze over gaan | A16 |
+| UC96 Handhavingsdossiers raadplegen (voorstel) | zoekt en filtert alle dossiers, ook per provincie, en leest ze; de raadpleging wordt gelogd | A16, A17 |
+
+## 7. Beheer en rapportering (voorstel)
+
+| Use case | Wat de gebruiker doet | Beslispunten |
+|---|---|---|
+| UC81 Sjabloon beheren | laadt sjablonen op, test ze en activeert een versie met een ingangsdatum | B7, A16 |
+| UC82 Inspectieformulier per inspectietype beheren | legt per inspectietype het formulier van UC07 vast | B7, A16 |
+| UC83 Keuzelijsten beheren | houdt de eigen keuzelijsten van de applicatie bij | B7, A16 |
+| UC71 Kerncijfers raadplegen | de HHM bekijkt kerncijfers over het toezicht in het datalake | B14, A16 |
 
 ## Niet na te gaan
 

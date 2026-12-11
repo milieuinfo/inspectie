@@ -1,3 +1,8 @@
+---
+begin: [T05, T06, T08, T09, T11]
+eind: [T05, T12, T13]
+---
+
 # UC12 — Controle afsluiten (en heropenen)
 
 | | |

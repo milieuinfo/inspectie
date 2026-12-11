@@ -1,3 +1,8 @@
+---
+begin: [T10, T19, T22, T24]
+eind: [T21, T25]
+---
+
 # UC24 — Termijnen bewaken
 
 | | |
@@ -55,6 +60,8 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **Ingelezen dossier** (UC31): geen opvolgtaken voor termijnen die buiten DBS gestart werden;
+  alleen voor een stap die in DBS gezet werd (afspraak 11/12/2026).
 - **Termijn verlengd** in een schriftelijke overeenkomst: de einddatum schuift mee; vervolgstap
   *overeenkomst verlenging termijn* (UC26).
 - **Kennisgeving aan een van de ontvangers mislukt**: voor die ontvanger loopt er geen termijn.

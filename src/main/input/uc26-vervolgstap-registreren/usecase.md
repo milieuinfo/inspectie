@@ -1,3 +1,8 @@
+---
+begin: [T17]
+eind: [T24, T25]
+---
+
 # UC26 — Vervolgstap registreren
 
 | | |

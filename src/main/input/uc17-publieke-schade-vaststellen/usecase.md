@@ -1,3 +1,8 @@
+---
+begin: [T13, T17, T28]
+eind: [T23]
+---
+
 # UC17 — Publieke schade vaststellen
 
 | | |

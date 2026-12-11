@@ -234,3 +234,28 @@
   -webkit-mask-image: var(--md-admonition-icon--tip); mask-image: var(--md-admonition-icon--tip); }
 /* Infotabellen bovenaan een pagina (`| | |`): geen lege kopregel tonen. */
 .md-typeset table:not([class]) thead:has(th:first-child:empty):has(th:last-child:empty) { display: none; }
+
+/* Releaseplan (docs/_hooks/releaseplan.py): kaartjes per use case, kleur per uitrol. Lichte
+   kaartjes met donkere tekst en blauwe links, ook in het donkere thema. */
+.md-typeset .rp-scroll { overflow-x: auto; margin: 1em 0; }
+.md-typeset table.rp-tabel { font-size: 0.64rem; border-collapse: collapse; display: table; }
+.md-typeset table.rp-tabel th, .md-typeset table.rp-tabel td {
+  vertical-align: top; padding: 0.3em; border: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset table.rp-tabel td { min-width: 10em; }
+.md-typeset table.rp-tabel tbody th { min-width: 13em; max-width: 18em; text-align: left; font-weight: 400; }
+.md-typeset .rp-release { font-weight: 700; }
+.md-typeset .rp-overgang { display: block; margin-top: 0.3em; font-style: italic; }
+.md-typeset .rp-v { background: #f2f2f0; border-color: #b9b9b4; }
+.md-typeset .rp-operationeel { border-left: 4px solid #8a8a84; }
+.md-typeset .rp-kaart { display: block; margin: 0 0 0.3em; padding: 0.3em 0.4em; border-radius: 4px;
+  border: 1px solid #c9ced6; background: #ffffff; color: #1d1d1b; line-height: 1.3; }
+.md-typeset .rp-kaart a { color: var(--vl-blauw); }
+.md-typeset .rp-pilot { background: #fff9c4; border-color: #e0cf3a; }
+.md-typeset .rp-iedereen { background: #e3eefc; border-color: #9db8dc; }
+.md-typeset .rp-gedeeltelijk { border-style: dashed; border-width: 2px; }
+.md-typeset .rp-uc { font-weight: 700; margin-right: 0.3em; }
+.md-typeset .rp-uitrol { font-size: 0.85em; color: #5c5c5a; }
+.md-typeset .rp-titel { display: block; }
+.md-typeset .rp-deel { display: block; margin-top: 0.2em; font-size: 0.9em; font-style: italic; color: #5c5c5a; }
+.md-typeset .rp-legende { display: flex; flex-wrap: wrap; gap: 0.4em; font-size: 0.7rem; }
+.md-typeset .rp-legende .rp-kaart { display: inline-block; margin: 0; }

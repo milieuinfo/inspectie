@@ -1,0 +1,256 @@
+# Releaseplan van de inspectie-applicatie (DBS): VOORSTEL van de analyse (11/12/2026)
+#
+# Wat wanneer opgeleverd wordt, en voor wie. Af te stemmen met de business (beslisdocument, A16).
+# Bron van de pagina Analyse > Releaseplan (hook docs/_hooks/releaseplan.py). Vertrekpunt was de
+# Gliffy-storymap (analyse/bronnen/storymap/); die wordt niet meer bijgewerkt.
+#
+# Afspraken (11/12/2026, herzien dezelfde dag na de bespreking van release 1):
+# - De eenheid is de use case. Een use case kan over releases gespreid worden als een deel van zijn
+#   toestanden: `begin` en/of `eind` beperken de use case in die release, `deel` zegt het in woorden.
+# - De volgorde van de releases is de prioriteit; `Later` is nog niet ingepland.
+# - Elke release is bruikbaar: wat in een release begint, kan in die release tot een rustpunt
+#   (de toestanden met *rustpunt* in analyse/use-cases.md). De controle rekent per groep.
+# - Groepen: `pilot` (de pilotgroep) en `iedereen`. Een use case met `uitrol: iedereen` geldt ook voor
+#   de pilot. De pilot is een werkafspraak (een provincie), geen beperking in de applicatie: iedereen
+#   ziet alle dossiers (UC96). Wie nog niet aangesloten is, werkt zoals nu en registreert manueel in het
+#   VHP; UC31 leest alle dossiers in, zonder er taken voor te maken.
+# - Een nieuwe groep stapt in één keer over naar de hele keten, niet in stukken (voorkeur van de
+#   business, bevestigd 11/12/2026).
+# - De rapportering (UC71) groeit mee: elke release levert de kerncijfers over wat de vorige release
+#   opleverde (afspraak 11/12/2026).
+# - `voor_wie`: de uitleg over de groepen op de pagina.
+# - Voorzieningen (V01, V02, …): wat opgeleverd wordt zonder use case te zijn, `technisch` (in de
+#   applicatie, bv. logging) of `operationeel` (errond, bv. de DPIA). Bovenaan gedefinieerd, met
+#   `nodig_voor`: de use cases die erop steunen. Per release staat welke voorzieningen ze oplevert
+#   (`{v: Vnn}`, eventueel met `deel`). Controle: elke voorziening staat in een release, en ten
+#   laatste in de release waarin een use case uit `nodig_voor` er een eerste keer om vraagt.
+# - Mobiel gebruik is nooit verplicht: registratie achteraf op een pc kan altijd (V14 is voor geen
+#   enkele use case een voorwaarde).
+# - `overgang`: een toestand waarin het werk van een groep in die release buiten DBS verdergaat, met de
+#   reden. Geldt alleen in die release; telt voor de controle als rustpunt.
+# - `zonder`: voorzieningen die dit deel van de use case uitdrukkelijk niet nodig heeft (bv. UC08 in
+#   release 1 zonder de koppeling met TOBE, V19); de controle op voorzieningen slaat het dan over.
+#
+# Controles (een fout breekt `mkdocs build --strict`; ook los: `.venv/bin/python docs/_hooks/releaseplan.py`):
+# elke use case in src/main/input/ucNN-…/ staat in een release; elke use case in het plan bestaat;
+# `begin`/`eind` zijn toestanden van die use case; elke release is per groep bruikbaar. Wie een use
+# case toevoegt, splitst, hernummert of schrapt, of zijn toestanden wijzigt, past dit bestand in
+# dezelfde commit aan.
+
+pilot: "Voorstel: de toezichthouders van één provincie, te kiezen door de business"
+
+voor_wie: >-
+  De pilot is een werkafspraak, geen beperking in de applicatie: wie niet in de pilot zit, werkt nog
+  zoals nu en registreert manueel in het VHP. DBS leest vanaf release 0 alle dossiers van onze
+  entiteit uit het VHP in en houdt ze bij (UC31); vanaf release 1 kan iedereen ze raadplegen en filteren
+  op provincie (UC96). Een ingelezen dossier levert geen taken op: opvolgtaken komen alleen voor wat in
+  DBS gestart werd. Een nieuwe groep stapt in één keer over naar de hele keten: voor wie niet in de
+  pilot zit, gebeurt dat bij de uitrol (release 6).
+
+voorzieningen:
+  - {id: V01, soort: technisch, naam: "Toepassingsskelet, omgevingen (test, acceptatie, productie), build en deploy", bron: "Gliffy, Fundamenten"}
+  - {id: V02, soort: technisch, naam: "Databank en schemabeheer", bron: "Gliffy, Fundamenten"}
+  - {id: V03, soort: technisch, naam: "Technische logging en monitoring", bron: "Gliffy, Fundamenten"}
+  - {id: V04, soort: technisch, naam: "Aanmelden via ACM/IDM", bron: "Gliffy, Fundamenten"}
+  - {id: V05, soort: technisch, naam: "Rollen en rechten, met het team en de provincie van de gebruiker", bron: "Gliffy, Fundamenten; team en provincie: afspraak 11/12/2026", nodig_voor: [UC96]}
+  - {id: V06, soort: technisch, naam: "Verbinding met het VHP", bron: "Gliffy, Fundamenten", nodig_voor: [UC22, UC23, UC27, UC31]}
+  - {id: V07, soort: technisch, naam: "Inlezing uit het VHP: alle dossiers van onze entiteit, minstens dagelijks, blijvend", bron: "Gliffy (bestaande dossiers uit het VHP synchroniseren); afspraak 11/12/2026", nodig_voor: [UC31]}
+  - {id: V08, soort: technisch, naam: "Zoekindex voor dossiers", bron: "Gliffy, Fundamenten (opzet Elastic)", nodig_voor: [UC96]}
+  - {id: V09, soort: technisch, naam: "Codelijsten en rechtsbrononderdelen van het VHP ophalen en bijhouden", bron: "voorstel van de analyse", nodig_voor: [UC09]}
+  - {id: V10, soort: technisch, naam: "Logging van raadplegingen (wie, welk dossier, wanneer), raadpleegbaar door functioneel beheer en, op vraag, de functionaris voor gegevensbescherming", bron: "afspraak 11/12/2026; beslisdocument A17", nodig_voor: [UC96]}
+  - {id: V11, soort: technisch, naam: "Documenten maken uit sjablonen", bron: "Gliffy, Fundamenten (Carbone POC)", nodig_voor: [UC13, UC14, UC15, UC16]}
+  - {id: V12, soort: technisch, naam: "Ondertekenen via de Handtekenmap van Digitaal Vlaanderen (gekwalificeerde elektronische handtekening)", bron: "UC21; afspraak 11/12/2026", nodig_voor: [UC21]}
+  - {id: V13, soort: technisch, naam: "Stukken en foto's bewaren", bron: "voorstel van de analyse", nodig_voor: [UC95]}
+  - {id: V14, soort: technisch, naam: "Mobiel gebruik op het terrein (locatie van het toestel, foto's); nooit verplicht", bron: "UC05; afspraak 11/12/2026"}
+  - {id: V15, soort: technisch, naam: "Opzoeken in de KBO, het Adressen- en Gebouwenregister en de percelen (capakey)", bron: "UC01, UC05, UC09; beslisdocument C2", nodig_voor: [UC01, UC05, UC09]}
+  - {id: V16, soort: operationeel, naam: "Gegevensbeschermingseffectbeoordeling (DPIA) en verwerkingsregister", bron: "beslisdocument A17", nodig_voor: [UC96]}
+  - {id: V17, soort: operationeel, naam: "Beveiligingstest vóór de productie", bron: "voorstel van de analyse"}
+  - {id: V18, soort: operationeel, naam: "Opleiding, handleiding en ondersteuning", bron: "voorstel van de analyse"}
+  - {id: V19, soort: technisch, naam: "Koppeling met TOBE", bron: "UC04, UC08, UC11", nodig_voor: [UC04, UC08, UC11]}
+  - {id: V20, soort: technisch, naam: "Aanlevering aan het datalake", bron: "Gliffy, Rapportage-basis", nodig_voor: [UC71]}
+  - {id: V21, soort: operationeel, naam: "Uitfaseren van de huidige systemen, met migratie of archivering", bron: "Gliffy (migratie uit de huidige systemen); beslisdocument A18"}
+  - {id: V22, soort: technisch, naam: "E-mail bij nieuwe taken en wijzigingen (nice to have)", bron: "Gliffy (notificaties bij wijzigingen); afspraak 11/12/2026"}
+  - {id: V23, soort: technisch, naam: "Offline raadplegen", bron: "Gliffy"}
+  - {id: V24, soort: operationeel, naam: "Bewaartermijnen en archivering", bron: "voorstel van de analyse"}
+
+releases:
+  - release: R0
+    naam: Technische basis
+    toelichting: >-
+      De voorzieningen waarop alles steunt, met de inlezing uit het VHP. Geen functionaliteit voor de
+      gebruiker.
+    voorzieningen:
+      - {v: V01}
+      - {v: V02}
+      - {v: V03}
+      - {v: V04}
+      - {v: V05}
+      - {v: V06}
+      - {v: V07}
+      - {v: V08}
+      - {v: V09}
+    use_cases: []
+
+  - release: R1
+    naam: Controle tot in het VHP, met opvolging
+    toelichting: >-
+      De pilot start een controle ad hoc in DBS, registreert de vaststellingen, maakt het document op,
+      laat het nalezen en ondertekenen, en DBS registreert het in het VHP en geeft het ter kennis. Ook
+      de opvolging gebeurt in DBS: termijnen, meldingen van uitvoering, vervolgstappen, notificaties
+      en afsluiten. Iedereen kan alle dossiers raadplegen, ook die in het VHP geregistreerd werden. Nog
+      zonder inspectieformulier (de waarnemingen staan in de vaststellingen) en zonder scherm om
+      sjablonen te beheren (het team laadt de sjablonen van de pilot in). Een monstername gebeurt in
+      TOBE zoals nu; de controle in DBS legt de verwijzing ernaar (monsternamenummer, analyseverslag),
+      zodat duidelijk blijft welke analyse bij welke controle hoort.
+    voorzieningen:
+      - {v: V10}
+      - {v: V11}
+      - {v: V12}
+      - {v: V13}
+      - {v: V15}
+      - {v: V16}
+      - {v: V17}
+      - {v: V18, deel: "voor de pilot"}
+    use_cases:
+      - {uc: UC05, uitrol: pilot}
+      - {uc: UC06, uitrol: pilot}
+      - {uc: UC09, uitrol: pilot}
+      - {uc: UC08, uitrol: pilot, begin: [T05], zonder: [V19], deel: "zonder koppeling: het monsternamenummer uit TOBE registreren; de monstername zelf in TOBE"}
+      - {uc: UC10, uitrol: pilot}
+      - {uc: UC11, uitrol: pilot, zonder: [V19], deel: "zonder koppeling: het analyseverslag uit TOBE als stuk koppelen en zelf beoordelen"}
+      - {uc: UC12, uitrol: pilot}
+      - {uc: UC13, uitrol: pilot}
+      - {uc: UC14, uitrol: pilot}
+      - {uc: UC15, uitrol: pilot}
+      - {uc: UC16, uitrol: pilot}
+      - {uc: UC20, uitrol: pilot}
+      - {uc: UC21, uitrol: pilot}
+      - {uc: UC22, uitrol: pilot}
+      - {uc: UC23, uitrol: pilot}
+      - {uc: UC24, uitrol: pilot}
+      - {uc: UC25, uitrol: pilot}
+      - {uc: UC26, uitrol: pilot}
+      - {uc: UC27, uitrol: pilot, eind: [T20, T25], deel: "zonder overdrachten"}
+      - {uc: UC28, uitrol: pilot}
+      - {uc: UC31, uitrol: pilot, deel: "verder werken op een ingelezen dossier"}
+      - {uc: UC31, uitrol: iedereen, eind: [], deel: "raadplegen, zonder taken"}
+      - {uc: UC96, uitrol: iedereen}
+      - {uc: UC91, uitrol: pilot}
+      - {uc: UC92, uitrol: pilot}
+      - {uc: UC93, uitrol: pilot}
+      - {uc: UC94, uitrol: pilot}
+      - {uc: UC95, uitrol: pilot}
+
+  - release: R2
+    naam: Maatregelen en herstel
+    toelichting: >-
+      De pilot treft maatregelen in DBS, ook op feiten die eerder manueel in het VHP geregistreerd
+      werden: publieke schade, beslissingen over maatregelen, herstelprocedure, overdrachten en externe
+      beslissingen.
+    voorzieningen:
+      - {v: V20, deel: "groeit mee met de kerncijfers"}
+    use_cases:
+      - {uc: UC17, uitrol: pilot}
+      - {uc: UC18, uitrol: pilot}
+      - {uc: UC19, uitrol: pilot}
+      - {uc: UC29, uitrol: pilot}
+      - {uc: UC30, uitrol: pilot}
+      - {uc: UC27, uitrol: pilot, deel: "volledig: ook overdrachten"}
+      - {uc: UC71, uitrol: iedereen, deel: "kerncijfers over release 1: controles, vaststellingen, documenten en opvolging"}
+
+  - release: R3
+    naam: Aanleiding en planning
+    toelichting: >-
+      De pilot registreert klachten, meldingen en opdrachten in DBS, plant en bereidt de controle voor,
+      en start ze vanuit de aanleiding. Tot dan houdt de pilot aanleidingen en planning bij zoals nu.
+    use_cases:
+      - {uc: UC01, uitrol: pilot}
+      - {uc: UC02, uitrol: pilot}
+      - {uc: UC03, uitrol: pilot}
+      - {uc: UC71, uitrol: iedereen, deel: "kerncijfers over release 2: maatregelen en herstel"}
+
+  - release: R4
+    naam: Inspectieformulieren
+    toelichting: >-
+      Per inspectietype een formulier met de themagegevens en metingen, en het beheer van formulieren
+      en sjablonen.
+    use_cases:
+      - {uc: UC07, uitrol: pilot}
+      - {uc: UC82, uitrol: pilot}
+      - {uc: UC81, uitrol: pilot}
+      - {uc: UC71, uitrol: iedereen, deel: "kerncijfers over release 3: aanleidingen en planning"}
+
+  - release: R5
+    naam: Monstername en analyse
+    toelichting: >-
+      De koppeling met TOBE: de monstername voorbereiden en uitvoeren vanuit DBS, en de
+      analyseresultaten gestructureerd binnenhalen en toetsen. Tot dan legt de pilot alleen de verwijzing
+      naar de monstername en het analyseverslag in TOBE (release 1).
+    voorzieningen:
+      - {v: V19}
+    use_cases:
+      - {uc: UC04, uitrol: pilot}
+      - {uc: UC08, uitrol: pilot, deel: "volledig, met de koppeling"}
+      - {uc: UC11, uitrol: pilot, deel: "volledig, met de koppeling"}
+      - {uc: UC71, uitrol: iedereen, deel: "kerncijfers over release 4: themagegevens en metingen uit de inspectieformulieren"}
+
+  - release: R6
+    naam: Uitrol naar alle provincies
+    toelichting: >-
+      Per provincie stapt een groep in één keer over naar de hele keten in DBS: de controle, de
+      documenten, de opvolging en de maatregelen, ook voor de dossiers die al in het VHP staan. Wat
+      iemand in DBS kan doen, doet hij niet meer manueel in het VHP. De inlezing (UC31) blijft lopen:
+      anderen wijzigen onze dossiers in het VHP (parket, beboetingsinstantie, andere entiteiten).
+    voorzieningen:
+      - {v: V18, deel: "voor iedereen"}
+      - {v: V21}
+    use_cases:
+      - {uc: UC01, uitrol: iedereen}
+      - {uc: UC02, uitrol: iedereen}
+      - {uc: UC03, uitrol: iedereen}
+      - {uc: UC04, uitrol: iedereen}
+      - {uc: UC05, uitrol: iedereen}
+      - {uc: UC06, uitrol: iedereen}
+      - {uc: UC07, uitrol: iedereen}
+      - {uc: UC08, uitrol: iedereen}
+      - {uc: UC09, uitrol: iedereen}
+      - {uc: UC10, uitrol: iedereen}
+      - {uc: UC11, uitrol: iedereen}
+      - {uc: UC12, uitrol: iedereen}
+      - {uc: UC13, uitrol: iedereen}
+      - {uc: UC14, uitrol: iedereen}
+      - {uc: UC15, uitrol: iedereen}
+      - {uc: UC16, uitrol: iedereen}
+      - {uc: UC17, uitrol: iedereen}
+      - {uc: UC18, uitrol: iedereen}
+      - {uc: UC19, uitrol: iedereen}
+      - {uc: UC20, uitrol: iedereen}
+      - {uc: UC21, uitrol: iedereen}
+      - {uc: UC22, uitrol: iedereen}
+      - {uc: UC23, uitrol: iedereen}
+      - {uc: UC24, uitrol: iedereen}
+      - {uc: UC25, uitrol: iedereen}
+      - {uc: UC26, uitrol: iedereen}
+      - {uc: UC27, uitrol: iedereen}
+      - {uc: UC28, uitrol: iedereen}
+      - {uc: UC29, uitrol: iedereen}
+      - {uc: UC30, uitrol: iedereen}
+      - {uc: UC31, uitrol: iedereen}
+      - {uc: UC81, uitrol: iedereen}
+      - {uc: UC82, uitrol: iedereen, deel: "een formulier per inspectietype"}
+      - {uc: UC91, uitrol: iedereen}
+      - {uc: UC92, uitrol: iedereen}
+      - {uc: UC93, uitrol: iedereen}
+      - {uc: UC94, uitrol: iedereen}
+      - {uc: UC95, uitrol: iedereen}
+      - {uc: UC71, uitrol: iedereen, deel: "kerncijfers over release 5: analyseresultaten en toetsing"}
+
+  - release: Later
+    naam: Nog niet ingepland
+    voorzieningen:
+      - {v: V14}
+      - {v: V22}
+      - {v: V23}
+      - {v: V24}
+    use_cases:
+      - {uc: UC83, uitrol: iedereen}
