@@ -43,6 +43,11 @@ Eén van:
   aparte controle"); belanghebbenden van verschillende stamdossiers kunnen aan één controle hangen.
 - **5a. Meerdere locaties** (bv. geurcontrole langs een route): extra locaties worden later per
   waarneming of vaststelling gekoppeld.
+- **Bewoonde ruimte**: toegang alleen met voorafgaande schriftelijke toestemming van wie er het
+  werkelijk genot van heeft, of met een machtiging tot betreding van de politierechter (ten hoogste een
+  maand geldig), en alleen tussen 5 en 21 uur tenzij de machtiging anders bepaalt. Een bedrijfsruimte
+  met een privékarakter geldt als bewoonde ruimte. De toezichthouder koppelt de toestemming of de
+  machtiging als stuk aan de controle (Kaderdecreet, art. 18).
 - **Toezicht verhinderd**: de toezichthouder kan een vaststelling registreren (UC09) en een pv opmaken
   (Kaderdecreet, art. 9, §3 en art. 104) of een stakingsbevel bij verhindering nemen (art. 102,
   UC18).
@@ -61,7 +66,7 @@ belanghebbenden met hoedanigheid, stamdossier.
 ## Regelgeving
 
 - Kaderdecreet, art. 11 (medewerking, inlichtingen vorderen), art. 13 (identiteit opnemen), art. 15
-  (vaststellingen ter plaatse, monsters, metingen).
+  (vaststellingen ter plaatse, monsters, metingen), art. 18 (betreding, bewoonde ruimtes).
 - Seveso-samenwerkingsakkoord, art. 31–33: inspecties van Seveso-inrichtingen.
 
 ## VHP

@@ -13,14 +13,15 @@ Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.m
 
 De publieke schade die uit vastgestelde feiten voortvloeit beschrijven in een **maatregelendossier**,
 als basis voor een beslissing over maatregelen (aanmaning, herstelschikking, beveiliging,
-herstelprocedure). Elke inspecteur van het departement Omgeving is ook herstelinstantie (DABM, art.
-16.1.3; afspraak 9/12/2026).
+herstelprocedure). Op 9/12/2026 werd ervan uitgegaan dat elke inspecteur van het departement Omgeving
+ook herstelinstantie is (DABM, art. 16.1.3); of dat voor elke toezichthouder geldt, en in welke rol de
+applicatie in het VHP registreert, is beslisdocument A14.
 
 ## Begintoestand
 
 **T13 controle afgesloten met schending**, met vastgestelde feiten die al in een handhavingsdossier in
 het VHP staan (**T17**), of tegelijk opgeladen worden. Een maatregelendossier verwijst naar de
-VHP-id's van vastgestelde feiten. Ook **T27 overdracht aanvaard** (UC29): dan bestaat het
+VHP-id's van vastgestelde feiten. Ook **T28 overdracht aanvaard** (UC29): dan bestaat het
 maatregelendossier al en vult de herstelinstantie het verder aan.
 
 ## Hoofdscenario
@@ -101,4 +102,4 @@ opstellen: aanmaningen, herstelschikking, herstelbeslissing". VHP-training *invo
 
 ## Open vragen
 
-Geen.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A14.

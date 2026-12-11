@@ -22,6 +22,7 @@ als bijlage bij het pv (VHP-training *invoeren van maatregelen*, dia 79; beslisd
 ## Begintoestand
 
 - **T23 publieke schade vastgesteld**, of
+- **T28 overdracht aanvaard** (UC29): het maatregelendossier is van ons en we nemen de volgende beslissing, of
 - **T21 termijn verstreken** van een aanmaning of herstelschikking (volgende stap: herstelprocedure of
   herstelbeslissing).
 
@@ -33,13 +34,16 @@ als bijlage bij het pv (VHP-training *invoeren van maatregelen*, dia 79; beslisd
    beveiligingsbeslissing (beslisdocument, A14).
 2. Hij kiest de **publieke schade** waarop de beslissing slaat.
 3. Hij kiest de **adressanten**: de belanghebbenden tot wie de beslissing gericht is (alleen
-   belanghebbenden van de betrokken feiten).
+   belanghebbenden van de betrokken feiten). Bij een bestuurlijke beveiligingsbeslissing zijn ze in het
+   VHP niet verplicht.
 4. Hij formuleert de **maatregelen** (`SoortMaatregelEnum`: feitelijk herstel volledig, gelijkwaardig
    of gedeeltelijk, financieel herstel, inperkend, andere) als **actiepunten** met een
    **uitvoeringstermijn als duur**.
 5. Hij vult de velden van de soort in: bestuursdwang, dwangsom (aanwezig, omschrijving), kosten,
    waarborg, regres of retentie, en of er maatregelen aanwezig zijn (bij een herstelschikking, vanaf
-   oktober 2026). Het instrument bepaalt de standaardwaarden: *herstelbevel met dwangsom en
+   oktober 2026). Bij een bestuurlijke beveiligingsbeslissing ook: **verzegeling** (ja/nee, met
+   omschrijving; art. 63, §4) en of het een **mondelinge beslissing** was (art. 67, §1). Bij een
+   beslissing op een handhavingsverzoek: **ontvankelijk** (ja/nee). Het instrument bepaalt de standaardwaarden: *herstelbevel met dwangsom en
    bestuursdwang* zet dwangsom en bestuursdwang op ja.
 6. Hij bewerkt de tekst; het systeem genereert het bestuursdocument.
 
@@ -83,7 +87,8 @@ neemt een ander (rechter, beroepsinstantie, notaris): de herstelinstantie regist
 ## Gegevens
 
 Beslissing over publieke schade (soort, instrument, datum, adressanten, maatregelen, termijn,
-bestuursdwang, dwangsom, kosten, waarborg, maatregelen aanwezig), hoorzitting bij een
+bestuursdwang, dwangsom, kosten, waarborg, maatregelen aanwezig, verzegeling, mondelinge beslissing,
+ontvankelijk), hoorzitting bij een
 beveiligingsbeslissing, actiepunten, bestuursdocument.
 
 ## Regelgeving
@@ -93,8 +98,17 @@ gekwalificeerd ondertekend), art. 82 (inhoud van het maatregelenregister).
 
 ## VHP
 
-`PostPubliekeSchadeBeslissingDtoV2`, met per soort o.a. verplicht: `publiekeSchadeIds`, `adressantIds`,
-`datumBeslissing`, `stukId`; bij een herstelschikking ook `bestuursdwang` en `dwangsom.aanwezig`.
+`PostPubliekeSchadeBeslissingDtoV2`, met per soort o.a. verplicht: `publiekeSchadeIds`, `datumBeslissing`,
+`stukId` en (behalve bij een bestuurlijke beveiligingsbeslissing) `adressantIds`. Verder per soort
+(volledige lijst in de [veldenlijst](../../../../analyse/bronnen/vhp/velden.md)):
+
+| Soort | Bijkomend verplicht |
+|---|---|
+| herstelschikking | `bestuursdwang`, `dwangsom.aanwezig`, `maatregelenAanwezig`; bij regres of retentie `type` en `percentage`; bij kosten, waarborg of bedrag het bedrag (en de valuta) |
+| bestuurlijke beveiligingsbeslissing | `bestuursdwang`, `dwangsom.aanwezig`, `verzegeling.verzegeld`, `mondelingeBeslissing` |
+| publieke herstelvordering, dagvaarding | bij een bedrag de waarde en de valuta; bij een dagvaarding `herstelOfBeveiliging` |
+| beslissing op handhavingsverzoek | `ontvankelijk` |
+
 Optioneel: `soortMaatregelen`, `einddatum` (de einddatum is pas bekend na de kennisgeving, UC23/UC24).
 
 ## Bron

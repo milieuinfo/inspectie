@@ -70,7 +70,7 @@ Een vervolgstap toevoegen aan een beslissing over publieke schade of een herstel
 
 | Eindtoestand | Volgende use case |
 |---|---|
-| **T24 vervolgstap geregistreerd** | UC28 (als het feit daarmee afgehandeld is) |
+| **T24 vervolgstap geregistreerd** | UC24 (een verlengde termijn bewaken), UC30 (beroepsbeslissing, na een beroep) |
 | **T25 feit afgehandeld** (als ook het spoor sanctie gesloten is) | UC28 handhavingsdossier afsluiten |
 
 ## Gegevens

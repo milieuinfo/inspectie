@@ -18,6 +18,7 @@ controle.
 ## Begintoestand
 
 - **T02 controle gepland** (soort *administratief*), of
+- **T03 controle voorbereid** (UC03), of
 - **geen** (ad hoc, bv. bij het binnenkomen van een melding van uitvoering, UC25).
 
 ## Hoofdscenario

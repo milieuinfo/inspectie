@@ -30,7 +30,10 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
    hoedanigheden. Standaard: de belanghebbenden van de controle, met de rol *vermoedelijke overtreder*
    bij een schending.
 5. Hij koppelt de vaststelling optioneel aan het **inspectietype** en de themagegevens waaruit ze volgt.
-6. Hij koppelt een **rechtsbrononderdeel** (regelgeving en artikel; bij VLAREM ook de rubriek).
+6. Hij koppelt een **rechtsbrononderdeel** (regelgeving en artikel; bij VLAREM ook de rubriek). Het VHP
+   verwacht het artikel met de strafbepaling én het inhoudelijke artikel, waarvan minstens één uit een
+   basisdecreet (DABM of VCRO); een bijzondere vergunningsvoorwaarde verwijst naar het artikel dat ze
+   afdwingbaar maakt, met de voorwaarde als tekst (beslisdocument, C6 en D5).
    Verplicht bij normschending, inbreuk of misdrijf; optioneel anders. Bij een vaststelling op een
    actiepunt is het rechtsbrononderdeel van de eerdere vaststelling de standaard.
 7. Hij koppelt een **locatie** (optioneel; standaard de locatie van de themagegevens, anders die van de
@@ -54,6 +57,11 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
 - **4a. Ketentoezicht, meerdere belanghebbenden**: elke vaststelling noemt alleen de belanghebbenden die
   bij dat feit betrokken zijn. Dat is de scheidingslijn voor het pv (UC16): wie niet bij hetzelfde feit
   betrokken is, ontvangt elkaars pv niet.
+- **8a. In bewaring nemen** (Kaderdecreet, art. 17): de toezichthouder neemt dieren, voorwerpen,
+  dragers van informatie of documenten die voor het bewijs van belang zijn in bewaring, of brengt ze op
+  een andere wijze in zekerheid, zo nodig met verzegeling. Hij maakt zo spoedig mogelijk, zo mogelijk
+  ter plaatse, een **akte van bewaring** op en bezorgt de houder meteen een afschrift. Hoe de applicatie
+  dat registreert: beslisdocument, B16.
 - **9a. Een feit dat blijft duren** (bv. exploiteren zonder vergunning, nog steeds bij een opvolgcontrole):
   de vaststelling wordt gekoppeld aan het bestaande vastgesteld feit. Eén vastgesteld feit kan zo
   meerdere vaststellingen op verschillende tijdstippen hebben; ze gaan met een navolgend pv of verslag
@@ -89,11 +97,12 @@ ontstaan, zodat het later kan:
 
 | VHP-veld (`PostVastgesteldFeitDto` e.a.) | Uit deze use case |
 |---|---|
+| `handhavingsdossierId` | pas bij het opladen: het dossier van het bestuursdocument (UC16, UC22) |
 | `vastgesteldFeit.omschrijving` | omschrijving |
 | `vastgesteldFeit.soort` | oordeel: misdrijf, inbreuk, normschending; *dreigende schending* en naleving gaan niet als feit naar het VHP (beslisdocument, A1) |
 | `vastgesteldFeit.datumVaststelling` | datum van het tijdstip van vaststelling |
 | rollen (`/vermoedelijke-overtreders`, `/andere-belanghebbenden`, …) | belanghebbenden met VHP-rol (en hoedanigheden) |
-| `PostLocatieDto` | locatie |
+| `PostLocatieDto` | locatie: `objectId` van gebouw, gebouweenheid, perceel (capakey) of adres; of een adres zonder structuur (NIS-code, straat, huisnummer, postcode); of niet gespecificeerd (NIS-code van de gemeente, punt in Lambert 72) (beslisdocument, C2 en C3) |
 | `PostRechtsbrononderdeelDto` (`referentieVlaamseCodexDocument`, `…Artikel`) | rechtsbrononderdeel |
 
 ## Bron

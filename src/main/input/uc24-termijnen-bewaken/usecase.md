@@ -19,6 +19,9 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
 - **T19 kennisgeving geslaagd**: een actiepunt met een uitvoeringstermijn als duur;
 - **T10 wacht op analyseresultaten**: opvolgtaak "analyseverslag over X dagen" (UC04);
 - **T22 uitvoering gemeld** (UC25);
+- een verplicht verslag na een bezoek aan een GPBV-installatie: binnen 60 dagen aan de exploitant,
+  binnen 4 maanden openbaar (UC12, UC13; Omgevingshandhavingsbesluit, bijlage 5, art. 7);
+- **T24 vervolgstap geregistreerd**: een termijn verlengd in een schriftelijke overeenkomst (UC26);
 - een gevraagde informatie met termijn (UC06), een herstelprocedure (beslissing binnen 180 dagen, art. 54);
 - een beveiligingsbeslissing van een toezichthouder die een herstelinstantie moet bekrachtigen (binnen
   veertien dagen, art. 67, §2), een ontvangen of eigen overdracht (UC29), een bekrachtigingsbeslissing
@@ -27,8 +30,9 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
 ## Hoofdscenario
 
 1. Na een geslaagde kennisgeving berekent het systeem per ontvanger en per actiepunt de **einddatum**:
-   termijn als duur + aanvang volgens art. 7 (de dag na de kennisgeving; bij een aangetekende zending de
-   derde werkdag na afgifte). Het systeem vult de `einddatum` in het VHP aan waar die bestaat (UC18,
+   termijn als duur + aanvang volgens art. 7: de termijn loopt vanaf de dag na de kennisgeving, in
+   kalenderdagen; een aangetekende zending geldt als ontvangen op de derde werkdag na de afgifte bij de
+   post, dus de termijn loopt vanaf de dag daarna. Het systeem vult de `einddatum` in het VHP aan waar die bestaat (UC18,
    UC19).
 2. Het systeem bewaakt dagelijks alle lopende termijnen.
 3. Een termijn nadert: het systeem toont hem in de werkvoorraad (UC94).
