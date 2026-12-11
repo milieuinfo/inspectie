@@ -914,7 +914,7 @@ begrip:bestuursdocument a skos:Concept ;
 begrip:vaststelling a skos:Concept ;
     skos:prefLabel "vaststelling"@nl ;
     skos:definition "wat een toezichthouder bij toezicht waarneemt en vastlegt, bijvoorbeeld op het terrein."@nl ;
-    skos:scopeNote "Niet elke vaststelling wordt aan het VHP doorgegeven: dat gebeurt alleen met het oordeel dat de toezichthouder erover velt, het vastgesteld feit. Het Kaderdecreet gebruikt de term zonder definitie: vaststellingen en inlichtingen worden opgenomen in een proces-verbaal, een verslag van vaststelling of een controleverslag (art. 9, §2). Het woord duidt zowel het waarnemen aan als wat vastgelegd is; het model scheidt die twee, in de datavoorbeelden als observatie en resultaat (10/12/2026, beslisdocument D3)."@nl ;
+    skos:scopeNote "Niet elke vaststelling wordt aan het VHP doorgegeven: dat gebeurt alleen als vastgesteld feit: de gedraging of toestand zoals de toezichthouder ze kwalificeert (beslisdocument, D3). Het Kaderdecreet gebruikt de term zonder definitie: vaststellingen en inlichtingen worden opgenomen in een proces-verbaal, een verslag van vaststelling of een controleverslag (art. 9, §2). Het woord duidt zowel het waarnemen aan als wat vastgelegd is; het model scheidt die twee, in de datavoorbeelden als observatie en resultaat (10/12/2026, beslisdocument D3)."@nl ;
     skos:related begrip:vastgesteld_feit , begrip:toezicht , begrip:toezichthouder ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;

@@ -76,7 +76,9 @@ hieronder > userflows.
     misdrijf dreigt, zonder dat ze al gepleegd is". Bij de vaststelling (UC09) blijft ze een mogelijk
     oordeel.
   - Een **schriftelijke raadgeving** gaat als los stuk naar het VHP (art. 4, §1, 1°), zonder
-    handhavingsdossier, zoals het controleverslag (UC14). De dreigende schending zelf gaat niet naar
+    handhavingsdossier, zoals het controleverslag (UC14). Voor milieu en ruimtelijke ordening is de
+    elektronische opmaak van raadgevingen niet verplicht (Aansluitersbesluit, art. 1): het opladen is
+    dus een keuze, geen plicht. De dreigende schending zelf gaat niet naar
     het VHP (beslist); de vraag is alleen of het stuk *raadgeving* er als los stuk heen gaat.
 - **Waarom.** Het Kaderdecreet laat een waarschuwing *in de plaats van* een pv: "alleen een
   proces-verbaal of verslag van vaststelling […] als de termijn tot regularisatie […] wordt genegeerd"
@@ -91,7 +93,7 @@ hieronder > userflows.
 - **Gevolg.** Wijzigt de beslissingen van 02/12/2026 (E, *normschending … naleving*) en 03/12/2026
   (E, *één handhavingsdossier per aanvankelijk pv*). In de thesaurus vervalt de `skos:broadMatch` van
   *dreigende schending*. Het voorstel om *raadgeving*, *waarschuwing* en *aanmaning* begrippen te
-  maken en de definitie van *bestuursdocument* aan te passen: zie D1 (voorstel).
+  maken en de definitie van *bestuursdocument* aan te passen: zie D1 (beslist op 10/12/2026).
 - **Bron.** Use cases, *Naar het beslisdocument* 1; UC14; review 07/12/2026, A1; bespreeklijst
   thesaurus 08/12/2026, K3 en punten 5–6.
 - **Status:** beslist op 08/12/2026, behalve de schriftelijke raadgeving als los stuk naar het VHP:
@@ -219,15 +221,15 @@ hieronder > userflows.
 - **Status:** de eerste bullet is beslist op 08/12/2026: de belanghebbende is de persoon of
   organisatie; de VHP-rol is per feit precies één waarde uit de VHP-lijst, zonder eigen lijst; de
   hoedanigheid is een eigen lijst met 0..n waarden per betrokkenheid, ook bij een vermoedelijke
-  overtreder. De definities en de klager blijven een voorstel.
+  overtreder. De definities zijn beslist op 10/12/2026 (D6). De klager blijft een voorstel.
 
 ### A6. Handhavingsverzoek als aanleiding
 
 - **Vraag.** Hoe registreren we een handhavingsverzoek?
 - **Voorstel.** *Handhavingsverzoek* wordt een soort aanleiding, naast *volgens planning*, *klacht*,
-  *melding* en *incident*, met de wettelijke definitie (Kaderdecreet, art. 96). Bij het registreren
-  start een termijn van 60 dagen voor de beslissing (Omgevingshandhavingsbesluit, art. 13), die UC24
-  bewaakt.
+  *melding* en *incident*, met de wettelijke definitie (Kaderdecreet, art. 96). De beslissing moet de
+  verzoeker uiterlijk 60 dagen na de kennisgeving van het verzoek bereiken (Omgevingshandhavingsbesluit,
+  art. 13, §3); bij het registreren legt de applicatie die datum vast, en UC24 bewaakt de termijn.
 - **Waarom.** Een handhavingsverzoek heeft eigen voorwaarden voor ontvankelijkheid, een
   beslistermijn, een eigen beslissing in het VHP en een plaats in het maatregelenregister. Als klacht
   geregistreerd wordt de termijn niet opgevolgd.
@@ -262,7 +264,8 @@ hieronder > userflows.
   VHP* in de [use cases](use-cases.md): controleverslag en schriftelijke raadgeving zonder nalezing,
   getekend door TH1 (of TH2); alle andere soorten nagelezen door de HHM en getekend door TH1 (of TH2)
   en daarna de HHM. Elk bestuursdocument wordt gekwalificeerd elektronisch ondertekend (Kaderdecreet,
-  art. 4, §1).
+  art. 4, §1). Voor raadgevingen, waarschuwingen en controleverslagen is dat geen verplichting
+  (Aansluitersbesluit, art. 1) maar een keuze van de inspectie.
 - **Bron.** Use cases, *Naar het beslisdocument* 4; UC20, UC21.
 - **Status:** beslist op 09/12/2026 (afspraak met de business, UC20 en UC21).
 
@@ -343,6 +346,27 @@ hieronder > userflows.
   (dia's 53, 61, 71, 74).
 - **Status:** voorstel; rechtgezet op 10/12/2026.
 
+### A13. Beslissing van het parket
+
+- **Vraag.** Wil de toezichthouder de beslissing van het parket over een vastgesteld feit zien, en
+  waar komt die vandaan?
+- **Achtergrond.** Een *handhavingsbeslissing* heeft sinds 10/12/2026 de betekenis van het VHP (D6):
+  een bestuurlijke vervolging, een (bestuurlijk) sepot of een opsporingsonderzoek kan alleen een
+  beboetingsinstantie invoeren, een onmiddellijke inning alleen een inspectiedienst (VHP-documentatie,
+  post Handhavingsbeslissing, geraadpleegd op 10/12/2026). Het parket voert er geen in. Het domeinmodel
+  noemt de entiteit wel *beslissing parket*. Het parket zit in de keten vóór de beboetingsinstantie:
+  een misdrijf dat het openbaar ministerie niet strafrechtelijk afhandelt of niet binnen de termijn
+  meldt, gaat naar de beboetingsinstantie (Kaderdecreet, art. 38).
+- **Voorstel.** De toezichthouder volgt het gevolg van een vastgesteld feit via de
+  handhavingsbeslissingen van het VHP (UC27). Een beslissing van het parket om zelf strafrechtelijk
+  te vervolgen komt alleen binnen als stuk in het VHP (een bestuursdocument van het parket, D1), niet
+  als handhavingsbeslissing; de applicatie leest dat stuk zoals elk ander. Geen eigen begrip of
+  registratie voor de beslissing van het parket.
+- **Gevolg.** Bevestigt de business het voorstel, dan blijft UC27 zoals het is. Wil ze de beslissing
+  van het parket apart zien, dan eerst nagaan of het VHP die doorgeeft (deel C).
+- **Bron.** D6, 10/12/2026.
+- **Status:** voorstel.
+
 ### A14. Rol in het VHP: toezichthouder of herstelinstantie
 
 - **Vraag.** Registreert de applicatie maatregelen in het VHP als **herstelinstantie** of als
@@ -388,27 +412,6 @@ hieronder > userflows.
   (*Afspraken*, A6).
 - **Status:** uitgesteld: de keuze volgt na de eerste release.
 
-### A13. Beslissing van het parket
-
-- **Vraag.** Wil de toezichthouder de beslissing van het parket over een vastgesteld feit zien, en
-  waar komt die vandaan?
-- **Achtergrond.** Een *handhavingsbeslissing* heeft sinds 10/12/2026 de betekenis van het VHP (D6):
-  een bestuurlijke vervolging, een (bestuurlijk) sepot of een opsporingsonderzoek kan alleen een
-  beboetingsinstantie invoeren, een onmiddellijke inning alleen een inspectiedienst (VHP-documentatie,
-  post Handhavingsbeslissing, geraadpleegd op 10/12/2026). Het parket voert er geen in. Het domeinmodel
-  noemt de entiteit wel *beslissing parket*. Het parket zit in de keten vóór de beboetingsinstantie:
-  een misdrijf dat het openbaar ministerie niet strafrechtelijk afhandelt of niet binnen de termijn
-  meldt, gaat naar de beboetingsinstantie (Kaderdecreet, art. 38).
-- **Voorstel.** De toezichthouder volgt het gevolg van een vastgesteld feit via de
-  handhavingsbeslissingen van het VHP (UC27). Een beslissing van het parket om zelf strafrechtelijk
-  te vervolgen komt alleen binnen als stuk in het VHP (een bestuursdocument van het parket, D1), niet
-  als handhavingsbeslissing; de applicatie leest dat stuk zoals elk ander. Geen eigen begrip of
-  registratie voor de beslissing van het parket.
-- **Gevolg.** Bevestigt de business het voorstel, dan blijft UC27 zoals het is. Wil ze de beslissing
-  van het parket apart zien, dan eerst nagaan of het VHP die doorgeeft (deel C).
-- **Bron.** D6, 10/12/2026.
-- **Status:** voorstel.
-
 ---
 
 ## 3. Deel B: praktische vragen uit de use cases (business)
@@ -440,7 +443,7 @@ dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen 
 
 Nagekeken op 10/12/2026 in de API-specificatie (release R115, `analyse/bronnen/vhp/`) en op
 [Confluence](https://vo-ajh.atlassian.net/wiki/spaces/VH/overview?homepageId=12550999). Vijf vragen
-zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. De voorstellen die volgden uit C1, C5
+zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. C8 kwam later en is nog niet nagekeken. De voorstellen die volgden uit C1, C5
 en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 
 | Punt | Vraag | Antwoord uit de documentatie | Status |
@@ -458,8 +461,9 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 
 ## 5. Deel D: thesaurus en model (analyse)
 
-Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. Ze worden verwerkt vóór de
-eerste datavoorbeelden (D1–D3, D8) of bij de volgende ronde in de thesaurus (D4–D7).
+Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. Alle punten zijn beslist en
+in de thesaurus verwerkt (08/12 en 10/12/2026). Nog te doen bij de datavoorbeelden: de tabel van ELI
+naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D9; R18).
 
 - **D1. Beslissing en document.** Beslist op 08/12/2026: vier lagen — **feit** (vastgesteld feit,
   misdrijf, inbreuk), **handeling** (vaststelling, raadgeving, waarschuwing, beslissingen),
@@ -620,7 +624,7 @@ Kort, met de datum. De volledige afweging staat in de git-geschiedenis van het
 
 | Datum | Beslissing |
 |---|---|
-| 02/12/2026 | *Vaststelling* en *vastgesteld feit* zijn geen synoniemen: een vaststelling is wat een toezichthouder waarneemt, een vastgesteld feit het oordeel daarover dat naar het VHP gaat (zie D3). |
+| 02/12/2026 | *Vaststelling* en *vastgesteld feit* zijn geen synoniemen: een vaststelling is wat een toezichthouder waarneemt, een vastgesteld feit het oordeel daarover dat naar het VHP gaat (zie D3; definitie zonder "oordeel" sinds 10/12/2026). |
 | 02/12/2026 | *Inspecteur* is een synoniem van *toezichthouder*, niet te verwarren met de stedenbouwkundige inspecteur (zie D7). |
 | 02/12/2026 | Een *terreinobject* is elk fysiek object op het terrein dat voor de inspectie telt; een installatie is er één soort van. |
 | 02/12/2026 | *Vergunninghouder* en *exploitant* zijn twee rollen, vaak dezelfde persoon. |

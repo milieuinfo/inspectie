@@ -7,9 +7,10 @@ Het schema geeft **termen, attributen en waardelijsten, maar geen definities**. 
 **ruwe schets** en bevat wellicht fouten (03/12/2026): we nemen er de termen uit die de business
 gebruikt, niet de pijlen, labels, attributen of kardinaliteiten. Een relatie in het schema is
 hoogstens een hint; ze komt niet als feit in een scopeNote en geeft geen open vraag. Dit voorstel
-verzamelt per kandidaat-begrip wat het schema zegt. De kolom *Definitie* vult de business in; pas
-dan gaat een begrip naar de thesaurus (`inspectie_thesaurus.ttl`), want elk begrip daar heeft een
-definitie en een bron.
+verzamelt per kandidaat-begrip wat het schema zegt. Een begrip gaat naar de thesaurus
+(`inspectie_thesaurus.ttl`) met een definitie en een bron; geeft geen bron een definitie, dan stellen
+we er zelf een voor, afgeleid en als zodanig gemarkeerd (03/12/2026), en de business bevestigt of
+stuurt bij.
 
 De begrippen waarvoor de regelgeving een definitie geeft, staan al in de thesaurus (zie
 §6); in de tabellen staat dan *in de thesaurus* met het artikel.

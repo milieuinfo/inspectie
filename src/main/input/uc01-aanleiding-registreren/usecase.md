@@ -72,4 +72,4 @@ een afspraak van 9/12/2026.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A6, B1.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, A5 (de klager), A6, B1.
