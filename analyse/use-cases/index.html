@@ -16,7 +16,7 @@
         <link rel="prev" href="../beslisdocument/">
       
       
-        <link rel="next" href="../regelgevend-kader/">
+        <link rel="next" href="../validatie-use-cases/">
       
       
         
@@ -511,6 +511,8 @@
       
         
       
+        
+      
     
     
     
@@ -743,6 +745,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validatie-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use cases valideren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1388,7 +1418,7 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><strong>T07 monster genomen</strong></td>
 <td>Monster genomen, monsternameverslag ondertekend, analyseopdracht naar TOBE verstuurd</td>
 <td>UC08</td>
-<td>UC07, UC10</td>
+<td>UC07, UC09, UC10</td>
 </tr>
 <tr>
 <td><strong>T08 vaststelling geregistreerd</strong></td>
@@ -1400,13 +1430,13 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><strong>T09 terreinwerk beëindigd</strong></td>
 <td>Eindtijd op het terrein geregistreerd; de controle blijft open</td>
 <td>UC10</td>
-<td>UC12</td>
+<td>UC09, UC12</td>
 </tr>
 <tr>
 <td><strong>T10 wacht op analyseresultaten</strong></td>
 <td>Terreinwerk beëindigd, er loopt nog een analyse</td>
 <td>UC10</td>
-<td>UC11</td>
+<td>UC09, UC11, UC24</td>
 </tr>
 <tr>
 <td><strong>T11 analyseresultaten getoetst</strong></td>
@@ -1429,8 +1459,8 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <tr>
 <td><strong>T14 bestuursdocument opgemaakt</strong></td>
 <td>Tekst en gegevens van een bestuursdocument klaar, nog niet ondertekend</td>
-<td>UC13–UC16, UC18, UC19, UC20 (terug)</td>
-<td>UC20, UC21</td>
+<td>UC13–UC16, UC18, UC19, UC29, UC20 (terug)</td>
+<td>UC20, UC21, UC16 (terug)</td>
 </tr>
 <tr>
 <td><strong>T15 bestuursdocument goedgekeurd</strong></td>
@@ -1447,8 +1477,8 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <tr>
 <td><strong>T17 geregistreerd in het VHP</strong></td>
 <td>Stuk (en waar nodig dossier, feiten, beslissing) in het VHP; VHP-id's bewaard</td>
-<td>UC22</td>
-<td>UC23, UC26</td>
+<td>UC22, UC30</td>
+<td>UC17, UC19, UC23, UC26</td>
 </tr>
 <tr>
 <td><strong>T18 opladen mislukt</strong></td>
@@ -1460,7 +1490,7 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><strong>T19 kennisgeving geslaagd</strong></td>
 <td>Per ontvanger: kennisgeving bezorgd; een termijn loopt</td>
 <td>UC23</td>
-<td>UC24</td>
+<td>UC24, UC25</td>
 </tr>
 <tr>
 <td><strong>T20 kennisgeving mislukt</strong></td>
@@ -1489,8 +1519,8 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <tr>
 <td><strong>T24 vervolgstap geregistreerd</strong></td>
 <td>Vervolgstap bij een beslissing in het VHP</td>
-<td>UC26</td>
-<td>UC28</td>
+<td>UC26, UC30</td>
+<td>UC24 (verlengde termijn), UC30 (na een beroep)</td>
 </tr>
 <tr>
 <td><strong>T25 feit afgehandeld</strong></td>
@@ -1575,13 +1605,13 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc06-administratieve-controle-starten/usecase.md">UC06</a></td>
 <td>Administratieve controle starten</td>
 <td>kantoor</td>
-<td>T02 of — → T05</td>
+<td>T02, T03 of — → T05</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc07-inspectietype-afhandelen/usecase.md">UC07</a></td>
 <td>Inspectietype afhandelen</td>
 <td>beide</td>
-<td>T05 → T06</td>
+<td>T05–T07 → T06</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc08-monstername-uitvoeren/usecase.md">UC08</a></td>
@@ -1593,7 +1623,7 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc09-vaststelling-registreren/usecase.md">UC09</a></td>
 <td>Vaststelling registreren</td>
 <td>beide</td>
-<td>T05–T11 (controle open) → T08</td>
+<td>T05–T11 (controle open) → T08 / T25</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc10-terreinwerk-beeindigen/usecase.md">UC10</a></td>
@@ -1611,7 +1641,7 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc12-controle-afsluiten/usecase.md">UC12</a></td>
 <td>Controle afsluiten (en heropenen)</td>
 <td>beide</td>
-<td>controle open → T12 / T13</td>
+<td>controle open → T12 / T13 / T05 (heropend)</td>
 </tr>
 <tr>
 <td></td>
@@ -1641,19 +1671,19 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc16-pv-of-verslag-van-vaststelling-opmaken/usecase.md">UC16</a></td>
 <td>Pv of verslag van vaststelling opmaken</td>
 <td>kantoor</td>
-<td>T13, T21 → T14</td>
+<td>T13, T21, T14 (terug) → T14</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc17-publieke-schade-vaststellen/usecase.md">UC17</a></td>
 <td>Publieke schade vaststellen</td>
 <td>kantoor</td>
-<td>T13 / T17 → T23</td>
+<td>T13 / T17 / T28 → T23</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc18-beslissing-publieke-schade-opmaken/usecase.md">UC18</a></td>
 <td>Beslissing over publieke schade opmaken</td>
 <td>kantoor</td>
-<td>T23, T21 → T14</td>
+<td>T23, T21, T28 → T14</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc19-herstelbeslissing-nemen/usecase.md">UC19</a></td>
@@ -1683,13 +1713,13 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc22-bestuursdocument-opladen-vhp/usecase.md">UC22</a></td>
 <td>Bestuursdocument opladen in het VHP</td>
 <td>systeem</td>
-<td>T16 → T17 / T18</td>
+<td>T16, T18 → T17 / T18</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc23-kennisgeving-versturen-en-opvolgen/usecase.md">UC23</a></td>
 <td>Kennisgeving versturen en opvolgen</td>
 <td>kantoor + systeem</td>
-<td>T17 → T19 / T20</td>
+<td>T17, T20 → T19 / T20</td>
 </tr>
 <tr>
 <td></td>
@@ -1713,13 +1743,13 @@ controle, controle registreren, pv opmaken), de regelgeving in
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc26-vervolgstap-registreren/usecase.md">UC26</a></td>
 <td>Vervolgstap registreren</td>
 <td>kantoor</td>
-<td>T17 (beslissing) → T24</td>
+<td>T17 (beslissing) → T24 / T25</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc27-vhp-notificatie-verwerken/usecase.md">UC27</a></td>
 <td>VHP-notificatie verwerken</td>
 <td>systeem</td>
-<td>notificatie → T20 / T25 / taak</td>
+<td>notificatie → T20 / T25 / T27 / taak</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc28-handhavingsdossier-afsluiten/usecase.md">UC28</a></td>
@@ -1983,13 +2013,13 @@ use case: zie het <a href="../beslisdocument/">beslisdocument</a>, deel A en B.<
         
         
           
-          <a href="../regelgevend-kader/" class="md-footer__link md-footer__link--next" aria-label="Volgende: Regelgevend kader">
+          <a href="../validatie-use-cases/" class="md-footer__link md-footer__link--next" aria-label="Volgende: Use cases valideren">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Volgende
               </span>
               <div class="md-ellipsis">
-                Regelgevend kader
+                Use cases valideren
               </div>
             </div>
             <div class="md-footer__button md-icon">
