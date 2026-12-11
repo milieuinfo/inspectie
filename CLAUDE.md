@@ -50,6 +50,7 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | Vlaams Handhavingsplatform (VHP) | De applicatie geeft vaststellingen en maatregelen/herstel door aan het VHP (`analyse/vhp-afstemming.md`). De werkprocessen van de applicatie zijn die van onze inspectie, niet die van het VHP: de API-specificatie is bindend voor wat we doorgeven, de Confluence-documentatie van het VHP is uitleg, geen ontwerp; sommige functies voert de applicatie zelf uit, op onze manier. **Eigen processen** (aanleiding, controle, taak, inspectietype, actiepunt, waarnemingen) vrij modelleren; **op de grens** (vastgesteld feit, belanghebbende, locatie, rechtsbrononderdeel, stuk, maatregelendossier, publieke schade, hersteldossier) de VHP-term en -codelijst volgen (`dct:type` naar `vhp.ttl`, VHP-id als `adms:Identifier`), elk verplicht veld uit `analyse/bronnen/vhp/velden.md` invulbaar, en in `bespreking.md` §6 een subsectie *Doorgifte aan het VHP*; **VHP-domein** (handhavingsbeslissing, sanctiedossier, kennisgeving, recidive) enkel via de VHP-identificator, niet nabouwen. Geen eigen term of codelijst voor iets wat het VHP al heeft, tenzij beslist in het beslisdocument |
 | Validatie | `mcp__ld-vocab__validate_file` (§5) |
 | Bronbestanden | in `source/`, Turtle als `.trig` (§4); vertrouwelijke bronnen (persoonsgegevens, dossiers) nooit in git |
+| Fictieve gegevens | Het project is publiek. **Nergens een echte overtreder, gecontroleerd bedrijf, persoon of echt dossier**: niet in voorbeelden, use cases, werkdocumenten, diagrammen, commitboodschappen of herkenbaar via een omschrijving (sector + gemeente, een incident in het nieuws, coördinaten van een bedrijfsterrein). Ook geen namen van collega's. Datavoorbeelden zijn verzonnen: namen met *Voorbeeld* of *Fictief* (`Voorbeeldbedrijf NV`, `Voorbeeldstraat 1`, `Jan Voorbeeld`), ondernemings- en rijksregisternummers met een ongeldig controlegetal (`0000.000.000`), locaties die niet bij een bestaande exploitatie liggen. Wie materiaal van de business overneemt, haalt er zulke gegevens eerst uit. Controle: `python3 scripts/controle_gevoelige_gegevens.py` (git-hooks, Jenkins en de Claude Code-hook draaien ze automatisch, §6) |
 
 ---
 
@@ -64,6 +65,9 @@ aan dit project. Wijzig nooit `oslo-ld-kit/` of `.claude/skills/` hier, maar de 
 | `src/main/resources/be/vlaanderen/omgeving/data/id/rule/domain-range-subproperty.rules` | Jena-inferentieregels voor `validate_file` (`--rules`) |
 | `src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/csor/parameteraspect/parameteraspect-uittreksel.nt` | Uittreksel uit het CSOR-register van parameteraspecten ([codelijst-csor-parameteraspect](https://github.com/milieuinfo/codelijst-csor-parameteraspect), vaste commit): alleen de parameteraspecten die de voorbeelden gebruiken; ontstaat zodra een voorbeeld er een gebruikt. Gegenereerd, niet met de hand bewerken (§5) |
 | `scripts/csor_parameteraspect_uittreksel.py` | Maakt dat uittreksel opnieuw uit de voorbeelden (Python ≥ 3.9, geen extra pakketten) |
+| `scripts/controle_gevoelige_gegevens.py` | Zoekt sporen van echte bedrijven, personen en dossiers (geldige KBO-, rijksregister- en rekeningnummers, e-mail, telefoon, adressen, rechtsvormen, aansprekingen, PV- en OMV-nummers, foto's en kantoorbestanden), ook in drawio en Gliffy. Bewuste uitzonderingen met reden in `scripts/gevoelige_gegevens_uitzonderingen.txt`; echte namen om op te letten in het lokale, gitignored `.gevoelige-termen.txt` |
+| `.githooks/` | `pre-commit` en `commit-msg`: dezelfde controle op elke commit (activeren: §6) |
+| `.claude/settings.json` | Hook van Claude Code: dezelfde controle na elke bewerking van een bestand |
 | `analyse/bronnen/vhp/` | API-specificatie van het VHP (OpenAPI, release in `README.md`) en `scripts/vhp_codelijsten.py`, dat `src/main/resources/.../conceptscheme/vhp/vhp.ttl` (SKOS) en `velden.md` genereert — beide nooit met de hand wijzigen; bij een nieuwe release opnieuw ophalen en genereren |
 | `src/main/cc/prefix/prefix.cc.ttl` | Prefixregister van prefix.cc voor `validate_file` (`getPrefixes.sh` om te vernieuwen) |
 | `documentatie/datamodel/` | Fase 3: `odd-config.yml` en gegenereerde artefacten in `generated/` (§7) |
@@ -137,6 +141,9 @@ worden nagekeken en, als ze bewust blijven staan, vermeld in de bespreking. Na e
 3. **Validatieserver**: [`ld-mcp-vocab.jar`](https://github.com/milieuinfo/ld-mcp/releases/latest/download/ld-mcp-vocab.jar)
    opslaan als `tools/ld-mcp-vocab.jar`. Wie ld-mcp zelf bouwt, zet `LD_MCP_JAR` op
    `ld-mcp-vocab/target/ld-mcp-vocab.jar` of kopieert die jar naar `tools/`.
+4. **Git-hooks** tegen echte gegevens (§2 *Fictieve gegevens*): `git config core.hooksPath .githooks`.
+   Zet, wie met echte dossiers werkt, de namen van die bedrijven en personen in `.gevoelige-termen.txt`
+   (één per regel, blijft lokaal): de controle houdt ze dan ook tegen.
 
 **De kit bijwerken** (werkboom zonder openstaande wijzigingen):
 
@@ -186,7 +193,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-docs.txt
 .venv/bin/mkdocs serve        # of: mkdocs build --strict, zoals Jenkins
 ```
 
-Jenkins valideert de voorbeelden (nog) niet; valideren gebeurt vóór de commit (§5).
+Jenkins valideert de voorbeelden (nog) niet; valideren gebeurt vóór de commit (§5). Jenkins draait wel
+eerst de controle op echte gegevens (§2 *Fictieve gegevens*), op elke branch: bij een treffer stopt de
+build en wordt niets gepubliceerd. Een branch op GitHub is dan wel al publiek: de git-hooks (§6)
+zijn de eigenlijke drempel.
 
 ---
 

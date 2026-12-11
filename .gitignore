@@ -36,3 +36,7 @@ site/
 
 # IntelliJ-modulebestand
 *.iml
+
+# Lokale lijst met echte namen (bedrijven, personen, dossiers) voor scripts/controle_gevoelige_gegevens.py:
+# blijft op de eigen machine, nooit in git
+.gevoelige-termen.txt

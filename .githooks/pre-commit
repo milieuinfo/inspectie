@@ -1,0 +1,4 @@
+#!/bin/sh
+# Houdt echte bedrijven, personen en dossiers uit de commit (CLAUDE.md, §2 Fictieve gegevens).
+# Activeren, eenmalig per clone: git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/scripts/controle_gevoelige_gegevens.py" --staged
