@@ -1,3 +1,8 @@
+---
+begin: [T14, T15]
+eind: [T16]
+---
+
 # UC21 — Bestuursdocument ondertekenen
 
 | | |
@@ -30,7 +35,9 @@ inhoud vastligt en het opgeladen en ter kennis gegeven kan worden.
    | waarschuwing, pv, verslag van vaststelling, beslissing over publieke schade, bestuurlijke herstelbeslissing, bekrachtigingsbeslissing | TH1 (of TH2), daarna de HHM |
    | uitvoerbaar gewaarmerkte beslissing | wie de beslissing nam of bekrachtigde (Kaderdecreet, art. 70, §1; UC26) |
 
-3. **TH1 ondertekent** met een gekwalificeerde elektronische handtekening.
+3. **TH1 ondertekent** met een gekwalificeerde elektronische handtekening, via de **Handtekenmap** van
+   Digitaal Vlaanderen (releaseplan, V12): DBS zet het document klaar, de ondertekenaar tekent in de
+   Handtekenmap, en DBS haalt het ondertekende document terug.
 4. Vraagt de soort het, dan **ondertekent de HHM** daarna.
 5. Het systeem registreert het document als ondertekend: de inhoud kan niet meer wijzigen.
 

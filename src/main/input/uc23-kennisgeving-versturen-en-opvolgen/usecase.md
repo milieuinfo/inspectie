@@ -1,3 +1,8 @@
+---
+begin: [T17, T20]
+eind: [T19, T20]
+---
+
 # UC23 — Kennisgeving versturen en opvolgen
 
 | | |

@@ -26,11 +26,17 @@ PAGES = {
     "analyse/bronnen/vhp/velden.md": "analyse/vhp-velden.md",
 }
 
+# bronbestand -> pagina die een andere hook maakt; een link ernaar wordt een link naar die pagina
+GENERATED = {
+    "analyse/releaseplan.yml": "analyse/releaseplan.md",  # releaseplan.py
+}
+
 
 def _site_links(page):
     """Links vanaf `page` naar de andere gepubliceerde werkdocumenten."""
     here = Path(page).parent
-    return {src: Path(dst).relative_to(here).as_posix() for src, dst in PAGES.items() if dst != page}
+    return {src: Path(dst).relative_to(here).as_posix()
+            for src, dst in {**PAGES, **GENERATED}.items() if dst != page}
 
 
 def on_files(files, config):

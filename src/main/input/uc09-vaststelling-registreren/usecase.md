@@ -1,3 +1,8 @@
+---
+begin: [T05, T06, T07, T08, T09, T10, T11]
+eind: [T08, T25]
+---
+
 # UC09 — Vaststelling registreren
 
 | | |
@@ -36,8 +41,10 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
    afdwingbaar maakt, met de voorwaarde als tekst (beslisdocument, C6 en D5).
    Verplicht bij normschending, inbreuk of misdrijf; optioneel anders. Bij een vaststelling op een
    actiepunt is het rechtsbrononderdeel van de eerdere vaststelling de standaard.
-7. Hij koppelt een **locatie** (optioneel; standaard de locatie van de themagegevens, anders die van de
-   controle).
+7. Hij koppelt minstens één **locatie** (verplicht; standaard de locatie van de themagegevens, anders
+   die van de controle; desnoods *niet gespecificeerd* met alleen de gemeente). Het VHP eist geen
+   locatie, maar zonder locatie valt een feit buiten de filter op provincie (UC96) en buiten het
+   opzoeken van recidive op locatie (afspraak 11/12/2026).
 8. Hij koppelt **stukken** (optioneel): foto's, opnames, documenten, analyseresultaten.
 9. Optioneel: **koppel aan een openstaand actiepunt** (de lijst toont de openstaande actiepunten van het
    stamdossier):

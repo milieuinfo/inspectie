@@ -1,3 +1,8 @@
+---
+begin: [T02]
+eind: [T03]
+---
+
 # UC03 — Controle inhoudelijk voorbereiden
 
 | | |
@@ -36,6 +41,9 @@ volledig kan verlopen. Deze use case is optioneel: een controle kan ook zonder v
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **Controles van vóór DBS**: er wordt niets gemigreerd (beslisdocument, A18). DBS toont controles
+  uit DBS en de dossiers uit het VHP (UC96); oudere controles staan in de huidige systemen, tot die
+  uitgefaseerd worden.
 - **5a. Geen inspectieformulier of voorbereiding voor het inspectietype**: overslaan.
 - **5b. Informatie opvragen bij externen** nodig vóór het bezoek: dit gebeurt binnen een
   administratieve controle (UC06), niet in de voorbereiding.
