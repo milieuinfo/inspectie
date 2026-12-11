@@ -27,7 +27,8 @@ inhoud vastligt en het opgeladen en ter kennis gegeven kan worden.
    | Soort | Ondertekenaars, in volgorde |
    |---|---|
    | controleverslag, schriftelijke raadgeving | TH1 (of TH2) |
-   | waarschuwing, pv, verslag van vaststelling, beslissing over publieke schade, bestuurlijke herstelbeslissing | TH1 (of TH2), daarna de HHM |
+   | waarschuwing, pv, verslag van vaststelling, beslissing over publieke schade, bestuurlijke herstelbeslissing, bekrachtigingsbeslissing | TH1 (of TH2), daarna de HHM |
+   | uitvoerbaar gewaarmerkte beslissing | wie de beslissing nam of bekrachtigde (Kaderdecreet, art. 70, §1; UC26) |
 
 3. **TH1 ondertekent** met een gekwalificeerde elektronische handtekening.
 4. Vraagt de soort het, dan **ondertekent de HHM** daarna.

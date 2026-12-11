@@ -12,7 +12,8 @@ Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.m
 ## Doel
 
 De vaststellingen en inlichtingen van een controle in een controleverslag vastleggen. **Optioneel**:
-een controle hoeft geen verslag te hebben.
+een controle hoeft geen verslag te hebben, behalve na een bezoek aan een GPBV-installatie (beslisdocument,
+A7).
 
 ## Begintoestand
 
@@ -33,6 +34,12 @@ een controle hoeft geen verslag te hebben.
   §2); de schendingen gaan in een waarschuwing, pv of verslag van vaststelling.
 - **Dreigende schending**: komt als bevinding in het controleverslag, zo nodig met een raadgeving
   (UC14; beslisdocument, A1).
+- **GPBV-installatie**: na elk bezoek is een verslag **verplicht**, ook als er een pv volgt. Het bevat de
+  relevante bevindingen over de naleving van de milieuvoorwaarden en de conclusies over verdere
+  maatregelen. De exploitant krijgt het binnen 60 dagen na het opstellen, en het wordt binnen 4 maanden
+  na het bezoek openbaar gemaakt (Omgevingshandhavingsbesluit, bijlage 5, art. 7). Bij het afsluiten van
+  de controle (UC12) maakt het systeem daarvoor een taak met termijn, die UC24 bewaakt (beslisdocument,
+  A7 en A11).
 
 ## Eindtoestanden
 
@@ -49,7 +56,10 @@ aan de controle en het stamdossier.
 
 - Kaderdecreet, art. 9, §2, laatste lid: vaststellingen zonder schending *kunnen* in een controleverslag.
 - Art. 4, §1, 2°: controleverslagen worden elektronisch opgemaakt, gekwalificeerd ondertekend en in het
-  digitaal klassement bewaard.
+  digitaal klassement bewaard. Voor milieu en ruimtelijke ordening is dat niet verplicht
+  (Aansluitersbesluit, art. 1); de inspectie doet het wel (beslisdocument, A8).
+- Omgevingshandhavingsbesluit, bijlage 5, art. 7: verplicht verslag na een bezoek aan een
+  GPBV-installatie.
 
 ## VHP
 

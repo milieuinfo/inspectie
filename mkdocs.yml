@@ -110,6 +110,7 @@ nav:
       - analyse/index.md
       - Beslisdocument: analyse/beslisdocument.md
       - Use cases: analyse/use-cases.md
+      - Use cases valideren: analyse/validatie-use-cases.md
       - Regelgevend kader: analyse/regelgevend-kader.md
       - Voorstel van begrippen: analyse/begrippenvoorstel.md
       - Regelgeving: analyse/regelgeving.md

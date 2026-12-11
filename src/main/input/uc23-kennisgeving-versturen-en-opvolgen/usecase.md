@@ -16,7 +16,7 @@ de kennisgeving gelukt is, zodat termijnen kunnen beginnen te lopen.
 
 ## Begintoestand
 
-**T17 geregistreerd in het VHP**.
+**T17 geregistreerd in het VHP**, of **T20 kennisgeving mislukt** (opnieuw versturen).
 
 ## Hoofdscenario
 

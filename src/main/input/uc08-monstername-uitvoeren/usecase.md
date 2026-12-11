@@ -38,7 +38,11 @@ Een monster nemen, het monsternameverslag laten ondertekenen en de analyseopdrac
 - **6a. Belanghebbende niet aanwezig**: het verslag wordt getekend door de toezichthouder(s) (en een
   tweede getuige); het systeem maakt een taak om de belanghebbende te informeren (wijze van informeren
   staat in het verslag).
-- **6b. Tegenanalyse gevraagd**: de behandeling van de tegenanalyse wordt in het verslag vermeld.
+- **6b. Tegenanalyse**: een monster bestaat uit twee identieke delen, één voor de analyse en één voor
+  een eventuele tegenanalyse (behalve bij luchtverontreiniging). Het tweede deel wordt ter plaatse,
+  tegen ontvangstbewijs, overhandigd aan wie het resultaat tegengeworpen kan worden, de exploitant of
+  een vertegenwoordiger; het verslag vermeldt dat (Omgevingshandhavingsbesluit, bijlage 2, art. 12 en
+  16).
 
 ## Eindtoestanden
 
@@ -54,7 +58,9 @@ met het monster als resultaat (later datavoorbeeld).
 
 ## Regelgeving
 
-Kaderdecreet, art. 15, §1, 2°: monsters nemen of laten nemen.
+- Kaderdecreet, art. 15, §1, 2°: monsters nemen of laten nemen.
+- Omgevingshandhavingsbesluit, bijlage 2 (modaliteiten voor de technische controles), o.a. art. 12
+  (monster in twee delen) en art. 16 (deel voor de tegenanalyse, tegen ontvangstbewijs).
 
 ## VHP
 

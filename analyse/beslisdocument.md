@@ -4,7 +4,7 @@
 
 Dit document is **de enige plaats voor open vragen en te nemen beslissingen** in dit project. De
 werkdocumenten ([begrippenvoorstel](thesaurus-voorstel.md), [afstemming met het VHP](vhp-afstemming.md),
-[use cases](use-cases.md), [regelgevend kader](regelgevend-kader.md)) en de use cases in
+[use cases](use-cases.md), [validatie van de use cases](validatie-use-cases.md), [regelgevend kader](regelgevend-kader.md)) en de use cases in
 `src/main/input/ucNN-…/usecase.md` beschrijven de stand van zaken en verwijzen hierheen met het
 nummer van een punt (bv. *beslisdocument, A3*). Een nieuwe vraag komt hier, niet in een werkdocument.
 
@@ -51,7 +51,7 @@ hieronder > userflows.
 | A13 | Beslissing van het parket | voorstel | business |
 | A14 | Rol in het VHP: toezichthouder of herstelinstantie | voorstel | business |
 | A15 | Opvolging van de betaling van een dwangsom (Orafin) | uitgesteld | business en IT |
-| B1–B15 | Praktische vragen uit de use cases | 5 met voorstel, 10 open | business |
+| B1–B16 | Praktische vragen uit de use cases | 6 met voorstel, 10 open | business |
 | C1–C8 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7 en C8 open | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | E | Beslist | — | — |
@@ -362,7 +362,9 @@ hieronder > userflows.
   te vervolgen komt alleen binnen als stuk in het VHP (een bestuursdocument van het parket, D1), niet
   als handhavingsbeslissing; de applicatie leest dat stuk zoals elk ander. Geen eigen begrip of
   registratie voor de beslissing van het parket.
-- **Gevolg.** Bevestigt de business het voorstel, dan blijft UC27 zoals het is. Wil ze de beslissing
+- **Gevolg.** Bevestigt de business het voorstel, dan blijft UC27 zoals het is. Zolang het parket zijn
+  beslissingen niet in het VHP zet, komt er geen notificatie en sluit de HHM het dossier manueel (A3,
+  UC27, UC28). Wil ze de beslissing
   van het parket apart zien, dan eerst nagaan of het VHP die doorgeeft (deel C).
 - **Bron.** D6, 10/12/2026.
 - **Status:** voorstel.
@@ -433,6 +435,7 @@ hieronder > userflows.
 | B13 | UC25 | Langs welk kanaal komen meldingen van uitvoering binnen (mail, e-loket)? | — | open |
 | B14 | UC94 | Welke indicatoren wil de HHM op teamniveau zien (aantal open dossiers, gemiddelde doorlooptijd, …)? | — | open |
 | B15 | UC24 | Wat is een *herinnering* (instrument 28 in de lijst van de business, zonder wettelijke grondslag, voor toezichthouder en herstelinstantie)? Waaraan herinnert ze, doet ze een termijn lopen, en gaat ze als stuk naar het VHP? | Vermoeden: een brief na het verstrijken van de termijn van een waarschuwing of aanmaning, zonder nieuwe termijn met rechtsgevolg; een bestuursdocument zonder soort in het VHP, dat intern blijft. | open |
+| B16 | UC09 | Hoe registreert de applicatie het in bewaring nemen of in zekerheid brengen van dieren, voorwerpen, dragers of documenten als bewijs, met of zonder verzegeling (Kaderdecreet, art. 17)? | Een stap bij de vaststelling (UC09, 8a): de **akte van bewaring** als stuk, met wat in bewaring genomen is, bij wie, waar het bewaard wordt, of het verzegeld is, en of de houder kennis nam en akkoord ging (art. 17, §2); het afschrift voor de houder volgt uit dat stuk. De teruggave (art. 17, §3) wordt een taak (UC92). | voorstel |
 
 De vragen bij UC13 (wie beslist over het opladen van een controleverslag), UC14 (raadgeving en
 dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen in A7, A1 en A3.

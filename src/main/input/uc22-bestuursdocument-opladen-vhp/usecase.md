@@ -16,7 +16,7 @@ VHP-identificatoren bewaren.
 
 ## Begintoestand
 
-**T16 bestuursdocument ondertekend**.
+**T16 bestuursdocument ondertekend**, of **T18 opladen mislukt** (opnieuw, na verbetering).
 
 ## Hoofdscenario
 

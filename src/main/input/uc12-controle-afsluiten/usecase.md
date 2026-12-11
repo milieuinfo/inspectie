@@ -31,6 +31,9 @@ Een open controle: T05, T06, T08, T09 of T11. Er loopt geen analyse meer (niet T
    vaststelling een normschending, inbreuk of misdrijf is; anders **zonder schending** (ook als er
    alleen een dreigende schending is: die komt in het controleverslag, zo nodig met een raadgeving).
 5. Het systeem vraagt of er een **controleverslag** moet komen (optioneel, UC13; beslisdocument, A7).
+   Was het een bezoek aan een GPBV-installatie, dan is het verslag verplicht: het systeem maakt een taak
+   met de termijnen van 60 dagen (aan de exploitant) en 4 maanden (openbaar), die UC24 bewaakt
+   (Omgevingshandhavingsbesluit, bijlage 5, art. 7).
 
 ## Alternatieve en uitzonderingsscenario's
 

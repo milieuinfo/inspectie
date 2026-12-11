@@ -26,7 +26,7 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 2. Hij zoekt het **stamdossier** op rechtspersoon (ondernemingsnummer), natuurlijke persoon of
    perceel. Bestaat het niet, dan maakt hij het aan (zie *alternatieven*).
 3. Hij registreert de gegevens van de aanleiding: datum van ontvangst, omschrijving, melder of klager
-   (als belanghebbende met hoedanigheid *klager*), locatie, eventuele stukken (mail, foto).
+   (persoon of organisatie; of en hoe die bij een feit belanghebbende wordt: beslisdocument, A5), locatie, eventuele stukken (mail, foto).
 4. Hij duidt de inspectietypes aan die vermoedelijk nodig zijn (optioneel).
 5. Het systeem maakt een **taak** (UC92) aan de aanleiding en, als dat er is, het stamdossier, met deadline en
    prioriteit, toegewezen aan een toezichthouder.

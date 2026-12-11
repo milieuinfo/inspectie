@@ -19,7 +19,8 @@ dia 23).
 
 ## Begintoestand
 
-Een maatregelendossier (**T23** of later) of een hersteldossier, en een ontvangen stuk:
+Een maatregelendossier (**T23** of later) of een hersteldossier, en een ontvangen stuk; na een
+beroep (**T24**, beroep aangetekend) de beroepsbeslissing:
 
 | Soort | Van | Komt in het VHP als |
 |---|---|---|
