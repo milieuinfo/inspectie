@@ -1380,20 +1380,20 @@ business-analyse (<a href="../begrippenvoorstel/">begrippenvoorstel</a>).</p>
 <td><code>omschrijving</code>, <code>soort</code>, <code>datumVaststelling</code> (datum, geen tijdstip)</td>
 <td>vastgesteld feit (thesaurus)</td>
 <td><strong>gelijk</strong></td>
-<td>Het oordeel van de toezichthouder; de vaststellingen waarop het steunt, gaan niet naar het VHP (thesaurus, 02/12/2026). De <em>titel</em> uit het voorstel bestaat niet in het VHP. De datum is een datum: ons tijdstip van vaststelling wordt bij het doorgeven afgerond.</td>
+<td>De gedraging of toestand die de toezichthouder vaststelde en kwalificeert (definitie van 10/12/2026, <a href="../beslisdocument/">beslisdocument</a> D3); de vaststellingen waarop het steunt, gaan niet naar het VHP (thesaurus, 02/12/2026). De <em>titel</em> uit het voorstel bestaat niet in het VHP. De datum is een datum: ons tijdstip van vaststelling wordt bij het doorgeven afgerond.</td>
 </tr>
 <tr>
 <td>soort van een vastgesteld feit (<code>VastgesteldFeitSoortEnum</code>)</td>
 <td>ja</td>
-<td>inbreuk, misdrijf, normschending, dreigende schending (thesaurus)</td>
+<td>inbreuk, misdrijf, normschending (thesaurus, onder <em>gedraging</em>); geen eigen codelijst</td>
 <td><strong>beslist</strong></td>
-<td>Inbreuk, misdrijf en normschending volgen het VHP. <em>Dreigende schending</em> is geen soort vastgesteld feit en gaat niet naar het VHP: ze is een bevinding in het controleverslag, zo nodig met een raadgeving (08/12/2026, beslisdocument A1). <em>Naleving</em> is geen vastgesteld feit: een controle zonder schending blijft in het controleverslag en gaat niet naar het VHP (02/12/2026).</td>
+<td>Inbreuk, misdrijf en normschending volgen het VHP; de soort is de VHP-waarde (10/12/2026, beslisdocument D3). <em>Dreigende schending</em> is geen soort vastgesteld feit en gaat niet naar het VHP: ze is een bevinding in het controleverslag, zo nodig met een raadgeving (08/12/2026, beslisdocument A1). <em>Naleving</em> is geen vastgesteld feit: een controle zonder schending blijft in het controleverslag en gaat niet naar het VHP (02/12/2026).</td>
 </tr>
 <tr>
 <td>betrokkenen bij een feit (padsegmenten van <code>/vastgestelde-feiten/{id}/…</code>)</td>
 <td>per rol een <code>belanghebbendeId</code></td>
-<td>belanghebbende, hoedanigheid (voorstel)</td>
-<td><strong>verschil</strong></td>
+<td>belanghebbende, hoedanigheid (thesaurus)</td>
+<td><strong>beslist</strong></td>
 <td>Het VHP kent als rollen <em>vermoedelijke overtreder, inspectiedienst, beboetingsinstantie, parket, herstelinstantie</em> en <em>andere belanghebbende</em> (met een vrije <code>hoedanigheid</code>). Bij ons hangt een belanghebbende aan een vergunning (exploitant, vergunninghouder, eigenaar …). <strong>Beslist (02/12/2026)</strong>: <em>belanghebbende</em> in de VHP-betekenis, elke betrokken persoon of organisatie; de rollen bij een vergunning (exploitant, vergunninghouder, eigenaar, klager) worden hoedanigheden. <em>Vermoedelijke overtreder</em> staat in de thesaurus, gelijk aan de VHP-rol (<code>skos:exactMatch</code>); <em>overtreder</em> apart, met een definitie afgeleid uit het Kaderdecreet, art. 47 (03/12/2026). De vrije <code>hoedanigheid</code> van een andere belanghebbende wordt bij ons een lijst van hoedanigheden (architect, bedrijfsleider, opdrachtgever, …; thesaurus, 02/12/2026); bij doorgifte gaat het label als tekst mee. <strong>Beslist (03/12/2026)</strong>: <em>hoedanigheid</em> is de rol van een belanghebbende, in twee lagen: de VHP-rollen (<em>parket</em> en <em>andere belanghebbende</em> nu ook in de thesaurus, <code>exactMatch</code>) en, voor een andere belanghebbende, een vaste lijst (eigenaar, houder van een recht op het goed, opdrachtgever, architect, bedrijfsleider, burgerrechtelijk aansprakelijke onderneming, klager, exploitant, vergunninghouder, andere). Het VHP aanvaardt de hoedanigheid alleen bij een andere belanghebbende, als tekst van max. 100 tekens (Confluence, post PubliekeSchadeAndereBelanghebbende); bij een publieke schade zijn alleen vermoedelijke overtreder, parket en andere belanghebbende mogelijk. Parketten kiezen we uit de vaste VHP-lijst. <strong>Herzien (08/12/2026, <a href="../beslisdocument/">beslisdocument</a> A5)</strong>: de VHP-rol is per feit precies één waarde uit de VHP-lijst, zonder eigen lijst; de hoedanigheid is een eigen lijst met 0..n waarden per betrokkenheid, ook bij een vermoedelijke overtreder, en hangt niet onder <em>andere belanghebbende</em>. Het VHP aanvaardt ze alleen bij een andere belanghebbende, als tekst.</td>
 </tr>
 <tr>
@@ -1413,22 +1413,22 @@ business-analyse (<a href="../begrippenvoorstel/">begrippenvoorstel</a>).</p>
 <tr>
 <td>toezichthouder</td>
 <td>—</td>
-<td>toezichthouder, met synoniem inspecteur (thesaurus)</td>
+<td>toezichthouder, met <em>inspecteur</em> als verborgen label (thesaurus, 10/12/2026)</td>
 <td><strong>enkel bij ons</strong></td>
 <td>Het VHP kent enkel een <code>dossierverantwoordelijke</code> (vrije tekst) en de <code>organisatie</code> van een stuk.</td>
 </tr>
 <tr>
 <td>locatie (<code>PostLocatieDto</code>)</td>
 <td>één van: gebouw, gebouweenheid, perceel, adres (elk met een <code>objectId</code> uit het basisregister); adres zonder structuur (NIS-code, straat, huisnummer, postcode); niet gespecificeerd (NIS-code, optioneel capakey, punt, begrenzing)</td>
-<td>locatie (punt, vector), kadastraal perceel (voorstel)</td>
-<td><strong>verschil</strong></td>
+<td>locatie, kadastraal perceel (thesaurus)</td>
+<td><strong>beslist</strong></td>
 <td>Het VHP wil <strong>identificatoren uit de basisregisters</strong> (Adressenregister, Gebouwenregister, capakey). Een punt of vlak alleen past enkel in <em>niet gespecificeerd</em>. Ons model moet de identificator bewaren, niet alleen de geometrie. <strong>Beslist (03/12/2026)</strong>: de registratie in het VHP is leidend (<a href="../beslisdocument/">beslisdocument</a>, deel E). <em>Kadastraal perceel</em> staat in de thesaurus als het planperceel, met capakey; <em>locatie</em> met de VHP-betekenis: de plaats, aangeduid met een identificator of niet gespecificeerd (03/12/2026). Nagekeken op 10/12/2026 (<a href="../beslisdocument/">beslisdocument</a>, C2 en C3): bij een perceel is <code>objectId</code> de capakey (<code>00000A0000-00A000</code>, niet gehistoreerd); adres, gebouw en gebouweenheid met de id's van het Gebouwen- en Adressenregister; coördinaten (<code>PointDto</code>, <code>boundingBox</code>) in Lambert 72 (EPSG:31370); een locatie in Brussel alleen als niet gespecificeerd.</td>
 </tr>
 <tr>
 <td>rechtsbrononderdeel (<code>PostRechtsbrononderdeelDto</code>)</td>
 <td><code>referentieVlaamseCodexDocument</code>, <code>referentieVlaamseCodexArtikel</code> (nummers in de Vlaamse Codex)</td>
-<td>rechtsbrononderdeel (voorstel: regelgeving, rubrieknummer, artikel)</td>
-<td><strong>verschil</strong></td>
+<td>rechtsbrononderdeel (thesaurus)</td>
+<td><strong>beslist</strong></td>
 <td>Wij verwijzen naar regelgeving met de ELI, het VHP met de nummers van de Vlaamse Codex. Ons model bewaart beide (de bronnen in <code>bronnen/regelgeving/</code> zijn al Codex-documenten 1002838 en 1038742). Het rubrieknummer (VLAREM) heeft geen plaats in het VHP. <code>referentieVlaamseCodexArtikel</code> is het artikel-id van de Vlaamse Codex, dat het VHP bij de Codex controleert; het VHP verwacht het artikel met de strafbepaling én het inhoudelijke artikel. Een bijzondere vergunningsvoorwaarde of een RUP-voorschrift: het artikel van het decreet dat ze afdwingbaar maakt, met de tekst in <code>omschrijving</code> (beslist 10/12/2026, <a href="../beslisdocument/">beslisdocument</a>, C6 en D5). <strong>Beslist (03/12/2026)</strong>: <em>rechtsbrononderdeel</em> staat in de thesaurus met de VHP-betekenis. De <em>aard van de wetgeving</em> uit het domeinmodel is het optionele veld <code>typeDocument</code> (codelijst <code>TypeWetgevingDocumentEnum</code>); de concrete regeling (VLAREM II, VLAREL, …) is het Codex-document.</td>
 </tr>
 <tr>
@@ -1441,14 +1441,14 @@ business-analyse (<a href="../begrippenvoorstel/">begrippenvoorstel</a>).</p>
 <tr>
 <td>type proces-verbaal (<code>TypePvEnum</code>)</td>
 <td>in <code>bewijsVaststelling</code></td>
-<td>aanvankelijke / opvolgende controle (voorstel)</td>
-<td><strong>verschil</strong></td>
+<td>aanvankelijke / opvolgende controle (domeinmodel)</td>
+<td><strong>beslist</strong></td>
 <td>In het VHP is <em>aanvankelijk / navolgend</em> een eigenschap van het <strong>pv</strong>, in het voorstel de <em>chronologie</em> van een <strong>controle</strong> en een actiepunt. ~~Hangen ze samen (een aanvankelijk pv na een aanvankelijke controle)?~~ <strong>Beslist (03/12/2026)</strong>: aanvankelijk / navolgend is een eigenschap van het pv en het verslag van vaststelling, niet van de controle; we volgen <code>TypePvEnum</code> en geven het correct door. Ook de chronologie van een actiepunt vervalt: dat een actiepunt op een eerder volgt, zegt de verwijzing naar dat actiepunt (03/12/2026). Nieuwe feiten komen in een waarschuwing of een aanvankelijk pv of verslag van vaststelling (08/12/2026, beslisdocument A1); een feit dat blijft duren, gaat met een navolgend stuk naar hetzelfde dossier (A2); een navolgend pv of verslag bevat alleen aanvullende inlichtingen over eerder vastgestelde feiten, nooit nieuwe feiten. ~~Open: wanneer is een pv <em>navolgend besloten communicatie OM</em>?~~ Beantwoord (03/12/2026, VHP-documentatie op Confluence, <a href="https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/19792199/FAQ+-+gebruik+van+het+VHP">FAQ - gebruik van het VHP</a> en <a href="https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/1651867652">Hoe registreer ik een PV of VvV correct</a>): een uitzonderlijk type, sinds eind januari 2024, voor een pv of verslag van vaststelling waarvan de inhoud echt vertrouwelijk moet blijven, bv. als een functiehouder met toegang tot de handhavingsbibliotheek zelf vermoedelijke overtreder is. Zo'n stuk is niet zichtbaar voor anderen in de handhavingsbibliotheek en niet in het sanctieregister; het VHP controleert op overmatig gebruik. Verder: het type is verplicht bij elk pv en verslag van vaststelling, ook van een andere organisatie; alleen aanvankelijke tellen mee in de tellingen; een navolgend pv hoort in hetzelfde handhavingsdossier als het aanvankelijke.</td>
 </tr>
 <tr>
 <td>handhavingsbeslissing (sepot, opsporingsonderzoek, bestuurlijke vervolging, onmiddellijke inning)</td>
 <td>—</td>
-<td>beslissing van het parket (voorstel)</td>
+<td>handhavingsbeslissing (thesaurus)</td>
 <td><strong>VHP-domein</strong></td>
 <td>Het parket of de beboetingsinstantie legt de beslissing vast; wij lezen ze op (notificatie <em>stuk toegevoegd aan handhavingsbeslissing</em>). De waarden van het voorstel (<em>seponering, vervolging …</em>) zijn die van het VHP. Beslist (02/12/2026): <em>handhavingsbeslissing</em> in de thesaurus, met <em>beslissing van het parket</em> als synoniem en de VHP-soorten; we bewaren alleen de VHP-identificator. Bijgesteld (03/12/2026): <em>beslissing van het parket</em> is een verborgen label, geen synoniem. In de meeste gevallen beslist de beboetingsinstantie (Kaderdecreet, art. 38). De <em>onmiddellijke inning</em> kan een gemachtigde toezichthouder ter plaatse beslissen (art. 87): dat is de enige soort die onze eigen toezichthouders zouden vastleggen, maar ze valt voorlopig buiten scope, omdat het in de praktijk niet gebeurt. <strong>Herzien (10/12/2026, <a href="../beslisdocument/">beslisdocument</a> D6):</strong> het VHP laat bestuurlijke vervolging, sepot en opsporingsonderzoek alleen door een beboetingsinstantie invoeren, een onmiddellijke inning alleen door een inspectiedienst (Confluence, post Handhavingsbeslissing). <em>Handhavingsbeslissing</em> volgt die betekenis; <em>beslissing van het parket</em> is geen label meer (A13). Het sepot is het bestuurlijk sepot, technisch of opportuniteitssepot (<code>TypeSepotEnum</code>).</td>
 </tr>
@@ -1482,7 +1482,7 @@ beveiligingsbeslissing, …) met <strong>vervolgstappen</strong> → bij een her
 <td><code>vastgesteldFeitIds</code></td>
 <td>maatregelendossier (thesaurus)</td>
 <td><strong>gelijk</strong></td>
-<td>Groepeert de publieke schade die voortvloeit uit vastgestelde feiten, met de beslissingen daarover (behalve het gevolg van de herstelprocedure). <strong>Beslist (03/12/2026)</strong>: de VHP-term volgen; nul, één of meer per handhavingsdossier. <strong>Herzien (08/12/2026)</strong>: alleen met feiten uit dat handhavingsdossier, en pas aangemaakt als de feiten voor die publieke schade vastliggen (<code>PutMaatregelendossierDto</code> kan de feiten niet wijzigen). Het begrip staat in de thesaurus met de VHP-definitie (03/12/2026). Het VHP zelf laat feiten uit meerdere handhavingsdossiers toe, mits we toegang hebben tot elk feit: de beperking is onze keuze (bevestigd op 10/12/2026, <a href="../beslisdocument/">beslisdocument</a>, C1).</td>
+<td>Groepeert de publieke schade die voortvloeit uit vastgestelde feiten, met de beslissingen daarover (behalve het gevolg van de herstelprocedure). <strong>Beslist (03/12/2026)</strong>: de VHP-term volgen; nul, één of meer per handhavingsdossier. Pas aangemaakt als de feiten voor die publieke schade vastliggen (<code>PutMaatregelendossierDto</code> kan de feiten niet wijzigen). Het begrip staat in de thesaurus met de VHP-definitie (03/12/2026). <strong>Herzien (10/12/2026, <a href="../beslisdocument/">beslisdocument</a>, C1)</strong>: we volgen het VHP; een maatregelendossier heeft één publieke schade, met feiten uit een of meer handhavingsdossiers, ook van een andere entiteit waartoe we toegang hebben (vervangt de beperking van 08/12/2026 tot het eigen handhavingsdossier).</td>
 </tr>
 <tr>
 <td>publieke schade (<code>PostPubliekeSchadeDto</code>)</td>
@@ -1494,16 +1494,16 @@ beveiligingsbeslissing, …) met <strong>vervolgstappen</strong> → bij een her
 <tr>
 <td>beslissing over publieke schade (<code>PostPubliekeSchadeBeslissingDtoV2</code>, 11 soorten)</td>
 <td>per soort: publieke schade, adressanten, datum, stuk; vaak <code>bestuursdwang</code>, <code>dwangsom</code></td>
-<td>maatregel (voorstel); bestuurlijke beveiligingsbeslissing, herstelschikking (thesaurus)</td>
-<td><strong>verschil</strong></td>
+<td>maatregel, bestuurlijke beveiligingsbeslissing, herstelschikking (thesaurus)</td>
+<td><strong>beslist</strong></td>
 <td>Het voorstel had een <em>maatregel</em> met type <em>herstelactie / dwangsom</em>; <em>herstelactie</em> was een verzamelterm van de business voor alles binnen een maatregelendossier en vervalt (02/12/2026): de VHP-termen worden gevolgd. In het VHP is de dwangsom geen soort maatregel maar een <strong>eigenschap van een beslissing</strong> (<code>dwangsom.aanwezig</code>), en de maatregelen zelf zijn soorten (<code>SoortMaatregelEnum</code>: feitelijk herstel volledig, gelijkwaardig of gedeeltelijk, financieel herstel, inperkend, andere).</td>
 </tr>
 <tr>
 <td>adressanten</td>
 <td><code>adressantIds</code></td>
-<td>—</td>
-<td><strong>ontbreekt bij ons</strong></td>
-<td>De belanghebbenden tot wie een beslissing gericht is.</td>
+<td>adressant (thesaurus, 10/12/2026)</td>
+<td><strong>gelijk</strong></td>
+<td>De belanghebbenden tot wie een beslissing gericht is (definitie uit het glossarium van het VHP, <a href="../beslisdocument/">beslisdocument</a> D5).</td>
 </tr>
 <tr>
 <td>uitvoeringstermijn</td>
@@ -1515,8 +1515,8 @@ beveiligingsbeslissing, …) met <strong>vervolgstappen</strong> → bij een her
 <tr>
 <td>vervolgstap (<code>SoortVervolgstapEnum</code>)</td>
 <td><code>soortVervolgstap</code>, <code>datum</code></td>
-<td>actiepunt, opvolging (voorstel)</td>
-<td><strong>verschil</strong></td>
+<td>actiepunt, opvolging (thesaurus)</td>
+<td><strong>beslist</strong></td>
 <td>VHP: een document dat aan een bestaande beslissing over publieke schade of in een hersteldossier wordt toegevoegd (<a href="https://vo-ajh.atlassian.net/wiki/spaces/VH/pages/736231458">Proces - Vervolgstappen</a>); soorten: beroep aangetekend (administratief, gerechtelijk), melding van uitvoering, attest van uitvoering of doorhaling, attest van niet-uitvoering, opheffing of hervorming, bekrachtiging, overeenkomst verlenging termijn. Een actiepunt is een opdracht met een termijn, geen document. <strong>Beslist (03/12/2026)</strong>: het actiepunt blijft een eigen proces; het afsluiten ervan kan een vervolgstap opleveren (<a href="../beslisdocument/">beslisdocument</a>, deel E). <em>Attest van uitvoering</em> staat in de thesaurus (Kaderdecreet, art. 72), met een <code>skos:broadMatch</code> naar de VHP-waarde <em>attest van uitvoering of doorhaling</em> (03/12/2026).</td>
 </tr>
 <tr>
