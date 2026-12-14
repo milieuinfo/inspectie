@@ -1,3 +1,8 @@
+---
+begin: [T05, T06, T07]
+eind: [T06]
+---
+
 # UC07 — Inspectietype afhandelen
 
 | | |

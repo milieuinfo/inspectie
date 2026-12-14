@@ -1,3 +1,8 @@
+---
+begin: [T27]
+eind: [T14, T28]
+---
+
 # UC29 — Overdracht evalueren en beslissing bekrachtigen
 
 | | |

@@ -65,12 +65,19 @@ extra_css:
   - stylesheets/extra.css
 
 # De hooks tonen de bronnen in de repo zonder ze te kopiëren: de werkdocumenten uit analyse/
-# onder Analyse, de thesaurus (SKOS) op de pagina Begrippen, en per directory onder
-# src/main/input/ een pagina onder Datavoorbeelden. docs/_hooks/repo.py is gedeelde code.
+# onder Analyse, het releaseplan (analyse/releaseplan.yml) als Analyse > Releaseplan, de thesaurus (SKOS) op
+# de pagina Begrippen, en per directory onder src/main/input/ een pagina onder Datavoorbeelden. docs/_hooks/repo.py is gedeelde code.
 hooks:
   - docs/_hooks/analyse.py
   - docs/_hooks/begrippen.py
+  - docs/_hooks/releaseplan.py
   - docs/_hooks/voorbeelden.py
+
+# Bronnen van de hooks buiten docs/: mkdocs serve bouwt opnieuw als ze wijzigen.
+watch:
+  - analyse
+  - src/main/input
+  - src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/inspectie_thesaurus
 
 plugins:
   - search:
@@ -110,6 +117,7 @@ nav:
       - analyse/index.md
       - Beslisdocument: analyse/beslisdocument.md
       - Use cases: analyse/use-cases.md
+      - Releaseplan: analyse/releaseplan.md
       - Use cases valideren: analyse/validatie-use-cases.md
       - Regelgevend kader: analyse/regelgevend-kader.md
       - Voorstel van begrippen: analyse/begrippenvoorstel.md

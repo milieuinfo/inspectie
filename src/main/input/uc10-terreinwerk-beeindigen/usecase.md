@@ -1,3 +1,8 @@
+---
+begin: [T05, T06, T07, T08]
+eind: [T09, T10]
+---
+
 # UC10 — Terreinwerk beëindigen
 
 | | |

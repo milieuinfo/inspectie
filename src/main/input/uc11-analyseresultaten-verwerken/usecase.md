@@ -1,3 +1,8 @@
+---
+begin: [T10]
+eind: [T11]
+---
+
 # UC11 — Analyseresultaten verwerken
 
 | | |
@@ -31,6 +36,9 @@ toezichthouder kan beslissen of er een vaststelling volgt.
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **Zonder koppeling met TOBE** (tot de koppeling er is, releaseplan V19): de toezichthouder zoekt de
+  controle op het monsternamenummer, koppelt het analyseverslag uit TOBE als stuk en beoordeelt de
+  resultaten zelf; DBS registreert geen resultaten en toetst niet (stappen 2 en 3 vervallen).
 - **3a. Overschrijding**: de toezichthouder registreert een vaststelling (UC09) met het analyseverslag als
   stuk en het overschreden voorschrift als rechtsbrononderdeel.
 - **1a. Resultaten blijven uit**: de opvolgtaak verschijnt in de werkvoorraad (UC24, UC94).

@@ -1,8 +1,14 @@
+---
+begin: [T02, T03, T04]
+eind: [T05]
+start: true
+---
+
 # UC05 — Terreincontrole starten
 
 | | |
 |---|---|
-| Context | **terrein** (alleen mobiel: bedrijfsbezoek) |
+| Context | **terrein** (bedrijfsbezoek; mobiel kan, registratie achteraf op een pc kan altijd) |
 | Primaire actor | toezichthouder (TH1) |
 | Andere actoren | TH2, belanghebbende (aanwezig) |
 | Trigger | de toezichthouder komt aan op de locatie |
@@ -37,6 +43,9 @@ Eén van:
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **Achteraf registreren op een pc**: de toezichthouder geeft de starttijd en de locatie zelf in
+  (de locatie standaard uit het stamdossier) en laadt foto's achteraf op (UC95). Mobiel gebruik is
+  nooit verplicht (afspraak 11/12/2026; releaseplan, V14).
 - **1a. Ad hoc, geen stamdossier**: de toezichthouder kiest of maakt het stamdossier ter plaatse
   (rechtspersoon, natuurlijke persoon of perceel), zoals in UC01, stap 2a.
 - **1b. Ketentoezicht**: elke vrachtwagen of transport is een **aparte controle** (flow: "voor ons part

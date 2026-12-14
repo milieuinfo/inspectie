@@ -1,3 +1,8 @@
+---
+begin: [T23, T24]
+eind: [T17, T24]
+---
+
 # UC30 — Externe beslissing of extern stuk registreren
 
 | | |

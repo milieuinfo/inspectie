@@ -1,3 +1,8 @@
+---
+begin: [T04, T05]
+eind: [T07]
+---
+
 # UC08 — Monstername uitvoeren
 
 | | |
@@ -33,6 +38,10 @@ Een monster nemen, het monsternameverslag laten ondertekenen en de analyseopdrac
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **Zonder koppeling met TOBE** (tot de koppeling er is, releaseplan V19): de toezichthouder neemt het
+  monster en maakt het verslag en de analyseopdracht in TOBE zoals nu, en registreert in DBS bij de
+  controle alleen het **monsternamenummer** uit TOBE. Zo blijft zichtbaar welke analyse bij welke
+  controle hoort. Het systeem maakt de opvolgtaak "analyseverslag" (UC24).
 - **1a. Niet voorbereid (ad hoc)**: de toezichthouder maakt het emissiepunt en de analyseopdracht ter
   plaatse, zoals in UC04 stappen 1–6.
 - **6a. Belanghebbende niet aanwezig**: het verslag wordt getekend door de toezichthouder(s) (en een

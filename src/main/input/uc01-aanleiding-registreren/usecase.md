@@ -1,3 +1,9 @@
+---
+begin: []
+eind: [T01]
+start: true
+---
+
 # UC01 — Aanleiding registreren
 
 | | |

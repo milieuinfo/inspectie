@@ -1,3 +1,9 @@
+---
+begin: [T02, T03]
+eind: [T05]
+start: true
+---
+
 # UC06 — Administratieve controle starten
 
 | | |
