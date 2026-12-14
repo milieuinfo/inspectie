@@ -59,7 +59,7 @@ voorzieningen:
   - {id: V09, soort: technisch, naam: "Codelijsten en rechtsbrononderdelen van het VHP ophalen en bijhouden", bron: "voorstel van de analyse", nodig_voor: [UC09]}
   - {id: V10, soort: technisch, naam: "Logging van raadplegingen (wie, welk dossier, wanneer), raadpleegbaar door functioneel beheer en, op vraag, de functionaris voor gegevensbescherming", bron: "afspraak 11/12/2026; beslisdocument A17", nodig_voor: [UC96]}
   - {id: V11, soort: technisch, naam: "Documenten maken uit sjablonen", bron: "Gliffy, Fundamenten (Carbone POC)", nodig_voor: [UC13, UC14, UC15, UC16]}
-  - {id: V12, soort: technisch, naam: "Ondertekenen via de Handtekenmap van Digitaal Vlaanderen (gekwalificeerde elektronische handtekening)", bron: "UC21; afspraak 11/12/2026", nodig_voor: [UC21]}
+  - {id: V12, soort: technisch, naam: "Ondertekenen via Digitaal Ondertekenen van Digitaal Vlaanderen (gekwalificeerde elektronische handtekening), met een ondertekengroep per dienst voor de HHM's en een noodprocedure (downloaden, zelf ondertekenen, opladen met controle op handtekening en inhoud); na te kijken: een groep via de API als ondertekenaar", bron: "UC21; afspraak 11/12/2026; toets van 14/12/2026", nodig_voor: [UC21]}
   - {id: V13, soort: technisch, naam: "Stukken en foto's bewaren", bron: "voorstel van de analyse", nodig_voor: [UC95]}
   - {id: V14, soort: technisch, naam: "Mobiel gebruik op het terrein (locatie van het toestel, foto's); nooit verplicht", bron: "UC05; afspraak 11/12/2026"}
   - {id: V15, soort: technisch, naam: "Opzoeken in de KBO, het Adressen- en Gebouwenregister en de percelen (capakey)", bron: "UC01, UC05, UC09; beslisdocument C2", nodig_voor: [UC01, UC05, UC09]}
@@ -72,6 +72,7 @@ voorzieningen:
   - {id: V22, soort: technisch, naam: "E-mail bij nieuwe taken en wijzigingen (nice to have)", bron: "Gliffy (notificaties bij wijzigingen); afspraak 11/12/2026"}
   - {id: V23, soort: technisch, naam: "Offline raadplegen", bron: "Gliffy"}
   - {id: V24, soort: operationeel, naam: "Bewaartermijnen en archivering", bron: "voorstel van de analyse"}
+  - {id: V25, soort: technisch, naam: "Kalender van werkdagen, met de wettelijke feestdagen, voor termijnen in werkdagen", bron: "UC24; beslisdocument B17; toets van 14/12/2026", nodig_voor: [UC20, UC24]}
 
 releases:
   - release: R0
@@ -111,6 +112,7 @@ releases:
       - {v: V16}
       - {v: V17}
       - {v: V18, deel: "voor de pilot"}
+      - {v: V25}
     use_cases:
       - {uc: UC05, uitrol: pilot}
       - {uc: UC06, uitrol: pilot}

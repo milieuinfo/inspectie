@@ -45,7 +45,7 @@ hieronder > userflows.
 | A7 | Controleverslag: opmaken, opladen, GPBV-verslag | beslist | business |
 | A8 | Ondertekening per soort bestuursdocument | beslist | business |
 | A9 | Kennisgeving aan externe entiteiten via het VHP | beslist | business |
-| A10 | Ontvangers en privacy | voorstel | business |
+| A10 | Ontvangers en privacy | deels beslist: de regel voor ontvangers | business |
 | A11 | Planning en wettelijke termijnen | voorstel | business |
 | A12 | Beveiliging door de toezichthouder | voorstel (rechtgezet op 10/12/2026) | business |
 | A13 | Beslissing van het parket | voorstel | business |
@@ -54,8 +54,8 @@ hieronder > userflows.
 | A16 | Releaseplan bevestigen | voorstel | business |
 | A17 | Inzage in dossiers en logging | voorstel | business, functionaris voor gegevensbescherming |
 | A18 | Migratie bij de uitfasering | voorstel | business |
-| B1–B16 | Praktische vragen uit de use cases | 6 met voorstel, 10 open | business |
-| C1–C10 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8 en C9 open; C10 ingetrokken | VHP |
+| B1–B17 | Praktische vragen uit de use cases | 7 met voorstel, 10 open | business |
+| C1–C11 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9 en C11 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | E | Beslist | — | — |
 
@@ -287,11 +287,20 @@ hieronder > userflows.
 
 - **Voorstel.** Een belanghebbende ontvangt een stuk alleen als hij betrokken is bij minstens één
   vastgesteld feit in dat stuk. Bij ketentoezicht kan één controle zo meerdere pv's en
-  handhavingsdossiers opleveren.
+  handhavingsdossiers opleveren. Overheden vallen buiten die regel. Een stuk zonder feiten
+  (controleverslag, raadgeving) gaat naar de exploitant van de gecontroleerde exploitatie.
+- **Verplichte en voorgestelde ontvangers** (UC23). De applicatie stelt de ontvangers voor uit de soort
+  van het stuk, allemaal aangevinkt. Wie de regelgeving oplegt, kan niet uitgevinkt worden: parket en
+  beboetingsinstantie bij een pv, de beboetingsinstantie bij een verslag van vaststelling (Kaderdecreet,
+  art. 9, §2), de herstelinstantie als die niet wijzelf zijn en er mogelijk maatregelen nodig zijn
+  (art. 9, §5), de adressanten van een waarschuwing of beslissing, de exploitant bij een GPBV-verslag.
+  De andere, ook het afschrift van een pv of verslag van vaststelling aan de overtreder (art. 9, §4),
+  kan de toezichthouder uitvinken; zijn ze allemaal uitgevinkt, dan gaat er geen kennisgeving uit.
 - **Koppelen op INSZ** (UC31). Een dossier uit het VHP over een natuurlijke persoon koppelen we
   automatisch aan een stamdossier op het INSZ, als we dat mogen gebruiken: open.
-- **Bron.** Use cases, *Naar het beslisdocument* 6; UC16, UC23, UC31.
-- **Status:** voorstel; het koppelen op INSZ open.
+- **Bron.** Use cases, *Naar het beslisdocument* 6; UC16, UC23, UC31; toets van UC20–UC24, 14/12/2026.
+- **Status:** de regel voor ontvangers en de verplichte en voorgestelde ontvangers beslist op 14/12/2026
+  (deel E); het koppelen op INSZ open.
 
 ### A11. Planning en wettelijke termijnen
 
@@ -442,8 +451,8 @@ hieronder > userflows.
     stap zet op een ingelezen dossier, krijgt taken voor die stap. Een ingelezen dossier wordt
     gekoppeld aan een stamdossier als dat eenduidig is; anders koppelt een gebruiker het. DBS eist bij
     een feit dat wij registreren minstens één locatie (UC09); het VHP eist dat niet.
-  - **Voorzieningen** (V01–V24). Wat een release oplevert zonder use case te zijn, staat in een eigen
-    kolom: *technisch* (in de applicatie, bv. de inlezing, de logging, de Handtekenmap van Digitaal
+  - **Voorzieningen** (V01–V25). Wat een release oplevert zonder use case te zijn, staat in een eigen
+    kolom: *technisch* (in de applicatie, bv. de inlezing, de logging, Digitaal Ondertekenen van Digitaal
     Vlaanderen) of *operationeel* (errond, bv. de DPIA, opleiding). Een voorziening komt ten laatste in
     de release waarin een use case er een eerste keer om vraagt; de build controleert dat.
   - **Mobiel gebruik is nooit verplicht**: registratie achteraf op een pc kan altijd. Mobiel gebruik
@@ -559,6 +568,7 @@ hieronder > userflows.
 | B14 | UC94 | Welke indicatoren wil de HHM op teamniveau zien (aantal open dossiers, gemiddelde doorlooptijd, …)? | — | open |
 | B15 | UC24 | Wat is een *herinnering* (instrument 28 in de lijst van de business, zonder wettelijke grondslag, voor toezichthouder en herstelinstantie)? Waaraan herinnert ze, doet ze een termijn lopen, en gaat ze als stuk naar het VHP? | Vermoeden: een brief na het verstrijken van de termijn van een waarschuwing of aanmaning, zonder nieuwe termijn met rechtsgevolg; een bestuursdocument zonder soort in het VHP, dat intern blijft. | open |
 | B16 | UC09 | Hoe registreert de applicatie het in bewaring nemen of in zekerheid brengen van dieren, voorwerpen, dragers of documenten als bewijs, met of zonder verzegeling (Kaderdecreet, art. 17)? | Een stap bij de vaststelling (UC09, 8a): de **akte van bewaring** als stuk, met wat in bewaring genomen is, bij wie, waar het bewaard wordt, of het verzegeld is, en of de houder kennis nam en akkoord ging (art. 17, §2); het afschrift voor de houder volgt uit dat stuk. De teruggave (art. 17, §3) wordt een taak (UC92). | voorstel |
+| B17 | UC20, UC24 | Wat is een **werkdag** voor de termijnen in werkdagen (Kaderdecreet, art. 7: de derde werkdag na de afgifte; art. 67: vijf en twee werkdagen)? Het Kaderdecreet definieert het woord niet. | Een kalender van werkdagen met de wettelijke feestdagen (releaseplan, V25), gelezen zo dat een termijn nooit te vroeg begint en we een eigen termijn nooit missen: voor de **aanvang van een termijn voor een ander** telt de zaterdag niet als werkdag; voor een **uiterste datum voor onszelf** (bevestiging binnen vijf werkdagen, afschrift van de bekrachtiging binnen twee) telt hij wel mee. Te bevestigen door een jurist. | voorstel |
 
 De vragen bij UC13 (wie beslist over het opladen van een controleverslag), UC14 (raadgeving en
 dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen in A7, A1 en A3.
@@ -569,7 +579,8 @@ dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen 
 
 Nagekeken op 10/12/2026 in de API-specificatie (release R115, `analyse/bronnen/vhp/`) en op
 [Confluence](https://vo-ajh.atlassian.net/wiki/spaces/VH/overview?homepageId=12550999). Vijf vragen
-zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. C8, C9 en C10 kwamen later en zijn nog niet nagekeken. De voorstellen die volgden uit C1, C5
+zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. C8, C9 en C10 kwamen later en zijn nog niet nagekeken. C11 kwam
+op 14/12/2026, na het nakijken van Confluence. De voorstellen die volgden uit C1, C5
 en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 
 | Punt | Vraag | Antwoord uit de documentatie | Status |
@@ -584,6 +595,7 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 | C8 | Hoe registreren en bezorgen we een uitvoerbaar gewaarmerkt **dwangbevel** (Kaderdecreet, art. 70, §1, tweede lid: voor bedragen van niet individueel geïdentificeerde adressanten of derden)? Het VHP heeft stuktypes voor een *uitvoerbaar gewaarmerkte beslissing*, maar niet voor een dwangbevel, en een dwangbevel is geen beslissing over publieke schade. | Niet nagekeken op Confluence. **Voorstel:** vragen of een dwangbevel als stuk bij de beslissing met de dwangsom kan, zodat de kennisgeving aan de gerechtsdeurwaarder via het VHP loopt (UC23, UC26); anders bezorgt de applicatie het buiten het VHP. | open |
 | C9 | Hoe vaak mogen we alle handhavingsdossiers van onze entiteit opvragen (`…/handhavingsdossiers/zoeken`, daarna per dossier; volume en paginering), en is er een manier om alleen gewijzigde dossiers op te halen? De zoekfilters kennen een datum van het feit, geen datum van wijziging. | — (nodig voor UC31, minstens dagelijks) | open |
 | C10 | ~~Vindt de zoekfunctie met `locatieFilter.gemeenteNiscode` ook de dossiers waarvan een feit een locatie heeft als gebouw, adres of perceel?~~ | Niet meer nodig: DBS leest alle dossiers in en leidt de provincie zelf af; het VHP geeft bij elke locatie een `gemeenteNiscode` terug (alle `GetLocatie…Dto`). Een feit mag in het VHP zonder locatie (*post VastgesteldFeit*, *post VastgesteldFeitLocaties*, Confluence, 11/12/2026). | ingetrokken |
+| C11 | Welke datum geldt als datum van kennisgeving voor een stuk dat via de **eBox** bezorgd wordt, aangetekend of niet? Het Kaderdecreet (art. 7) regelt alleen de aangetekende brief. | Nagekeken op Confluence (14/12/2026). Een kennisgeving via het VHP is een beveiligde zending, via eBox of aangetekend (FAQ *kennisgeving*); een eBox-bericht komt binnen het uur aan. `GetKennisgevingDto` geeft voor de eBox alleen *gelezen* (ja of nee, zonder tijdstip) en `tijdstipKennisgevingVerstuurd`; voor papier `tijdstipAfgeleverd` en de bpost-status met haar geschiedenis; `datumOntvangstbevestiging` vult de aansluiter zelf in (*get KennisgevingById*, *put Kennisgeving*). Welke datum voor de eBox juridisch geldt, zegt de documentatie niet. **Voorstel in afwachting:** de derde werkdag na de verzending, zoals bij een aangetekende brief (UC24). | open |
 
 ---
 
@@ -827,3 +839,8 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | 10/12/2026 | Beslissingen en stukken van anderen (dagvaarding, gerechtelijke beslissing, beroep van een derde, beroepsbeslissing, akte van art. 85, §4) registreren we in één generieke use case: nakijken of ze al in het VHP staan, anders opladen (UC30). |
 | 10/12/2026 | Uitvoering afdwingen: de titel uitvoerbaar waarmerken (en waar nodig een dwangbevel opmaken) en bezorgen aan de gerechtsdeurwaarder binnen de scope (UC26); de ambtshalve uitvoering en de invordering zelf erbuiten; de betaling opvolgen: A15. |
 | 10/12/2026 | Hoorzitting en verweer zijn eigen stappen in het hersteldossier, het advies van de Vlaamse Herstelraad een stuk bij de publieke schade (UC19, UC18). Beroep: eerst de vervolgstap *beroep aangetekend*, daarna de beroepsbeslissing (UC26, UC30). |
+| 14/12/2026 | Uitvoerbaar waarmerken gebeurt meteen na het opladen van een schriftelijke beveiligings- of herstelbeslissing (ook de schriftelijke neerslag van een mondelinge en een herstelschikking): een tweede ondertekening van het document dat het VHP aanmaakt. Alleen het gewaarmerkte stuk gaat naar de adressanten, en die kennisgeving is de betekening (Kaderdecreet, art. 70, §2–§4): termijnen en dwangsom lopen vanaf de dag erna. Niet uitgevoerd: de titel naar de gerechtsdeurwaarder (UC21, UC22, UC23, UC24, UC26). Afgewezen: pas waarmerken als de beslissing niet uitgevoerd wordt, want tot dan kan geen dwangsom verbeurd worden. |
+| 14/12/2026 | Verzendoptie per soort stuk: de uitvoerbaar gewaarmerkte beslissing aangetekend met ontvangstbevestiging; de bekrachtigingsbeslissing en de waarschuwing aangetekend; afschriften, controleverslagen, raadgevingen en stukken aan overheden niet aangetekend. Waar een beveiligde zending verplicht is, kan geen lagere optie gekozen worden. Papieren verzending garanderen staat standaard uit (UC23). |
+| 14/12/2026 | Rollen en ontvangers per soort stuk, met verplichte ontvangers die niet uitgevinkt kunnen worden en voorgestelde die wel; de herstelinstantie krijgt een rol op het feit als die niet wijzelf zijn (UC22, UC23; A10). |
+| 14/12/2026 | Datum van kennisgeving per manier van verzenden, zo dat een termijn nooit te vroeg begint: bij een aangetekende brief de derde werkdag na de afgifte, met ontvangstbevestiging de latere van die dag en de datum op het ontvangstbewijs, via eBox voorlopig ook de derde werkdag (UC24; C11). |
+| 14/12/2026 | Ondertekenen gebeurt via Digitaal Ondertekenen (de opvolger van de Digitale Handtekenmap). De HHM tekent als lid van een ondertekengroep van de dienst, zodat afwezigheid niets tegenhoudt; toezichthouders tekenen persoonlijk; *gedelegeerd ondertekenen* wordt niet gebruikt. Een noodprocedure (downloaden, buiten de applicatie gekwalificeerd ondertekenen, opladen) is altijd beschikbaar; de applicatie controleert alleen of de handtekening geldig en gekwalificeerd is en de inhoud ongewijzigd (UC20, UC21; releaseplan, V12). |

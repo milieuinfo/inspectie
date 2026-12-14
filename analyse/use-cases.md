@@ -175,6 +175,7 @@ flowchart TD
     UC21 -->|T16| UC22["UC22 opladen in het VHP"]
     UC22 -->|T18| UC22
     UC22 -->|T17| UC23["UC23 kennisgeving"]
+    UC22 -->|T14 uitvoerbaar waarmerken| UC21
     UC22 -->|T17 herstelprocedure| UC19["UC19 herstelbeslissing"]
     UC22 -->|T17 beslissing| UC26["UC26 vervolgstap registreren"]
     UC23 -->|T20| UC23
@@ -204,15 +205,15 @@ flowchart TD
 
 | Soort (`TypeBestuursdocumentEnumV3`) | Use case | Nalezen door de HHM | Ondertekenen | Naar het VHP | Opent of gebruikt |
 |---|---|---|---|---|---|
-| controleverslag | UC13 | nee | TH1 (of TH2) | optioneel | geen handhavingsdossier; los stuk |
+| controleverslag | UC13 | nee | TH1 (of TH2) | optioneel; na een GPBV-bezoek verplicht ter kennis van de exploitant | geen handhavingsdossier; los stuk |
 | schriftelijke raadgeving | UC14 | nee | TH1 (of TH2) | voorstel: als los stuk (beslisdocument A1) | geen handhavingsdossier |
-| waarschuwing | UC15 | ja | TH1 (of TH2), dan HHM | ja | **opent** een handhavingsdossier |
-| proces-verbaal (aanvankelijk / navolgend) | UC16 | ja | TH1 (of TH2), dan HHM | ja | aanvankelijk: opent, behalve na een genegeerde waarschuwing (dan het dossier van de waarschuwing); navolgend: bestaand dossier |
-| verslag van vaststelling (aanvankelijk / navolgend) | UC16 | ja | TH1 (of TH2), dan HHM | ja | idem |
-| aanmaning, herstelschikking, bestuurlijke beveiligingsbeslissing, start herstelprocedure, … | UC18 | ja | TH1 (of TH2), dan HHM | ja | maatregelendossier |
-| bestuurlijke herstelbeslissing | UC19 | ja | TH1 (of TH2), dan HHM | ja | hersteldossier |
-| bekrachtigingsbeslissing | UC29 | ja | TH1 (of TH2), dan HHM | ja (vervolgstap) | maatregelendossier van een andere inspectiedienst |
-| uitvoerbaar gewaarmerkte beslissing | UC26 | nee: de inhoud is al nagelezen | wie de beslissing nam of bekrachtigde (Kaderdecreet, art. 70, §1) | ja | bestaande beslissing |
+| waarschuwing | UC15 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja | **opent** een handhavingsdossier |
+| proces-verbaal (aanvankelijk / navolgend) | UC16 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja | aanvankelijk: opent, behalve na een genegeerde waarschuwing (dan het dossier van de waarschuwing); navolgend: bestaand dossier |
+| verslag van vaststelling (aanvankelijk / navolgend) | UC16 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja | idem |
+| aanmaning, herstelschikking, bestuurlijke beveiligingsbeslissing, start herstelprocedure, … | UC18 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja | maatregelendossier |
+| bestuurlijke herstelbeslissing | UC19 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja | hersteldossier |
+| bekrachtigingsbeslissing | UC29 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja (vervolgstap) | maatregelendossier van een andere inspectiedienst |
+| uitvoerbaar gewaarmerkte beslissing | UC22, meteen na het opladen van een schriftelijke beveiligings- of herstelbeslissing | nee: de inhoud is al nagelezen | wie de beslissing nam of bekrachtigde (Kaderdecreet, art. 70, §1) | ja, met de waarmerking; de kennisgeving is de betekening (art. 70, §2) | bestaande beslissing |
 
 Maatregelen staan altijd in een eigen beslissing en bestuursdocument, nooit alleen in een waarschuwing,
 pv of verslag van vaststelling (beslisdocument, deel E). Stukken van anderen (dagvaarding, vonnis,
@@ -221,6 +222,13 @@ beroepsbeslissing, akte van art. 85, §4) maakt de applicatie niet op: ze worden
 Elk bestuursdocument wordt elektronisch opgemaakt en gekwalificeerd elektronisch ondertekend
 (Kaderdecreet, art. 4, §1; beslisdocument A8). Voor raadgevingen, waarschuwingen en controleverslagen
 is dat geen verplichting (Aansluitersbesluit, art. 1) maar een keuze van de inspectie.
+
+Er wordt ondertekend via Digitaal Ondertekenen van Digitaal Vlaanderen (UC21; releaseplan, V12). De HHM
+tekent als lid van de **ondertekengroep** van de dienst: wie van de groep er is, tekent. Een
+toezichthouder tekent persoonlijk, zonder delegatie. Werkt Digitaal Ondertekenen of de koppeling niet,
+dan is er altijd de **noodprocedure**: downloaden, buiten de applicatie gekwalificeerd ondertekenen en
+opnieuw opladen; de applicatie controleert of de handtekening geldig en gekwalificeerd is en de inhoud
+ongewijzigd.
 
 ## Te bevestigen
 
