@@ -1509,7 +1509,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td><strong>T14 bestuursdocument opgemaakt</strong></td>
 <td>Tekst en gegevens van een bestuursdocument klaar, nog niet ondertekend</td>
 <td></td>
-<td>UC13, UC14, UC15, UC16, UC18, UC19, UC20, UC29</td>
+<td>UC13, UC14, UC15, UC16, UC18, UC19, UC20, UC22, UC29</td>
 <td>UC16, UC20, UC21</td>
 </tr>
 <tr>
@@ -1530,7 +1530,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td><strong>T17 geregistreerd in het VHP</strong></td>
 <td>Stuk (en waar nodig dossier, feiten, beslissing) in het VHP; VHP-id's bewaard</td>
 <td></td>
-<td>UC22, UC30, UC31</td>
+<td>UC22, UC23, UC30, UC31</td>
 <td>UC17, UC19, UC23, UC26</td>
 </tr>
 <tr>
@@ -1805,14 +1805,14 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc22-bestuursdocument-opladen-vhp/usecase.md">UC22</a></td>
 <td>Bestuursdocument opladen in het VHP</td>
 <td>systeem</td>
-<td>T16, T18 → T17, T18</td>
+<td>T16, T18 → T14, T17, T18</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc23-kennisgeving-versturen-en-opvolgen/usecase.md">UC23</a></td>
 <td>Kennisgeving versturen en opvolgen</td>
 <td>kantoor + systeem</td>
-<td>T17, T20 → T19, T20</td>
+<td>T17, T20 → T17, T19, T20</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
@@ -2010,6 +2010,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
     UC21 --&gt;|T16| UC22["UC22 opladen in het VHP"]
     UC22 --&gt;|T18| UC22
     UC22 --&gt;|T17| UC23["UC23 kennisgeving"]
+    UC22 --&gt;|T14 uitvoerbaar waarmerken| UC21
     UC22 --&gt;|T17 herstelprocedure| UC19["UC19 herstelbeslissing"]
     UC22 --&gt;|T17 beslissing| UC26["UC26 vervolgstap registreren"]
     UC23 --&gt;|T20| UC23
@@ -2051,7 +2052,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>UC13</td>
 <td>nee</td>
 <td>TH1 (of TH2)</td>
-<td>optioneel</td>
+<td>optioneel; na een GPBV-bezoek verplicht ter kennis van de exploitant</td>
 <td>geen handhavingsdossier; los stuk</td>
 </tr>
 <tr>
@@ -2066,7 +2067,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>waarschuwing</td>
 <td>UC15</td>
 <td>ja</td>
-<td>TH1 (of TH2), dan HHM</td>
+<td>TH1 (of TH2), dan een HHM uit de ondertekengroep</td>
 <td>ja</td>
 <td><strong>opent</strong> een handhavingsdossier</td>
 </tr>
@@ -2074,7 +2075,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>proces-verbaal (aanvankelijk / navolgend)</td>
 <td>UC16</td>
 <td>ja</td>
-<td>TH1 (of TH2), dan HHM</td>
+<td>TH1 (of TH2), dan een HHM uit de ondertekengroep</td>
 <td>ja</td>
 <td>aanvankelijk: opent, behalve na een genegeerde waarschuwing (dan het dossier van de waarschuwing); navolgend: bestaand dossier</td>
 </tr>
@@ -2082,7 +2083,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>verslag van vaststelling (aanvankelijk / navolgend)</td>
 <td>UC16</td>
 <td>ja</td>
-<td>TH1 (of TH2), dan HHM</td>
+<td>TH1 (of TH2), dan een HHM uit de ondertekengroep</td>
 <td>ja</td>
 <td>idem</td>
 </tr>
@@ -2090,7 +2091,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>aanmaning, herstelschikking, bestuurlijke beveiligingsbeslissing, start herstelprocedure, …</td>
 <td>UC18</td>
 <td>ja</td>
-<td>TH1 (of TH2), dan HHM</td>
+<td>TH1 (of TH2), dan een HHM uit de ondertekengroep</td>
 <td>ja</td>
 <td>maatregelendossier</td>
 </tr>
@@ -2098,7 +2099,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>bestuurlijke herstelbeslissing</td>
 <td>UC19</td>
 <td>ja</td>
-<td>TH1 (of TH2), dan HHM</td>
+<td>TH1 (of TH2), dan een HHM uit de ondertekengroep</td>
 <td>ja</td>
 <td>hersteldossier</td>
 </tr>
@@ -2106,16 +2107,16 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>bekrachtigingsbeslissing</td>
 <td>UC29</td>
 <td>ja</td>
-<td>TH1 (of TH2), dan HHM</td>
+<td>TH1 (of TH2), dan een HHM uit de ondertekengroep</td>
 <td>ja (vervolgstap)</td>
 <td>maatregelendossier van een andere inspectiedienst</td>
 </tr>
 <tr>
 <td>uitvoerbaar gewaarmerkte beslissing</td>
-<td>UC26</td>
+<td>UC22, meteen na het opladen van een schriftelijke beveiligings- of herstelbeslissing</td>
 <td>nee: de inhoud is al nagelezen</td>
 <td>wie de beslissing nam of bekrachtigde (Kaderdecreet, art. 70, §1)</td>
-<td>ja</td>
+<td>ja, met de waarmerking; de kennisgeving is de betekening (art. 70, §2)</td>
 <td>bestaande beslissing</td>
 </tr>
 </tbody>
@@ -2126,6 +2127,12 @@ beroepsbeslissing, akte van art. 85, §4) maakt de applicatie niet op: ze worden
 <p>Elk bestuursdocument wordt elektronisch opgemaakt en gekwalificeerd elektronisch ondertekend
 (Kaderdecreet, art. 4, §1; beslisdocument A8). Voor raadgevingen, waarschuwingen en controleverslagen
 is dat geen verplichting (Aansluitersbesluit, art. 1) maar een keuze van de inspectie.</p>
+<p>Er wordt ondertekend via Digitaal Ondertekenen van Digitaal Vlaanderen (UC21; releaseplan, V12). De HHM
+tekent als lid van de <strong>ondertekengroep</strong> van de dienst: wie van de groep er is, tekent. Een
+toezichthouder tekent persoonlijk, zonder delegatie. Werkt Digitaal Ondertekenen of de koppeling niet,
+dan is er altijd de <strong>noodprocedure</strong>: downloaden, buiten de applicatie gekwalificeerd ondertekenen en
+opnieuw opladen; de applicatie controleert of de handtekening geldig en gekwalificeerd is en de inhoud
+ongewijzigd.</p>
 <h2 id="te-bevestigen">Te bevestigen<a class="headerlink" href="#te-bevestigen" title="Permanent link">&para;</a></h2>
 <p>Waar deze use cases afwijken van een eerdere beslissing of van de userflows, en de open vragen per
 use case: zie het <a href="../beslisdocument/">beslisdocument</a>, deel A en B.</p>

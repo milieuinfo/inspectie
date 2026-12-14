@@ -756,6 +756,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#wat-er-bij-de-toets-van-14122026-veranderde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wat er bij de toets van 14/12/2026 veranderde
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-voorbereiding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1294,6 +1305,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#wat-er-bij-de-toets-van-14122026-veranderde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wat er bij de toets van 14/12/2026 veranderde
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-voorbereiding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1517,6 +1539,50 @@ use cases erbij komen.</p>
 </table>
 <p>Daarnaast zijn de begin- en eindtoestanden van de use cases en het overzicht in
 <a href="../use-cases/">use cases</a> gelijkgetrokken.</p>
+<h2 id="wat-er-bij-de-toets-van-14122026-veranderde">Wat er bij de toets van 14/12/2026 veranderde<a class="headerlink" href="#wat-er-bij-de-toets-van-14122026-veranderde" title="Permanent link">&para;</a></h2>
+<p>De toets van UC20–UC24, aan het Kaderdecreet, het Omgevingshandhavingsbesluit, de API en de Confluence van
+het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (beslisdocument, deel E):</p>
+<table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>Aanvulling</th>
+<th>Grond</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC22, UC21, UC23, UC26</td>
+<td>Een schriftelijke beveiligings- of herstelbeslissing wordt meteen na het opladen uitvoerbaar gewaarmerkt; de kennisgeving van het gewaarmerkte stuk is de betekening, zodat termijnen en dwangsom vanaf de dag erna lopen. Niet uitgevoerd: de titel naar de gerechtsdeurwaarder</td>
+<td>Kaderdecreet, art. 70, §1–§4; Confluence van het VHP</td>
+</tr>
+<tr>
+<td>UC22, UC23</td>
+<td>Rollen en ontvangers per soort stuk: verplichte ontvangers (parket, beboetingsinstantie, herstelinstantie, adressanten, exploitant bij een GPBV-verslag) kunnen niet uitgevinkt worden, voorgestelde wel</td>
+<td>Kaderdecreet, art. 9, §2, §4 en §5; beslisdocument A10</td>
+</tr>
+<tr>
+<td>UC23</td>
+<td>Verzendoptie per soort stuk (aangetekend, met ontvangstbevestiging of niet aangetekend); de datum op het ontvangstbewijs wordt in het VHP ingevuld</td>
+<td>Kaderdecreet, art. 7, 67 en 70; API van het VHP</td>
+</tr>
+<tr>
+<td>UC24</td>
+<td>De datum van kennisgeving hangt af van de manier van verzenden en is zo gekozen dat een termijn nooit te vroeg begint; werkdagen volgens een kalender</td>
+<td>Kaderdecreet, art. 7; beslisdocument B17, C11</td>
+</tr>
+<tr>
+<td>UC20, UC21</td>
+<td>De HHM leest na en tekent als lid van een ondertekengroep van de dienst; toezichthouders tekenen persoonlijk; ondertekenen via Digitaal Ondertekenen, met een noodprocedure die altijd beschikbaar is</td>
+<td>Documentatie van Digitaal Ondertekenen; Kaderdecreet, art. 4, §1</td>
+</tr>
+<tr>
+<td>UC20, UC24</td>
+<td>De uiterste datums van een bekrachtiging (veertien dagen) en van de bevestiging van een mondelinge beveiligingsbeslissing (vijf werkdagen) staan in de werkvoorraad en worden bewaakt</td>
+<td>Kaderdecreet, art. 67, §1 en §2</td>
+</tr>
+</tbody>
+</table>
 <h2 id="1-voorbereiding">1. Voorbereiding<a class="headerlink" href="#1-voorbereiding" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1729,34 +1795,34 @@ use cases erbij komen.</p>
 <tbody>
 <tr>
 <td>UC20 Bestuursdocument nalezen</td>
-<td>de HHM keurt goed of stuurt terug</td>
-<td>plaatst het document in de werkvoorraad van de HHM</td>
+<td>een HHM van de dienst keurt goed of stuurt terug</td>
+<td>plaatst het document in de werkvoorraad van de HHM's; toont de wettelijke uiterste datum</td>
 <td>—</td>
 <td>A8</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC21 Bestuursdocument ondertekenen</td>
-<td>TH1 (of TH2) en waar nodig de HHM ondertekenen</td>
-<td>bepaalt de ondertekenaars uit de soort</td>
-<td>gekwalificeerde handtekening ook waar ze niet verplicht is</td>
+<td>TH1 (of TH2) en waar nodig een HHM uit de ondertekengroep ondertekenen; bij een storing zelf ondertekenen en opladen</td>
+<td>bepaalt de ondertekenaars uit de soort; controleert bij de noodprocedure handtekening en inhoud</td>
+<td>gekwalificeerde handtekening ook waar ze niet verplicht is; Digitaal Ondertekenen in plaats van de Handtekenmap</td>
 <td>A8</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC22 Opladen in het VHP</td>
 <td>—</td>
-<td>registreert dossier, feiten, belanghebbenden, locaties, rechtsgrond en stuk in het VHP; maakt een taak bij een fout</td>
+<td>registreert dossier, feiten, rollen, belanghebbenden, locaties, rechtsgrond en stuk in het VHP; zet een beslissing klaar om uitvoerbaar te waarmerken; maakt een taak bij een fout</td>
 <td>zoekt eerst een bestaand dossier</td>
 <td>—</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC23 Kennisgeving</td>
-<td>kiest de ontvangers</td>
-<td>verstuurt via het VHP en volgt per ontvanger op</td>
+<td>vinkt voorgestelde ontvangers uit of voegt er toe; controleert adres en verzendoptie</td>
+<td>stelt ontvangers en verzendoptie voor uit de soort; verstuurt via het VHP en volgt per ontvanger op</td>
 <td>ook externe entiteiten via het VHP</td>
-<td>A9, A10</td>
+<td>A9, A10, C11</td>
 <td>R1 (pilot), R6</td>
 </tr>
 </tbody>
@@ -1777,9 +1843,9 @@ use cases erbij komen.</p>
 <tr>
 <td>UC24 Termijnen bewaken</td>
 <td>—</td>
-<td>berekent einddatums, toont naderende termijnen, maakt opvolgtaken, bewaakt verval en verjaring</td>
+<td>bepaalt de datum van kennisgeving, berekent einddatums, toont naderende termijnen, maakt opvolgtaken, bewaakt verval en verjaring</td>
 <td>—</td>
-<td>A3, A11, A14, B12, B15</td>
+<td>A3, A11, A14, B12, B15, B17, C11</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
@@ -1792,7 +1858,7 @@ use cases erbij komen.</p>
 </tr>
 <tr>
 <td>UC26 Vervolgstap registreren</td>
-<td>registreert attest, verlenging, beroep, opheffing of uitvoerbaar waarmerken</td>
+<td>registreert attest, verlenging, beroep of opheffing; bezorgt een niet uitgevoerde beslissing aan de gerechtsdeurwaarder</td>
 <td>geeft de vervolgstap door aan het VHP</td>
 <td>—</td>
 <td>A15, C8</td>
