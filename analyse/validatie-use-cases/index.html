@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://milieuinfo.github.io/inspectie/analyse/validatie-use-cases/">
       
       
-        <link rel="prev" href="../use-cases/">
+        <link rel="prev" href="../releaseplan/">
       
       
         <link rel="next" href="../regelgevend-kader/">
@@ -513,6 +513,8 @@
       
         
       
+        
+      
     
     
     
@@ -630,6 +632,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../releaseplan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releaseplan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -697,6 +727,17 @@
     <span class="md-ellipsis">
       
         Hoe we valideren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#volgorde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volgorde
       
     </span>
   </a>
@@ -774,6 +815,17 @@
     <span class="md-ellipsis">
       
         6. Ondersteunend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-beheer-en-rapportering-voorstel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Beheer en rapportering (voorstel)
       
     </span>
   </a>
@@ -1220,6 +1272,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#volgorde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volgorde
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wat-er-bij-de-toets-van-11122026-veranderde" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1297,6 +1360,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#7-beheer-en-rapportering-voorstel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Beheer en rapportering (voorstel)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#niet-na-te-gaan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1342,6 +1416,52 @@ en de beslissingen tot 10/12/2026.</p>
 <li><strong>Beslispunten.</strong> De punten uit het beslisdocument die bij de fase horen.</li>
 </ol>
 <p>De volledige beschrijving staat telkens in de use case zelf (<code>src/main/input/ucNN-…/usecase.md</code>).</p>
+<h2 id="volgorde">Volgorde<a class="headerlink" href="#volgorde" title="Permanent link">&para;</a></h2>
+<p>We valideren in de volgorde van het <a href="../releaseplan/">releaseplan</a> (een voorstel, beslisdocument A16):
+eerst de use cases van release 1, dan die van release 2, enzovoort. Zo is wat het eerst gebouwd wordt
+ook het eerst bevestigd. Op de site staat bij elke use case de release, en hieronder per release welke
+use cases erbij komen.</p>
+<table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Eerst te valideren</th>
+<th>Voor wie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../releaseplan/">R1 Controle tot in het VHP, met opvolging</a></td>
+<td>UC05 Terreincontrole starten, UC06 Administratieve controle starten, UC09 Vaststelling registreren, UC08 Monstername uitvoeren, UC10 Terreinwerk beëindigen, UC11 Analyseresultaten verwerken, UC12 Controle afsluiten (en heropenen), UC13 Controleverslag opmaken, UC14 Schriftelijke raadgeving opmaken, UC15 Waarschuwing opmaken, UC16 Pv of verslag van vaststelling opmaken, UC20 Bestuursdocument nalezen, UC21 Bestuursdocument ondertekenen, UC22 Bestuursdocument opladen in het VHP, UC23 Kennisgeving versturen en opvolgen, UC24 Termijnen bewaken, UC25 Melding van uitvoering registreren, UC26 Vervolgstap registreren, UC27 VHP-notificatie verwerken, UC28 Handhavingsdossier afsluiten, UC31 Handhavingsdossiers uit het VHP inlezen, UC31 Handhavingsdossiers uit het VHP inlezen, UC96 Handhavingsdossiers raadplegen, UC91 Notitie maken, UC92 Taak registreren, UC93 Taak afhandelen, UC94 Werkvoorraad en dossiers opvolgen, UC95 Stuk opladen en beheren</td>
+<td>iedereen, pilot</td>
+</tr>
+<tr>
+<td><a href="../releaseplan/">R2 Maatregelen en herstel</a></td>
+<td>UC17 Publieke schade vaststellen, UC18 Beslissing over publieke schade opmaken, UC19 Herstelbeslissing nemen, UC29 Overdracht evalueren en beslissing bekrachtigen, UC30 Externe beslissing of extern stuk registreren, UC71 Kerncijfers raadplegen</td>
+<td>iedereen, pilot</td>
+</tr>
+<tr>
+<td><a href="../releaseplan/">R3 Aanleiding en planning</a></td>
+<td>UC01 Aanleiding registreren, UC02 Controle plannen, UC03 Controle inhoudelijk voorbereiden</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td><a href="../releaseplan/">R4 Inspectieformulieren</a></td>
+<td>UC07 Inspectietype afhandelen, UC82 Inspectieformulier per inspectietype beheren, UC81 Sjabloon beheren</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td><a href="../releaseplan/">R5 Monstername en analyse</a></td>
+<td>UC04 Monstername voorbereiden</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td><a href="../releaseplan/">Later Nog niet ingepland</a></td>
+<td>UC83 Keuzelijsten beheren</td>
+<td>iedereen</td>
+</tr>
+</tbody>
+</table>
 <h2 id="wat-er-bij-de-toets-van-11122026-veranderde">Wat er bij de toets van 11/12/2026 veranderde<a class="headerlink" href="#wat-er-bij-de-toets-van-11122026-veranderde" title="Permanent link">&para;</a></h2>
 <p>De toets bracht deze aanvullingen, die de business best ook bekijkt:</p>
 <table>
@@ -1406,6 +1526,7 @@ en de beslissingen tot 10/12/2026.</p>
 <th>Wat de applicatie doet</th>
 <th>Afwijking van de userflow</th>
 <th>Beslispunten</th>
+<th>Release</th>
 </tr>
 </thead>
 <tbody>
@@ -1415,6 +1536,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>maakt een taak met deadline; laat een aanleiding zonder gekende bron toe</td>
 <td>de klager hangt aan de aanleiding; of en hoe hij bij een feit belanghebbende wordt, ligt nog voor</td>
 <td>A4, A5, A6, B1</td>
+<td>R3 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC02 Controle plannen</td>
@@ -1422,6 +1544,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>stelt de inspectietypes en de openstaande actiepunten voor</td>
 <td>—</td>
 <td>B2</td>
+<td>R3 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC03 Controle voorbereiden</td>
@@ -1429,6 +1552,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>maakt een printout en laadt de gegevens voor mobiel gebruik</td>
 <td>informatie opvragen bij externen is een administratieve controle (UC06), geen voorbereiding</td>
 <td>B3</td>
+<td>R3 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC04 Monstername voorbereiden</td>
@@ -1436,6 +1560,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>maakt het monsternameverslag en een opvolgtaak voor het analyseverslag</td>
 <td>—</td>
 <td>B4, B5</td>
+<td>R5 (pilot), R6</td>
 </tr>
 </tbody>
 </table>
@@ -1448,6 +1573,7 @@ en de beslissingen tot 10/12/2026.</p>
 <th>Wat de applicatie doet</th>
 <th>Afwijking van de userflow</th>
 <th>Beslispunten</th>
+<th>Release</th>
 </tr>
 </thead>
 <tbody>
@@ -1457,6 +1583,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>registreert starttijd en locatie van het toestel</td>
 <td>ketentoezicht: elk transport een aparte controle; betreding van bewoonde ruimtes (zie hoger)</td>
 <td>—</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC06 Administratieve controle starten</td>
@@ -1464,6 +1591,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>maakt een opvolgtaak voor gevraagde informatie</td>
 <td>—</td>
 <td>B6</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC07 Inspectietype afhandelen</td>
@@ -1471,6 +1599,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>berekent afgeleide waarden; laat een thema zonder formulier toe</td>
 <td>—</td>
 <td>B7</td>
+<td>R4 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC08 Monstername uitvoeren</td>
@@ -1478,6 +1607,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>stuurt verslag en analyseopdracht naar TOBE</td>
 <td>tegenanalyse (zie hoger)</td>
 <td>B4</td>
+<td>R1 (pilot, deel), R5 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC09 Vaststelling registreren</td>
@@ -1485,6 +1615,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>stelt standaardwaarden voor; koppelt aan een feit dat blijft duren of maakt een nieuw feit</td>
 <td>vaststellingen kunnen zolang de controle open is, ook op kantoor; in bewaring nemen (zie hoger)</td>
 <td>A1, A2, B16</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC10 Terreinwerk beëindigen</td>
@@ -1492,6 +1623,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>toont wat nog ontbreekt; de controle blijft open</td>
 <td>—</td>
 <td>—</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC11 Analyseresultaten verwerken</td>
@@ -1499,6 +1631,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>toetst de resultaten aan de normen</td>
 <td>—</td>
 <td>B8</td>
+<td>R1 (pilot), R5 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC12 Controle afsluiten</td>
@@ -1506,6 +1639,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>controleert de volledigheid en bepaalt of er een schending is; maakt de taak voor een GPBV-verslag</td>
 <td>heropenen kan zolang er geen ondertekend document op steunt</td>
 <td>—</td>
+<td>R1 (pilot), R6</td>
 </tr>
 </tbody>
 </table>
@@ -1518,6 +1652,7 @@ en de beslissingen tot 10/12/2026.</p>
 <th>Wat de applicatie doet</th>
 <th>Afwijking van de userflow</th>
 <th>Beslispunten</th>
+<th>Release</th>
 </tr>
 </thead>
 <tbody>
@@ -1527,6 +1662,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>neemt de gegevens uit de controle over</td>
 <td>optioneel, behalve bij GPBV-installaties; opladen in het VHP is optioneel</td>
 <td>A7</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC14 Schriftelijke raadgeving opmaken</td>
@@ -1534,6 +1670,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>—</td>
 <td>een dreigende schending gaat niet naar het VHP</td>
 <td>A1</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC15 Waarschuwing opmaken</td>
@@ -1541,6 +1678,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>geeft een waarschuwingsnummer; de waarschuwing opent een handhavingsdossier</td>
 <td>wordt de termijn genegeerd, dan volgt het pv in hetzelfde dossier</td>
 <td>A1, B9</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC16 Pv of verslag van vaststelling opmaken</td>
@@ -1548,6 +1686,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>geeft het pv-nummer, kiest pv of verslag van vaststelling, controleert de VHP-velden</td>
 <td>een navolgend stuk bevat nooit nieuwe feiten</td>
 <td>A1, A2, A10, B10</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC17 Publieke schade vaststellen</td>
@@ -1555,6 +1694,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>neemt gegevens uit de feiten over</td>
 <td>feiten mogen uit meerdere handhavingsdossiers komen</td>
 <td>A14</td>
+<td>R2 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC18 Beslissing over publieke schade opmaken</td>
@@ -1562,6 +1702,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>vult de standaardwaarden van het instrument in</td>
 <td>maatregelen staan altijd in een eigen beslissing</td>
 <td>A12, A14, B11</td>
+<td>R2 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC19 Herstelbeslissing nemen</td>
@@ -1569,6 +1710,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>maakt een hersteldossier per adressant</td>
 <td>—</td>
 <td>—</td>
+<td>R2 (pilot), R6</td>
 </tr>
 </tbody>
 </table>
@@ -1581,6 +1723,7 @@ en de beslissingen tot 10/12/2026.</p>
 <th>Wat de applicatie doet</th>
 <th>Afwijking van de userflow</th>
 <th>Beslispunten</th>
+<th>Release</th>
 </tr>
 </thead>
 <tbody>
@@ -1590,6 +1733,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>plaatst het document in de werkvoorraad van de HHM</td>
 <td>—</td>
 <td>A8</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC21 Bestuursdocument ondertekenen</td>
@@ -1597,6 +1741,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>bepaalt de ondertekenaars uit de soort</td>
 <td>gekwalificeerde handtekening ook waar ze niet verplicht is</td>
 <td>A8</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC22 Opladen in het VHP</td>
@@ -1604,6 +1749,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>registreert dossier, feiten, belanghebbenden, locaties, rechtsgrond en stuk in het VHP; maakt een taak bij een fout</td>
 <td>zoekt eerst een bestaand dossier</td>
 <td>—</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC23 Kennisgeving</td>
@@ -1611,6 +1757,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>verstuurt via het VHP en volgt per ontvanger op</td>
 <td>ook externe entiteiten via het VHP</td>
 <td>A9, A10</td>
+<td>R1 (pilot), R6</td>
 </tr>
 </tbody>
 </table>
@@ -1623,6 +1770,7 @@ en de beslissingen tot 10/12/2026.</p>
 <th>Wat de applicatie doet</th>
 <th>Afwijking van de userflow</th>
 <th>Beslispunten</th>
+<th>Release</th>
 </tr>
 </thead>
 <tbody>
@@ -1632,6 +1780,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>berekent einddatums, toont naderende termijnen, maakt opvolgtaken, bewaakt verval en verjaring</td>
 <td>—</td>
 <td>A3, A11, A14, B12, B15</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC25 Melding van uitvoering registreren</td>
@@ -1639,6 +1788,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>maakt een opvolgtaak</td>
 <td>—</td>
 <td>B13</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC26 Vervolgstap registreren</td>
@@ -1646,6 +1796,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>geeft de vervolgstap door aan het VHP</td>
 <td>—</td>
 <td>A15, C8</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC27 VHP-notificatie verwerken</td>
@@ -1653,6 +1804,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>leest beslissingen, kennisgevingen en overdrachten van anderen in</td>
 <td>—</td>
 <td>A13</td>
+<td>R1 (pilot, deel), R2 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC28 Handhavingsdossier afsluiten</td>
@@ -1660,6 +1812,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>stelt de afsluiting voor als alle feiten afgehandeld zijn</td>
 <td>—</td>
 <td>A3</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC29 Overdracht evalueren en bekrachtigen</td>
@@ -1667,6 +1820,7 @@ en de beslissingen tot 10/12/2026.</p>
 <td>toont de termijn van veertien dagen</td>
 <td>—</td>
 <td>A14</td>
+<td>R2 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC30 Externe beslissing registreren</td>
@@ -1674,6 +1828,15 @@ en de beslissingen tot 10/12/2026.</p>
 <td>kijkt eerst na of het al in het VHP staat</td>
 <td>—</td>
 <td>—</td>
+<td>R2 (pilot), R6</td>
+</tr>
+<tr>
+<td>UC31 Handhavingsdossiers uit het VHP inlezen (voorstel)</td>
+<td>—</td>
+<td>leest vanaf release 0 alle dossiers van onze entiteit in en houdt ze bij, ook na de uitrol; leidt de provincie af uit de locatie van de feiten; maakt geen taken</td>
+<td>nieuw (11/12/2026)</td>
+<td>A16, A17, C9, A10</td>
+<td>R1 (pilot), R1 (deel), R6</td>
 </tr>
 </tbody>
 </table>
@@ -1684,6 +1847,7 @@ en de beslissingen tot 10/12/2026.</p>
 <th>Use case</th>
 <th>Wat de gebruiker doet</th>
 <th>Beslispunten</th>
+<th>Release</th>
 </tr>
 </thead>
 <tbody>
@@ -1691,21 +1855,74 @@ en de beslissingen tot 10/12/2026.</p>
 <td>UC91 Notitie maken</td>
 <td>legt op elk moment een notitie vast, zonder het werk te verliezen</td>
 <td>—</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC92 Taak registreren</td>
 <td>maakt een taak met deadline en prioriteit</td>
 <td>—</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC93 Taak afhandelen</td>
 <td>voert een taak uit of sluit ze af</td>
 <td>—</td>
+<td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC94 Werkvoorraad opvolgen</td>
 <td>ziet wat moet gebeuren, voor zichzelf of het team</td>
 <td>A3, B14</td>
+<td>R1 (pilot), R6</td>
+</tr>
+<tr>
+<td>UC95 Stuk opladen en beheren (voorstel)</td>
+<td>laadt stukken en foto's op, ordent ze en koppelt ze aan waar ze over gaan</td>
+<td>A16</td>
+<td>R1 (pilot), R6</td>
+</tr>
+<tr>
+<td>UC96 Handhavingsdossiers raadplegen (voorstel)</td>
+<td>zoekt en filtert alle dossiers, ook per provincie, en leest ze; de raadpleging wordt gelogd</td>
+<td>A16, A17</td>
+<td>R1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-beheer-en-rapportering-voorstel">7. Beheer en rapportering (voorstel)<a class="headerlink" href="#7-beheer-en-rapportering-voorstel" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>Wat de gebruiker doet</th>
+<th>Beslispunten</th>
+<th>Release</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC81 Sjabloon beheren</td>
+<td>laadt sjablonen op, test ze en activeert een versie met een ingangsdatum</td>
+<td>B7, A16</td>
+<td>R4 (pilot), R6</td>
+</tr>
+<tr>
+<td>UC82 Inspectieformulier per inspectietype beheren</td>
+<td>legt per inspectietype het formulier van UC07 vast</td>
+<td>B7, A16</td>
+<td>R4 (pilot), R6</td>
+</tr>
+<tr>
+<td>UC83 Keuzelijsten beheren</td>
+<td>houdt de eigen keuzelijsten van de applicatie bij</td>
+<td>B7, A16</td>
+<td>Later</td>
+</tr>
+<tr>
+<td>UC71 Kerncijfers raadplegen</td>
+<td>de HHM bekijkt kerncijfers over het toezicht in het datalake</td>
+<td>B14, A16</td>
+<td>R2, R3, R4, R5, R6</td>
 </tr>
 </tbody>
 </table>
@@ -1750,7 +1967,7 @@ tot 3, 11, 18 en 27 is daardoor niet na te gaan of een use case ze dekt; de ande
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../use-cases/" class="md-footer__link md-footer__link--prev" aria-label="Vorige: Use cases">
+          <a href="../releaseplan/" class="md-footer__link md-footer__link--prev" aria-label="Vorige: Releaseplan">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1760,7 +1977,7 @@ tot 3, 11, 18 en 27 is daardoor niet na te gaan of een use case ze dekt; de ande
                 Vorige
               </span>
               <div class="md-ellipsis">
-                Use cases
+                Releaseplan
               </div>
             </div>
           </a>

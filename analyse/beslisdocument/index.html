@@ -513,6 +513,8 @@
       
         
       
+        
+      
     
     
     
@@ -835,6 +837,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#a16-releaseplan-bevestigen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A16. Releaseplan bevestigen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a17-inzage-in-dossiers-en-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A17. Inzage in dossiers en logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a18-migratie-bij-de-uitfasering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A18. Migratie bij de uitfasering
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -947,6 +982,34 @@
     
   
     Use cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releaseplan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releaseplan
   
 
     
@@ -1595,6 +1658,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#a16-releaseplan-bevestigen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A16. Releaseplan bevestigen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a17-inzage-in-dossiers-en-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A17. Inzage in dossiers en logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a18-migratie-bij-de-uitfasering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A18. Migratie bij de uitfasering
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1854,15 +1950,33 @@ hieronder &gt; userflows.</p>
 <td>business en IT</td>
 </tr>
 <tr>
+<td>A16</td>
+<td>Releaseplan bevestigen</td>
+<td>voorstel</td>
+<td>business</td>
+</tr>
+<tr>
+<td>A17</td>
+<td>Inzage in dossiers en logging</td>
+<td>voorstel</td>
+<td>business, functionaris voor gegevensbescherming</td>
+</tr>
+<tr>
+<td>A18</td>
+<td>Migratie bij de uitfasering</td>
+<td>voorstel</td>
+<td>business</td>
+</tr>
+<tr>
 <td>B1–B16</td>
 <td>Praktische vragen uit de use cases</td>
 <td>6 met voorstel, 10 open</td>
 <td>business</td>
 </tr>
 <tr>
-<td>C1–C8</td>
+<td>C1–C10</td>
 <td>Vragen aan het VHP</td>
-<td>C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7 en C8 open</td>
+<td>C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8 en C9 open; C10 ingetrokken</td>
 <td>VHP</td>
 </tr>
 <tr>
@@ -2110,8 +2224,10 @@ hieronder &gt; userflows.</p>
 <li><strong>Voorstel.</strong> Een belanghebbende ontvangt een stuk alleen als hij betrokken is bij minstens één
   vastgesteld feit in dat stuk. Bij ketentoezicht kan één controle zo meerdere pv's en
   handhavingsdossiers opleveren.</li>
-<li><strong>Bron.</strong> Use cases, <em>Naar het beslisdocument</em> 6; UC16, UC23.</li>
-<li><strong>Status:</strong> voorstel.</li>
+<li><strong>Koppelen op INSZ</strong> (UC31). Een dossier uit het VHP over een natuurlijke persoon koppelen we
+  automatisch aan een stamdossier op het INSZ, als we dat mogen gebruiken: open.</li>
+<li><strong>Bron.</strong> Use cases, <em>Naar het beslisdocument</em> 6; UC16, UC23, UC31.</li>
+<li><strong>Status:</strong> voorstel; het koppelen op INSZ open.</li>
 </ul>
 <h3 id="a11-planning-en-wettelijke-termijnen">A11. Planning en wettelijke termijnen<a class="headerlink" href="#a11-planning-en-wettelijke-termijnen" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2273,6 +2389,165 @@ hieronder &gt; userflows.</p>
   (<em>Afspraken</em>, A6).</li>
 <li><strong>Status:</strong> uitgesteld: de keuze volgt na de eerste release.</li>
 </ul>
+<h3 id="a16-releaseplan-bevestigen">A16. Releaseplan bevestigen<a class="headerlink" href="#a16-releaseplan-bevestigen" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Vraag.</strong> Wat wordt wanneer opgeleverd, en voor wie? Een eerste voorstel, om met de business af te
+  stemmen; vertrekpunt was de Gliffy-storymap van het project.</li>
+<li><strong>Voorstel</strong> (<a href="../releaseplan/">releaseplan</a>, besproken in de analyse op 11/12/2026):</li>
+<li><strong>De use case is de eenheid.</strong> Een use case kan over releases gespreid worden als een deel van zijn
+    toestanden (bv. UC27 zonder overdrachten in release 1). Geen aparte stories: het team maakt die
+    later vanuit een use case en een release. De volgorde van de releases is de prioriteit, en ook de
+    volgorde waarin de business de use cases valideert.</li>
+<li><strong>Elke release is bruikbaar</strong>: wat een release start, kan ze tot een rustpunt brengen (T12, T16,
+    T26). De build controleert dat per groep.</li>
+<li><strong>Pilot als werkafspraak.</strong> Een release mag eerst gelden voor een pilotgroep; voorstel: de
+    toezichthouders van één provincie, zoals handhaving georganiseerd is. De pilot is een
+    werkafspraak, geen beperking in de applicatie. Wie nog niet aangesloten is, werkt zoals nu en
+    registreert manueel in het VHP; wat iemand in DBS kan doen, doet hij niet meer manueel in het VHP.</li>
+<li><strong>Inlezing en raadplegen</strong> (UC31, UC96). DBS leest vanaf release 0 alle dossiers van onze entiteit
+    minstens dagelijks in en blijft dat doen, ook na de uitrol, want anderen wijzigen onze dossiers in
+    het VHP; bij een verschil is het VHP leidend. Vanaf release 1 kan iedereen alle dossiers raadplegen
+    en filteren op provincie (afgeleid uit de locatie van de feiten) en team (A17). Een ingelezen dossier
+    levert <strong>geen taken</strong> op: opvolgtaken komen alleen voor wat in DBS gestart werd. Wie in DBS een
+    stap zet op een ingelezen dossier, krijgt taken voor die stap. Een ingelezen dossier wordt
+    gekoppeld aan een stamdossier als dat eenduidig is; anders koppelt een gebruiker het. DBS eist bij
+    een feit dat wij registreren minstens één locatie (UC09); het VHP eist dat niet.</li>
+<li><strong>Voorzieningen</strong> (V01–V24). Wat een release oplevert zonder use case te zijn, staat in een eigen
+    kolom: <em>technisch</em> (in de applicatie, bv. de inlezing, de logging, de Handtekenmap van Digitaal
+    Vlaanderen) of <em>operationeel</em> (errond, bv. de DPIA, opleiding). Een voorziening komt ten laatste in
+    de release waarin een use case er een eerste keer om vraagt; de build controleert dat.</li>
+<li><strong>Mobiel gebruik is nooit verplicht</strong>: registratie achteraf op een pc kan altijd. Mobiel gebruik
+    (V14) staat voorlopig onder <em>Later</em>, te bespreken met het team.</li>
+<li><strong>Geen migratie</strong> uit de huidige systemen: stamdossiers ontstaan bij gebruik, en wat vóór DBS
+    gebeurde, staat in het VHP of in de huidige systemen (A18).</li>
+<li>
+<p><strong>Releases:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Wat</th>
+<th>Voor wie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R0</td>
+<td>technische basis, met de inlezing uit het VHP</td>
+<td>—</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>controle tot in het VHP (opmaken, nalezen, ondertekenen, opladen, kennisgeven), opvolging en afsluiten; bij een monstername de verwijzing naar TOBE; zonder inspectieformulier, aanleiding en planning. Alle dossiers raadplegen, met logging</td>
+<td>pilot; raadplegen: iedereen</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>maatregelen en herstel, met de overdrachten</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>aanleiding en planning</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>inspectieformulieren, met het beheer van formulieren en sjablonen</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>koppeling met TOBE: monstername en analyseresultaten</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>uitrol naar alle provincies: per provincie de hele keten in één keer; de inlezing blijft lopen</td>
+<td>iedereen</td>
+</tr>
+<tr>
+<td>Later</td>
+<td>keuzelijsten beheren</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Zo klein mogelijk, met zo veel mogelijk meerwaarde: release 1 neemt voor de pilot de dubbele
+invoer in het VHP weg (sinds 1/4/2026), release 2 laat de pilot verder bouwen op feiten die al in
+het VHP staan (bv. een herstelschikking). Het
+inspectieformulier (UC07) en aanleiding en planning (UC01–UC03) komen later: een controle kan ad
+hoc starten, en de waarnemingen staan tot dan in de vaststellingen.
+  - <strong>Eén overstap per groep.</strong> Een nieuwe groep stapt in één keer over naar de hele keten, niet in
+stukken (voorkeur van de business, bevestigd 11/12/2026). Wie niet in de pilot zit, werkt dus tot
+de uitrol (release 6) zoals nu en registreert manueel in het VHP; raadplegen kan vanaf release 1.
+  - <strong>Rapportering groeit mee.</strong> Elke release vanaf release 2 levert de kerncijfers (UC71) over wat de
+vorige release opleverde, voor iedereen; de aanlevering aan het datalake (V20) komt in release 2.
+Geen kerncijfers in release 1 (bevestigd 11/12/2026): ze zijn pas nuttig als er gegevens uit DBS
+zijn, en tellingen over de ingelezen dossiers die het VHP zelf bijhoudt, worden niet nagebouwd
+(UC71).
+  - <strong>Overgang.</strong> Tot release 3 houdt de pilot aanleidingen en planning bij zoals nu. Een monstername
+gebeurt tot release 5 in TOBE zoals nu, maar de controle zit vanaf release 1 in DBS: de
+toezichthouder registreert er het monsternamenummer en koppelt het analyseverslag als stuk, zodat
+duidelijk blijft welke analyse bij welke controle hoort (UC08, UC11; afspraak 11/12/2026). Release 5
+brengt de koppeling met TOBE (V19).
+  - <strong>Nieuwe use cases</strong>, korte versies, af te werken met de business: UC31 <em>Handhavingsdossiers uit het
+VHP inlezen</em>, UC71 <em>Kerncijfers raadplegen</em>, UC81 <em>Sjabloon beheren</em>, UC82 <em>Inspectieformulier
+per inspectietype beheren</em>, UC83 <em>Keuzelijsten beheren</em>, UC95 <em>Stuk opladen en beheren</em>, UC96
+<em>Handhavingsdossiers raadplegen</em>. UC82 volgt
+de term <em>inspectieformulier</em> uit UC07 en de userflows, niet <em>observatieset</em> van de Gliffy.
+  - <strong>Buiten de scope</strong>: het inspectieprogramma en de planning op basis van risico (inspectiefrequentie,
+steekproef, risicoprofiel); ze liggen vóór de aanleiding (use cases, <em>Afspraken</em>, A3).
+- <strong>Te bevestigen door de business:</strong> de volgorde, welke provincie de pilot wordt, de afspraak over
+  manuele registratie, dat ingelezen dossiers geen taken opleveren, en of de overgangen aanvaardbaar
+  zijn (een controle zonder inspectieformulier tot release 4).
+- <strong>Waarom.</strong> Eén eenheid (de use case) en één nummering maken het plan leesbaar voor de business en
+  het team; een plan dat de bruikbaarheid controleert, voorkomt dat een release werk start dat ze niet
+  kan afmaken.
+- <strong>Bron.</strong> <a href="https://github.com/milieuinfo/inspectie/blob/main/analyse/bronnen/storymap/Storymap_Inspectie_v2.gliffy"><code>bronnen/storymap/Storymap_Inspectie_v2.gliffy</code></a>
+  (revisie 26); afspraken in de analyse van 11/12/2026.
+- <strong>Status:</strong> voorstel.</p>
+</li>
+</ul>
+<h3 id="a17-inzage-in-dossiers-en-logging">A17. Inzage in dossiers en logging<a class="headerlink" href="#a17-inzage-in-dossiers-en-logging" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Vraag.</strong> Wie mag welke dossiers inkijken, en houden we bij wie dat doet?</li>
+<li><strong>Voorstel</strong> (afspraak in de analyse, 11/12/2026):</li>
+<li>Iedereen van onze entiteit ziet alle handhavingsdossiers in DBS, ook die waartoe een andere
+    entiteit ons toegang gaf (C5), en ook die buiten DBS geregistreerd werden (UC31, UC96).</li>
+<li>DBS logt elke raadpleging van een dossier: wie, welk dossier, wanneer.</li>
+<li>De log is raadpleegbaar door functioneel beheer, en door de functionaris voor gegevensbescherming
+    op vraag. Beschikbaar vanaf release 1, samen met het raadplegen (releaseplan, <em>voorzieningen</em>).</li>
+<li><strong>Waarom.</strong> Handhaving is per provincie georganiseerd, maar dossiers lopen over provincies en teams
+  heen; wie een dossier opvolgt of een controle voorbereidt, moet ook dossiers van anderen kunnen
+  lezen. Pv's en verslagen van vaststelling bevatten gegevens over strafbare feiten (AVG, art. 10):
+  een ruime inzage binnen de entiteit is te verdedigen als ze gelogd en controleerbaar is.</li>
+<li><strong>Te bevestigen door:</strong> de business (de inzage), de functionaris voor gegevensbescherming (de
+  grondslag, de log en wie die raadpleegt), en hoe lang de log bewaard wordt.</li>
+<li><strong>Bron.</strong> Afspraak in de analyse van 11/12/2026; UC96.</li>
+<li><strong>Status:</strong> voorstel.</li>
+</ul>
+<h3 id="a18-migratie-bij-de-uitfasering">A18. Migratie bij de uitfasering<a class="headerlink" href="#a18-migratie-bij-de-uitfasering" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Vraag.</strong> Migreren we gegevens uit de huidige systemen naar DBS, en zo ja, wanneer?</li>
+<li><strong>Voorstel</strong> (afspraak in de analyse, 11/12/2026):</li>
+<li><strong>Niets migreren bij de start.</strong> Stamdossiers ontstaan bij gebruik (UC01, UC05, UC06), aangevuld
+    uit de KBO en de basisregisters (V15); eerst zoeken op ondernemingsnummer en capakey voorkomt
+    dubbele stamdossiers. Ingelezen dossiers uit het VHP worden gekoppeld zodra er een passend
+    stamdossier is (UC31).</li>
+<li>Wat vóór DBS gebeurde, staat in het VHP (registratie verplicht sinds 1/4/2026; raadpleegbaar in
+    UC96) en, voor het oudere werk, in de huidige systemen, die raadpleegbaar blijven. UC02 en UC03
+    tonen tot dan geen actiepunten of controles van vóór DBS.</li>
+<li><strong>Bij de uitfasering</strong> van de huidige systemen (V21, release 6) beslissen we wat nog gemigreerd of
+    gearchiveerd wordt, en tot wanneer de oude gegevens raadpleegbaar blijven.</li>
+<li><strong>Waarom.</strong> Een migratie uit twee oude systemen is veel werk en vraagt keuzes die nog niet
+  gemaakt zijn (waaraan een stamdossier hangt, A4). Zonder migratie kan release 1 starten, en de
+  keuze valt pas wanneer ze echt nodig is.</li>
+<li><strong>Te beslissen bij de uitfasering:</strong> welke gegevens (stamdossiers, controles, actiepunten,
+  verslagen) gemigreerd of gearchiveerd worden, en de bewaartermijnen (V24).</li>
+<li><strong>Bron.</strong> Afspraak in de analyse van 11/12/2026; Gliffy (<em>migratie uit de huidige systemen</em>).</li>
+<li><strong>Status:</strong> voorstel.</li>
+</ul>
 <hr />
 <h2 id="3-deel-b-praktische-vragen-uit-de-use-cases-business">3. Deel B: praktische vragen uit de use cases (business)<a class="headerlink" href="#3-deel-b-praktische-vragen-uit-de-use-cases-business" title="Permanent link">&para;</a></h2>
 <table>
@@ -2330,8 +2605,8 @@ hieronder &gt; userflows.</p>
 </tr>
 <tr>
 <td>B7</td>
-<td>UC07</td>
-<td>Wie beheert de inspectieformulieren en de codes van het Omgevingshandhavingsplan (OHP)?</td>
+<td>UC07, UC81–UC83</td>
+<td>Wie beheert de inspectieformulieren en de codes van het Omgevingshandhavingsplan (OHP), de sjablonen en de keuzelijsten?</td>
 <td>—</td>
 <td>open</td>
 </tr>
@@ -2406,7 +2681,7 @@ dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen 
 <h2 id="4-deel-c-vragen-aan-het-vhp">4. Deel C: vragen aan het VHP<a class="headerlink" href="#4-deel-c-vragen-aan-het-vhp" title="Permanent link">&para;</a></h2>
 <p>Nagekeken op 10/12/2026 in de API-specificatie (release R115, <code>analyse/bronnen/vhp/</code>) en op
 <a href="https://vo-ajh.atlassian.net/wiki/spaces/VH/overview?homepageId=12550999">Confluence</a>. Vijf vragen
-zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. C8 kwam later en is nog niet nagekeken. De voorstellen die volgden uit C1, C5
+zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. C8, C9 en C10 kwamen later en zijn nog niet nagekeken. De voorstellen die volgden uit C1, C5
 en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).</p>
 <table>
 <thead>
@@ -2465,6 +2740,18 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).</p>
 <td>Hoe registreren en bezorgen we een uitvoerbaar gewaarmerkt <strong>dwangbevel</strong> (Kaderdecreet, art. 70, §1, tweede lid: voor bedragen van niet individueel geïdentificeerde adressanten of derden)? Het VHP heeft stuktypes voor een <em>uitvoerbaar gewaarmerkte beslissing</em>, maar niet voor een dwangbevel, en een dwangbevel is geen beslissing over publieke schade.</td>
 <td>Niet nagekeken op Confluence. <strong>Voorstel:</strong> vragen of een dwangbevel als stuk bij de beslissing met de dwangsom kan, zodat de kennisgeving aan de gerechtsdeurwaarder via het VHP loopt (UC23, UC26); anders bezorgt de applicatie het buiten het VHP.</td>
 <td>open</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Hoe vaak mogen we alle handhavingsdossiers van onze entiteit opvragen (<code>…/handhavingsdossiers/zoeken</code>, daarna per dossier; volume en paginering), en is er een manier om alleen gewijzigde dossiers op te halen? De zoekfilters kennen een datum van het feit, geen datum van wijziging.</td>
+<td>— (nodig voor UC31, minstens dagelijks)</td>
+<td>open</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>~~Vindt de zoekfunctie met <code>locatieFilter.gemeenteNiscode</code> ook de dossiers waarvan een feit een locatie heeft als gebouw, adres of perceel?~~</td>
+<td>Niet meer nodig: DBS leest alle dossiers in en leidt de provincie zelf af; het VHP geeft bij elke locatie een <code>gemeenteNiscode</code> terug (alle <code>GetLocatie…Dto</code>). Een feit mag in het VHP zonder locatie (<em>post VastgesteldFeit</em>, <em>post VastgesteldFeitLocaties</em>, Confluence, 11/12/2026).</td>
+<td>ingetrokken</td>
 </tr>
 </tbody>
 </table>
