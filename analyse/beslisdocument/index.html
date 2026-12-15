@@ -1968,9 +1968,9 @@ hieronder &gt; userflows.</p>
 <td>business</td>
 </tr>
 <tr>
-<td>B1–B17</td>
+<td>B1–B21</td>
 <td>Praktische vragen uit de use cases</td>
-<td>7 met voorstel, 10 open</td>
+<td>9 met voorstel, 10 open, 2 beslist (B19, B20)</td>
 <td>business</td>
 </tr>
 <tr>
@@ -2540,7 +2540,7 @@ steekproef, risicoprofiel); ze liggen vóór de aanleiding (use cases, <em>Afspr
 <ul>
 <li><strong>Vraag.</strong> Migreren we gegevens uit de huidige systemen naar DBS, en zo ja, wanneer?</li>
 <li><strong>Voorstel</strong> (afspraak in de analyse, 11/12/2026):</li>
-<li><strong>Niets migreren bij de start.</strong> Stamdossiers ontstaan bij gebruik (UC01, UC05, UC06), aangevuld
+<li><strong>Niets migreren bij de start.</strong> Stamdossiers ontstaan bij gebruik (UC01, UC05), aangevuld
     uit de KBO en de basisregisters (V15); eerst zoeken op ondernemingsnummer en capakey voorkomt
     dubbele stamdossiers. Ingelezen dossiers uit het VHP worden gekoppeld zodra er een passend
     stamdossier is (UC31).</li>
@@ -2689,6 +2689,34 @@ steekproef, risicoprofiel); ze liggen vóór de aanleiding (use cases, <em>Afspr
 <td>Een kalender van werkdagen met de wettelijke feestdagen (releaseplan, V25), gelezen zo dat een termijn nooit te vroeg begint en we een eigen termijn nooit missen: voor de <strong>aanvang van een termijn voor een ander</strong> telt de zaterdag niet als werkdag; voor een <strong>uiterste datum voor onszelf</strong> (bevestiging binnen vijf werkdagen, afschrift van de bekrachtiging binnen twee) telt hij wel mee. Te bevestigen door een jurist.</td>
 <td>voorstel</td>
 </tr>
+<tr>
+<td>B18</td>
+<td>UC02</td>
+<td>Plant een toezichthouder ook een controle op eigen initiatief, zonder aanleiding of opvolgtaak?</td>
+<td>Ja: de taak is optioneel (nul of één per controle). Zonder taak kiest de toezichthouder het stamdossier en de inspectietypes zelf (UC02, 1a). Een ad-hoccontrole op het terrein heeft al geen taak (UC05).</td>
+<td>voorstel</td>
+</tr>
+<tr>
+<td>B19</td>
+<td>UC05, UC10</td>
+<td>Hoe verhoudt het terreinbezoek zich tot de controle? Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle (afspraak 11/12/2026), maar UC05 legt een starttijd vast bij aankomst en UC10 een eindtijd bij vertrek. Kan één controle meerdere terreinbezoeken hebben (bv. een inspectie over twee dagen)?</td>
+<td>Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05, of een volgend bezoek bij een open controle) en einde (UC10). Een terreincontrole heeft één of meer terreinbezoeken; de controle zelf begint bij het starten (UC05) en eindigt bij het afsluiten (UC12). Een administratieve controle heeft geen terreinbezoek.</td>
+<td>beslist (11/12/2026)</td>
+</tr>
+<tr>
+<td>B20</td>
+<td>UC05, UC06</td>
+<td>Is <em>nakijken zelfcontrole</em> een derde soort controle (zoals in <code>vhp-afstemming.md</code> §3), of een manier van werken binnen een controle?</td>
+<td>Een manier van werken: de soorten zijn <em>terreincontrole</em> en <em>administratieve controle</em>. Zelfcontroledata nakijken kan in beide (UC06); gebeurt het volledig op kantoor, dan is het een administratieve controle. De thesaurus houdt <em>zelfcontrole</em> als begrip, niet als soort controle.</td>
+<td>beslist (11/12/2026)</td>
+</tr>
+<tr>
+<td>B21</td>
+<td>UC02, UC05</td>
+<td>De soort ligt vast bij het plannen. Wat als een geplande administratieve controle toch een terreinbezoek krijgt, of een geplande terreincontrole volledig op kantoor afgehandeld wordt?</td>
+<td>De soort volgt de regel van B19: een controle met minstens één terreinbezoek is een terreincontrole, een zonder is een administratieve controle. Zolang er geen terreinbezoek is, past de toezichthouder de soort aan bij het starten (UC05, stap 2). Start hij een terreinbezoek bij een open administratieve controle, dan wordt ze een terreincontrole (zoals UC05, 1c); de vaststellingen en stukken blijven eraan hangen. Een controle met een terreinbezoek kan niet meer administratief worden. Afgewezen: de controle afsluiten en een nieuwe starten, omdat voorbereiding en verwerking bij één controle horen (B19).</td>
+<td>voorstel</td>
+</tr>
 </tbody>
 </table>
 <p>De vragen bij UC13 (wie beslist over het opladen van een controleverslag), UC14 (raadgeving en
@@ -2827,7 +2855,11 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
   eigen begrip, het is een controle met dat kenmerk (of het een inspectietype wordt, volgt bij de
   datavoorbeelden); uitgangspunt voor de datavoorbeelden is één controle per bezoek aan een
   exploitatie, met een of meer aanleidingen en inspectietypes. Afgewezen: één controle per
-  inspectietype of per installatie.</li>
+  inspectietype of per installatie.
+  <strong>Verfijnd op 11/12/2026</strong> (B19, B20): voorbereiding, terreinbezoek en verwerking op kantoor zijn
+  één controle, en een terreincontrole kan meer dan één bezoek hebben; het nakijken van de
+  zelfcontrole is geen soort controle, maar gebeurt binnen een administratieve controle of een
+  terreincontrole.</li>
 <li><strong>D5. Afwijkingen tegenover het VHP.</strong> Beslist op 08/12/2026: een hersteldossier heeft in het VHP
   precies één <code>adressantId</code>, dus bij meerdere overtreders meerdere hersteldossiers; dat komt in de
   scopeNote. Het begrip <em>adressant</em> staat in de thesaurus, met de definitie uit het glossarium van het VHP (10/12/2026). Het VHP vraagt bij een rechtsbrononderdeel een Codex-document en
@@ -3221,6 +3253,18 @@ lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en <em>aannemer</em>
 <tr>
 <td>10/12/2026</td>
 <td>Hoorzitting en verweer zijn eigen stappen in het hersteldossier, het advies van de Vlaamse Herstelraad een stuk bij de publieke schade (UC19, UC18). Beroep: eerst de vervolgstap <em>beroep aangetekend</em>, daarna de beroepsbeslissing (UC26, UC30).</td>
+</tr>
+<tr>
+<td>11/12/2026</td>
+<td>Eén manier om een controle te starten, voor elke soort (UC05 <em>controle starten</em>); de soort ligt vast bij het plannen. Informatie opvragen en stukken of zelfcontrole nakijken is een stap binnen de controle, bij elke soort (UC06).</td>
+</tr>
+<tr>
+<td>11/12/2026</td>
+<td>Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle. Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05) en einde (UC10); een terreincontrole heeft een of meer terreinbezoeken, een administratieve controle geen (B19).</td>
+</tr>
+<tr>
+<td>11/12/2026</td>
+<td>De soorten controle zijn <em>terreincontrole</em> en <em>administratieve controle</em>; <em>nakijken zelfcontrole</em> is geen soort, maar een manier van werken binnen een controle (B20).</td>
 </tr>
 <tr>
 <td>14/12/2026</td>

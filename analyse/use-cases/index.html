@@ -1426,14 +1426,14 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>Dag, toezichthouders, stamdossier en inspectietypes vastgelegd</td>
 <td></td>
 <td>UC02</td>
-<td>UC03, UC05, UC06</td>
+<td>UC03, UC05</td>
 </tr>
 <tr>
 <td><strong>T03 controle voorbereid</strong></td>
 <td>Informatie geselecteerd, printout gemaakt, meetapparatuur gereserveerd</td>
 <td></td>
 <td>UC03</td>
-<td>UC04, UC05, UC06</td>
+<td>UC04, UC05</td>
 </tr>
 <tr>
 <td><strong>T04 monstername voorbereid</strong></td>
@@ -1444,9 +1444,9 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 </tr>
 <tr>
 <td><strong>T05 controle gestart</strong></td>
-<td>Toezichthouders, inspectietypes, starttijd en locatie geregistreerd; de controle is open</td>
+<td>Soort, toezichthouders, inspectietypes, starttijd en locatie geregistreerd; de controle is open</td>
 <td></td>
-<td>UC05, UC06, UC12</td>
+<td>UC05, UC12</td>
 <td>UC07, UC08, UC09, UC10, UC12</td>
 </tr>
 <tr>
@@ -1472,24 +1472,24 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 </tr>
 <tr>
 <td><strong>T09 terreinwerk beëindigd</strong></td>
-<td>Eindtijd op het terrein geregistreerd; de controle blijft open</td>
+<td>Einde van het terreinbezoek geregistreerd; de controle blijft open</td>
 <td></td>
 <td>UC10</td>
-<td>UC09, UC12</td>
+<td>UC05, UC09, UC12</td>
 </tr>
 <tr>
 <td><strong>T10 wacht op analyseresultaten</strong></td>
 <td>Terreinwerk beëindigd, er loopt nog een analyse</td>
 <td></td>
 <td>UC10</td>
-<td>UC09, UC11, UC24</td>
+<td>UC05, UC09, UC11, UC24</td>
 </tr>
 <tr>
 <td><strong>T11 analyseresultaten getoetst</strong></td>
 <td>Resultaten geregistreerd en aan de norm getoetst</td>
 <td></td>
 <td>UC11</td>
-<td>UC09, UC12</td>
+<td>UC05, UC09, UC12</td>
 </tr>
 <tr>
 <td><strong>T12 controle afgesloten zonder schending</strong></td>
@@ -1644,7 +1644,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc02-controle-plannen/usecase.md">UC02</a></td>
 <td>Controle plannen</td>
 <td>kantoor</td>
-<td>T01, T21, T22 → T02</td>
+<td>T01, T21, T22 of start → T02</td>
 <td>R3 (pilot), R6</td>
 </tr>
 <tr>
@@ -1669,17 +1669,17 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td></td>
 </tr>
 <tr>
-<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc05-terreincontrole-starten/usecase.md">UC05</a></td>
-<td>Terreincontrole starten</td>
-<td>terrein</td>
-<td>T02, T03, T04 of start → T05</td>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc05-controle-starten/usecase.md">UC05</a></td>
+<td>Controle starten (terreincontrole of administratieve controle)</td>
+<td>beide</td>
+<td>T02, T03, T04, T09, T10, T11 of start → T05</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
-<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc06-administratieve-controle-starten/usecase.md">UC06</a></td>
-<td>Administratieve controle starten</td>
-<td>kantoor</td>
-<td>T02, T03 of start → T05</td>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc06-informatie-opvragen/usecase.md">UC06</a></td>
+<td>Informatie opvragen en stukken koppelen (bij een geplande of open controle; verandert de toestand niet)</td>
+<td>beide</td>
+<td></td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
@@ -1976,14 +1976,13 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
     UC01["UC01 aanleiding registreren"] --&gt;|T01| UC02["UC02 controle plannen"]
     UC02 --&gt;|T02| UC03["UC03 controle voorbereiden"]
     UC03 --&gt;|T03| UC04["UC04 monstername voorbereiden"]
-    UC02 --&gt;|T02| UC05["UC05 terreincontrole starten"]
+    UC02 --&gt;|T02| UC05["UC05 controle starten"]
     UC03 --&gt;|T03| UC05
     UC04 --&gt;|T04| UC05
-    UC02 --&gt;|T02| UC06["UC06 administratieve controle starten"]
     ADHOC(("ad hoc")) --&gt; UC05
-    ADHOC --&gt; UC06
+    UC05 --&gt;|T05| UC06["UC06 informatie opvragen en stukken koppelen"]
     UC05 --&gt;|T05| UC07["UC07 inspectietype afhandelen"]
-    UC06 --&gt;|T05| UC07
+    UC06 -.-&gt;|controle open| UC07
     UC07 --&gt;|T06 volgend type| UC07
     UC05 --&gt;|T05| UC08["UC08 monstername uitvoeren"]
     UC08 --&gt;|T07| UC07

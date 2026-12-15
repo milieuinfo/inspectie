@@ -1454,7 +1454,7 @@ use cases erbij komen.</p>
 <tbody>
 <tr>
 <td><a href="../releaseplan/">R1 Controle tot in het VHP, met opvolging</a></td>
-<td>UC05 Terreincontrole starten, UC06 Administratieve controle starten, UC09 Vaststelling registreren, UC08 Monstername uitvoeren, UC10 Terreinwerk beëindigen, UC11 Analyseresultaten verwerken, UC12 Controle afsluiten (en heropenen), UC13 Controleverslag opmaken, UC14 Schriftelijke raadgeving opmaken, UC15 Waarschuwing opmaken, UC16 Pv of verslag van vaststelling opmaken, UC20 Bestuursdocument nalezen, UC21 Bestuursdocument ondertekenen, UC22 Bestuursdocument opladen in het VHP, UC23 Kennisgeving versturen en opvolgen, UC24 Termijnen bewaken, UC25 Melding van uitvoering registreren, UC26 Vervolgstap registreren, UC27 VHP-notificatie verwerken, UC28 Handhavingsdossier afsluiten, UC31 Handhavingsdossiers uit het VHP inlezen, UC31 Handhavingsdossiers uit het VHP inlezen, UC96 Handhavingsdossiers raadplegen, UC91 Notitie maken, UC92 Taak registreren, UC93 Taak afhandelen, UC94 Werkvoorraad en dossiers opvolgen, UC95 Stuk opladen en beheren</td>
+<td>UC05 Controle starten, UC06 Informatie opvragen en stukken koppelen, UC09 Vaststelling registreren, UC08 Monstername uitvoeren, UC10 Terreinwerk beëindigen, UC11 Analyseresultaten verwerken, UC12 Controle afsluiten (en heropenen), UC13 Controleverslag opmaken, UC14 Schriftelijke raadgeving opmaken, UC15 Waarschuwing opmaken, UC16 Pv of verslag van vaststelling opmaken, UC20 Bestuursdocument nalezen, UC21 Bestuursdocument ondertekenen, UC22 Bestuursdocument opladen in het VHP, UC23 Kennisgeving versturen en opvolgen, UC24 Termijnen bewaken, UC25 Melding van uitvoering registreren, UC26 Vervolgstap registreren, UC27 VHP-notificatie verwerken, UC28 Handhavingsdossier afsluiten, UC31 Handhavingsdossiers uit het VHP inlezen, UC31 Handhavingsdossiers uit het VHP inlezen, UC96 Handhavingsdossiers raadplegen, UC91 Notitie maken, UC92 Taak registreren, UC93 Taak afhandelen, UC94 Werkvoorraad en dossiers opvolgen, UC95 Stuk opladen en beheren</td>
 <td>iedereen, pilot</td>
 </tr>
 <tr>
@@ -1608,15 +1608,15 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 <td>UC02 Controle plannen</td>
 <td>kiest dag, locatie, toezichthouders, stamdossier en inspectietypes</td>
 <td>stelt de inspectietypes en de openstaande actiepunten voor</td>
-<td>—</td>
-<td>B2</td>
+<td>plannen kan ook op eigen initiatief, zonder taak</td>
+<td>B2, B18</td>
 <td>R3 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC03 Controle voorbereiden</td>
 <td>selecteert informatie uit het stamdossier en eerdere controles, reserveert meetapparatuur</td>
 <td>maakt een printout en laadt de gegevens voor mobiel gebruik</td>
-<td>informatie opvragen bij externen is een administratieve controle (UC06), geen voorbereiding</td>
+<td>informatie opvragen bij externen gebeurt bij de controle zelf (UC06), ook vóór het bezoek</td>
 <td>B3</td>
 <td>R3 (pilot), R6</td>
 </tr>
@@ -1644,19 +1644,19 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 </thead>
 <tbody>
 <tr>
-<td>UC05 Terreincontrole starten</td>
-<td>opent het bedrijfsbezoek, bevestigt toezichthouders en inspectietypes</td>
-<td>registreert starttijd en locatie van het toestel</td>
-<td>ketentoezicht: elk transport een aparte controle; betreding van bewoonde ruimtes (zie hoger)</td>
-<td>—</td>
+<td>UC05 Controle starten</td>
+<td>opent de controle, terreincontrole of administratieve controle (soort uit de planning), bevestigt toezichthouders en inspectietypes</td>
+<td>registreert starttijd en locatie: van het toestel op het terrein, van de exploitatie op kantoor</td>
+<td>één use case voor elke soort; voorbereiding, terreinbezoek en verwerking zijn één controle; ketentoezicht: elk transport een aparte controle; betreding van bewoonde ruimtes (zie hoger)</td>
+<td>B19, B20, B21</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
-<td>UC06 Administratieve controle starten</td>
-<td>kijkt zelfcontrole of documenten na, of vraagt informatie op</td>
+<td>UC06 Informatie opvragen en stukken koppelen</td>
+<td>vraagt informatie op, kijkt zelfcontrole na of koppelt stukken, bij elke soort controle</td>
 <td>maakt een opvolgtaak voor gevraagde informatie</td>
-<td>—</td>
-<td>B6</td>
+<td>een stap binnen de controle, geen aparte controle</td>
+<td>B6, B20</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
