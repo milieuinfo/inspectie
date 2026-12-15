@@ -1451,7 +1451,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 </tr>
 <tr>
 <td><strong>T06 inspectietype afgehandeld</strong></td>
-<td>Formulier, themagegevens en metingen voor één inspectietype ingevuld</td>
+<td>Formulier, themagegevens en metingen (waarnemingen over de objecten) voor één inspectietype ingevuld</td>
 <td></td>
 <td>UC07</td>
 <td>UC07, UC09, UC10, UC12</td>
@@ -1465,7 +1465,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 </tr>
 <tr>
 <td><strong>T08 vaststelling geregistreerd</strong></td>
-<td>Een vaststelling met oordeel, belanghebbenden en (waar nodig) rechtsbrononderdeel</td>
+<td>Een vaststelling met (of nog zonder) oordeel; bij een schending gekoppeld aan een nieuw of bestaand vastgesteld feit met belanghebbenden en rechtsbrononderdeel</td>
 <td></td>
 <td>UC09</td>
 <td>UC09, UC10, UC12</td>
@@ -1493,7 +1493,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 </tr>
 <tr>
 <td><strong>T12 controle afgesloten zonder schending</strong></td>
-<td>Alle vaststellingen hebben een oordeel; geen schending, of alleen een dreigende schending</td>
+<td>Alle vaststellingen hebben een oordeel; alleen <em>controle geen schending</em> of een dreigende schending</td>
 <td>ja</td>
 <td>UC12</td>
 <td>UC13, UC14, einde</td>
@@ -1677,7 +1677,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc06-informatie-opvragen/usecase.md">UC06</a></td>
-<td>Informatie opvragen en stukken koppelen (bij een geplande of open controle; verandert de toestand niet)</td>
+<td>Informatie opvragen en zelfcontrole nakijken (bij een geplande of open controle; verandert de toestand niet)</td>
 <td>beide</td>
 <td></td>
 <td>R1 (pilot), R6</td>
@@ -1980,7 +1980,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
     UC03 --&gt;|T03| UC05
     UC04 --&gt;|T04| UC05
     ADHOC(("ad hoc")) --&gt; UC05
-    UC05 --&gt;|T05| UC06["UC06 informatie opvragen en stukken koppelen"]
+    UC05 --&gt;|T05| UC06["UC06 informatie opvragen en zelfcontrole nakijken"]
     UC05 --&gt;|T05| UC07["UC07 inspectietype afhandelen"]
     UC06 -.-&gt;|controle open| UC07
     UC07 --&gt;|T06 volgend type| UC07

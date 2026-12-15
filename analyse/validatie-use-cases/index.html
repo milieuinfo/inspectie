@@ -1454,7 +1454,7 @@ use cases erbij komen.</p>
 <tbody>
 <tr>
 <td><a href="../releaseplan/">R1 Controle tot in het VHP, met opvolging</a></td>
-<td>UC05 Controle starten, UC06 Informatie opvragen en stukken koppelen, UC09 Vaststelling registreren, UC08 Monstername uitvoeren, UC10 Terreinwerk beëindigen, UC11 Analyseresultaten verwerken, UC12 Controle afsluiten (en heropenen), UC13 Controleverslag opmaken, UC14 Schriftelijke raadgeving opmaken, UC15 Waarschuwing opmaken, UC16 Pv of verslag van vaststelling opmaken, UC20 Bestuursdocument nalezen, UC21 Bestuursdocument ondertekenen, UC22 Bestuursdocument opladen in het VHP, UC23 Kennisgeving versturen en opvolgen, UC24 Termijnen bewaken, UC25 Melding van uitvoering registreren, UC26 Vervolgstap registreren, UC27 VHP-notificatie verwerken, UC28 Handhavingsdossier afsluiten, UC31 Handhavingsdossiers uit het VHP inlezen, UC31 Handhavingsdossiers uit het VHP inlezen, UC96 Handhavingsdossiers raadplegen, UC91 Notitie maken, UC92 Taak registreren, UC93 Taak afhandelen, UC94 Werkvoorraad en dossiers opvolgen, UC95 Stuk opladen en beheren</td>
+<td>UC05 Controle starten, UC06 Informatie opvragen en zelfcontrole nakijken, UC09 Vaststelling registreren, UC08 Monstername uitvoeren, UC10 Terreinwerk beëindigen, UC11 Analyseresultaten verwerken, UC12 Controle afsluiten (en heropenen), UC13 Controleverslag opmaken, UC14 Schriftelijke raadgeving opmaken, UC15 Waarschuwing opmaken, UC16 Pv of verslag van vaststelling opmaken, UC20 Bestuursdocument nalezen, UC21 Bestuursdocument ondertekenen, UC22 Bestuursdocument opladen in het VHP, UC23 Kennisgeving versturen en opvolgen, UC24 Termijnen bewaken, UC25 Melding van uitvoering registreren, UC26 Vervolgstap registreren, UC27 VHP-notificatie verwerken, UC28 Handhavingsdossier afsluiten, UC31 Handhavingsdossiers uit het VHP inlezen, UC31 Handhavingsdossiers uit het VHP inlezen, UC96 Handhavingsdossiers raadplegen, UC91 Notitie maken, UC92 Taak registreren, UC93 Taak afhandelen, UC94 Werkvoorraad en dossiers opvolgen, UC95 Stuk opladen en beheren</td>
 <td>iedereen, pilot</td>
 </tr>
 <tr>
@@ -1496,8 +1496,8 @@ use cases erbij komen.</p>
 </thead>
 <tbody>
 <tr>
-<td>UC05</td>
-<td>Een bewoonde ruimte (ook een bedrijfsruimte met een privékarakter) betreden kan alleen met schriftelijke toestemming of een machtiging van de politierechter, tussen 5 en 21 uur</td>
+<td>UC05, UC95</td>
+<td>Een bewoonde ruimte (ook een bedrijfsruimte met een privékarakter) betreden kan alleen met schriftelijke toestemming of een machtiging van de politierechter, tussen 5 en 21 uur; de toestemming of machtiging is een stuk bij de controle (UC95)</td>
 <td>Kaderdecreet, art. 18</td>
 </tr>
 <tr>
@@ -1606,10 +1606,10 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 </tr>
 <tr>
 <td>UC02 Controle plannen</td>
-<td>kiest dag, locatie, toezichthouders, stamdossier en inspectietypes</td>
+<td>kiest dag, locatie, toezichthouders, stamdossier en inspectietypes; plant een ketentoezichtactie</td>
 <td>stelt de inspectietypes en de openstaande actiepunten voor</td>
-<td>plannen kan ook op eigen initiatief, zonder taak</td>
-<td>B2, B18</td>
+<td>plannen kan ook op eigen initiatief, zonder taak; ketentoezichtactie zonder stamdossier</td>
+<td>B2, B18, B22</td>
 <td>R3 (pilot), R6</td>
 </tr>
 <tr>
@@ -1647,24 +1647,24 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 <td>UC05 Controle starten</td>
 <td>opent de controle, terreincontrole of administratieve controle (soort uit de planning), bevestigt toezichthouders en inspectietypes</td>
 <td>registreert starttijd en locatie: van het toestel op het terrein, van de exploitatie op kantoor</td>
-<td>één use case voor elke soort; voorbereiding, terreinbezoek en verwerking zijn één controle; ketentoezicht: elk transport een aparte controle; betreding van bewoonde ruimtes (zie hoger)</td>
-<td>B19, B20, B21</td>
+<td>één use case voor elke soort; voorbereiding, terreinbezoek en verwerking zijn één controle; ketentoezicht als eigen hoofdscenario: <em>volgend transport</em> start met één klik een voorgevulde controle per transport, met de vervoerder als stamdossier, en beëindigt het vorige bezoek</td>
+<td>B19, B20, B21, B22</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
-<td>UC06 Informatie opvragen en stukken koppelen</td>
-<td>vraagt informatie op, kijkt zelfcontrole na of koppelt stukken, bij elke soort controle</td>
-<td>maakt een opvolgtaak voor gevraagde informatie</td>
-<td>een stap binnen de controle, geen aparte controle</td>
+<td>UC06 Informatie opvragen en zelfcontrole nakijken</td>
+<td>vraagt informatie op of kijkt zelfcontrole na, bij elke soort controle; laadt een antwoord op vanuit de vraag of de taak</td>
+<td>maakt een opvolgtaak; koppelt een antwoord automatisch en sluit de taak</td>
+<td>een stap binnen de controle, geen aparte controle; stukken via UC95</td>
 <td>B6, B20</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td>UC07 Inspectietype afhandelen</td>
-<td>vult per thema het formulier, de gegevens en de metingen in</td>
-<td>berekent afgeleide waarden; laat een thema zonder formulier toe</td>
+<td>vult per thema het formulier in: kiest het object, registreert de gegevens en de metingen; start een vaststelling vanuit een gegeven</td>
+<td>berekent afgeleide waarden; laat een thema zonder formulier toe; emissiepunten alleen uit RIEPR of TOBE, met een taak als het punt nog ontbreekt</td>
 <td>—</td>
-<td>B7</td>
+<td>B7, A19</td>
 <td>R4 (pilot), R6</td>
 </tr>
 <tr>
@@ -1677,10 +1677,10 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 </tr>
 <tr>
 <td>UC09 Vaststelling registreren</td>
-<td>legt een vaststelling vast met oordeel, belanghebbenden, rechtsgrond, locatie en stukken</td>
-<td>stelt standaardwaarden voor; koppelt aan een feit dat blijft duren of maakt een nieuw feit</td>
+<td>legt een vaststelling vast, vanuit een gegeven of los, met een van vijf oordelen, de waarnemingen, locatie en stukken; bij een schending het feit met belanghebbenden en rechtsgrond</td>
+<td>vult voor vanuit het gegeven; stelt een bestaand feit of een eerdere dreigende schending voor, of maakt een nieuw feit</td>
 <td>vaststellingen kunnen zolang de controle open is, ook op kantoor; in bewaring nemen (zie hoger)</td>
-<td>A1, A2, B16</td>
+<td>A1, A2, A19, B16</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
