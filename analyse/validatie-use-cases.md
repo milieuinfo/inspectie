@@ -21,6 +21,15 @@ Per fase overlopen we met de business:
 
 De volledige beschrijving staat telkens in de use case zelf (`src/main/input/ucNN-…/usecase.md`).
 
+## Volgorde
+
+We valideren in de volgorde van het [releaseplan](releaseplan.yml) (een voorstel, beslisdocument A16):
+eerst de use cases van release 1, dan die van release 2, enzovoort. Zo is wat het eerst gebouwd wordt
+ook het eerst bevestigd. Op de site staat bij elke use case de release, en hieronder per release welke
+use cases erbij komen.
+
+<!-- releaseplan: volgorde -->
+
 ## Wat er bij de toets van 11/12/2026 veranderde
 
 De toets bracht deze aanvullingen, die de business best ook bekijkt:
@@ -39,12 +48,26 @@ De toets bracht deze aanvullingen, die de business best ook bekijkt:
 Daarnaast zijn de begin- en eindtoestanden van de use cases en het overzicht in
 [use cases](use-cases.md) gelijkgetrokken.
 
+## Wat er bij de toets van 14/12/2026 veranderde
+
+De toets van UC20–UC24, aan het Kaderdecreet, het Omgevingshandhavingsbesluit, de API en de Confluence van
+het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (beslisdocument, deel E):
+
+| Use case | Aanvulling | Grond |
+|---|---|---|
+| UC22, UC21, UC23, UC26 | Een schriftelijke beveiligings- of herstelbeslissing wordt meteen na het opladen uitvoerbaar gewaarmerkt; de kennisgeving van het gewaarmerkte stuk is de betekening, zodat termijnen en dwangsom vanaf de dag erna lopen. Niet uitgevoerd: de titel naar de gerechtsdeurwaarder | Kaderdecreet, art. 70, §1–§4; Confluence van het VHP |
+| UC22, UC23 | Rollen en ontvangers per soort stuk: verplichte ontvangers (parket, beboetingsinstantie, herstelinstantie, adressanten, exploitant bij een GPBV-verslag) kunnen niet uitgevinkt worden, voorgestelde wel | Kaderdecreet, art. 9, §2, §4 en §5; beslisdocument A10 |
+| UC23 | Verzendoptie per soort stuk (aangetekend, met ontvangstbevestiging of niet aangetekend); de datum op het ontvangstbewijs wordt in het VHP ingevuld | Kaderdecreet, art. 7, 67 en 70; API van het VHP |
+| UC24 | De datum van kennisgeving hangt af van de manier van verzenden en is zo gekozen dat een termijn nooit te vroeg begint; werkdagen volgens een kalender | Kaderdecreet, art. 7; beslisdocument B17, C11 |
+| UC20, UC21 | De HHM leest na en tekent als lid van een ondertekengroep van de dienst; toezichthouders tekenen persoonlijk; ondertekenen via Digitaal Ondertekenen, met een noodprocedure die altijd beschikbaar is | Documentatie van Digitaal Ondertekenen; Kaderdecreet, art. 4, §1 |
+| UC20, UC24 | De uiterste datums van een bekrachtiging (veertien dagen) en van de bevestiging van een mondelinge beveiligingsbeslissing (vijf werkdagen) staan in de werkvoorraad en worden bewaakt | Kaderdecreet, art. 67, §1 en §2 |
+
 ## 1. Voorbereiding
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
 | UC01 Aanleiding registreren | registreert een klacht, melding, incident of een opdracht volgens planning bij een stamdossier | maakt een taak met deadline; laat een aanleiding zonder gekende bron toe | de klager hangt aan de aanleiding; of en hoe hij bij een feit belanghebbende wordt, ligt nog voor | A4, A5, A6, B1 |
-| UC02 Controle plannen | kiest dag, locatie, toezichthouders, stamdossier en inspectietypes | stelt de inspectietypes en de openstaande actiepunten voor | plannen kan ook op eigen initiatief, zonder taak | B2, B17 |
+| UC02 Controle plannen | kiest dag, locatie, toezichthouders, stamdossier en inspectietypes | stelt de inspectietypes en de openstaande actiepunten voor | plannen kan ook op eigen initiatief, zonder taak | B2, B18 |
 | UC03 Controle voorbereiden | selecteert informatie uit het stamdossier en eerdere controles, reserveert meetapparatuur | maakt een printout en laadt de gegevens voor mobiel gebruik | informatie opvragen bij externen gebeurt bij de controle zelf (UC06), ook vóór het bezoek | B3 |
 | UC04 Monstername voorbereiden | kiest of maakt het emissiepunt, laat de analyseopdracht maken | maakt het monsternameverslag en een opvolgtaak voor het analyseverslag | — | B4, B5 |
 
@@ -52,8 +75,8 @@ Daarnaast zijn de begin- en eindtoestanden van de use cases en het overzicht in
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
-| UC05 Controle starten | opent de controle, terreincontrole of administratieve controle (soort uit de planning), bevestigt toezichthouders en inspectietypes | registreert starttijd en locatie: van het toestel op het terrein, van de exploitatie op kantoor | één use case voor elke soort; voorbereiding, terreinbezoek en verwerking zijn één controle; ketentoezicht: elk transport een aparte controle; betreding van bewoonde ruimtes (zie hoger) | B18, B19, B20 |
-| UC06 Informatie opvragen en stukken koppelen | vraagt informatie op, kijkt zelfcontrole na of koppelt stukken, bij elke soort controle | maakt een opvolgtaak voor gevraagde informatie | een stap binnen de controle, geen aparte controle | B6, B19 |
+| UC05 Controle starten | opent de controle, terreincontrole of administratieve controle (soort uit de planning), bevestigt toezichthouders en inspectietypes | registreert starttijd en locatie: van het toestel op het terrein, van de exploitatie op kantoor | één use case voor elke soort; voorbereiding, terreinbezoek en verwerking zijn één controle; ketentoezicht: elk transport een aparte controle; betreding van bewoonde ruimtes (zie hoger) | B19, B20, B21 |
+| UC06 Informatie opvragen en stukken koppelen | vraagt informatie op, kijkt zelfcontrole na of koppelt stukken, bij elke soort controle | maakt een opvolgtaak voor gevraagde informatie | een stap binnen de controle, geen aparte controle | B6, B20 |
 | UC07 Inspectietype afhandelen | vult per thema het formulier, de gegevens en de metingen in | berekent afgeleide waarden; laat een thema zonder formulier toe | — | B7 |
 | UC08 Monstername uitvoeren | neemt het monster, laat het verslag tekenen | stuurt verslag en analyseopdracht naar TOBE | tegenanalyse (zie hoger) | B4 |
 | UC09 Vaststelling registreren | legt een vaststelling vast met oordeel, belanghebbenden, rechtsgrond, locatie en stukken | stelt standaardwaarden voor; koppelt aan een feit dat blijft duren of maakt een nieuw feit | vaststellingen kunnen zolang de controle open is, ook op kantoor; in bewaring nemen (zie hoger) | A1, A2, B16 |
@@ -77,22 +100,23 @@ Daarnaast zijn de begin- en eindtoestanden van de use cases en het overzicht in
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
-| UC20 Bestuursdocument nalezen | de HHM keurt goed of stuurt terug | plaatst het document in de werkvoorraad van de HHM | — | A8 |
-| UC21 Bestuursdocument ondertekenen | TH1 (of TH2) en waar nodig de HHM ondertekenen | bepaalt de ondertekenaars uit de soort | gekwalificeerde handtekening ook waar ze niet verplicht is | A8 |
-| UC22 Opladen in het VHP | — | registreert dossier, feiten, belanghebbenden, locaties, rechtsgrond en stuk in het VHP; maakt een taak bij een fout | zoekt eerst een bestaand dossier | — |
-| UC23 Kennisgeving | kiest de ontvangers | verstuurt via het VHP en volgt per ontvanger op | ook externe entiteiten via het VHP | A9, A10 |
+| UC20 Bestuursdocument nalezen | een HHM van de dienst keurt goed of stuurt terug | plaatst het document in de werkvoorraad van de HHM's; toont de wettelijke uiterste datum | — | A8 |
+| UC21 Bestuursdocument ondertekenen | TH1 (of TH2) en waar nodig een HHM uit de ondertekengroep ondertekenen; bij een storing zelf ondertekenen en opladen | bepaalt de ondertekenaars uit de soort; controleert bij de noodprocedure handtekening en inhoud | gekwalificeerde handtekening ook waar ze niet verplicht is; Digitaal Ondertekenen in plaats van de Handtekenmap | A8 |
+| UC22 Opladen in het VHP | — | registreert dossier, feiten, rollen, belanghebbenden, locaties, rechtsgrond en stuk in het VHP; zet een beslissing klaar om uitvoerbaar te waarmerken; maakt een taak bij een fout | zoekt eerst een bestaand dossier | — |
+| UC23 Kennisgeving | vinkt voorgestelde ontvangers uit of voegt er toe; controleert adres en verzendoptie | stelt ontvangers en verzendoptie voor uit de soort; verstuurt via het VHP en volgt per ontvanger op | ook externe entiteiten via het VHP | A9, A10, C11 |
 
 ## 5. Opvolging en afsluiting
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
-| UC24 Termijnen bewaken | — | berekent einddatums, toont naderende termijnen, maakt opvolgtaken, bewaakt verval en verjaring | — | A3, A11, A14, B12, B15 |
+| UC24 Termijnen bewaken | — | bepaalt de datum van kennisgeving, berekent einddatums, toont naderende termijnen, maakt opvolgtaken, bewaakt verval en verjaring | — | A3, A11, A14, B12, B15, B17, C11 |
 | UC25 Melding van uitvoering registreren | registreert de melding en de bewijsstukken | maakt een opvolgtaak | — | B13 |
-| UC26 Vervolgstap registreren | registreert attest, verlenging, beroep, opheffing of uitvoerbaar waarmerken | geeft de vervolgstap door aan het VHP | — | A15, C8 |
+| UC26 Vervolgstap registreren | registreert attest, verlenging, beroep of opheffing; bezorgt een niet uitgevoerde beslissing aan de gerechtsdeurwaarder | geeft de vervolgstap door aan het VHP | — | A15, C8 |
 | UC27 VHP-notificatie verwerken | — | leest beslissingen, kennisgevingen en overdrachten van anderen in | — | A13 |
 | UC28 Handhavingsdossier afsluiten | de HHM bevestigt of sluit manueel, met een reden | stelt de afsluiting voor als alle feiten afgehandeld zijn | — | A3 |
 | UC29 Overdracht evalueren en bekrachtigen | aanvaardt of weigert een overdracht, maakt de bekrachtiging op | toont de termijn van veertien dagen | — | A14 |
 | UC30 Externe beslissing registreren | registreert een dagvaarding, vonnis, beroep of akte van een ander | kijkt eerst na of het al in het VHP staat | — | — |
+| UC31 Handhavingsdossiers uit het VHP inlezen (voorstel) | — | leest vanaf release 0 alle dossiers van onze entiteit in en houdt ze bij, ook na de uitrol; leidt de provincie af uit de locatie van de feiten; maakt geen taken | nieuw (11/12/2026) | A16, A17, C9, A10 |
 
 ## 6. Ondersteunend
 
@@ -102,6 +126,17 @@ Daarnaast zijn de begin- en eindtoestanden van de use cases en het overzicht in
 | UC92 Taak registreren | maakt een taak met deadline en prioriteit | — |
 | UC93 Taak afhandelen | voert een taak uit of sluit ze af | — |
 | UC94 Werkvoorraad opvolgen | ziet wat moet gebeuren, voor zichzelf of het team | A3, B14 |
+| UC95 Stuk opladen en beheren (voorstel) | laadt stukken en foto's op, ordent ze en koppelt ze aan waar ze over gaan | A16 |
+| UC96 Handhavingsdossiers raadplegen (voorstel) | zoekt en filtert alle dossiers, ook per provincie, en leest ze; de raadpleging wordt gelogd | A16, A17 |
+
+## 7. Beheer en rapportering (voorstel)
+
+| Use case | Wat de gebruiker doet | Beslispunten |
+|---|---|---|
+| UC81 Sjabloon beheren | laadt sjablonen op, test ze en activeert een versie met een ingangsdatum | B7, A16 |
+| UC82 Inspectieformulier per inspectietype beheren | legt per inspectietype het formulier van UC07 vast | B7, A16 |
+| UC83 Keuzelijsten beheren | houdt de eigen keuzelijsten van de applicatie bij | B7, A16 |
+| UC71 Kerncijfers raadplegen | de HHM bekijkt kerncijfers over het toezicht in het datalake | B14, A16 |
 
 ## Niet na te gaan
 

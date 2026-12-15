@@ -1,3 +1,8 @@
+---
+begin: [T21, T23, T28]
+eind: [T14]
+---
+
 # UC18 — Beslissing over publieke schade opmaken
 
 | | |

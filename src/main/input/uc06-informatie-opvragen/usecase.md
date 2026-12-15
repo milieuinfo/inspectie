@@ -16,7 +16,7 @@ binnenkomt of al voorhanden is (stukken, zelfcontroledata, het zelfcontroleprogr
 koppelen, zodat het nagekeken kan worden (UC07) en vaststellingen erop kunnen steunen (UC09).
 
 Dit is een stap binnen een controle, geen controle op zich en geen soort controle (beslisdocument,
-B19), en ze geldt voor elke soort: bij een
+B20), en ze geldt voor elke soort: bij een
 administratieve controle is het de kern van het werk; bij een terreincontrole vóór het bezoek (bij
 de voorbereiding) of erna, bij de verwerking op kantoor.
 

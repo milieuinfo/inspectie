@@ -1,3 +1,8 @@
+---
+begin: [T12, T13]
+eind: [T14]
+---
+
 # UC14 — Schriftelijke raadgeving opmaken
 
 | | |

@@ -45,14 +45,17 @@ hieronder > userflows.
 | A7 | Controleverslag: opmaken, opladen, GPBV-verslag | beslist | business |
 | A8 | Ondertekening per soort bestuursdocument | beslist | business |
 | A9 | Kennisgeving aan externe entiteiten via het VHP | beslist | business |
-| A10 | Ontvangers en privacy | voorstel | business |
+| A10 | Ontvangers en privacy | deels beslist: de regel voor ontvangers | business |
 | A11 | Planning en wettelijke termijnen | voorstel | business |
 | A12 | Beveiliging door de toezichthouder | voorstel (rechtgezet op 10/12/2026) | business |
 | A13 | Beslissing van het parket | voorstel | business |
 | A14 | Rol in het VHP: toezichthouder of herstelinstantie | voorstel | business |
 | A15 | Opvolging van de betaling van een dwangsom (Orafin) | uitgesteld | business en IT |
-| B1–B20 | Praktische vragen uit de use cases | 8 met voorstel, 10 open, 2 beslist (B18, B19) | business |
-| C1–C8 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7 en C8 open | VHP |
+| A16 | Releaseplan bevestigen | voorstel | business |
+| A17 | Inzage in dossiers en logging | voorstel | business, functionaris voor gegevensbescherming |
+| A18 | Migratie bij de uitfasering | voorstel | business |
+| B1–B21 | Praktische vragen uit de use cases | 9 met voorstel, 10 open, 2 beslist (B19, B20) | business |
+| C1–C11 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9 en C11 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | E | Beslist | — | — |
 
@@ -284,9 +287,20 @@ hieronder > userflows.
 
 - **Voorstel.** Een belanghebbende ontvangt een stuk alleen als hij betrokken is bij minstens één
   vastgesteld feit in dat stuk. Bij ketentoezicht kan één controle zo meerdere pv's en
-  handhavingsdossiers opleveren.
-- **Bron.** Use cases, *Naar het beslisdocument* 6; UC16, UC23.
-- **Status:** voorstel.
+  handhavingsdossiers opleveren. Overheden vallen buiten die regel. Een stuk zonder feiten
+  (controleverslag, raadgeving) gaat naar de exploitant van de gecontroleerde exploitatie.
+- **Verplichte en voorgestelde ontvangers** (UC23). De applicatie stelt de ontvangers voor uit de soort
+  van het stuk, allemaal aangevinkt. Wie de regelgeving oplegt, kan niet uitgevinkt worden: parket en
+  beboetingsinstantie bij een pv, de beboetingsinstantie bij een verslag van vaststelling (Kaderdecreet,
+  art. 9, §2), de herstelinstantie als die niet wijzelf zijn en er mogelijk maatregelen nodig zijn
+  (art. 9, §5), de adressanten van een waarschuwing of beslissing, de exploitant bij een GPBV-verslag.
+  De andere, ook het afschrift van een pv of verslag van vaststelling aan de overtreder (art. 9, §4),
+  kan de toezichthouder uitvinken; zijn ze allemaal uitgevinkt, dan gaat er geen kennisgeving uit.
+- **Koppelen op INSZ** (UC31). Een dossier uit het VHP over een natuurlijke persoon koppelen we
+  automatisch aan een stamdossier op het INSZ, als we dat mogen gebruiken: open.
+- **Bron.** Use cases, *Naar het beslisdocument* 6; UC16, UC23, UC31; toets van UC20–UC24, 14/12/2026.
+- **Status:** de regel voor ontvangers en de verplichte en voorgestelde ontvangers beslist op 14/12/2026
+  (deel E); het koppelen op INSZ open.
 
 ### A11. Planning en wettelijke termijnen
 
@@ -414,6 +428,124 @@ hieronder > userflows.
   (*Afspraken*, A6).
 - **Status:** uitgesteld: de keuze volgt na de eerste release.
 
+### A16. Releaseplan bevestigen
+
+- **Vraag.** Wat wordt wanneer opgeleverd, en voor wie? Een eerste voorstel, om met de business af te
+  stemmen; vertrekpunt was de Gliffy-storymap van het project.
+- **Voorstel** ([releaseplan](releaseplan.yml), besproken in de analyse op 11/12/2026):
+  - **De use case is de eenheid.** Een use case kan over releases gespreid worden als een deel van zijn
+    toestanden (bv. UC27 zonder overdrachten in release 1). Geen aparte stories: het team maakt die
+    later vanuit een use case en een release. De volgorde van de releases is de prioriteit, en ook de
+    volgorde waarin de business de use cases valideert.
+  - **Elke release is bruikbaar**: wat een release start, kan ze tot een rustpunt brengen (T12, T16,
+    T26). De build controleert dat per groep.
+  - **Pilot als werkafspraak.** Een release mag eerst gelden voor een pilotgroep; voorstel: de
+    toezichthouders van één provincie, zoals handhaving georganiseerd is. De pilot is een
+    werkafspraak, geen beperking in de applicatie. Wie nog niet aangesloten is, werkt zoals nu en
+    registreert manueel in het VHP; wat iemand in DBS kan doen, doet hij niet meer manueel in het VHP.
+  - **Inlezing en raadplegen** (UC31, UC96). DBS leest vanaf release 0 alle dossiers van onze entiteit
+    minstens dagelijks in en blijft dat doen, ook na de uitrol, want anderen wijzigen onze dossiers in
+    het VHP; bij een verschil is het VHP leidend. Vanaf release 1 kan iedereen alle dossiers raadplegen
+    en filteren op provincie (afgeleid uit de locatie van de feiten) en team (A17). Een ingelezen dossier
+    levert **geen taken** op: opvolgtaken komen alleen voor wat in DBS gestart werd. Wie in DBS een
+    stap zet op een ingelezen dossier, krijgt taken voor die stap. Een ingelezen dossier wordt
+    gekoppeld aan een stamdossier als dat eenduidig is; anders koppelt een gebruiker het. DBS eist bij
+    een feit dat wij registreren minstens één locatie (UC09); het VHP eist dat niet.
+  - **Voorzieningen** (V01–V25). Wat een release oplevert zonder use case te zijn, staat in een eigen
+    kolom: *technisch* (in de applicatie, bv. de inlezing, de logging, Digitaal Ondertekenen van Digitaal
+    Vlaanderen) of *operationeel* (errond, bv. de DPIA, opleiding). Een voorziening komt ten laatste in
+    de release waarin een use case er een eerste keer om vraagt; de build controleert dat.
+  - **Mobiel gebruik is nooit verplicht**: registratie achteraf op een pc kan altijd. Mobiel gebruik
+    (V14) staat voorlopig onder *Later*, te bespreken met het team.
+  - **Geen migratie** uit de huidige systemen: stamdossiers ontstaan bij gebruik, en wat vóór DBS
+    gebeurde, staat in het VHP of in de huidige systemen (A18).
+  - **Releases:**
+
+    | Release | Wat | Voor wie |
+    |---|---|---|
+    | R0 | technische basis, met de inlezing uit het VHP | — |
+    | R1 | controle tot in het VHP (opmaken, nalezen, ondertekenen, opladen, kennisgeven), opvolging en afsluiten; bij een monstername de verwijzing naar TOBE; zonder inspectieformulier, aanleiding en planning. Alle dossiers raadplegen, met logging | pilot; raadplegen: iedereen |
+    | R2 | maatregelen en herstel, met de overdrachten | pilot |
+    | R3 | aanleiding en planning | pilot |
+    | R4 | inspectieformulieren, met het beheer van formulieren en sjablonen | pilot |
+    | R5 | koppeling met TOBE: monstername en analyseresultaten | pilot |
+    | R6 | uitrol naar alle provincies: per provincie de hele keten in één keer; de inlezing blijft lopen | iedereen |
+    | Later | keuzelijsten beheren | — |
+
+    Zo klein mogelijk, met zo veel mogelijk meerwaarde: release 1 neemt voor de pilot de dubbele
+    invoer in het VHP weg (sinds 1/4/2026), release 2 laat de pilot verder bouwen op feiten die al in
+    het VHP staan (bv. een herstelschikking). Het
+    inspectieformulier (UC07) en aanleiding en planning (UC01–UC03) komen later: een controle kan ad
+    hoc starten, en de waarnemingen staan tot dan in de vaststellingen.
+  - **Eén overstap per groep.** Een nieuwe groep stapt in één keer over naar de hele keten, niet in
+    stukken (voorkeur van de business, bevestigd 11/12/2026). Wie niet in de pilot zit, werkt dus tot
+    de uitrol (release 6) zoals nu en registreert manueel in het VHP; raadplegen kan vanaf release 1.
+  - **Rapportering groeit mee.** Elke release vanaf release 2 levert de kerncijfers (UC71) over wat de
+    vorige release opleverde, voor iedereen; de aanlevering aan het datalake (V20) komt in release 2.
+    Geen kerncijfers in release 1 (bevestigd 11/12/2026): ze zijn pas nuttig als er gegevens uit DBS
+    zijn, en tellingen over de ingelezen dossiers die het VHP zelf bijhoudt, worden niet nagebouwd
+    (UC71).
+  - **Overgang.** Tot release 3 houdt de pilot aanleidingen en planning bij zoals nu. Een monstername
+    gebeurt tot release 5 in TOBE zoals nu, maar de controle zit vanaf release 1 in DBS: de
+    toezichthouder registreert er het monsternamenummer en koppelt het analyseverslag als stuk, zodat
+    duidelijk blijft welke analyse bij welke controle hoort (UC08, UC11; afspraak 11/12/2026). Release 5
+    brengt de koppeling met TOBE (V19).
+  - **Nieuwe use cases**, korte versies, af te werken met de business: UC31 *Handhavingsdossiers uit het
+    VHP inlezen*, UC71 *Kerncijfers raadplegen*, UC81 *Sjabloon beheren*, UC82 *Inspectieformulier
+    per inspectietype beheren*, UC83 *Keuzelijsten beheren*, UC95 *Stuk opladen en beheren*, UC96
+    *Handhavingsdossiers raadplegen*. UC82 volgt
+    de term *inspectieformulier* uit UC07 en de userflows, niet *observatieset* van de Gliffy.
+  - **Buiten de scope**: het inspectieprogramma en de planning op basis van risico (inspectiefrequentie,
+    steekproef, risicoprofiel); ze liggen vóór de aanleiding (use cases, *Afspraken*, A3).
+- **Te bevestigen door de business:** de volgorde, welke provincie de pilot wordt, de afspraak over
+  manuele registratie, dat ingelezen dossiers geen taken opleveren, en of de overgangen aanvaardbaar
+  zijn (een controle zonder inspectieformulier tot release 4).
+- **Waarom.** Eén eenheid (de use case) en één nummering maken het plan leesbaar voor de business en
+  het team; een plan dat de bruikbaarheid controleert, voorkomt dat een release werk start dat ze niet
+  kan afmaken.
+- **Bron.** [`bronnen/storymap/Storymap_Inspectie_v2.gliffy`](bronnen/storymap/Storymap_Inspectie_v2.gliffy)
+  (revisie 26); afspraken in de analyse van 11/12/2026.
+- **Status:** voorstel.
+
+### A17. Inzage in dossiers en logging
+
+- **Vraag.** Wie mag welke dossiers inkijken, en houden we bij wie dat doet?
+- **Voorstel** (afspraak in de analyse, 11/12/2026):
+  - Iedereen van onze entiteit ziet alle handhavingsdossiers in DBS, ook die waartoe een andere
+    entiteit ons toegang gaf (C5), en ook die buiten DBS geregistreerd werden (UC31, UC96).
+  - DBS logt elke raadpleging van een dossier: wie, welk dossier, wanneer.
+  - De log is raadpleegbaar door functioneel beheer, en door de functionaris voor gegevensbescherming
+    op vraag. Beschikbaar vanaf release 1, samen met het raadplegen (releaseplan, *voorzieningen*).
+- **Waarom.** Handhaving is per provincie georganiseerd, maar dossiers lopen over provincies en teams
+  heen; wie een dossier opvolgt of een controle voorbereidt, moet ook dossiers van anderen kunnen
+  lezen. Pv's en verslagen van vaststelling bevatten gegevens over strafbare feiten (AVG, art. 10):
+  een ruime inzage binnen de entiteit is te verdedigen als ze gelogd en controleerbaar is.
+- **Te bevestigen door:** de business (de inzage), de functionaris voor gegevensbescherming (de
+  grondslag, de log en wie die raadpleegt), en hoe lang de log bewaard wordt.
+- **Bron.** Afspraak in de analyse van 11/12/2026; UC96.
+- **Status:** voorstel.
+
+### A18. Migratie bij de uitfasering
+
+- **Vraag.** Migreren we gegevens uit de huidige systemen naar DBS, en zo ja, wanneer?
+- **Voorstel** (afspraak in de analyse, 11/12/2026):
+  - **Niets migreren bij de start.** Stamdossiers ontstaan bij gebruik (UC01, UC05), aangevuld
+    uit de KBO en de basisregisters (V15); eerst zoeken op ondernemingsnummer en capakey voorkomt
+    dubbele stamdossiers. Ingelezen dossiers uit het VHP worden gekoppeld zodra er een passend
+    stamdossier is (UC31).
+  - Wat vóór DBS gebeurde, staat in het VHP (registratie verplicht sinds 1/4/2026; raadpleegbaar in
+    UC96) en, voor het oudere werk, in de huidige systemen, die raadpleegbaar blijven. UC02 en UC03
+    tonen tot dan geen actiepunten of controles van vóór DBS.
+  - **Bij de uitfasering** van de huidige systemen (V21, release 6) beslissen we wat nog gemigreerd of
+    gearchiveerd wordt, en tot wanneer de oude gegevens raadpleegbaar blijven.
+- **Waarom.** Een migratie uit twee oude systemen is veel werk en vraagt keuzes die nog niet
+  gemaakt zijn (waaraan een stamdossier hangt, A4). Zonder migratie kan release 1 starten, en de
+  keuze valt pas wanneer ze echt nodig is.
+- **Te beslissen bij de uitfasering:** welke gegevens (stamdossiers, controles, actiepunten,
+  verslagen) gemigreerd of gearchiveerd worden, en de bewaartermijnen (V24).
+- **Bron.** Afspraak in de analyse van 11/12/2026; Gliffy (*migratie uit de huidige systemen*).
+- **Status:** voorstel.
+
 ---
 
 ## 3. Deel B: praktische vragen uit de use cases (business)
@@ -426,7 +558,7 @@ hieronder > userflows.
 | B4 | UC04, UC08 | Wordt het monsternameverslag in DBS of in TOBE gemaakt en ondertekend, en hoe? | In DBS, op het toestel, omdat de belanghebbende op het terrein meetekent. Het monsternameverslag is geen bestuursdocument van het VHP, dus art. 4 (gekwalificeerde handtekening) geldt er niet voor; een eenvoudige elektronische handtekening volstaat. | voorstel |
 | B5 | UC04 | Na hoeveel dagen volgt de applicatie een ontbrekend analyseverslag op, en hangt dat af van het inspectietype? | Een instelbare termijn per inspectietype; de waarde geeft de business. | voorstel / open |
 | B6 | UC06 | Hoe komen zelfcontroledata binnen (upload, koppeling met een ander systeem)? | — | open |
-| B7 | UC07 | Wie beheert de inspectieformulieren en de codes van het Omgevingshandhavingsplan (OHP)? | — | open |
+| B7 | UC07, UC81–UC83 | Wie beheert de inspectieformulieren en de codes van het Omgevingshandhavingsplan (OHP), de sjablonen en de keuzelijsten? | — | open |
 | B8 | UC11 | Gebeurt de toetsing aan de norm in TOBE of in DBS? | — | open |
 | B9 | UC15 | Hoe is het waarschuwingsnummer opgebouwd ("waarschuwings-nr. na datum (controle)")? | — | open |
 | B10 | UC16 | Genereert de applicatie het pv-nummer zelf volgens de opbouw van het parket, of vraagt ze het aan? | — | open |
@@ -436,10 +568,11 @@ hieronder > userflows.
 | B14 | UC94 | Welke indicatoren wil de HHM op teamniveau zien (aantal open dossiers, gemiddelde doorlooptijd, …)? | — | open |
 | B15 | UC24 | Wat is een *herinnering* (instrument 28 in de lijst van de business, zonder wettelijke grondslag, voor toezichthouder en herstelinstantie)? Waaraan herinnert ze, doet ze een termijn lopen, en gaat ze als stuk naar het VHP? | Vermoeden: een brief na het verstrijken van de termijn van een waarschuwing of aanmaning, zonder nieuwe termijn met rechtsgevolg; een bestuursdocument zonder soort in het VHP, dat intern blijft. | open |
 | B16 | UC09 | Hoe registreert de applicatie het in bewaring nemen of in zekerheid brengen van dieren, voorwerpen, dragers of documenten als bewijs, met of zonder verzegeling (Kaderdecreet, art. 17)? | Een stap bij de vaststelling (UC09, 8a): de **akte van bewaring** als stuk, met wat in bewaring genomen is, bij wie, waar het bewaard wordt, of het verzegeld is, en of de houder kennis nam en akkoord ging (art. 17, §2); het afschrift voor de houder volgt uit dat stuk. De teruggave (art. 17, §3) wordt een taak (UC92). | voorstel |
-| B17 | UC02 | Plant een toezichthouder ook een controle op eigen initiatief, zonder aanleiding of opvolgtaak? | Ja: de taak is optioneel (nul of één per controle). Zonder taak kiest de toezichthouder het stamdossier en de inspectietypes zelf (UC02, 1a). Een ad-hoccontrole op het terrein heeft al geen taak (UC05). | voorstel |
-| B18 | UC05, UC10 | Hoe verhoudt het terreinbezoek zich tot de controle? Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle (afspraak 11/12/2026), maar UC05 legt een starttijd vast bij aankomst en UC10 een eindtijd bij vertrek. Kan één controle meerdere terreinbezoeken hebben (bv. een inspectie over twee dagen)? | Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05, of een volgend bezoek bij een open controle) en einde (UC10). Een terreincontrole heeft één of meer terreinbezoeken; de controle zelf begint bij het starten (UC05) en eindigt bij het afsluiten (UC12). Een administratieve controle heeft geen terreinbezoek. | beslist (11/12/2026) |
-| B19 | UC05, UC06 | Is *nakijken zelfcontrole* een derde soort controle (zoals in `vhp-afstemming.md` §3), of een manier van werken binnen een controle? | Een manier van werken: de soorten zijn *terreincontrole* en *administratieve controle*. Zelfcontroledata nakijken kan in beide (UC06); gebeurt het volledig op kantoor, dan is het een administratieve controle. De thesaurus houdt *zelfcontrole* als begrip, niet als soort controle. | beslist (11/12/2026) |
-| B20 | UC02, UC05 | De soort ligt vast bij het plannen. Wat als een geplande administratieve controle toch een terreinbezoek krijgt, of een geplande terreincontrole volledig op kantoor afgehandeld wordt? | De soort volgt de regel van B18: een controle met minstens één terreinbezoek is een terreincontrole, een zonder is een administratieve controle. Zolang er geen terreinbezoek is, past de toezichthouder de soort aan bij het starten (UC05, stap 2). Start hij een terreinbezoek bij een open administratieve controle, dan wordt ze een terreincontrole (zoals UC05, 1c); de vaststellingen en stukken blijven eraan hangen. Een controle met een terreinbezoek kan niet meer administratief worden. Afgewezen: de controle afsluiten en een nieuwe starten, omdat voorbereiding en verwerking bij één controle horen (B18). | voorstel |
+| B17 | UC20, UC24 | Wat is een **werkdag** voor de termijnen in werkdagen (Kaderdecreet, art. 7: de derde werkdag na de afgifte; art. 67: vijf en twee werkdagen)? Het Kaderdecreet definieert het woord niet. | Een kalender van werkdagen met de wettelijke feestdagen (releaseplan, V25), gelezen zo dat een termijn nooit te vroeg begint en we een eigen termijn nooit missen: voor de **aanvang van een termijn voor een ander** telt de zaterdag niet als werkdag; voor een **uiterste datum voor onszelf** (bevestiging binnen vijf werkdagen, afschrift van de bekrachtiging binnen twee) telt hij wel mee. Te bevestigen door een jurist. | voorstel |
+| B18 | UC02 | Plant een toezichthouder ook een controle op eigen initiatief, zonder aanleiding of opvolgtaak? | Ja: de taak is optioneel (nul of één per controle). Zonder taak kiest de toezichthouder het stamdossier en de inspectietypes zelf (UC02, 1a). Een ad-hoccontrole op het terrein heeft al geen taak (UC05). | voorstel |
+| B19 | UC05, UC10 | Hoe verhoudt het terreinbezoek zich tot de controle? Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle (afspraak 11/12/2026), maar UC05 legt een starttijd vast bij aankomst en UC10 een eindtijd bij vertrek. Kan één controle meerdere terreinbezoeken hebben (bv. een inspectie over twee dagen)? | Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05, of een volgend bezoek bij een open controle) en einde (UC10). Een terreincontrole heeft één of meer terreinbezoeken; de controle zelf begint bij het starten (UC05) en eindigt bij het afsluiten (UC12). Een administratieve controle heeft geen terreinbezoek. | beslist (11/12/2026) |
+| B20 | UC05, UC06 | Is *nakijken zelfcontrole* een derde soort controle (zoals in `vhp-afstemming.md` §3), of een manier van werken binnen een controle? | Een manier van werken: de soorten zijn *terreincontrole* en *administratieve controle*. Zelfcontroledata nakijken kan in beide (UC06); gebeurt het volledig op kantoor, dan is het een administratieve controle. De thesaurus houdt *zelfcontrole* als begrip, niet als soort controle. | beslist (11/12/2026) |
+| B21 | UC02, UC05 | De soort ligt vast bij het plannen. Wat als een geplande administratieve controle toch een terreinbezoek krijgt, of een geplande terreincontrole volledig op kantoor afgehandeld wordt? | De soort volgt de regel van B19: een controle met minstens één terreinbezoek is een terreincontrole, een zonder is een administratieve controle. Zolang er geen terreinbezoek is, past de toezichthouder de soort aan bij het starten (UC05, stap 2). Start hij een terreinbezoek bij een open administratieve controle, dan wordt ze een terreincontrole (zoals UC05, 1c); de vaststellingen en stukken blijven eraan hangen. Een controle met een terreinbezoek kan niet meer administratief worden. Afgewezen: de controle afsluiten en een nieuwe starten, omdat voorbereiding en verwerking bij één controle horen (B19). | voorstel |
 
 De vragen bij UC13 (wie beslist over het opladen van een controleverslag), UC14 (raadgeving en
 dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen in A7, A1 en A3.
@@ -450,7 +583,8 @@ dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen 
 
 Nagekeken op 10/12/2026 in de API-specificatie (release R115, `analyse/bronnen/vhp/`) en op
 [Confluence](https://vo-ajh.atlassian.net/wiki/spaces/VH/overview?homepageId=12550999). Vijf vragen
-zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. C8 kwam later en is nog niet nagekeken. De voorstellen die volgden uit C1, C5
+zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. C8, C9 en C10 kwamen later en zijn nog niet nagekeken. C11 kwam
+op 14/12/2026, na het nakijken van Confluence. De voorstellen die volgden uit C1, C5
 en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 
 | Punt | Vraag | Antwoord uit de documentatie | Status |
@@ -463,6 +597,9 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 | C6 | Is `referentieVlaamseCodexArtikel` het artikel-id van de Codex? | Ja. `artikelId` en `documentId` moeten bestaan in de Vlaamse Codex: het VHP controleert ze sinds v2 bij de Codex-API (`codex.opendata.api.vlaanderen.be/api/WetgevingArtikel/<id>`). Het VHP verwacht een artikel met de strafbepaling én het inhoudelijke artikel, waarvan minstens één uit een basisdecreet (DABM = 1002838, VCRO = 1018245). Lokale regelgeving: verwijs naar het artikel van het decreet dat erover gaat, en zet de lokale bepaling als tekst in `omschrijving` (*post VastgesteldFeitRechtsbrononderdeel V2*; *FAQ – gebruik van het VHP*). **Gevolg voor D5:** voor een bijzondere vergunningsvoorwaarde of een RUP-voorschrift volgen we dezelfde werkwijze. Beslist op 10/12/2026: we verwijzen naar het artikel van het decreet dat de voorwaarde of het voorschrift afdwingbaar maakt, en de voorwaarde komt als tekst in `omschrijving` (D5). | beantwoord, beslist |
 | C7 | Hoe registreren we een beslissing op een onontvankelijk handhavingsverzoek als er geen vastgesteld feit is? | Gedeeltelijk beantwoord. *Beslissing op handhavingsverzoek* is een beslissing over publieke schade. Daarvoor gelden deze voorwaarden: het stuk heeft het type *Beslissing op handhavingsverzoek*, er is minstens één adressant (als vermoedelijke overtreder of andere belanghebbende gekoppeld aan de publieke schade), elke publieke schade heeft een stuk van het type *Handhavingsverzoek* en minstens één rechtsbrononderdeel, en alleen een entiteit met het recht *Herstelinstantie* mag de beslissing toevoegen (*post PubliekeSchadeBeslissingen v2*; *Mogelijke stuktypes per concept*). Een beslissing zonder vastgesteld feit en zonder publieke schade is niet beschreven. **Rest van de vraag:** hoe registreren we een onontvankelijk verzoek als er geen feit is? En registreert de toezichthouder de beslissing, of de herstelinstantie (de FAQ meldt dat het departement die twee bevoegdheden opsplitst)? Zie A6. | open |
 | C8 | Hoe registreren en bezorgen we een uitvoerbaar gewaarmerkt **dwangbevel** (Kaderdecreet, art. 70, §1, tweede lid: voor bedragen van niet individueel geïdentificeerde adressanten of derden)? Het VHP heeft stuktypes voor een *uitvoerbaar gewaarmerkte beslissing*, maar niet voor een dwangbevel, en een dwangbevel is geen beslissing over publieke schade. | Niet nagekeken op Confluence. **Voorstel:** vragen of een dwangbevel als stuk bij de beslissing met de dwangsom kan, zodat de kennisgeving aan de gerechtsdeurwaarder via het VHP loopt (UC23, UC26); anders bezorgt de applicatie het buiten het VHP. | open |
+| C9 | Hoe vaak mogen we alle handhavingsdossiers van onze entiteit opvragen (`…/handhavingsdossiers/zoeken`, daarna per dossier; volume en paginering), en is er een manier om alleen gewijzigde dossiers op te halen? De zoekfilters kennen een datum van het feit, geen datum van wijziging. | — (nodig voor UC31, minstens dagelijks) | open |
+| C10 | ~~Vindt de zoekfunctie met `locatieFilter.gemeenteNiscode` ook de dossiers waarvan een feit een locatie heeft als gebouw, adres of perceel?~~ | Niet meer nodig: DBS leest alle dossiers in en leidt de provincie zelf af; het VHP geeft bij elke locatie een `gemeenteNiscode` terug (alle `GetLocatie…Dto`). Een feit mag in het VHP zonder locatie (*post VastgesteldFeit*, *post VastgesteldFeitLocaties*, Confluence, 11/12/2026). | ingetrokken |
+| C11 | Welke datum geldt als datum van kennisgeving voor een stuk dat via de **eBox** bezorgd wordt, aangetekend of niet? Het Kaderdecreet (art. 7) regelt alleen de aangetekende brief. | Nagekeken op Confluence (14/12/2026). Een kennisgeving via het VHP is een beveiligde zending, via eBox of aangetekend (FAQ *kennisgeving*); een eBox-bericht komt binnen het uur aan. `GetKennisgevingDto` geeft voor de eBox alleen *gelezen* (ja of nee, zonder tijdstip) en `tijdstipKennisgevingVerstuurd`; voor papier `tijdstipAfgeleverd` en de bpost-status met haar geschiedenis; `datumOntvangstbevestiging` vult de aansluiter zelf in (*get KennisgevingById*, *put Kennisgeving*). Welke datum voor de eBox juridisch geldt, zegt de documentatie niet. **Voorstel in afwachting:** de derde werkdag na de verzending, zoals bij een aangetekende brief (UC24). | open |
 
 ---
 
@@ -516,7 +653,7 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
   datavoorbeelden); uitgangspunt voor de datavoorbeelden is één controle per bezoek aan een
   exploitatie, met een of meer aanleidingen en inspectietypes. Afgewezen: één controle per
   inspectietype of per installatie.
-  **Verfijnd op 11/12/2026** (B18, B19): voorbereiding, terreinbezoek en verwerking op kantoor zijn
+  **Verfijnd op 11/12/2026** (B19, B20): voorbereiding, terreinbezoek en verwerking op kantoor zijn
   één controle, en een terreincontrole kan meer dan één bezoek hebben; het nakijken van de
   zelfcontrole is geen soort controle, maar gebeurt binnen een administratieve controle of een
   terreincontrole.
@@ -711,5 +848,10 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | 10/12/2026 | Uitvoering afdwingen: de titel uitvoerbaar waarmerken (en waar nodig een dwangbevel opmaken) en bezorgen aan de gerechtsdeurwaarder binnen de scope (UC26); de ambtshalve uitvoering en de invordering zelf erbuiten; de betaling opvolgen: A15. |
 | 10/12/2026 | Hoorzitting en verweer zijn eigen stappen in het hersteldossier, het advies van de Vlaamse Herstelraad een stuk bij de publieke schade (UC19, UC18). Beroep: eerst de vervolgstap *beroep aangetekend*, daarna de beroepsbeslissing (UC26, UC30). |
 | 11/12/2026 | Eén manier om een controle te starten, voor elke soort (UC05 *controle starten*); de soort ligt vast bij het plannen. Informatie opvragen en stukken of zelfcontrole nakijken is een stap binnen de controle, bij elke soort (UC06). |
-| 11/12/2026 | Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle. Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05) en einde (UC10); een terreincontrole heeft een of meer terreinbezoeken, een administratieve controle geen (B18). |
-| 11/12/2026 | De soorten controle zijn *terreincontrole* en *administratieve controle*; *nakijken zelfcontrole* is geen soort, maar een manier van werken binnen een controle (B19). |
+| 11/12/2026 | Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle. Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05) en einde (UC10); een terreincontrole heeft een of meer terreinbezoeken, een administratieve controle geen (B19). |
+| 11/12/2026 | De soorten controle zijn *terreincontrole* en *administratieve controle*; *nakijken zelfcontrole* is geen soort, maar een manier van werken binnen een controle (B20). |
+| 14/12/2026 | Uitvoerbaar waarmerken gebeurt meteen na het opladen van een schriftelijke beveiligings- of herstelbeslissing (ook de schriftelijke neerslag van een mondelinge en een herstelschikking): een tweede ondertekening van het document dat het VHP aanmaakt. Alleen het gewaarmerkte stuk gaat naar de adressanten, en die kennisgeving is de betekening (Kaderdecreet, art. 70, §2–§4): termijnen en dwangsom lopen vanaf de dag erna. Niet uitgevoerd: de titel naar de gerechtsdeurwaarder (UC21, UC22, UC23, UC24, UC26). Afgewezen: pas waarmerken als de beslissing niet uitgevoerd wordt, want tot dan kan geen dwangsom verbeurd worden. |
+| 14/12/2026 | Verzendoptie per soort stuk: de uitvoerbaar gewaarmerkte beslissing aangetekend met ontvangstbevestiging; de bekrachtigingsbeslissing en de waarschuwing aangetekend; afschriften, controleverslagen, raadgevingen en stukken aan overheden niet aangetekend. Waar een beveiligde zending verplicht is, kan geen lagere optie gekozen worden. Papieren verzending garanderen staat standaard uit (UC23). |
+| 14/12/2026 | Rollen en ontvangers per soort stuk, met verplichte ontvangers die niet uitgevinkt kunnen worden en voorgestelde die wel; de herstelinstantie krijgt een rol op het feit als die niet wijzelf zijn (UC22, UC23; A10). |
+| 14/12/2026 | Datum van kennisgeving per manier van verzenden, zo dat een termijn nooit te vroeg begint: bij een aangetekende brief de derde werkdag na de afgifte, met ontvangstbevestiging de latere van die dag en de datum op het ontvangstbewijs, via eBox voorlopig ook de derde werkdag (UC24; C11). |
+| 14/12/2026 | Ondertekenen gebeurt via Digitaal Ondertekenen (de opvolger van de Digitale Handtekenmap). De HHM tekent als lid van een ondertekengroep van de dienst, zodat afwezigheid niets tegenhoudt; toezichthouders tekenen persoonlijk; *gedelegeerd ondertekenen* wordt niet gebruikt. Een noodprocedure (downloaden, buiten de applicatie gekwalificeerd ondertekenen, opladen) is altijd beschikbaar; de applicatie controleert alleen of de handtekening geldig en gekwalificeerd is en de inhoud ongewijzigd (UC20, UC21; releaseplan, V12). |

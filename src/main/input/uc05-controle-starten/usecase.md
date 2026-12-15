@@ -1,8 +1,14 @@
+---
+begin: [T02, T03, T04, T09, T10, T11]
+eind: [T05]
+start: true
+---
+
 # UC05 — Controle starten
 
 | | |
 |---|---|
-| Context | **beide**: een terreincontrole op het terrein (mobiel, bv. een bedrijfsbezoek), een administratieve controle op kantoor |
+| Context | **beide**: een terreincontrole op het terrein (bv. een bedrijfsbezoek; mobiel kan, registratie achteraf op een pc kan altijd), een administratieve controle op kantoor |
 | Primaire actor | toezichthouder (TH1) |
 | Andere actoren | TH2, belanghebbende (aanwezig, bij een terreincontrole) |
 | Trigger | de toezichthouder komt aan op de locatie (terreincontrole) of begint aan het nakijken op kantoor (administratieve controle) |
@@ -19,10 +25,10 @@ Voorbereiding, terreinbezoek en verwerking op kantoor horen bij **één controle
 wordt op kantoor voorbereid (UC03, UC04), op het terrein gestart en beëindigd (UC10), en blijft open
 voor de verwerking op kantoor (UC06, UC09, UC11) tot ze afgesloten wordt (UC12). Het
 **terreinbezoek** is een deel van de terreincontrole, met een eigen begin (hier) en einde (UC10); een
-terreincontrole heeft een of meer terreinbezoeken (beslisdocument, B18). Een controle die volledig
+terreincontrole heeft een of meer terreinbezoeken (beslisdocument, B19). Een controle die volledig
 op kantoor gebeurt en alleen over stukken en gegevens gaat, is een **administratieve controle**; ook
 een opvolgcontrole van actiepunten op basis van bewijsstukken. Er zijn geen andere soorten: het
-nakijken van de zelfcontrole gebeurt binnen een controle (UC06; B19).
+nakijken van de zelfcontrole gebeurt binnen een controle (UC06; B20).
 
 ## Begintoestand
 
@@ -56,11 +62,14 @@ Eén van:
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **Terreincontrole achteraf registreren op een pc**: de toezichthouder geeft de starttijd en de
+  locatie zelf in (de locatie standaard uit het stamdossier) en laadt foto's achteraf op (UC95).
+  Mobiel gebruik is nooit verplicht (afspraak 11/12/2026; releaseplan, V14).
 - **1a. Ad hoc, geen stamdossier**: de toezichthouder kiest of maakt het stamdossier (rechtspersoon,
   natuurlijke persoon of perceel), zoals in UC01, stap 2a; op het terrein ter plaatse.
 - **2a. Soort wijkt af van de planning**: een geplande administratieve controle krijgt toch een
   terreinbezoek, of een geplande terreincontrole wordt volledig op kantoor afgehandeld. Hoe de soort
-  dan verandert: beslisdocument, B20.
+  dan verandert: beslisdocument, B21.
 
 Alleen bij een **terreincontrole**:
 
@@ -110,9 +119,9 @@ controle → Bevestig toezichthouder(s) → Bevestig inspectietype(s) → Regist
 locatie", met de standaardwaarden uit de notities. Samengevoegd met de vroegere use case
 *administratieve controle starten* (afspraak 11/12/2026): één manier om een controle te registreren,
 voor elke soort; de toezichthouder weet bij het plannen of hij op het terrein gaat. Terreinbezoek en
-soorten controle: [beslisdocument](../../../../analyse/beslisdocument.md), B18 en B19 (beslist op
+soorten controle: [beslisdocument](../../../../analyse/beslisdocument.md), B19 en B20 (beslist op
 11/12/2026).
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): B20.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B21.

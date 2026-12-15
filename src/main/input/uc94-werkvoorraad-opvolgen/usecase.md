@@ -31,13 +31,15 @@ Elke toestand.
    - bestuursdocumenten om **na te lezen** of te **ondertekenen** (HHM, TH1);
    - **voorstellen tot afsluiten** van een handhavingsdossier, te bevestigen door de HHM (UC28);
    - **dossiers waarvan alle feiten afgehandeld lijken** (kandidaat voor manueel afsluiten, UC28).
-2. De gebruiker filtert (eigen of team, inspectietype, termijn) en kiest een item.
+2. De gebruiker filtert (eigen of team, provincie, inspectietype, termijn) en kiest een item.
 3. Het systeem opent de use case die bij het item hoort.
 4. Per **stamdossier** kan de gebruiker de historiek bekijken: aanleidingen, controles, controleverslagen,
    handhavingsdossiers en hun status, openstaande actiepunten.
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **Ingelezen dossiers** (UC31) staan niet in de werkvoorraad, tenzij iemand er in DBS een stap op
+  zette; alle dossiers opzoeken gebeurt in UC96 (afspraak 11/12/2026).
 - **HHM**: ziet de werkvoorraad van het team en kan taken herverdelen (UC93).
 
 ## Eindtoestanden

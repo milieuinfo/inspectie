@@ -1,3 +1,9 @@
+---
+begin: [T01, T21, T22]
+eind: [T02]
+start: true
+---
+
 # UC02 — Controle plannen
 
 | | |
@@ -39,6 +45,9 @@ Een controle inplannen: wanneer, waar, door wie, bij welk stamdossier en voor we
 
 - **1a. Zonder taak**: de toezichthouder kiest *nieuwe controle*. Er is niets voorgevuld: hij kiest
   het stamdossier zelf (stap 2) en selecteert de inspectietypes zonder standaard (stap 5).
+- **Actiepunten van vóór DBS**: er wordt niets gemigreerd (beslisdocument, A18). DBS stelt alleen
+  actiepunten voor uit controles in DBS; oudere staan in de huidige systemen, of als feit in het VHP
+  (UC96).
 - **5a. Ketentoezicht of erkenningen**: de controle wordt aan meerdere belanghebbenden gekoppeld
   (verschillende stamdossiers). Zie UC09 en UC16 voor de scheiding tussen belanghebbenden.
 
@@ -70,4 +79,4 @@ toezichthouder en 2de toezichthouder (evt. externe TH), korte omschrijving".
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): B2, B17.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B2, B18.

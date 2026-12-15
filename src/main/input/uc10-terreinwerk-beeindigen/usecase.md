@@ -1,3 +1,8 @@
+---
+begin: [T05, T06, T07, T08]
+eind: [T09, T10]
+---
+
 # UC10 — Terreinwerk beëindigen
 
 | | |
@@ -14,7 +19,7 @@ Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.m
 Het terreinbezoek beëindigen zonder de controle af te sluiten: verdere vaststellingen, opgevraagde
 informatie en de analyseresultaten kunnen nog op kantoor volgen, en een volgend terreinbezoek bij
 dezelfde controle blijft mogelijk (UC05, 1c). Het terreinbezoek is een deel van de terreincontrole,
-met een eigen begin en einde (beslisdocument, B18).
+met een eigen begin en einde (beslisdocument, B19).
 
 ## Begintoestand
 
