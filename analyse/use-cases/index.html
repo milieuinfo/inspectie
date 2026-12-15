@@ -1416,10 +1416,10 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <tbody>
 <tr>
 <td><strong>T01 aanleiding geregistreerd</strong></td>
-<td>Een klacht, melding, incident of geplande opdracht staat in het stamdossier (of nog zonder stamdossier als de bron onbekend is), met een open taak</td>
+<td>Een klacht, melding, incident, handhavingsverzoek of geplande opdracht staat in het stamdossier (of nog zonder stamdossier als de bron onbekend is), met een open taak</td>
 <td></td>
 <td>UC01</td>
-<td>UC02</td>
+<td>UC02, UC32</td>
 </tr>
 <tr>
 <td><strong>T02 controle gepland</strong></td>
@@ -1496,14 +1496,14 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>Alle vaststellingen hebben een oordeel; alleen <em>controle geen schending</em> of een dreigende schending</td>
 <td>ja</td>
 <td>UC12</td>
-<td>UC13, UC14, einde</td>
+<td>UC13, UC14, UC32, einde</td>
 </tr>
 <tr>
 <td><strong>T13 controle afgesloten met schending</strong></td>
 <td>Minstens één vaststelling met normschending, inbreuk of misdrijf (een dreigende schending alleen geeft T12)</td>
 <td></td>
 <td>UC12</td>
-<td>UC13, UC14, UC15, UC16, UC17</td>
+<td>UC13, UC14, UC15, UC16, UC17, UC32</td>
 </tr>
 <tr>
 <td><strong>T14 bestuursdocument opgemaakt</strong></td>
@@ -1572,7 +1572,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td><strong>T23 publieke schade vastgesteld</strong></td>
 <td>Publieke schade in een maatregelendossier (één per dossier)</td>
 <td></td>
-<td>UC17</td>
+<td>UC17, UC32</td>
 <td>UC18, UC30</td>
 </tr>
 <tr>
@@ -1879,6 +1879,13 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>R1 (pilot), R1 (deel), R6</td>
 </tr>
 <tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc32-handhavingsverzoek-behandelen/usecase.md">UC32</a></td>
+<td>Handhavingsverzoek behandelen</td>
+<td>kantoor</td>
+<td>T01, T12, T13 → T23</td>
+<td>R3 (pilot), R6</td>
+</tr>
+<tr>
 <td></td>
 <td><strong>Ondersteunend</strong> (veranderen de toestand van de keten niet; starten vanuit elke use case)</td>
 <td></td>
@@ -1951,6 +1958,13 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc83-keuzelijsten-beheren/usecase.md">UC83</a></td>
 <td>Keuzelijsten beheren</td>
+<td>kantoor</td>
+<td></td>
+<td>Later</td>
+</tr>
+<tr>
+<td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc84-controleprogramma-beheren/usecase.md">UC84</a></td>
+<td>Controleplan en programma's voor routinematige controles beheren (later)</td>
 <td>kantoor</td>
 <td></td>
 <td>Later</td>
@@ -2029,6 +2043,9 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
     UC17 --&gt;|T23| UC30["UC30 externe beslissing registreren"]
     UC30 --&gt;|T17| UC24
     UC30 --&gt;|T24 beroep| UC30
+    UC01 --&gt;|T01 handhavingsverzoek| UC32["UC32 handhavingsverzoek behandelen"]
+    UC12 --&gt;|T12 / T13 na een verzoek| UC32
+    UC32 --&gt;|T23| UC18
     UC28 --&gt;|T26| EINDE(("einde"))
     UC12 --&gt;|T12 geen verslag| EINDE
     style ADHOC fill:#f8b622,stroke:#2E5C8A,color:#000
