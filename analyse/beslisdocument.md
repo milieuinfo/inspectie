@@ -54,7 +54,8 @@ hieronder > userflows.
 | A16 | Releaseplan bevestigen | voorstel | business |
 | A17 | Inzage in dossiers en logging | voorstel | business, functionaris voor gegevensbescherming |
 | A18 | Migratie bij de uitfasering | voorstel | business |
-| B1–B22 | Praktische vragen uit de use cases | 10 met voorstel, 10 open, 2 beslist (B19, B20) | business |
+| A19 | Van themaspecifiek gegeven naar vastgesteld feit | beslist | business |
+| B1–B23 | Praktische vragen uit de use cases | 10 met voorstel, 10 open, 2 beslist (B19, B20), 1 uitgesteld (B23) | business |
 | C1–C11 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9 en C11 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | E | Beslist | — | — |
@@ -120,8 +121,14 @@ hieronder > userflows.
     andere entiteit (bv. de politie) ons toevoegde. Wordt een dossier van een andere entiteit buiten
     de applicatie gevonden (bv. in de handhavingsbibliotheek), dan vraagt de toezichthouder toegang
     aan of maakt hij een eigen dossier (C5, beslist op 10/12/2026).
-  - **Correcties.** Soort, omschrijving, datum en periode van een feit worden met een wijziging
-    verbeterd. Staat een feit in het verkeerde dossier, dan wordt het verwijderd en opnieuw
+  - **Een feit ligt vast vanaf het opmaken** van het pv of verslag van vaststelling (UC16), niet pas
+    bij het opladen (15/12/2026, A19). Daarvoor kan het vrij gewijzigd worden. Komt een latere
+    vaststelling bij hetzelfde feit tot een andere kwalificatie (eerst normschending, nu inbreuk), dan
+    blijft de soort van het feit ongewijzigd: het nieuwe oordeel staat op de vaststelling en gaat als
+    aanvullende inlichting in een navolgend pv of verslag van vaststelling.
+  - **Correcties.** Alleen voor echte vergissingen (een typfout, een verkeerde datum) worden soort,
+    omschrijving, datum en periode van een opgeladen feit met een wijziging verbeterd, niet voor een
+    ander oordeel (15/12/2026). Staat een feit in het verkeerde dossier, dan wordt het verwijderd en opnieuw
     aangemaakt, alleen zolang er geen maatregelendossier aan hangt en het pv niet verstuurd is;
     anders volgt een navolgend pv. Voorstel (niet besproken): de applicatie bewaart de oude VHP-id in
     de historiek.
@@ -139,7 +146,7 @@ hieronder > userflows.
   zoeken*, uitgewerkt na C5 (10/12/2026). Eén vastgesteld feit met meerdere vaststellingen:
   zie D3.
 - **Bron.** Review 07/12/2026, A4; bespreeklijst thesaurus 08/12/2026, K4 en punten 8, 9 en 13.
-- **Status:** beslist op 08/12/2026.
+- **Status:** beslist op 08/12/2026; vergrendeling en correcties verstrengd op 15/12/2026 (A19).
 
 ### A3. Afsluiten van een handhavingsdossier
 
@@ -546,6 +553,117 @@ hieronder > userflows.
 - **Bron.** Afspraak in de analyse van 11/12/2026; Gliffy (*migratie uit de huidige systemen*).
 - **Status:** voorstel.
 
+### A19. Van themaspecifiek gegeven naar vastgesteld feit
+
+- **Vraag.** Hoe volgen UC07 (inspectietype afhandelen) en UC09 (vaststelling registreren) op elkaar:
+  wat is een themaspecifiek gegeven, hoe hangt het aan een vaststelling en een vastgesteld feit, en
+  hoe komt de toezichthouder met zo weinig mogelijk tussenstappen van een gegeven tot een feit in het
+  VHP?
+- **Beslissing.**
+  - **Drie lagen.**
+
+    | Laag | Inhoud | Leeft |
+    |---|---|---|
+    | **waarneming** (UC07) | wat de toezichthouder ziet, telt of meet over een object | één controle |
+    | **vaststelling** (UC09) | tijdstip, toezichthouder, controle, omschrijving, 0..n waarnemingen, belanghebbenden met hoedanigheid, stukken, locatie, oordeel; bij een dreigende schending optioneel een rechtsbrononderdeel | één controle |
+    | **vastgesteld feit** | soort, rechtsbrononderdeel, vermoedelijke overtreder(s) en andere belanghebbenden met VHP-rol, handhavingsdossier | zolang het feit duurt (A2) |
+
+  - **Themaspecifieke gegevens zijn waarnemingen.** De naam of identificatie hoort bij het object
+    (*buis X*, *stal A*); elke waarde die de toezichthouder vaststelt (diameter, materiaal, aantal
+    zoogkoeien) is een waarneming op het moment van de controle, ook als ze zelden verandert.
+    Themagegevens en metingen zijn één soort waarneming met een andere procedure (tellen of kijken,
+    of een meettoestel).
+  - **Objecten zijn blijvend.** Een object hoort bij het stamdossier en wordt bij een volgende controle
+    teruggevonden. Het inspectieformulier (UC82) bepaalt per inspectietype welke objectsoort uit welke
+    bron komt; standaard beheert de inspectie de objecten zelf, behalve wat een bronsysteem heeft.
+    **Emissiepunten komen alleen uit RIEPR of TOBE**: de applicatie maakt ze niet aan. Ontbreekt een
+    emissiepunt, dan maakt de gebruiker het aan in TOBE (de applicatie toont een link). De
+    vaststelling kan intussen zonder emissiepunt, met locatie, foto en omschrijving; het systeem maakt
+    een taak (UC92) die sluit zodra het punt gekoppeld is, en waarschuwt (zonder te blokkeren) bij het
+    afsluiten van de controle (UC12) en bij het opmaken van het pv (UC16). Het VHP vraagt geen
+    emissiepunt (`PostLocatieDto`).
+  - **Vijf oordelen, op de vaststelling.** *Controle geen schending*, *dreigende schending*,
+    *inbreuk*, *misdrijf*, *normschending*. Alleen de laatste drie maken een vastgesteld feit en gaan
+    naar het VHP, met het oordeel als `vastgesteldFeit.soort`. *Controle geen schending* is de waarde
+    `CONTROLE_GEEN_SCHENDING` van het VHP, maar wordt niet doorgegeven; *dreigende schending* bestaat
+    alleen in de applicatie (A1). *Nog te bepalen* is geen zesde waarde maar een leeg oordeel, verplicht
+    in te vullen om de controle af te sluiten. *Controle geen schending* wordt alleen expliciet
+    geregistreerd: een gegeven zonder vaststelling betekent *geen oordeel*, niet *in orde*.
+  - **Waarnemingen hangen aan de vaststelling**, veel-op-veel, nooit rechtstreeks aan een feit. Een
+    vaststelling steunt op nul of meer waarnemingen (nul bv. bij *exploiteert zonder vergunning*, of
+    zonder inspectieformulier). Inspectietype, object en locatie volgen uit de waarnemingen.
+  - **Belanghebbenden op twee plaatsen.**
+    - Een **vaststelling** mag een of meer belanghebbenden hebben, optioneel bij elk oordeel, elk met
+      nul of meer **hoedanigheden** en zonder VHP-rol: die bestaat alleen op het feit. Standaard: de
+      belanghebbenden en hoedanigheden van de gekoppelde waarnemingen (UC07), anders die van de
+      controle. Ze gaan niet naar het VHP.
+    - Een **feit** heeft een eigen lijst, elk met precies één VHP-rol. Bij een nieuw feit vult het
+      systeem ze voor met die van de vaststelling, met de rol *vermoedelijke overtreder*. Bij een
+      bestaand feit blijft de lijst van het feit; wijkt een vaststelling af, dan signaleert het systeem
+      dat alleen, en de toezichthouder lost het op met de regels van A2.
+    - Na de keuze van een belanghebbende tonen UC15 (waarschuwing) en UC16 (pv) de **feiten** waarin
+      hij vermoedelijke overtreder is, en UC14 (raadgeving) de **vaststellingen** met dreigende
+      schending waarop hij staat. Het feit is de scheidingslijn voor het pv.
+    - Of een dreigende schending een belanghebbende moet hebben om de controle af te sluiten: B23
+      (uitgesteld).
+  - **Twee startpunten, één UC09.** *Vanuit een gegeven* (een knop naast het gegeven in het formulier):
+    de waarnemingen zijn gekoppeld, en object, locatie, belanghebbende, inspectietype, stukken en het
+    voorgestelde rechtsbrononderdeel zijn voorgevuld. *Los vanuit de controle*: de vaststelling start
+    leeg, en de toezichthouder duidt zelf de waarnemingen aan.
+  - **Rechtsbrononderdeel als suggestie.** Het inspectieformulier geeft per gegeven een
+    rechtsbrononderdeel mee als suggestie, die de toezichthouder kan aanpassen of aanvullen.
+  - **Nieuw of bestaand feit.** Bij inbreuk, misdrijf of normschending stelt het systeem een open
+    feit voor in het stamdossier met hetzelfde object, en met hetzelfde rechtsbrononderdeel zodra dat
+    bekend is; de toezichthouder
+    bevestigt, of kiest een nieuw feit met een reden uit A2. Zonder kandidaat maakt het systeem meteen
+    een nieuw feit. Het stelt ook een eerdere vaststelling met *dreigende schending* voor (zelfde
+    object en rechtsbrononderdeel): het nieuwe feit verwijst ernaar, zodat de voorgeschiedenis
+    zichtbaar blijft. Een dreigende schending is geen feit-in-wording.
+  - **Vergrendeling.** Een feit ligt vast vanaf het opmaken van het pv of verslag van vaststelling; een
+    ander oordeel later wijzigt de soort niet en gaat als aanvullende inlichting in een navolgend stuk
+    (A2).
+  - **Signaal bij een norm** (*nice to have*): waar een norm gestructureerd beschikbaar is, toont het
+    systeem naast het gegeven dat het de norm overschrijdt, met één klik naar een voorgevulde
+    vaststelling zonder oordeel. Nooit een automatische vaststelling: het oordeel is van de
+    toezichthouder (Kaderdecreet, art. 9).
+- **Waarom.** De drie lagen hebben elk iets wat de andere niet hebben: een waarneming is bewijs met een
+  tijdstip, een vaststelling het oordeel van één toezichthouder op één moment, een feit het juridische
+  object dat over controles heen loopt en naar het VHP gaat (A2, D3). De kwalificatie, het
+  rechtsbrononderdeel en de overtreders staan op het feit, zoals in het VHP. De voorvulling vanuit het
+  gegeven en het voorstel van een bestaand feit maken van het gewone geval drie stappen: gegeven
+  kiezen, oordeel kiezen, bevestigen.
+- **Afgewezen alternatieven.**
+  - *Themagegevens als vaste beschrijving van het object*: dan is het verschil tussen twee controles
+    niet te zien.
+  - *Objecten alleen binnen de controle*: dan is er geen opvolging en geen voorvulling uit de
+    voorbereiding.
+  - *Vaststelling aan het inspectietype of aan het object in plaats van aan de waarnemingen*: minder
+    precies, en een dubbele koppeling.
+  - *Alles op de vaststelling, ook kwalificatie en rechtsbron*: dan moet een feit dat blijft duren
+    kiezen tussen vaststellingen.
+  - *Een grof oordeel plus een aparte kwalificatie*: twee keuzes waar één volstaat.
+  - *Een voorlopig emissiepunt in de applicatie*: emissiepunten komen alleen uit RIEPR of TOBE.
+  - *Een blokkering bij een ontbrekend emissiepunt*: het VHP vraagt geen emissiepunt.
+  - *Een ander oordeel later als wijziging in het VHP of als nieuw feit*: botst met de vergrendeling en
+    met de drie redenen voor een nieuw feit (A2).
+  - *Een dreigende schending als feit-in-wording*: een extra objectsoort, en een feit is wat naar het
+    VHP kan.
+  - *Belanghebbenden alleen op het feit*: dan heeft een vaststelling zonder feit (controle geen
+    schending, dreigende schending) niemand, en heeft een raadgeving geen basis.
+  - *Een VHP-rol op de vaststelling*: een rol als vermoedelijke overtreder bij controle geen schending
+    klopt niet, en de rol gaat alleen met een feit naar het VHP.
+  - *De belanghebbenden van het feit afleiden uit zijn vaststellingen*: dan verandert de lijst na het
+    vastleggen met elke nieuwe vaststelling.
+  - *Een afwijkende belanghebbende automatisch toevoegen of een nieuw feit voorstellen*: de
+    toezichthouder beslist zelf, het systeem signaleert alleen.
+- **Gevolg.** UC07, UC09, UC10, UC12, UC14, UC15, UC16 en UC82 aangepast; A2 verstrengd; de thesaurus
+  (*vaststelling*, *vastgesteld feit*). Wie de formulieren met objectsoorten en rechtsbronsuggesties
+  beheert: B7.
+- **Bron.** Bevraging van 15/12/2026 over de aansluiting van UC07 en UC09, met de voorbeelden
+  gasveiligheid (buis: naam, diameter, materiaal) en een stal (aantallen zoogkoeien, kalveren,
+  vaarzen).
+- **Status:** beslist op 15/12/2026.
+
 ---
 
 ## 3. Deel B: praktische vragen uit de use cases (business)
@@ -574,6 +692,7 @@ hieronder > userflows.
 | B20 | UC05, UC06 | Is *nakijken zelfcontrole* een derde soort controle (zoals in `vhp-afstemming.md` §3), of een manier van werken binnen een controle? | Een manier van werken: de soorten zijn *terreincontrole* en *administratieve controle*. Zelfcontroledata nakijken kan in beide (UC06); gebeurt het volledig op kantoor, dan is het een administratieve controle. De thesaurus houdt *zelfcontrole* als begrip, niet als soort controle. | beslist (11/12/2026) |
 | B21 | UC02, UC05 | De soort ligt vast bij het plannen. Wat als een geplande administratieve controle toch een terreinbezoek krijgt, of een geplande terreincontrole volledig op kantoor afgehandeld wordt? | De soort volgt de regel van B19: een controle met minstens één terreinbezoek is een terreincontrole, een zonder is een administratieve controle. Zolang er geen terreinbezoek is, past de toezichthouder de soort aan bij het starten (UC05, stap 2). Start hij een terreinbezoek bij een open administratieve controle, dan wordt ze een terreincontrole (zoals UC05, 1c); de vaststellingen en stukken blijven eraan hangen. Een controle met een terreinbezoek kan niet meer administratief worden. Afgewezen: de controle afsluiten en een nieuwe starten, omdat voorbereiding en verwerking bij één controle horen (B19). | voorstel |
 | B22 | UC02, UC05, UC10 | Hoe heet en wat is de groepering van transporten bij ketentoezicht? Afgesproken (15/12/2026): elk transport is een eigen terreincontrole met de vervoerder als stamdossier; een geplande actie groepeert ze. | Werknaam **ketentoezichtactie**: geen controle, zonder eigen vaststellingen of verslag; ze draagt dag, locatie, toezichthouders en inspectietypes, die elke transportcontrole overneemt (*volgend transport*, één klik). Kandidaat-begrip voor de thesaurus zodra de business de term geeft. Afgewezen: één controle voor de hele actie (zwaar opsplitsen van belanghebbenden en pv's) en losse controles zonder groepering (geen planning, geen rapportering per actie). | voorstel |
+| B23 | UC09, UC12, UC14 | Moet een vaststelling met *dreigende schending* een belanghebbende hebben om de controle af te sluiten, omdat een raadgeving een geadresseerde nodig heeft? | Nee: de raadgeving is optioneel en UC14 kiest de geadresseerden zelf (A19). | uitgesteld (15/12/2026) |
 
 De vragen bij UC13 (wie beslist over het opladen van een controleverslag), UC14 (raadgeving en
 dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen in A7, A1 en A3.
@@ -840,6 +959,9 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | Datum | Beslissing |
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
+| 15/12/2026 | Van themaspecifiek gegeven naar vastgesteld feit: themagegevens zijn waarnemingen over blijvende objecten (emissiepunten alleen uit RIEPR of TOBE); een vaststelling steunt op 0..n waarnemingen en heeft een van vijf oordelen (controle geen schending, dreigende schending, inbreuk, misdrijf, normschending), of nog geen; alleen de laatste drie maken een feit, dat kwalificatie, rechtsbrononderdeel en overtreders draagt; een vaststelling start vanuit een gegeven (voorgevuld) of los; het systeem stelt een bestaand feit of een eerdere dreigende schending voor (UC07, UC09, UC12, UC16, UC82; A19). |
+| 15/12/2026 | Belanghebbenden staan op de vaststelling (optioneel, met hoedanigheid, zonder VHP-rol, voorgevuld uit de waarnemingen) en op het feit (met VHP-rol, bij een nieuw feit voorgevuld uit de vaststelling); een afwijking bij een bestaand feit wordt alleen gesignaleerd; waarschuwing en pv kiezen feiten, een raadgeving vaststellingen (UC09, UC14, UC15, UC16; A19). Een verplichte belanghebbende bij een dreigende schending: uitgesteld (B23). |
+| 15/12/2026 | Een feit ligt vast vanaf het opmaken van het pv of verslag van vaststelling; een ander oordeel later gaat als aanvullende inlichting in een navolgend stuk; een wijziging in het VHP alleen voor echte vergissingen (A2, A19). |
 | 09/12/2026 | Nalezen en ondertekenen per soort bestuursdocument, zoals de tabel in de use cases (A8). |
 | 09/12/2026 | Ook externe entiteiten krijgen de kennisgeving via het VHP (A9). |
 | 09/12/2026 | De HHM kan een handhavingsdossier manueel sluiten, met een verplichte reden (A3). |

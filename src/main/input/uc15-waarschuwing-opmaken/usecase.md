@@ -27,8 +27,9 @@ handhavingsdossier**.
 ## Hoofdscenario
 
 1. De toezichthouder kiest de **vermoedelijke overtreder(s)**; het systeem toont alleen de
-   vaststellingen waarin zij voorkomen (uit een of meer controles).
-2. Hij selecteert de vaststellingen (nieuwe feiten).
+   vastgestelde feiten waarin zij de rol *vermoedelijke overtreder* hebben, met hun vaststellingen (uit
+   een of meer controles; beslisdocument, A19).
+2. Hij selecteert de feiten (nieuwe feiten).
 3. Per vaststelling formuleert hij **actiepunten**: omschrijving en **uitvoeringstermijn als duur**
    ("binnen 60 dagen"), eventueel in fasen; verschillende termijnen per feit zijn mogelijk.
 4. Hij voegt de gegevens uit het stamdossier toe (beschrijving bedrijf: naam, adres, KBO-nummer,

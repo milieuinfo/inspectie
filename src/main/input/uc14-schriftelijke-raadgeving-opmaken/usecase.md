@@ -26,7 +26,8 @@ misdrijf te voorkomen.
 ## Hoofdscenario
 
 1. De toezichthouder kiest de controle(s) en de belanghebbende(n) aan wie de raadgeving gericht is.
-2. Hij selecteert de vaststellingen waarop de raadgeving steunt.
+2. Hij selecteert de vaststellingen waarop de raadgeving steunt. Het systeem toont de vaststellingen
+   met *dreigende schending* waarop die belanghebbende(n) staan (beslisdocument, A19).
 3. Hij formuleert de raadgeving, optioneel met **actiepunten** (omschrijving, termijn), die intern
    opgevolgd worden.
 4. Het systeem genereert de schriftelijke raadgeving.

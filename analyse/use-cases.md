@@ -53,13 +53,13 @@ hieronder in de kolommen *Bereikt door* en *Begin van*.
 | **T03 controle voorbereid** | Informatie geselecteerd, printout gemaakt, meetapparatuur gereserveerd |  |
 | **T04 monstername voorbereid** | Emissiepunt, analyseopdracht, monsternamenummer en monsternameverslag klaar |  |
 | **T05 controle gestart** | Soort, toezichthouders, inspectietypes, starttijd en locatie geregistreerd; de controle is open |  |
-| **T06 inspectietype afgehandeld** | Formulier, themagegevens en metingen voor één inspectietype ingevuld |  |
+| **T06 inspectietype afgehandeld** | Formulier, themagegevens en metingen (waarnemingen over de objecten) voor één inspectietype ingevuld |  |
 | **T07 monster genomen** | Monster genomen, monsternameverslag ondertekend, analyseopdracht naar TOBE verstuurd |  |
-| **T08 vaststelling geregistreerd** | Een vaststelling met oordeel, belanghebbenden en (waar nodig) rechtsbrononderdeel |  |
+| **T08 vaststelling geregistreerd** | Een vaststelling met (of nog zonder) oordeel; bij een schending gekoppeld aan een nieuw of bestaand vastgesteld feit met belanghebbenden en rechtsbrononderdeel |  |
 | **T09 terreinwerk beëindigd** | Einde van het terreinbezoek geregistreerd; de controle blijft open |  |
 | **T10 wacht op analyseresultaten** | Terreinwerk beëindigd, er loopt nog een analyse |  |
 | **T11 analyseresultaten getoetst** | Resultaten geregistreerd en aan de norm getoetst |  |
-| **T12 controle afgesloten zonder schending** | Alle vaststellingen hebben een oordeel; geen schending, of alleen een dreigende schending | ja |
+| **T12 controle afgesloten zonder schending** | Alle vaststellingen hebben een oordeel; alleen *controle geen schending* of een dreigende schending | ja |
 | **T13 controle afgesloten met schending** | Minstens één vaststelling met normschending, inbreuk of misdrijf (een dreigende schending alleen geeft T12) |  |
 | **T14 bestuursdocument opgemaakt** | Tekst en gegevens van een bestuursdocument klaar, nog niet ondertekend |  |
 | **T15 bestuursdocument goedgekeurd** | De HHM heeft het nagelezen en goedgekeurd |  |

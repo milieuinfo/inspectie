@@ -32,8 +32,8 @@ normschending, gericht aan de beboetingsinstantie).
 ## Hoofdscenario
 
 1. De toezichthouder kiest *maak pv* en het **type**: *aanvankelijk* of *navolgend* (`TypePvEnum`).
-2. Hij kiest de **vermoedelijke overtreder(s)**. Het systeem toont alleen de vaststellingen waarin zij
-   voorkomen.
+2. Hij kiest de **vermoedelijke overtreder(s)**. Het systeem toont alleen de vastgestelde feiten waarin
+   zij de rol *vermoedelijke overtreder* hebben (beslisdocument, A19).
 3. Hij **selecteert het stamdossier** en de **controles** (filter op stamdossier; info uit de controle:
    datum, start, einde, locatie, TH1, TH2). Bij ketentoezicht of erkenningen kunnen controles uit
    meerdere stamdossiers komen: bij ketentoezicht hangt elke transportcontrole aan de vervoerder, ook
@@ -41,15 +41,21 @@ normschending, gericht aan de beboetingsinstantie).
 4. Hij **omschrijft het pv kort**.
 5. Het systeem **genereert het pv-nummer** (notitienummer), volgens de opbouw van het parket, die ook
    afhangt van de locatie van de controle (bv. `HV64.H1.0104-2026`).
-6. Hij **selecteert de vaststellingen** (oordeel, omschrijving, belanghebbenden met rol en hoedanigheden,
-   rechtsbrononderdelen, stukken, notities). Het systeem stelt een tekst voor uit de omschrijvingen en
-   rechtsbrononderdelen.
+6. Hij **selecteert de vastgestelde feiten** en hun vaststellingen (soort, omschrijving, belanghebbenden
+   met rol en hoedanigheden, rechtsbrononderdelen, waarnemingen, stukken, notities). Het systeem stelt
+   een tekst voor uit de omschrijvingen en rechtsbrononderdelen.
 7. Bevat een inspectietype een analyseopdracht, dan **haalt het systeem de analyseresultaten op**.
 8. Hij selecteert (optioneel) **themagegevens** en **stukken** (bijlagen).
 9. Hij **bewerkt de tekst** (optioneel).
-10. Hij **valideert het pv**: het systeem controleert de verplichte VHP-velden (zie *VHP*).
+10. Hij **valideert het pv**: het systeem controleert de verplichte VHP-velden (zie *VHP*). Het
+    **waarschuwt** (zonder te blokkeren) als een emissiepunt nog niet uit RIEPR of TOBE gekoppeld is
+    (UC07, 4c; beslisdocument, A19).
 11. Het systeem bepaalt of het een **pv** (minstens één misdrijf) of een **verslag van vaststelling**
     (alleen inbreuken en normschendingen) is.
+12. Vanaf nu **liggen de opgenomen feiten vast**: soort, omschrijving, belanghebbenden en
+    rechtsbrononderdelen wijzigen niet meer met een nieuwe vaststelling. Een ander oordeel later gaat
+    als aanvullende inlichting in een navolgend pv of verslag van vaststelling (beslisdocument, A2 en
+    A19).
 
 ## Alternatieve en uitzonderingsscenario's
 
@@ -69,7 +75,8 @@ normschending, gericht aan de beboetingsinstantie).
 - **2a. Erkenningen met belanghebbenden die niets met elkaar te maken hebben**: één controle levert
   **meerdere pv's** op, één per groep belanghebbenden die bij dezelfde vastgestelde feiten betrokken
   zijn, en dus meerdere handhavingsdossiers.
-- **Correctie na het opladen**: soort, omschrijving, datum en periode van een feit worden met een
+- **Correctie na het opladen**: alleen voor een echte vergissing (een typfout, een verkeerde datum),
+  niet voor een ander oordeel, worden soort, omschrijving, datum en periode van een feit met een
   wijziging verbeterd. Staat een feit in het verkeerde dossier, dan wordt het verwijderd en opnieuw
   aangemaakt, alleen zolang er geen maatregelendossier aan hangt en het pv niet verstuurd is; anders
   volgt een navolgend pv (beslisdocument, A2).
@@ -121,4 +128,4 @@ handhavingsdossier: beslisdocument, A1 en A2.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, A2, A10, B10.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, A2, A10, B10. Beslist: A19.

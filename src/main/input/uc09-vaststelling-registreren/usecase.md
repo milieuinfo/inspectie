@@ -10,15 +10,26 @@ eind: [T08, T25]
 | Context | beide |
 | Primaire actor | toezichthouder (TH1 of TH2) |
 | Andere actoren | — |
-| Trigger | de toezichthouder stelt iets vast: een schending, een dreigende schending, naleving, of de (niet-)uitvoering van een actiepunt |
+| Trigger | de toezichthouder stelt iets vast: een schending, een dreigende schending, geen schending, of de (niet-)uitvoering van een actiepunt |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
 
 ## Doel
 
-Een vaststelling vastleggen met het oordeel van de toezichthouder, de betrokken belanghebbenden, de
-rechtsgrond en de bewijsstukken. Vaststellingen met een schending zijn de bron van de vastgestelde
-feiten die later naar het VHP gaan.
+Een vaststelling vastleggen met het oordeel van de toezichthouder, de waarnemingen en stukken waarop
+ze steunt, en, bij een schending, het vastgesteld feit met de rechtsgrond en de betrokken
+belanghebbenden. Vastgestelde feiten gaan later naar het VHP.
+
+Drie lagen (beslisdocument, A19):
+
+| Laag | Inhoud | Leeft |
+|---|---|---|
+| **waarneming** (UC07) | wat de toezichthouder ziet, telt of meet over een object | één controle |
+| **vaststelling** (deze use case) | tijdstip, toezichthouder, controle, omschrijving, 0..n waarnemingen, belanghebbenden met hoedanigheid, stukken, locatie, oordeel; bij een dreigende schending optioneel een rechtsbrononderdeel | één controle |
+| **vastgesteld feit** | soort, rechtsbrononderdeel, vermoedelijke overtreder(s) en andere belanghebbenden met VHP-rol, handhavingsdossier | zolang het feit duurt (A2) |
+
+De **oordelen**: *controle geen schending*, *dreigende schending*, *inbreuk*, *misdrijf*,
+*normschending*. Alleen de laatste drie maken een vastgesteld feit, met het oordeel als soort.
 
 ## Begintoestand
 
@@ -27,22 +38,46 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
 
 ## Hoofdscenario
 
-1. De toezichthouder kiest *registreer vaststelling* (vanuit de controle of vanuit een inspectietype).
-2. Hij geeft een **omschrijving**.
-3. Hij geeft het **oordeel**: naleving, dreigende schending, normschending, inbreuk, misdrijf, of *nog
-   te bepalen*.
-4. Hij koppelt de **belanghebbende(n)**, elk per feit met precies één VHP-rol en nul of meer
-   hoedanigheden. Standaard: de belanghebbenden van de controle, met de rol *vermoedelijke overtreder*
-   bij een schending.
-5. Hij koppelt de vaststelling optioneel aan het **inspectietype** en de themagegevens waaruit ze volgt.
-6. Hij koppelt een **rechtsbrononderdeel** (regelgeving en artikel; bij VLAREM ook de rubriek). Het VHP
-   verwacht het artikel met de strafbepaling én het inhoudelijke artikel, waarvan minstens één uit een
-   basisdecreet (DABM of VCRO); een bijzondere vergunningsvoorwaarde verwijst naar het artikel dat ze
-   afdwingbaar maakt, met de voorwaarde als tekst (beslisdocument, C6 en D5).
-   Verplicht bij normschending, inbreuk of misdrijf; optioneel anders. Bij een vaststelling op een
-   actiepunt is het rechtsbrononderdeel van de eerdere vaststelling de standaard.
-7. Hij koppelt minstens één **locatie** (verplicht; standaard de locatie van de themagegevens, anders
-   die van de controle; desnoods *niet gespecificeerd* met alleen de gemeente). Het VHP eist geen
+1. De toezichthouder start de vaststelling op een van twee manieren:
+   - **vanuit een gegeven** (UC07, 4a): hij selecteert een of meer themaspecifieke gegevens of metingen
+     en kiest *vaststelling*. De waarnemingen zijn gekoppeld; object, locatie, belanghebbenden met
+     hoedanigheid, inspectietype, stukken (de media bij die gegevens) en het rechtsbrononderdeel dat
+     het formulier voorstelt (UC82) zijn voorgevuld;
+   - **los vanuit de controle**: hij kiest *nieuwe vaststelling*; ze start leeg en hij duidt zelf de
+     waarnemingen aan waarop ze steunt (nul of meer, bv. geen bij *exploiteert zonder vergunning*).
+2. Hij geeft een **omschrijving** van wat hij vaststelde.
+3. Hij koppelt (optioneel, bij elk oordeel) de **belanghebbende(n)** aan de vaststelling, elk met nul
+   of meer **hoedanigheden** (exploitant, eigenaar, opdrachtgever, …), zonder VHP-rol: die bestaat
+   alleen op het feit. Standaard: de belanghebbenden en hoedanigheden van de gekoppelde waarnemingen
+   (UC07, stap 4.3); zonder waarnemingen die van de controle.
+4. Hij geeft het **oordeel**: *controle geen schending*, *dreigende schending*, *inbreuk*, *misdrijf* of
+   *normschending*. Het oordeel mag nog leeg blijven (4a). *Controle geen schending* wordt alleen
+   expliciet geregistreerd: een gegeven zonder vaststelling betekent *geen oordeel*, niet *in orde*.
+5. Bij **inbreuk, misdrijf of normschending** hangt de vaststelling aan een **vastgesteld feit**:
+   1. het systeem stelt een open feit voor in het stamdossier met hetzelfde object, en met hetzelfde
+      rechtsbrononderdeel zodra dat bekend is (vanuit een gegeven meteen, anders na stap 6); de
+      toezichthouder bevestigt met één klik (5a), of kiest *nieuw feit* met een reden uit A2 (5b). Is
+      er geen kandidaat, dan maakt het systeem meteen een nieuw feit;
+   2. bij een nieuw feit stelt het systeem ook een eerdere vaststelling met *dreigende schending* voor
+      (zelfde object, en zelfde rechtsbrononderdeel als dat er is); het nieuwe feit verwijst ernaar
+      (5c);
+   3. bij een **nieuw feit** neemt het feit het oordeel over als soort, en vult het systeem de
+      **belanghebbenden van het feit** voor met die van de vaststelling, met de rol *vermoedelijke
+      overtreder*. De toezichthouder past ze aan: elk met precies één VHP-rol en nul of meer
+      hoedanigheden;
+   4. bij een **bestaand feit** blijft de lijst van belanghebbenden van het feit. Wijkt de vaststelling
+      af, dan signaleert het systeem dat (5d).
+6. Hij bevestigt of past het **rechtsbrononderdeel** aan (regelgeving en artikel; bij VLAREM ook de
+   rubriek): bij een feit op het feit (verplicht; bij een bestaand feit al ingevuld), bij een dreigende
+   schending optioneel op de vaststelling. Vanuit een gegeven is de suggestie uit het formulier
+   voorgevuld, en hij kan ze aanpassen of aanvullen. Het VHP verwacht het artikel met de strafbepaling
+   én het inhoudelijke artikel, waarvan minstens één uit een basisdecreet (DABM of VCRO); een
+   bijzondere vergunningsvoorwaarde verwijst naar het artikel dat ze afdwingbaar maakt, met de
+   voorwaarde als tekst (beslisdocument, C6 en D5). Bij een vaststelling op een actiepunt is het
+   rechtsbrononderdeel van het feit (of van de eerdere vaststelling) waaruit het actiepunt volgt de
+   standaard.
+7. Hij koppelt minstens één **locatie** (verplicht; standaard de locatie van het object, anders die van
+   de controle; desnoods *niet gespecificeerd* met alleen de gemeente). Het VHP eist geen
    locatie, maar zonder locatie valt een feit buiten de filter op provincie (UC96) en buiten het
    opzoeken van recidive op locatie (afspraak 11/12/2026).
 8. Hij koppelt **stukken** (optioneel): foto's, opnames, documenten, analyseresultaten.
@@ -58,26 +93,44 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
 
 ## Alternatieve en uitzonderingsscenario's
 
-- **3a. Oordeel later**: *nog te bepalen* mag, maar het oordeel is verplicht om de controle af te sluiten
-  (UC12).
-- **6a. Rechtsbrononderdeel later**: mag, maar is verplicht om de controle af te sluiten.
-- **4a. Meerdere belanghebbenden** (bv. bij een erkenning: opdrachtgever en uitvoerder, meestal met
+- **3a. Meerdere belanghebbenden** (bv. bij een erkenning: opdrachtgever en uitvoerder, meestal met
   een relatie, soms zonder; bij ketentoezicht de vervoerder, producent en ontvanger van één transport):
-  elke vaststelling noemt alleen de belanghebbenden die bij dat feit betrokken zijn; het systeem stelt
-  die van de vorige vaststelling voor. Dat is de scheidingslijn voor het pv (UC16): wie niet bij hetzelfde feit
-  betrokken is, ontvangt elkaars pv niet.
+  elke vaststelling noemt alleen de belanghebbenden die bij wat ze vaststelt betrokken zijn, en elk feit
+  alleen de belanghebbenden die bij dat feit betrokken zijn. Het **feit** is de scheidingslijn voor het
+  pv (UC16): wie niet bij hetzelfde feit betrokken is, ontvangt elkaars pv niet (beslisdocument, A19).
+- **4a. Oordeel later**: het oordeel mag leeg blijven (*nog te bepalen* is geen zesde waarde), bv. tot
+  na de analyse (UC11) of na overleg. Zo'n vaststelling hangt nog aan geen feit. Het oordeel is
+  verplicht om de controle af te sluiten (UC12).
+- **4b. Ander oordeel over een feit dat al vastligt**: een feit ligt vast vanaf het opmaken van het pv
+  of verslag van vaststelling (UC16). Komt een latere vaststelling bij hetzelfde feit tot een andere
+  kwalificatie, dan blijft de soort van het feit ongewijzigd; het nieuwe oordeel staat op de
+  vaststelling en gaat als aanvullende inlichting in een navolgend stuk. Zolang er geen pv of verslag
+  is, kan het feit nog gewijzigd worden (beslisdocument, A2 en A19).
+- **5a. Een feit dat blijft duren** (bv. exploiteren zonder vergunning, nog steeds bij een opvolgcontrole):
+  de vaststelling wordt gekoppeld aan het bestaande vastgesteld feit. Eén vastgesteld feit kan zo
+  meerdere vaststellingen op verschillende tijdstippen hebben; ze gaan met een navolgend pv of verslag
+  van vaststelling in het bestaande dossier (UC16).
+- **5b. Nieuw feit**: alleen als het feit stopte en opnieuw begint, als er een andere vermoedelijke
+  overtreder is (bv. na een overname), of als er al een beslissing is over het vorige feit. Een nieuw
+  feit komt in een waarschuwing of een aanvankelijk pv of verslag van vaststelling en opent een nieuw
+  handhavingsdossier (beslisdocument, A2).
+- **5c. Van dreigende schending naar feit**: bij een eerdere controle was het oordeel *dreigende
+  schending* (geen feit); nu is het een schending. Er ontstaat een nieuw feit dat verwijst naar de
+  eerdere vaststelling, zodat de voorgeschiedenis zichtbaar blijft. Een dreigende schending is geen
+  feit-in-wording (beslisdocument, A19).
+- **5d. Afwijkende belanghebbende bij een bestaand feit** (bv. na een overname een nieuwe exploitant):
+  het systeem signaleert alleen dat de belanghebbenden van de vaststelling en van het feit verschillen.
+  De toezichthouder lost het zelf op met de regels van 5b: een andere vermoedelijke overtreder betekent
+  een nieuw feit (beslisdocument, A19).
+- **6a. Rechtsbrononderdeel later**: mag, maar is verplicht om de controle af te sluiten.
+- **7a. Emissiepunt ontbreekt in RIEPR of TOBE**: de vaststelling wordt zonder emissiepunt
+  geregistreerd, met locatie, foto en omschrijving; de taak om het punt in TOBE aan te maken en te
+  koppelen staat open (UC07, 4c). UC12 en UC16 waarschuwen zolang het ontbreekt.
 - **8a. In bewaring nemen** (Kaderdecreet, art. 17): de toezichthouder neemt dieren, voorwerpen,
   dragers van informatie of documenten die voor het bewijs van belang zijn in bewaring, of brengt ze op
   een andere wijze in zekerheid, zo nodig met verzegeling. Hij maakt zo spoedig mogelijk, zo mogelijk
   ter plaatse, een **akte van bewaring** op en bezorgt de houder meteen een afschrift. Hoe de applicatie
   dat registreert: beslisdocument, B16.
-- **9a. Een feit dat blijft duren** (bv. exploiteren zonder vergunning, nog steeds bij een opvolgcontrole):
-  de vaststelling wordt gekoppeld aan het bestaande vastgesteld feit. Eén vastgesteld feit kan zo
-  meerdere vaststellingen op verschillende tijdstippen hebben; ze gaan met een navolgend pv of verslag
-  van vaststelling in het bestaande dossier (UC16).
-- **9b. Nieuw feit**: alleen als het feit stopte en opnieuw begint, als er een andere vermoedelijke
-  overtreder is (bv. na een overname), of als er al een beslissing is over het vorige feit. Een nieuw
-  feit komt in een waarschuwing of een aanvankelijk pv of verslag van vaststelling en opent een nieuw handhavingsdossier (beslisdocument, A2).
 
 ## Eindtoestanden
 
@@ -88,9 +141,12 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
 
 ## Gegevens
 
-Vaststelling (omschrijving, oordeel, tijdstip, vastgesteld feit: nieuw of bestaand), belanghebbende met VHP-rol en hoedanigheden, rechtsbrononderdeel
-(ELI én Vlaamse Codex document en artikel), locatie (identificator uit het basisregister of
-niet-gespecificeerd), stukken, actiepunt (status, datum afsluiting, opvolgend actiepunt).
+Vaststelling (omschrijving, oordeel of nog geen, tijdstip, toezichthouder, controle, 0..n waarnemingen
+uit UC07, belanghebbenden met hoedanigheden (zonder VHP-rol), locatie (identificator uit het
+basisregister of niet-gespecificeerd), stukken, bij een dreigende schending optioneel een
+rechtsbrononderdeel). Vastgesteld feit (nieuw of bestaand; soort, eventueel de eerdere vaststelling met dreigende schending,
+belanghebbenden met VHP-rol en hoedanigheden, rechtsbrononderdeel (ELI én Vlaamse Codex document en
+artikel), vastgelegd ja/nee). Actiepunt (status, datum afsluiting, opvolgend actiepunt).
 
 ## Regelgeving
 
@@ -108,9 +164,9 @@ ontstaan, zodat het later kan:
 |---|---|
 | `handhavingsdossierId` | pas bij het opladen: het dossier van het bestuursdocument (UC16, UC22) |
 | `vastgesteldFeit.omschrijving` | omschrijving |
-| `vastgesteldFeit.soort` | oordeel: misdrijf, inbreuk, normschending; *dreigende schending* en naleving gaan niet als feit naar het VHP (beslisdocument, A1) |
+| `vastgesteldFeit.soort` | soort van het feit, uit het oordeel: misdrijf, inbreuk, normschending; *dreigende schending* en *controle geen schending* (`CONTROLE_GEEN_SCHENDING`) gaan niet naar het VHP (beslisdocument, A1 en A19) |
 | `vastgesteldFeit.datumVaststelling` | datum van het tijdstip van vaststelling |
-| rollen (`/vermoedelijke-overtreders`, `/andere-belanghebbenden`, …) | belanghebbenden met VHP-rol (en hoedanigheden) |
+| rollen (`/vermoedelijke-overtreders`, `/andere-belanghebbenden`, …) | belanghebbenden van het feit met VHP-rol (en hoedanigheden); de belanghebbenden van de vaststelling gaan niet naar het VHP |
 | `PostLocatieDto` | locatie: `objectId` van gebouw, gebouweenheid, perceel (capakey) of adres; of een adres zonder structuur (NIS-code, straat, huisnummer, postcode); of niet gespecificeerd (NIS-code van de gemeente, punt in Lambert 72) (beslisdocument, C2 en C3) |
 | `PostRechtsbrononderdeelDto` (`referentieVlaamseCodexDocument`, `…Artikel`) | rechtsbrononderdeel |
 
@@ -123,4 +179,4 @@ rechtsbrononderdeel uit de notities. Vervolgstappen: `analyse/beslisdocument.md`
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, A2.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A1, A2. Beslist: A19.

@@ -27,14 +27,18 @@ Een open controle: T05, T06, T08, T09 of T11. Er loopt geen analyse meer (niet T
 
 1. De toezichthouder kiest *sluit controle af*.
 2. Het systeem controleert de **volledigheid**:
-   - elke vaststelling heeft een oordeel (niet *nog te bepalen*);
-   - elke vaststelling met normschending, inbreuk of misdrijf heeft een rechtsbrononderdeel en minstens
-     één belanghebbende;
+   - elke vaststelling heeft een oordeel (het oordeel is niet meer leeg);
+   - elke vaststelling met normschending, inbreuk of misdrijf hangt aan een vastgesteld feit met een
+     rechtsbrononderdeel en minstens één belanghebbende;
    - er loopt geen analyse meer.
+
+   Het systeem **waarschuwt** (zonder te blokkeren) als een emissiepunt nog niet uit RIEPR of TOBE
+   gekoppeld is (UC07, 4c; beslisdocument, A19).
 3. Het systeem registreert de **eindtijd** (overgeslagen als ze al ingevuld was).
 4. Het systeem sluit de controle en bepaalt de eindtoestand: **met schending** als minstens één
-   vaststelling een normschending, inbreuk of misdrijf is; anders **zonder schending** (ook als er
-   alleen een dreigende schending is: die komt in het controleverslag, zo nodig met een raadgeving).
+   vaststelling een normschending, inbreuk of misdrijf is; anders **zonder schending** (alleen
+   *controle geen schending*, of ook een dreigende schending: die komt in het controleverslag, zo nodig
+   met een raadgeving).
 5. Het systeem vraagt of er een **controleverslag** moet komen (optioneel, UC13; beslisdocument, A7).
    Was het een bezoek aan een GPBV-installatie, dan is het verslag verplicht: het systeem maakt een taak
    met de termijnen van 60 dagen (aan de exploitant) en 4 maanden (openbaar), die UC24 bewaakt

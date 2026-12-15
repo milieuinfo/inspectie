@@ -28,8 +28,8 @@ Controle van soort *terrein*, open: T05, T06, T07 of T08.
 ## Hoofdscenario
 
 1. De toezichthouder kiest *einde controle op terrein*.
-2. Het systeem toont de inspectietypes die nog niet behandeld zijn en de vaststellingen zonder oordeel
-   of rechtsbrononderdeel (ter info, niet blokkerend).
+2. Het systeem toont de inspectietypes die nog niet behandeld zijn, de vaststellingen zonder oordeel
+   en de vastgestelde feiten zonder rechtsbrononderdeel (ter info, niet blokkerend).
 3. Het systeem registreert het **einde van het terreinbezoek** (standaard nu; overgeslagen als het al
    ingevuld was). Het einde van de controle zelf volgt bij het afsluiten (UC12).
 4. Het systeem bepaalt de toestand: loopt er een analyse (T07), dan *wacht op analyseresultaten*.
