@@ -54,7 +54,7 @@ hieronder > userflows.
 | A16 | Releaseplan bevestigen | voorstel | business |
 | A17 | Inzage in dossiers en logging | voorstel | business, functionaris voor gegevensbescherming |
 | A18 | Migratie bij de uitfasering | voorstel | business |
-| B1–B21 | Praktische vragen uit de use cases | 9 met voorstel, 10 open, 2 beslist (B19, B20) | business |
+| B1–B22 | Praktische vragen uit de use cases | 10 met voorstel, 10 open, 2 beslist (B19, B20) | business |
 | C1–C11 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9 en C11 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | E | Beslist | — | — |
@@ -286,8 +286,8 @@ hieronder > userflows.
 ### A10. Ontvangers en privacy
 
 - **Voorstel.** Een belanghebbende ontvangt een stuk alleen als hij betrokken is bij minstens één
-  vastgesteld feit in dat stuk. Bij ketentoezicht kan één controle zo meerdere pv's en
-  handhavingsdossiers opleveren. Overheden vallen buiten die regel. Een stuk zonder feiten
+  vastgesteld feit in dat stuk. Bij een erkenning kan één controle zo meerdere pv's en
+  handhavingsdossiers opleveren (bij ketentoezicht is elk transport een eigen controle, B22). Overheden vallen buiten die regel. Een stuk zonder feiten
   (controleverslag, raadgeving) gaat naar de exploitant van de gecontroleerde exploitatie.
 - **Verplichte en voorgestelde ontvangers** (UC23). De applicatie stelt de ontvangers voor uit de soort
   van het stuk, allemaal aangevinkt. Wie de regelgeving oplegt, kan niet uitgevinkt worden: parket en
@@ -573,6 +573,7 @@ hieronder > userflows.
 | B19 | UC05, UC10 | Hoe verhoudt het terreinbezoek zich tot de controle? Voorbereiding, terreinbezoek en verwerking op kantoor zijn één controle (afspraak 11/12/2026), maar UC05 legt een starttijd vast bij aankomst en UC10 een eindtijd bij vertrek. Kan één controle meerdere terreinbezoeken hebben (bv. een inspectie over twee dagen)? | Het terreinbezoek is een deel van de terreincontrole, met een eigen begin (UC05, of een volgend bezoek bij een open controle) en einde (UC10). Een terreincontrole heeft één of meer terreinbezoeken; de controle zelf begint bij het starten (UC05) en eindigt bij het afsluiten (UC12). Een administratieve controle heeft geen terreinbezoek. | beslist (11/12/2026) |
 | B20 | UC05, UC06 | Is *nakijken zelfcontrole* een derde soort controle (zoals in `vhp-afstemming.md` §3), of een manier van werken binnen een controle? | Een manier van werken: de soorten zijn *terreincontrole* en *administratieve controle*. Zelfcontroledata nakijken kan in beide (UC06); gebeurt het volledig op kantoor, dan is het een administratieve controle. De thesaurus houdt *zelfcontrole* als begrip, niet als soort controle. | beslist (11/12/2026) |
 | B21 | UC02, UC05 | De soort ligt vast bij het plannen. Wat als een geplande administratieve controle toch een terreinbezoek krijgt, of een geplande terreincontrole volledig op kantoor afgehandeld wordt? | De soort volgt de regel van B19: een controle met minstens één terreinbezoek is een terreincontrole, een zonder is een administratieve controle. Zolang er geen terreinbezoek is, past de toezichthouder de soort aan bij het starten (UC05, stap 2). Start hij een terreinbezoek bij een open administratieve controle, dan wordt ze een terreincontrole (zoals UC05, 1c); de vaststellingen en stukken blijven eraan hangen. Een controle met een terreinbezoek kan niet meer administratief worden. Afgewezen: de controle afsluiten en een nieuwe starten, omdat voorbereiding en verwerking bij één controle horen (B19). | voorstel |
+| B22 | UC02, UC05, UC10 | Hoe heet en wat is de groepering van transporten bij ketentoezicht? Afgesproken (15/12/2026): elk transport is een eigen terreincontrole met de vervoerder als stamdossier; een geplande actie groepeert ze. | Werknaam **ketentoezichtactie**: geen controle, zonder eigen vaststellingen of verslag; ze draagt dag, locatie, toezichthouders en inspectietypes, die elke transportcontrole overneemt (*volgend transport*, één klik). Kandidaat-begrip voor de thesaurus zodra de business de term geeft. Afgewezen: één controle voor de hele actie (zwaar opsplitsen van belanghebbenden en pv's) en losse controles zonder groepering (geen planning, geen rapportering per actie). | voorstel |
 
 De vragen bij UC13 (wie beslist over het opladen van een controleverslag), UC14 (raadgeving en
 dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen in A7, A1 en A3.

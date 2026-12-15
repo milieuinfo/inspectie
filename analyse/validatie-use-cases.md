@@ -36,7 +36,7 @@ De toets bracht deze aanvullingen, die de business best ook bekijkt:
 
 | Use case | Aanvulling | Grond |
 |---|---|---|
-| UC05 | Een bewoonde ruimte (ook een bedrijfsruimte met een privékarakter) betreden kan alleen met schriftelijke toestemming of een machtiging van de politierechter, tussen 5 en 21 uur | Kaderdecreet, art. 18 |
+| UC05, UC95 | Een bewoonde ruimte (ook een bedrijfsruimte met een privékarakter) betreden kan alleen met schriftelijke toestemming of een machtiging van de politierechter, tussen 5 en 21 uur; de toestemming of machtiging is een stuk bij de controle (UC95) | Kaderdecreet, art. 18 |
 | UC08 | Een monster bestaat uit twee delen; het deel voor de tegenanalyse wordt ter plaatse, tegen ontvangstbewijs, aan de exploitant overhandigd | Omgevingshandhavingsbesluit, bijlage 2, art. 12 en 16 |
 | UC09 | Bewijsstukken in bewaring nemen, met een akte van bewaring en een afschrift voor de houder | Kaderdecreet, art. 17; beslisdocument B16 |
 | UC12, UC13, UC24 | Na elk bezoek aan een GPBV-installatie is een verslag verplicht: binnen 60 dagen aan de exploitant, binnen 4 maanden openbaar; de applicatie maakt daarvoor een taak | Omgevingshandhavingsbesluit, bijlage 5, art. 7; beslisdocument A7 |
@@ -67,7 +67,7 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
 | UC01 Aanleiding registreren | registreert een klacht, melding, incident of een opdracht volgens planning bij een stamdossier | maakt een taak met deadline; laat een aanleiding zonder gekende bron toe | de klager hangt aan de aanleiding; of en hoe hij bij een feit belanghebbende wordt, ligt nog voor | A4, A5, A6, B1 |
-| UC02 Controle plannen | kiest dag, locatie, toezichthouders, stamdossier en inspectietypes | stelt de inspectietypes en de openstaande actiepunten voor | plannen kan ook op eigen initiatief, zonder taak | B2, B18 |
+| UC02 Controle plannen | kiest dag, locatie, toezichthouders, stamdossier en inspectietypes; plant een ketentoezichtactie | stelt de inspectietypes en de openstaande actiepunten voor | plannen kan ook op eigen initiatief, zonder taak; ketentoezichtactie zonder stamdossier | B2, B18, B22 |
 | UC03 Controle voorbereiden | selecteert informatie uit het stamdossier en eerdere controles, reserveert meetapparatuur | maakt een printout en laadt de gegevens voor mobiel gebruik | informatie opvragen bij externen gebeurt bij de controle zelf (UC06), ook vóór het bezoek | B3 |
 | UC04 Monstername voorbereiden | kiest of maakt het emissiepunt, laat de analyseopdracht maken | maakt het monsternameverslag en een opvolgtaak voor het analyseverslag | — | B4, B5 |
 
@@ -75,8 +75,8 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
-| UC05 Controle starten | opent de controle, terreincontrole of administratieve controle (soort uit de planning), bevestigt toezichthouders en inspectietypes | registreert starttijd en locatie: van het toestel op het terrein, van de exploitatie op kantoor | één use case voor elke soort; voorbereiding, terreinbezoek en verwerking zijn één controle; ketentoezicht: elk transport een aparte controle; betreding van bewoonde ruimtes (zie hoger) | B19, B20, B21 |
-| UC06 Informatie opvragen en stukken koppelen | vraagt informatie op, kijkt zelfcontrole na of koppelt stukken, bij elke soort controle | maakt een opvolgtaak voor gevraagde informatie | een stap binnen de controle, geen aparte controle | B6, B20 |
+| UC05 Controle starten | opent de controle, terreincontrole of administratieve controle (soort uit de planning), bevestigt toezichthouders en inspectietypes | registreert starttijd en locatie: van het toestel op het terrein, van de exploitatie op kantoor | één use case voor elke soort; voorbereiding, terreinbezoek en verwerking zijn één controle; ketentoezicht als eigen hoofdscenario: *volgend transport* start met één klik een voorgevulde controle per transport, met de vervoerder als stamdossier, en beëindigt het vorige bezoek | B19, B20, B21, B22 |
+| UC06 Informatie opvragen en zelfcontrole nakijken | vraagt informatie op of kijkt zelfcontrole na, bij elke soort controle; laadt een antwoord op vanuit de vraag of de taak | maakt een opvolgtaak; koppelt een antwoord automatisch en sluit de taak | een stap binnen de controle, geen aparte controle; stukken via UC95 | B6, B20 |
 | UC07 Inspectietype afhandelen | vult per thema het formulier, de gegevens en de metingen in | berekent afgeleide waarden; laat een thema zonder formulier toe | — | B7 |
 | UC08 Monstername uitvoeren | neemt het monster, laat het verslag tekenen | stuurt verslag en analyseopdracht naar TOBE | tegenanalyse (zie hoger) | B4 |
 | UC09 Vaststelling registreren | legt een vaststelling vast met oordeel, belanghebbenden, rechtsgrond, locatie en stukken | stelt standaardwaarden voor; koppelt aan een feit dat blijft duren of maakt een nieuw feit | vaststellingen kunnen zolang de controle open is, ook op kantoor; in bewaring nemen (zie hoger) | A1, A2, B16 |

@@ -35,7 +35,7 @@ uitvoering kan controleren.
 - **Melding bij een VHP-beslissing**: optioneel als vervolgstap *melding van uitvoering* naar het VHP
   (UC26); geen verplichte stap.
 - **De bewijsstukken volstaan**: de toezichthouder kan meteen een administratieve controle starten (UC05),
-  de bewijsstukken koppelen (UC06) en het actiepunt afsluiten via een vaststelling (UC09).
+  de bewijsstukken koppelen (UC95) en het actiepunt afsluiten via een vaststelling (UC09).
 
 ## Eindtoestanden
 

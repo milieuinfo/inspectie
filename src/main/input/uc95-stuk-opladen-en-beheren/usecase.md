@@ -34,6 +34,11 @@ Elke toestand.
 ## Alternatieve en uitzonderingsscenario's
 
 - Stukken bekijken en ordenen in de lijst van stukken; een verkeerd gekoppeld stuk loskoppelen.
+- **Antwoord op een vraag om informatie** (UC06, 2b): opgeladen vanuit de vraag of de opvolgtaak, wordt
+  het stuk automatisch gekoppeld aan de vraag, de controle en het stamdossier, en sluit de opvolgtaak
+  vanzelf; stap 3 is voorgevuld (soort, datum van ontvangst).
+- **Toestemming of machtiging tot betreding** van een bewoonde ruimte (Kaderdecreet, art. 18):
+  opgeladen vanuit de open controle, meteen aan die controle gekoppeld.
 
 ## Eindtoestanden
 

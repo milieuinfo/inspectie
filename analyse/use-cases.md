@@ -91,7 +91,7 @@ Op de site staan hier ook de begin- en eindtoestanden (uit elke `usecase.md`) en
 | [UC04](../src/main/input/uc04-monstername-voorbereiden/usecase.md) | Monstername voorbereiden | kantoor |
 | | **Uitvoering** | |
 | [UC05](../src/main/input/uc05-controle-starten/usecase.md) | Controle starten (terreincontrole of administratieve controle) | beide |
-| [UC06](../src/main/input/uc06-informatie-opvragen/usecase.md) | Informatie opvragen en stukken koppelen (bij een geplande of open controle; verandert de toestand niet) | beide |
+| [UC06](../src/main/input/uc06-informatie-opvragen/usecase.md) | Informatie opvragen en zelfcontrole nakijken (bij een geplande of open controle; verandert de toestand niet) | beide |
 | [UC07](../src/main/input/uc07-inspectietype-afhandelen/usecase.md) | Inspectietype afhandelen | beide |
 | [UC08](../src/main/input/uc08-monstername-uitvoeren/usecase.md) | Monstername uitvoeren | terrein |
 | [UC09](../src/main/input/uc09-vaststelling-registreren/usecase.md) | Vaststelling registreren | beide |
@@ -145,7 +145,7 @@ flowchart TD
     UC03 -->|T03| UC05
     UC04 -->|T04| UC05
     ADHOC(("ad hoc")) --> UC05
-    UC05 -->|T05| UC06["UC06 informatie opvragen en stukken koppelen"]
+    UC05 -->|T05| UC06["UC06 informatie opvragen en zelfcontrole nakijken"]
     UC05 -->|T05| UC07["UC07 inspectietype afhandelen"]
     UC06 -.->|controle open| UC07
     UC07 -->|T06 volgend type| UC07

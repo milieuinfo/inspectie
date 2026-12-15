@@ -48,19 +48,27 @@ Een controle inplannen: wanneer, waar, door wie, bij welk stamdossier en voor we
 - **Actiepunten van vóór DBS**: er wordt niets gemigreerd (beslisdocument, A18). DBS stelt alleen
   actiepunten voor uit controles in DBS; oudere staan in de huidige systemen, of als feit in het VHP
   (UC96).
-- **5a. Ketentoezicht of erkenningen**: de controle wordt aan meerdere belanghebbenden gekoppeld
-  (verschillende stamdossiers). Zie UC09 en UC16 voor de scheiding tussen belanghebbenden.
+- **3a. Ketentoezichtactie plannen**: de toezichthouder plant geen controle maar een
+  **ketentoezichtactie** (werknaam, beslisdocument B22): dag, locatie, toezichthouders en
+  inspectietypes, zonder stamdossier. De transporten zijn nog niet gekend; ter plaatse wordt elk
+  transport een eigen terreincontrole die deze gegevens overneemt (UC05, hoofdscenario B).
+- **5a. Erkenningen**: bij een controle van een erkenning kunnen meerdere belanghebbenden op dezelfde
+  locatie gecontroleerd worden (verschillende stamdossiers), meestal met een relatie tussen hen (bv.
+  opdrachtgever en uitvoerder), soms zonder. De controle wordt aan al die belanghebbenden gekoppeld.
+  Zie UC09 en UC16 voor de scheiding tussen belanghebbenden.
 
 ## Eindtoestanden
 
 | Eindtoestand | Volgende use case |
 |---|---|
 | **T02 controle gepland** | UC03 controle voorbereiden (optioneel), UC06 informatie opvragen (optioneel), UC05 controle starten |
+| ketentoezichtactie gepland (3a) | UC05 controle starten, hoofdscenario B (per transport) |
 
 ## Gegevens
 
 Controle (soort, geplande dag, korte omschrijving), toezichthouders, stamdossier, locatie,
 inspectietypes, gekoppelde actiepunten, taak (optioneel: nul of één per controle).
+Ketentoezichtactie (dag, locatie, toezichthouders, inspectietypes).
 
 ## Regelgeving
 
@@ -79,4 +87,4 @@ toezichthouder en 2de toezichthouder (evt. externe TH), korte omschrijving".
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): B2, B18.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B2, B18, B22.

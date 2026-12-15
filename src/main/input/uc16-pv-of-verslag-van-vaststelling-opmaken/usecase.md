@@ -36,7 +36,8 @@ normschending, gericht aan de beboetingsinstantie).
    voorkomen.
 3. Hij **selecteert het stamdossier** en de **controles** (filter op stamdossier; info uit de controle:
    datum, start, einde, locatie, TH1, TH2). Bij ketentoezicht of erkenningen kunnen controles uit
-   meerdere stamdossiers komen.
+   meerdere stamdossiers komen: bij ketentoezicht hangt elke transportcontrole aan de vervoerder, ook
+   als het pv over de producent gaat.
 4. Hij **omschrijft het pv kort**.
 5. Het systeem **genereert het pv-nummer** (notitienummer), volgens de opbouw van het parket, die ook
    afhangt van de locatie van de controle (bv. `HV64.H1.0104-2026`).
@@ -65,7 +66,7 @@ normschending, gericht aan de beboetingsinstantie).
   systeem zoekt het op bij het opladen (UC22, stap 1), in de dossiers waartoe we toegang hebben. Kent
   de toezichthouder een dossier van een andere entiteit (bv. de politie) waartoe we geen toegang
   hebben, dan vraagt hij toegang aan of maakt hij een eigen dossier (beslisdocument, A2 en C5).
-- **2a. Ketentoezicht met belanghebbenden die niets met elkaar te maken hebben**: één controle levert
+- **2a. Erkenningen met belanghebbenden die niets met elkaar te maken hebben**: één controle levert
   **meerdere pv's** op, één per groep belanghebbenden die bij dezelfde vastgestelde feiten betrokken
   zijn, en dus meerdere handhavingsdossiers.
 - **Correctie na het opladen**: soort, omschrijving, datum en periode van een feit worden met een

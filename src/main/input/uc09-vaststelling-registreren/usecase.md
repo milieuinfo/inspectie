@@ -61,8 +61,10 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
 - **3a. Oordeel later**: *nog te bepalen* mag, maar het oordeel is verplicht om de controle af te sluiten
   (UC12).
 - **6a. Rechtsbrononderdeel later**: mag, maar is verplicht om de controle af te sluiten.
-- **4a. Ketentoezicht, meerdere belanghebbenden**: elke vaststelling noemt alleen de belanghebbenden die
-  bij dat feit betrokken zijn. Dat is de scheidingslijn voor het pv (UC16): wie niet bij hetzelfde feit
+- **4a. Meerdere belanghebbenden** (bv. bij een erkenning: opdrachtgever en uitvoerder, meestal met
+  een relatie, soms zonder; bij ketentoezicht de vervoerder, producent en ontvanger van één transport):
+  elke vaststelling noemt alleen de belanghebbenden die bij dat feit betrokken zijn; het systeem stelt
+  die van de vorige vaststelling voor. Dat is de scheidingslijn voor het pv (UC16): wie niet bij hetzelfde feit
   betrokken is, ontvangt elkaars pv niet.
 - **8a. In bewaring nemen** (Kaderdecreet, art. 17): de toezichthouder neemt dieren, voorwerpen,
   dragers van informatie of documenten die voor het bewijs van belang zijn in bewaring, of brengt ze op

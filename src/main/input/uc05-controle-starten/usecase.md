@@ -35,12 +35,14 @@ nakijken van de zelfcontrole gebeurt binnen een controle (UC06; B20).
 Eén van:
 - **T02 controle gepland** of **T03 controle voorbereid** of **T04 monstername voorbereid** (alleen
   terreincontrole): gegevens uit de planning en voorbereiding worden voorgevuld, ook de soort;
-- **geen**: een **ad-hoccontrole** (bv. bij toeval vastgesteld op het terrein, een vrachtwagen bij
-  ketentoezicht, of bewijsstukken bij een melding van uitvoering die meteen nagekeken worden, UC25);
+- **geen**: een **ad-hoccontrole** (bv. bij toeval vastgesteld op het terrein, een losse vrachtwagen
+  die opvalt, of bewijsstukken bij een melding van uitvoering die meteen nagekeken worden, UC25);
 - **T09 terreinwerk beëindigd**, **T10** of **T11**: een volgend terreinbezoek bij een open
-  terreincontrole (zie 1c).
+  terreincontrole (zie 1c);
+- een **geplande ketentoezichtactie** (UC02, 3a): elk transport wordt een eigen controle (hoofdscenario
+  B).
 
-## Hoofdscenario
+## Hoofdscenario A: een controle starten
 
 1. De toezichthouder kiest *registreer controle*: hij **selecteert een geplande controle** of
    **registreert een nieuwe**, bij een stamdossier.
@@ -60,6 +62,33 @@ Eén van:
    (standaard uit het stamdossier). Deze lijst is de standaard voor de vaststellingen (UC09).
 8. Het systeem opent de controle.
 
+## Hoofdscenario B: ketentoezicht, volgend transport
+
+Bij **ketentoezicht** controleert de toezichthouder een keten, typisch van afvalstoffen (producent,
+vervoerder, ontvanger of verwerker), vaak met een actie langs de weg of bij een verwerker: in korte
+tijd veel transporten, elk met een andere vervoerder en producent. De **ketentoezichtactie** (werknaam,
+beslisdocument B22) groepeert die transporten: ze is geen controle, heeft geen eigen vaststellingen of
+verslag, en draagt alleen de planningsgegevens (dag, locatie, toezichthouders, inspectietypes). **Elk
+transport is een eigen terreincontrole**, met één stamdossier, eigen vaststellingen en eigen stukken.
+
+1. De toezichthouder opent de geplande ketentoezichtactie (UC02, 3a) en kiest *volgend transport*.
+2. Het systeem maakt een nieuwe terreincontrole bij de actie, voorgevuld met de toezichthouders, de
+   inspectietypes en de locatie van de actie (of van het vorige transport); de starttijd en het begin
+   van het terreinbezoek zijn nu.
+3. De toezichthouder kiest de **vervoerder** (de onderneming, niet de chauffeur) als stamdossier, met
+   zoeken in de KBO (releaseplan, V15) of uit de vervoerders die eerder in de actie voorkwamen.
+4. Hij koppelt de **producent** en de **ontvanger of verwerker** als belanghebbenden met hun
+   hoedanigheid (standaard voor de vaststellingen, UC09). Het transportdocument inlezen om ze voor te
+   vullen is een latere uitbreiding (releaseplan, V26).
+5. Het systeem opent de controle. Liep er nog een terreinbezoek van het vorige transport, dan beëindigt
+   het systeem dat automatisch (UC10) met als eindtijd de start van dit transport; die controle blijft
+   open voor de verwerking op kantoor.
+6. Aan het einde van de actie kiest de toezichthouder *actie beëindigen*: het systeem beëindigt het
+   laatste terreinbezoek (UC10).
+
+Een losse vrachtwagen die opvalt, zonder geplande actie, is een gewone ad-hoccontrole (hoofdscenario
+A).
+
 ## Alternatieve en uitzonderingsscenario's
 
 - **Terreincontrole achteraf registreren op een pc**: de toezichthouder geeft de starttijd en de
@@ -77,15 +106,6 @@ Alleen bij een **terreincontrole**:
   terreincontrole waarvan het vorige bezoek beëindigd is (T09, T10 of T11). Het systeem
   opent een nieuw terreinbezoek met zijn eigen begin en locatie (stappen 5 en 6); de controle zelf,
   haar starttijd en wat er al aan hangt, blijven. De toestand wordt weer T05.
-- **1b. Ketentoezicht**: elke vrachtwagen of transport is een **aparte controle** (flow: "voor ons part
-  aparte controle"); belanghebbenden van verschillende stamdossiers kunnen aan één controle hangen.
-- **6a. Meerdere locaties** (bv. geurcontrole langs een route): extra locaties worden later per
-  waarneming of vaststelling gekoppeld.
-- **Bewoonde ruimte**: toegang alleen met voorafgaande schriftelijke toestemming van wie er het
-  werkelijk genot van heeft, of met een machtiging tot betreding van de politierechter (ten hoogste een
-  maand geldig), en alleen tussen 5 en 21 uur tenzij de machtiging anders bepaalt. Een bedrijfsruimte
-  met een privékarakter geldt als bewoonde ruimte. De toezichthouder koppelt de toestemming of de
-  machtiging als stuk aan de controle (Kaderdecreet, art. 18).
 - **Toezicht verhinderd**: de toezichthouder kan een vaststelling registreren (UC09) en een pv opmaken
   (Kaderdecreet, art. 9, §3 en art. 104) of een stakingsbevel bij verhindering nemen (art. 102,
   UC18).
@@ -94,18 +114,22 @@ Alleen bij een **terreincontrole**:
 
 | Eindtoestand | Volgende use case |
 |---|---|
-| **T05 controle gestart** | UC06 informatie opvragen en stukken koppelen, UC07 inspectietype afhandelen, UC08 monstername uitvoeren (terrein), UC09 vaststelling registreren |
+| **T05 controle gestart** | UC06 informatie opvragen en zelfcontrole nakijken, UC95 stuk opladen, UC07 inspectietype afhandelen, UC08 monstername uitvoeren (terrein), UC09 vaststelling registreren |
 
 ## Gegevens
 
 Controle (soort *terrein* of *administratief*, starttijd, locatie, status *open*), terreinbezoek
 (begin, locatie; alleen bij een terreincontrole, een of meer per controle), toezichthouders,
-inspectietypes, belanghebbenden met hoedanigheid, stamdossier.
+inspectietypes, belanghebbenden met hoedanigheid, stamdossier; bij ketentoezicht de
+ketentoezichtactie waartoe de controle hoort.
 
 ## Regelgeving
 
 - Kaderdecreet, art. 11 (medewerking, inlichtingen vorderen), art. 13 (identiteit opnemen), art. 15
-  (vaststellingen ter plaatse, monsters, metingen), art. 18 (betreding, bewoonde ruimtes).
+  (vaststellingen ter plaatse, monsters, metingen), art. 18 (betreding; een bewoonde ruimte, ook een
+  bedrijfsruimte met een privékarakter, alleen met voorafgaande schriftelijke toestemming of een
+  machtiging van de politierechter, tussen 5 en 21 uur). De toestemming of machtiging is een stuk bij
+  de controle (UC95): opgeladen vanuit de open controle, is ze er meteen aan gekoppeld.
 - Seveso-samenwerkingsakkoord, art. 31–33: inspecties van Seveso-inrichtingen.
 
 ## VHP
@@ -120,8 +144,10 @@ locatie", met de standaardwaarden uit de notities. Samengevoegd met de vroegere 
 *administratieve controle starten* (afspraak 11/12/2026): één manier om een controle te registreren,
 voor elke soort; de toezichthouder weet bij het plannen of hij op het terrein gaat. Terreinbezoek en
 soorten controle: [beslisdocument](../../../../analyse/beslisdocument.md), B19 en B20 (beslist op
-11/12/2026).
+11/12/2026). Ketentoezicht als eigen hoofdscenario, met een actie en een controle per transport, en
+het schrappen van de scenario's *meerdere locaties* (al per inspectietype en vaststelling, UC07 en
+UC09) en *bewoonde ruimte*: afspraak 15/12/2026.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): B21.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B21, B22.

@@ -38,6 +38,11 @@ Controle van soort *terrein*, open: T05, T06, T07 of T08.
 
 - **4a. Geen analyse, alles volledig**: de toezichthouder kan meteen doorgaan naar UC12 (controle
   afsluiten), ook nog op het terrein.
+- **1a. Automatisch bij ketentoezicht**: bij een ketentoezichtactie (UC05, hoofdscenario B) kiest de
+  toezichthouder niet zelf *einde controle op terrein*. Het systeem beëindigt het terreinbezoek van
+  een transport wanneer hij *volgend transport* kiest (eindtijd = start van het volgende transport),
+  en het laatste bij *actie beëindigen*. Stappen 2–4 gelden; het overzicht van stap 2 verschijnt niet
+  tussen twee transporten, maar wel in de werkvoorraad voor de verwerking op kantoor.
 
 ## Eindtoestanden
 

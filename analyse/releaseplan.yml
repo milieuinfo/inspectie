@@ -73,6 +73,7 @@ voorzieningen:
   - {id: V23, soort: technisch, naam: "Offline raadplegen", bron: "Gliffy"}
   - {id: V24, soort: operationeel, naam: "Bewaartermijnen en archivering", bron: "voorstel van de analyse"}
   - {id: V25, soort: technisch, naam: "Kalender van werkdagen, met de wettelijke feestdagen, voor termijnen in werkdagen", bron: "UC24; beslisdocument B17; toets van 14/12/2026", nodig_voor: [UC20, UC24]}
+  - {id: V26, soort: technisch, naam: "Transportdocument inlezen bij ketentoezicht om producent en ontvanger voor te vullen (nice to have)", bron: "UC05, hoofdscenario B; afspraak 15/12/2026"}
 
 releases:
   - release: R0
@@ -254,5 +255,6 @@ releases:
       - {v: V22}
       - {v: V23}
       - {v: V24}
+      - {v: V26}
     use_cases:
       - {uc: UC83, uitrol: iedereen}
