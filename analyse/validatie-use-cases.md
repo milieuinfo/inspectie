@@ -66,7 +66,7 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
-| UC01 Aanleiding registreren | registreert een klacht, melding, incident of een opdracht volgens planning bij een stamdossier | maakt een taak met deadline; laat een aanleiding zonder gekende bron toe | de klager hangt aan de aanleiding; of en hoe hij bij een feit belanghebbende wordt, ligt nog voor | A4, A5, A6, B1 |
+| UC01 Aanleiding registreren | registreert een klacht, melding, incident, handhavingsverzoek of een opdracht volgens planning bij een stamdossier | maakt een taak met deadline; laat een aanleiding zonder gekende bron toe | de klager hangt aan de aanleiding; of en hoe hij bij een feit belanghebbende wordt, ligt nog voor | A4, A5, A6, B1 |
 | UC02 Controle plannen | kiest dag, locatie, toezichthouders, stamdossier en inspectietypes; plant een ketentoezichtactie | stelt de inspectietypes en de openstaande actiepunten voor | plannen kan ook op eigen initiatief, zonder taak; ketentoezichtactie zonder stamdossier | B2, B18, B22 |
 | UC03 Controle voorbereiden | selecteert informatie uit het stamdossier en eerdere controles, reserveert meetapparatuur | maakt een printout en laadt de gegevens voor mobiel gebruik | informatie opvragen bij externen gebeurt bij de controle zelf (UC06), ook vóór het bezoek | B3 |
 | UC04 Monstername voorbereiden | kiest of maakt het emissiepunt, laat de analyseopdracht maken | maakt het monsternameverslag en een opvolgtaak voor het analyseverslag | — | B4, B5 |
@@ -115,6 +115,7 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 | UC27 VHP-notificatie verwerken | — | leest beslissingen, kennisgevingen en overdrachten van anderen in | — | A13 |
 | UC28 Handhavingsdossier afsluiten | de HHM bevestigt of sluit manueel, met een reden | stelt de afsluiting voor als alle feiten afgehandeld zijn | — | A3 |
 | UC29 Overdracht evalueren en bekrachtigen | aanvaardt of weigert een overdracht, maakt de bekrachtiging op | toont de termijn van veertien dagen | — | A14 |
+| UC32 Handhavingsverzoek behandelen | toetst de ontvankelijkheid, laat een controle plannen, kiest de feiten; maakt als herstelinstantie de beslissing op handhavingsverzoek op, als inspectiedienst draagt hij over of geeft hij door | toont de uiterste beslisdatum (60 dagen); maakt het maatregelendossier met het verzoek als stuk | nieuw: niet in de userflows; uit de e-learning van het VHP (15/12/2026) | A6, A14, C7 |
 | UC30 Externe beslissing registreren | registreert een dagvaarding, vonnis, beroep of akte van een ander | kijkt eerst na of het al in het VHP staat | — | — |
 | UC31 Handhavingsdossiers uit het VHP inlezen (voorstel) | — | leest vanaf release 0 alle dossiers van onze entiteit in en houdt ze bij, ook na de uitrol; leidt de provincie af uit de locatie van de feiten; maakt geen taken | nieuw (11/12/2026) | A16, A17, C9, A10 |
 
@@ -136,6 +137,7 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 | UC81 Sjabloon beheren | laadt sjablonen op, test ze en activeert een versie met een ingangsdatum | B7, A16 |
 | UC82 Inspectieformulier per inspectietype beheren | legt per inspectietype het formulier van UC07 vast | B7, A16 |
 | UC83 Keuzelijsten beheren | houdt de eigen keuzelijsten van de applicatie bij | B7, A16 |
+| UC84 Controleplan en programma's beheren (later) | houdt het controleplan (GPBV), het inspectieplan (Seveso), de programma's en de risicoklasse per exploitatie bij; de applicatie stelt de routinematige controles voor | A11, A16 |
 | UC71 Kerncijfers raadplegen | de HHM bekijkt kerncijfers over het toezicht in het datalake | B14, A16 |
 
 ## Niet na te gaan

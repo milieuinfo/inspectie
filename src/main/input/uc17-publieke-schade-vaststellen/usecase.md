@@ -51,7 +51,7 @@ maatregelendossier al en vult de herstelinstantie het verder aan.
    - de **parketten**;
    - de **rechtsbrononderdelen**;
    - de **locaties**;
-   - de **stukken**: een handhavingsverzoek, een bestuursdocument, of het **advies van de Vlaamse
+   - de **stukken**: een handhavingsverzoek (type *Handhavingsverzoek*; UC32), een bestuursdocument, of het **advies van de Vlaamse
      Herstelraad** (positief of negatief) vóór een herstelvordering. Andere stukken (bv. een
      aanmaning) horen bij een beslissing, niet bij de publieke schade (UC18).
 6. Het systeem registreert de publieke schade.

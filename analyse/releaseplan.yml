@@ -164,12 +164,13 @@ releases:
   - release: R3
     naam: Aanleiding en planning
     toelichting: >-
-      De pilot registreert klachten, meldingen en opdrachten in DBS, plant en bereidt de controle voor,
+      De pilot registreert klachten, meldingen, handhavingsverzoeken en opdrachten in DBS, plant en bereidt de controle voor,
       en start ze vanuit de aanleiding. Tot dan houdt de pilot aanleidingen en planning bij zoals nu.
     use_cases:
       - {uc: UC01, uitrol: pilot}
       - {uc: UC02, uitrol: pilot}
       - {uc: UC03, uitrol: pilot}
+      - {uc: UC32, uitrol: pilot}
       - {uc: UC71, uitrol: iedereen, deel: "kerncijfers over release 2: maatregelen en herstel"}
 
   - release: R4
@@ -239,6 +240,7 @@ releases:
       - {uc: UC29, uitrol: iedereen}
       - {uc: UC30, uitrol: iedereen}
       - {uc: UC31, uitrol: iedereen}
+      - {uc: UC32, uitrol: iedereen}
       - {uc: UC81, uitrol: iedereen}
       - {uc: UC82, uitrol: iedereen, deel: "een formulier per inspectietype"}
       - {uc: UC91, uitrol: iedereen}
@@ -258,3 +260,4 @@ releases:
       - {v: V26}
     use_cases:
       - {uc: UC83, uitrol: iedereen}
+      - {uc: UC84, uitrol: iedereen, deel: "doel voor later (beslisdocument A11): controleplan, inspectieplan en programma's voor routinematige controles in de applicatie; tot dan buiten de applicatie"}

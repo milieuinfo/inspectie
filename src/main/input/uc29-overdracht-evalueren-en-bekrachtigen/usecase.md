@@ -55,7 +55,7 @@ onze herstelinstantie (UC27).
   toezichthouder kan zelf een nieuwe beveiligingsbeslissing nemen in hetzelfde maatregelendossier
   (UC18).
 - **Na de bekrachtiging**: het maatregelendossier is van ons; verdere beslissingen volgen UC17 en UC18.
-- **Zelf overdragen** (variant; alleen als de toezichthouder in het VHP als inspectiedienst werkt of
+- **Zelf overdragen** (variant, ook voor een maatregelendossier met een handhavingsverzoek, UC32, 7a; alleen als de toezichthouder in het VHP als inspectiedienst werkt of
   een andere herstelinstantie bevoegd is, beslisdocument A14):
   1. Na de registratie van onze beveiligingsbeslissing (UC22) kiest de toezichthouder de bevoegde
      herstelinstantie en draagt het maatregelendossier over.

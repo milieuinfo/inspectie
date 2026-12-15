@@ -48,7 +48,7 @@ hieronder in de kolommen *Bereikt door* en *Begin van*.
 
 | Toestand | Betekenis | Rustpunt |
 |---|---|---|
-| **T01 aanleiding geregistreerd** | Een klacht, melding, incident of geplande opdracht staat in het stamdossier (of nog zonder stamdossier als de bron onbekend is), met een open taak |  |
+| **T01 aanleiding geregistreerd** | Een klacht, melding, incident, handhavingsverzoek of geplande opdracht staat in het stamdossier (of nog zonder stamdossier als de bron onbekend is), met een open taak |  |
 | **T02 controle gepland** | Dag, toezichthouders, stamdossier en inspectietypes vastgelegd |  |
 | **T03 controle voorbereid** | Informatie geselecteerd, printout gemaakt, meetapparatuur gereserveerd |  |
 | **T04 monstername voorbereid** | Emissiepunt, analyseopdracht, monsternamenummer en monsternameverslag klaar |  |
@@ -120,6 +120,7 @@ Op de site staan hier ook de begin- en eindtoestanden (uit elke `usecase.md`) en
 | [UC29](../src/main/input/uc29-overdracht-evalueren-en-bekrachtigen/usecase.md) | Overdracht evalueren en beslissing bekrachtigen | kantoor |
 | [UC30](../src/main/input/uc30-externe-beslissing-registreren/usecase.md) | Externe beslissing of extern stuk registreren | kantoor |
 | [UC31](../src/main/input/uc31-handhavingsdossiers-uit-vhp-inlezen/usecase.md) | Handhavingsdossiers uit het VHP inlezen (voorstel) | systeem |
+| [UC32](../src/main/input/uc32-handhavingsverzoek-behandelen/usecase.md) | Handhavingsverzoek behandelen | kantoor |
 | | **Ondersteunend** (veranderen de toestand van de keten niet; starten vanuit elke use case) | |
 | [UC91](../src/main/input/uc91-notitie-maken/usecase.md) | Notitie maken | beide |
 | [UC92](../src/main/input/uc92-taak-registreren/usecase.md) | Taak registreren | beide |
@@ -131,6 +132,7 @@ Op de site staan hier ook de begin- en eindtoestanden (uit elke `usecase.md`) en
 | [UC81](../src/main/input/uc81-sjabloon-beheren/usecase.md) | Sjabloon beheren | kantoor |
 | [UC82](../src/main/input/uc82-inspectieformulier-beheren/usecase.md) | Inspectieformulier per inspectietype beheren | kantoor |
 | [UC83](../src/main/input/uc83-keuzelijsten-beheren/usecase.md) | Keuzelijsten beheren | kantoor |
+| [UC84](../src/main/input/uc84-controleprogramma-beheren/usecase.md) | Controleplan en programma's voor routinematige controles beheren (later) | kantoor |
 | | **Rapportering** (buiten de keten; voorstel) | |
 | [UC71](../src/main/input/uc71-kerncijfers-raadplegen/usecase.md) | Kerncijfers raadplegen | kantoor |
 
@@ -194,6 +196,9 @@ flowchart TD
     UC17 -->|T23| UC30["UC30 externe beslissing registreren"]
     UC30 -->|T17| UC24
     UC30 -->|T24 beroep| UC30
+    UC01 -->|T01 handhavingsverzoek| UC32["UC32 handhavingsverzoek behandelen"]
+    UC12 -->|T12 / T13 na een verzoek| UC32
+    UC32 -->|T23| UC18
     UC28 -->|T26| EINDE(("einde"))
     UC12 -->|T12 geen verslag| EINDE
     style ADHOC fill:#f8b622,stroke:#2E5C8A,color:#000

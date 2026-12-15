@@ -11,7 +11,7 @@ start: true
 | Context | kantoor |
 | Primaire actor | toezichthouder (TH1) |
 | Andere actoren | HHM (wijst toe) |
-| Trigger | een klacht, melding of incident komt binnen, of een controle staat op de jaarplanning |
+| Trigger | een klacht, melding, incident of handhavingsverzoek komt binnen, of een controle staat op de jaarplanning |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
 
@@ -26,8 +26,9 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 
 ## Hoofdscenario
 
-1. De toezichthouder kiest het soort aanleiding: **volgens planning** (op basis van voorgeschiedenis),
-   **klacht**, **melding** of **incident**. Of de controle die eruit volgt routinematig (proactief) of
+1. De toezichthouder kiest het soort aanleiding: **volgens planning** (op basis van voorgeschiedenis,
+   of van een programma voor routinematige controles, dat later in de applicatie komt: UC84),
+   **klacht**, **melding**, **incident** of **handhavingsverzoek** (zie *1a*). Of de controle die eruit volgt routinematig (proactief) of
    niet-routinematig (reactief) is, leidt het systeem later af uit de aanleidingen van de controle.
 2. Hij zoekt het **stamdossier** op rechtspersoon (ondernemingsnummer), natuurlijke persoon of
    perceel. Bestaat het niet, dan maakt hij het aan (zie *alternatieven*).
@@ -39,6 +40,14 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 
 ## Alternatieve en uitzonderingsscenario's
 
+- **1a. Handhavingsverzoek** (Kaderdecreet, art. 96): het komt met een beveiligde zending binnen
+  (Omgevingshandhavingsbesluit, art. 13, §1). De toezichthouder registreert ook de datum van
+  kennisgeving van het verzoek en de verzoeker. Is hij herstelinstantie (beslisdocument, A14), dan
+  legt het systeem de uiterste beslisdatum vast, 60 dagen na de kennisgeving (Omgevingshandhavingsbesluit,
+  art. 13, §3), en bewaakt UC24 ze; de beslissing over de ontvankelijkheid en de inwilliging is een
+  beslissing over publieke schade (UC18). Is hij geen herstelinstantie, dan is het verzoek een
+  aanleiding die tot een controle kan leiden; de beslissing ligt bij de bevoegde herstelinstantie.
+  Het verdere verloop, tot de beslissing, is UC32.
 - **2a. Geen stamdossier**: bv. een lozing zonder vergunning of een natuurlijke persoon. De
   toezichthouder maakt een nieuw stamdossier voor de rechtspersoon, natuurlijke persoon of het perceel.
 - **2b. Bron onbekend** (bv. een geurklacht zonder gekende bron): de aanleiding wordt zonder
@@ -53,17 +62,19 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 
 | Eindtoestand | Volgende use case |
 |---|---|
-| **T01 aanleiding geregistreerd** (met open taak) | UC02 controle plannen |
+| **T01 aanleiding geregistreerd** (met open taak) | UC02 controle plannen; bij een handhavingsverzoek UC32 |
 
 ## Gegevens
 
-Aanleiding (soort, datum, omschrijving), stamdossier, belanghebbende (klager), locatie, stuk, taak.
+Aanleiding (soort, datum, omschrijving; bij een handhavingsverzoek de datum van kennisgeving en de uiterste beslisdatum), stamdossier, belanghebbende (klager), locatie, stuk, taak.
 
 ## Regelgeving
 
 - Kaderdecreet Vlaamse Handhaving, art. 96: *handhavingsverzoek* door derden die rechtstreeks in hun
-  belangen geraakt worden. Een handhavingsverzoek is een bijzondere aanleiding; de beslissing erop
-  is een beslissing over publieke schade (UC18).
+  belangen geraakt worden. Een handhavingsverzoek is een soort aanleiding (beslisdocument, A6); de
+  beslissing erop is een beslissing over publieke schade (UC18).
+- Omgevingshandhavingsbesluit, art. 13, §3: de beslissing over een handhavingsverzoek bereikt de
+  verzoeker uiterlijk 60 dagen na de kennisgeving van het verzoek.
 - Omgevingshandhavingsbesluit, bijlage 5: controleplan voor GPBV-installaties (routinematige controle, aanleiding volgens planning).
 
 ## VHP
@@ -78,4 +89,4 @@ een afspraak van 9/12/2026.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, A5 (de klager), A6, B1.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, A5 (de klager), A14 (wie beslist over een handhavingsverzoek), B1.

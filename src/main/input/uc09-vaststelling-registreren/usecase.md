@@ -76,6 +76,11 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
    voorwaarde als tekst (beslisdocument, C6 en D5). Bij een vaststelling op een actiepunt is het
    rechtsbrononderdeel van het feit (of van de eerdere vaststelling) waaruit het actiepunt volgt de
    standaard.
+   Bij een feit over een GPBV-installatie of een Seveso-inrichting duidt hij aan of het een **ernstige
+   schending** van de milieuvoorwaarden is (Seveso: een *belangrijk geval van niet-naleving*). Dat is
+   een kenmerk van het feit, geen oordeel; UC24 maakt er een opvolgtaak uit voor een bezoek binnen zes
+   maanden (Omgevingshandhavingsbesluit, bijlage 5, art. 4; Seveso-samenwerkingsakkoord, art. 33, §8;
+   beslisdocument A11).
 7. Hij koppelt minstens één **locatie** (verplicht; standaard de locatie van het object, anders die van
    de controle; desnoods *niet gespecificeerd* met alleen de gemeente). Het VHP eist geen
    locatie, maar zonder locatie valt een feit buiten de filter op provincie (UC96) en buiten het
@@ -144,7 +149,7 @@ worden **zolang de controle niet afgesloten is**, op het terrein of op kantoor (
 Vaststelling (omschrijving, oordeel of nog geen, tijdstip, toezichthouder, controle, 0..n waarnemingen
 uit UC07, belanghebbenden met hoedanigheden (zonder VHP-rol), locatie (identificator uit het
 basisregister of niet-gespecificeerd), stukken, bij een dreigende schending optioneel een
-rechtsbrononderdeel). Vastgesteld feit (nieuw of bestaand; soort, eventueel de eerdere vaststelling met dreigende schending,
+rechtsbrononderdeel). Vastgesteld feit (nieuw of bestaand; soort, bij GPBV of Seveso het kenmerk *ernstige schending*, eventueel de eerdere vaststelling met dreigende schending,
 belanghebbenden met VHP-rol en hoedanigheden, rechtsbrononderdeel (ELI én Vlaamse Codex document en
 artikel), vastgelegd ja/nee). Actiepunt (status, datum afsluiting, opvolgend actiepunt).
 

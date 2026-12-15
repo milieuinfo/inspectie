@@ -60,7 +60,7 @@ als bijlage bij het pv (VHP-training *invoeren van maatregelen*, dia 79; beslisd
 | herstelprocedure (start) | het voornemen om herstel bestuurlijk op te leggen, met beveiligde zending aan de vermoedelijke overtreder | art. 53 |
 | publieke herstelvordering | herstel vorderen bij de rechter; met een kennisgeving vanuit het maatregelendossier aan het parket, samen met het advies van de Vlaamse Herstelraad als dat bij de publieke schade staat (UC17) | art. 56 |
 | dagvaarding (burgerlijk) | de herstelinstantie dagvaardt zelf; een strafrechtelijke dagvaarding van het parket is een extern stuk (UC30) | art. 56 |
-| beslissing op handhavingsverzoek | antwoord op een verzoek van een derde (UC01) | art. 96 |
+| beslissing op handhavingsverzoek | antwoord op een verzoek van een derde (UC32), met de verzoeker als adressant; alleen een herstelinstantie | art. 96 |
 
 De gerechtelijke herstel- en beveiligingsbeslissing, de beroepsbeslissing en de akte van art. 85, §4
 neemt een ander (rechter, beroepsinstantie, notaris): de herstelinstantie registreert ze in UC30.

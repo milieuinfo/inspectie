@@ -28,6 +28,16 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
   binnen 4 maanden openbaar (UC12, UC13; Omgevingshandhavingsbesluit, bijlage 5, art. 7);
 - **T24 vervolgstap geregistreerd**: een termijn verlengd in een schriftelijke overeenkomst (UC26);
 - een gevraagde informatie met termijn (UC06), een herstelprocedure (beslissing binnen 180 dagen, art. 54);
+- een handhavingsverzoek (UC01, 1a; UC32): de beslissing bereikt de verzoeker uiterlijk 60 dagen na de
+  kennisgeving van het verzoek (Omgevingshandhavingsbesluit, art. 13, §3), alleen als de toezichthouder
+  herstelinstantie is (beslisdocument, A6 en A14); een verzoek tot regularisatie van een handhavingsverzoek:
+  de verzoeker regulariseert binnen 7 dagen na de kennisgeving (Omgevingshandhavingsbesluit, art. 13, §2;
+  UC32, 3a);
+- een vastgesteld feit met het kenmerk *ernstige schending* (UC09): een bijkomend bezoek ter plaatse
+  binnen zes maanden (Omgevingshandhavingsbesluit, bijlage 5, art. 4; Seveso-samenwerkingsakkoord,
+  art. 33, §8; beslisdocument A11);
+- een controle van een Seveso-inrichting: de conclusies en de noodzakelijke corrigerende acties binnen
+  vier maanden aan de exploitant (Seveso-samenwerkingsakkoord, art. 33, §7);
 - een beveiligingsbeslissing van een toezichthouder die een herstelinstantie moet bekrachtigen (binnen
   veertien dagen, art. 67, §2), een ontvangen of eigen overdracht (UC29), een bekrachtigingsbeslissing
   (afschrift aan de adressanten binnen twee werkdagen);
@@ -65,6 +75,7 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
    | aanmaning, herstelschikking | opvolgcontrole (UC02); daarna herstelprocedure (UC18) |
    | beveiligings- of herstelbeslissing | opvolgcontrole (UC02); de uitvoerbaar gewaarmerkte titel bezorgen aan de gerechtsdeurwaarder, ook voor de inning van een verbeurde dwangsom (UC26); ambtshalve uitvoering (art. 71) |
    | raadgeving, controleverslag, intern | opvolgcontrole (UC02) |
+   | ernstige schending (UC09) | opvolgcontrole binnen zes maanden (UC02) |
 
 5. Bij een **melding van uitvoering** (T22): een opvolgtaak om de uitvoering te controleren (UC02, of
    meteen een administratieve controle starten, UC05).
@@ -73,7 +84,8 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
    het betrokken spoor gesloten; zijn beide sporen gesloten, dan is het feit afgehandeld (T25;
    beslisdocument, A3 en A11).
 7. Na de kennisgeving van een beslissing toont het systeem tot wanneer **beroep** mogelijk is (45 dagen,
-   art. 102/2), ter informatie: er volgt geen taak.
+   art. 102/2; tegen een bestuurlijke herstelbeslissing 20 dagen bij de Vlaamse minister,
+   Omgevingshandhavingsbesluit, art. 14), ter informatie: er volgt geen taak.
 
 ## Alternatieve en uitzonderingsscenario's
 
@@ -106,6 +118,13 @@ art. 67, §1 (bevestiging binnen vijf werkdagen) en §2 (bekrachtiging binnen ve
 binnen twee werkdagen), art. 70, §3 en §4 (termijnen en dwangsom van een uitvoerbaar gewaarmerkte
 beslissing lopen vanaf de dag na de betekening; bij een mondelinge beslissing vanaf het uitspreken),
 art. 72 (melding van uitvoering), art. 102/2 (beroep binnen 45 dagen).
+Omgevingshandhavingsbesluit, art. 13, §2 (regularisatie van een handhavingsverzoek binnen 7 dagen) en §3
+(beslissing op een handhavingsverzoek binnen zestig dagen),
+art. 14 (beroep tegen een bestuurlijke herstelbeslissing binnen twintig dagen), bijlage 5, art. 4
+(bijkomend bezoek binnen zes maanden na een ernstige schending) en art. 7 (verslag). Seveso-
+samenwerkingsakkoord, art. 33, §7 (conclusies binnen vier maanden) en §8 (aanvullende controle binnen
+zes maanden). Een wettelijke termijn is in de applicatie een regel met een startgebeurtenis, een duur
+en een rechtsgrond (beslisdocument A11).
 
 ## VHP
 
