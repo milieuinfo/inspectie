@@ -41,7 +41,7 @@ hieronder > userflows.
 | A2 | Voortdurende inbreuk en correcties | beslist | business |
 | A3 | Afsluiten van een handhavingsdossier | beslist (08/12/2026, 09/12/2026 en 16/12/2026) | business |
 | A4 | Stamdossier: waaraan hangt het? | uitgesteld | business |
-| A5 | Hoedanigheid en de klager | deels beslist | business |
+| A5 | Hoedanigheid en de klager | beslist (08/12/2026, 10/12/2026 en 16/12/2026) | business |
 | A6 | Handhavingsverzoek als aanleiding | beslist (15/12/2026); het voorbehoud van A14 is opgeheven op 16/12/2026; eigen use case UC32 | business |
 | A7 | Controleverslag: opmaken, opladen, GPBV-verslag | beslist | business |
 | A8 | Ondertekening per soort bestuursdocument | beslist | business |
@@ -231,21 +231,32 @@ hieronder > userflows.
     die …"), niet als persoon. *Vermoedelijke overtreder* en *andere belanghebbende* worden als rol
     gedefinieerd ("rol van een belanghebbende die …"). *Eigenaar* komt onder *houder van een recht
     op het goed*.
-  - De **klager** blijft in de applicatie (bij de aanleiding) en gaat niet als belanghebbende naar
-    het VHP, tenzij hij zelf bij een feit betrokken is.
+  - De **klager** blijft in DBS, bij de aanleiding (UC01), en gaat niet naar het VHP. Is hij zelf bij
+    een feit betrokken (bv. als eigenaar of vermoedelijke overtreder), dan gaat hij als belanghebbende
+    met die rol en hoedanigheid, nooit als *klager*. Een verzoeker bij een handhavingsverzoek is wel een
+    partij (UC32). In DBS ziet iedereen van de entiteit de klager, zoals de rest van het dossier, en de
+    raadpleging wordt gelogd (A17); DBS zet hem nooit uit zichzelf in een bestuursdocument (16/12/2026).
+  - In de thesaurus is *klager* geen hoedanigheid meer, maar de persoon of organisatie die een klacht
+    indient (16/12/2026).
 - **Waarom.** Nu staan eigenaar, klager en de andere *onder* de VHP-rol *andere belanghebbende*: een
   eigenaar die zelf vermoedelijk overtreder is, verliest dan zijn hoedanigheid. Een klager als andere
-  belanghebbende zou zijn identiteit in het VHP zetten, zichtbaar voor alle partijen.
+  belanghebbende zou zijn identiteit in het VHP zetten, zichtbaar voor alle partijen, ook de
+  overtreder; het VHP heeft hem niet nodig om een feit of maatregel te behandelen (AVG, art. 5, lid 1,
+  c: minimale gegevensverwerking). Het VHP kent geen rol *klager* of *melder*; het Kaderdecreet zegt
+  niets over de vertrouwelijkheid van een klager.
 - **Afgewezen alternatief.** *Alle hoedanigheden als rol definiëren* ("rol van een belanghebbende
   die …", eerste voorstel): dat mengt opnieuw rol en hoedanigheid, die op 08/12/2026 apart gehouden
-  zijn.
+  zijn. *De klager altijd als andere belanghebbende naar het VHP*, of *per geval*: zijn identiteit
+  wordt zichtbaar voor de overtreder. *Inzage in de klager alleen voor wie de aanleiding behandelt en
+  de HHM*: wijkt af van A17 zonder reden die de business kent.
 - **Gevolg.** Vervangt de beslissing van 03/12/2026 over hoedanigheden (E). Definities in de
-  thesaurus aanpassen (D6).
-- **Bron.** Review 07/12/2026, A3; bespreeklijst thesaurus 08/12/2026, punten 14–18.
+  thesaurus aanpassen (D6); *klager* herdefinieerd (16/12/2026). UC01.
+- **Bron.** Review 07/12/2026, A3; bespreeklijst thesaurus 08/12/2026, punten 14–18; bespreking van
+  16/12/2026 (de klager).
 - **Status:** de eerste bullet is beslist op 08/12/2026: de belanghebbende is de persoon of
   organisatie; de VHP-rol is per feit precies één waarde uit de VHP-lijst, zonder eigen lijst; de
   hoedanigheid is een eigen lijst met 0..n waarden per betrokkenheid, ook bij een vermoedelijke
-  overtreder. De definities zijn beslist op 10/12/2026 (D6). De klager blijft een voorstel.
+  overtreder. De definities zijn beslist op 10/12/2026 (D6). De klager is beslist op 16/12/2026.
 
 ### A6. Handhavingsverzoek als aanleiding
 
@@ -1098,6 +1109,7 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | Datum | Beslissing |
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
+| 16/12/2026 | De klager blijft in DBS bij de aanleiding en gaat niet naar het VHP, tenzij hij zelf bij een feit betrokken is (dan met die rol en hoedanigheid); iedereen van de entiteit ziet hem, gelogd; in de thesaurus is *klager* geen hoedanigheid meer (A5). |
 | 16/12/2026 | De behandelaar van het dossier bevestigt het voorstel tot afsluiten of sluit manueel af, met een reden; de HHM krijgt een melding. De HHM kan een gesloten dossier heropenen, met een reden. Een beslissing op een gesloten dossier geeft een taak aan de behandelaar; het dossier blijft gesloten (A3). |
 | 16/12/2026 | Een schriftelijke raadgeving opladen in het VHP is optioneel, als los stuk zonder handhavingsdossier, en staat in DBS standaard aan (A1). Een controleverslag opladen staat standaard uit, behalve voor een verplicht verslag zoals het GPBV-verslag (A7). |
 | 16/12/2026 | DBS ondersteunt elke soort maatregel en beslissing die het VHP kent voor een toezichthouder of herstelinstantie, behalve het VHP-domein (sanctie, kennisgeving, recidive). A12 ingetrokken: de regels over de beveiliging door de toezichthouder volgen uit het Kaderdecreet; een beveiligingsmaatregel zonder schending (DABM, art. 16.1.4) blijft buiten scope tot C4 beantwoord is. |

@@ -33,7 +33,9 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 2. Hij zoekt het **stamdossier** op rechtspersoon (ondernemingsnummer), natuurlijke persoon of
    perceel. Bestaat het niet, dan maakt hij het aan (zie *alternatieven*).
 3. Hij registreert de gegevens van de aanleiding: datum van ontvangst, omschrijving, melder of klager
-   (persoon of organisatie; of en hoe die bij een feit belanghebbende wordt: beslisdocument, A5), locatie, eventuele stukken (mail, foto).
+   (persoon of organisatie), locatie, eventuele stukken (mail, foto). De klager blijft bij de aanleiding
+   en gaat niet naar het VHP; is hij zelf bij een feit betrokken, dan wordt hij daar belanghebbende met
+   die rol en hoedanigheid (beslisdocument, A5).
 4. Hij duidt de inspectietypes aan die vermoedelijk nodig zijn (optioneel).
 5. Het systeem maakt een **taak** (UC92) aan de aanleiding en, als dat er is, het stamdossier, met deadline en
    prioriteit, toegewezen aan een toezichthouder.
@@ -66,7 +68,7 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 
 ## Gegevens
 
-Aanleiding (soort, datum, omschrijving; bij een handhavingsverzoek de datum van kennisgeving en de uiterste beslisdatum), stamdossier, belanghebbende (klager), locatie, stuk, taak.
+Aanleiding (soort, datum, omschrijving; bij een handhavingsverzoek de datum van kennisgeving en de uiterste beslisdatum), stamdossier, klager of melder (persoon of organisatie; niet naar het VHP), locatie, stuk, taak.
 
 ## Regelgeving
 
@@ -89,4 +91,4 @@ een afspraak van 9/12/2026.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, A5 (de klager), B1.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, B1.

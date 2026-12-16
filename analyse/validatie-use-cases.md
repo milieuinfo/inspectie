@@ -66,7 +66,7 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
-| UC01 Aanleiding registreren | registreert een klacht, melding, incident, handhavingsverzoek of een opdracht volgens planning bij een stamdossier | maakt een taak met deadline; laat een aanleiding zonder gekende bron toe | de klager hangt aan de aanleiding; of en hoe hij bij een feit belanghebbende wordt, ligt nog voor | A4, A5, A6, B1 |
+| UC01 Aanleiding registreren | registreert een klacht, melding, incident, handhavingsverzoek of een opdracht volgens planning bij een stamdossier | maakt een taak met deadline; laat een aanleiding zonder gekende bron toe | de klager hangt aan de aanleiding en gaat niet naar het VHP, tenzij hij zelf bij een feit betrokken is | A4, A5, A6, B1 |
 | UC02 Controle plannen | kiest dag, locatie, toezichthouders, stamdossier en inspectietypes; plant een ketentoezichtactie | stelt de inspectietypes en de openstaande actiepunten voor | plannen kan ook op eigen initiatief, zonder taak; ketentoezichtactie zonder stamdossier | B2, B18, B22 |
 | UC03 Controle voorbereiden | selecteert informatie uit het stamdossier en eerdere controles, reserveert meetapparatuur | maakt een printout en laadt de gegevens voor mobiel gebruik | informatie opvragen bij externen gebeurt bij de controle zelf (UC06), ook vóór het bezoek | B3 |
 | UC04 Monstername voorbereiden | kiest of maakt het emissiepunt, laat de analyseopdracht maken | maakt het monsternameverslag en een opvolgtaak voor het analyseverslag | — | B4, B5 |
