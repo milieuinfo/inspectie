@@ -37,7 +37,7 @@ hieronder > userflows.
 
 | Punt | Onderwerp | Status | Voor wie |
 |---|---|---|---|
-| A1 | Begin van een handhavingsdossier; dreigende schending en raadgeving | beslist, behalve de raadgeving naar het VHP | business |
+| A1 | Begin van een handhavingsdossier; dreigende schending en raadgeving | beslist (08/12/2026 en 16/12/2026) | business |
 | A2 | Voortdurende inbreuk en correcties | beslist | business |
 | A3 | Afsluiten van een handhavingsdossier | deels beslist | business |
 | A4 | Stamdossier: waaraan hangt het? | uitgesteld | business |
@@ -80,11 +80,13 @@ hieronder > userflows.
     naar het VHP. Definitie (afgeleid): "toestand of gedraging waarbij een normschending, inbreuk of
     misdrijf dreigt, zonder dat ze al gepleegd is". Bij de vaststelling (UC09) blijft ze een mogelijk
     oordeel.
-  - Een **schriftelijke raadgeving** gaat als los stuk naar het VHP (art. 4, §1, 1°), zonder
-    handhavingsdossier, zoals het controleverslag (UC14). Voor milieu en ruimtelijke ordening is de
-    elektronische opmaak van raadgevingen niet verplicht (Aansluitersbesluit, art. 1): het opladen is
-    dus een keuze, geen plicht. De dreigende schending zelf gaat niet naar
-    het VHP (beslist); de vraag is alleen of het stuk *raadgeving* er als los stuk heen gaat.
+  - Een **schriftelijke raadgeving** naar het VHP opladen is **optioneel**: de toezichthouder beslist
+    per raadgeving, zoals bij het controleverslag (A7). Wordt ze opgeladen, dan als los stuk
+    (`SCHRIFTELIJKE_RAADGEVING`), zonder handhavingsdossier (UC14). In DBS staat opladen **standaard
+    aan**: een opgeladen raadgeving toont later in het VHP dat er al gewaarschuwd werd, bv. als er toch
+    een pv volgt. Voor milieu en ruimtelijke ordening is de elektronische opmaak van raadgevingen niet
+    verplicht (Aansluitersbesluit, art. 1): het opladen is een keuze, geen plicht. De dreigende
+    schending zelf gaat niet naar het VHP.
 - **Waarom.** Het Kaderdecreet laat een waarschuwing *in de plaats van* een pv: "alleen een
   proces-verbaal of verslag van vaststelling […] als de termijn tot regularisatie […] wordt genegeerd"
   (art. 10, §2). Met "één dossier per aanvankelijk pv" heeft een schending die met een waarschuwing
@@ -100,9 +102,8 @@ hieronder > userflows.
   *dreigende schending*. Het voorstel om *raadgeving*, *waarschuwing* en *aanmaning* begrippen te
   maken en de definitie van *bestuursdocument* aan te passen: zie D1 (beslist op 10/12/2026).
 - **Bron.** Use cases, *Naar het beslisdocument* 1; UC14; review 07/12/2026, A1; bespreeklijst
-  thesaurus 08/12/2026, K3 en punten 5–6.
-- **Status:** beslist op 08/12/2026, behalve de schriftelijke raadgeving als los stuk naar het VHP:
-  die blijft een voorstel.
+  thesaurus 08/12/2026, K3 en punten 5–6; bespreking van 16/12/2026 (raadgeving naar het VHP).
+- **Status:** beslist op 08/12/2026; de schriftelijke raadgeving naar het VHP beslist op 16/12/2026.
 
 ### A2. Voortdurende inbreuk en correcties
 
@@ -278,7 +279,9 @@ hieronder > userflows.
 - **Vraag.** Wanneer wordt een controleverslag opgemaakt en opgeladen, en wie beslist dat?
 - **Voorstel.**
   - Opmaken en opladen zijn **optioneel**; de toezichthouder (TH1) beslist. Een opgeladen
-    controleverslag is een los stuk, zonder handhavingsdossier.
+    controleverslag is een los stuk, zonder handhavingsdossier. In DBS staat opladen **standaard uit**,
+    behalve voor een verslag dat we verplicht moeten bezorgen, zoals het GPBV-verslag hieronder: daar
+    staat het standaard aan (16/12/2026).
   - Uitzondering: na **elk bezoek aan een GPBV-installatie** is een verslag verplicht, ook als er een
     pv volgt, binnen 60 dagen aan de exploitant en binnen 4 maanden openbaar
     (Omgevingshandhavingsbesluit, bijlage 5, art. 7). De applicatie maakt daarvoor een taak met
@@ -289,7 +292,8 @@ hieronder > userflows.
 - **Gevolg.** Wijzigt de beslissing van 02/12/2026 (E, 02/12/2026, *normschending … naleving*: naleving
   alleen in het controleverslag, dat niet werd doorgegeven). UC13 aanpassen.
 - **Bron.** Use cases, *Naar het beslisdocument* 2; UC13; review 07/12/2026, B7.
-- **Status:** beslist op 09/12/2026 (afspraak met de business, UC13).
+- **Status:** beslist op 09/12/2026 (afspraak met de business, UC13); de standaard voor het opladen
+  beslist op 16/12/2026.
 
 ### A8. Ondertekening per soort bestuursdocument
 
@@ -1082,6 +1086,7 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | Datum | Beslissing |
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
+| 16/12/2026 | Een schriftelijke raadgeving opladen in het VHP is optioneel, als los stuk zonder handhavingsdossier, en staat in DBS standaard aan (A1). Een controleverslag opladen staat standaard uit, behalve voor een verplicht verslag zoals het GPBV-verslag (A7). |
 | 16/12/2026 | DBS ondersteunt elke soort maatregel en beslissing die het VHP kent voor een toezichthouder of herstelinstantie, behalve het VHP-domein (sanctie, kennisgeving, recidive). A12 ingetrokken: de regels over de beveiliging door de toezichthouder volgen uit het Kaderdecreet; een beveiligingsmaatregel zonder schending (DABM, art. 16.1.4) blijft buiten scope tot C4 beantwoord is. |
 | 16/12/2026 | Geen migratie bij de start; een migratie is optioneel en komt, als ze er komt, helemaal op het einde van het project (V27); UC02 en UC03 tonen geen historiek van vóór DBS. Wat gemigreerd of gearchiveerd wordt, volgt bij de uitfasering (A18). |
 | 16/12/2026 | Iedereen van onze entiteit ziet alle handhavingsdossiers in DBS, ook van andere provincies en entiteiten en die buiten DBS geregistreerd werden; de logging (wat, wie de log inkijkt, bewaartermijn) gaat als voorstel naar de functionaris voor gegevensbescherming (A17). |

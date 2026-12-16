@@ -88,8 +88,8 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
-| UC13 Controleverslag opmaken | maakt een verslag van een controle | neemt de gegevens uit de controle over | optioneel, behalve bij GPBV-installaties; opladen in het VHP is optioneel | A7 |
-| UC14 Schriftelijke raadgeving opmaken | richt een raadgeving bij een dreigende schending | — | een dreigende schending gaat niet naar het VHP | A1 |
+| UC13 Controleverslag opmaken | maakt een verslag van een controle | neemt de gegevens uit de controle over | optioneel, behalve bij GPBV-installaties; opladen in het VHP is optioneel, standaard uit (aan bij een GPBV-verslag) | A7 |
+| UC14 Schriftelijke raadgeving opmaken | richt een raadgeving bij een dreigende schending | — | een dreigende schending gaat niet naar het VHP; de raadgeving opladen is optioneel, standaard aan | A1 |
 | UC15 Waarschuwing opmaken | richt een waarschuwing met actiepunten en termijnen | geeft een waarschuwingsnummer; de waarschuwing opent een handhavingsdossier | wordt de termijn genegeerd, dan volgt het pv in hetzelfde dossier | A1, B9 |
 | UC16 Pv of verslag van vaststelling opmaken | selecteert vaststellingen en stukken | geeft het pv-nummer, kiest pv of verslag van vaststelling, controleert de VHP-velden | een navolgend stuk bevat nooit nieuwe feiten | A1, A2, A10, B10 |
 | UC17 Publieke schade vaststellen | beschrijft de publieke schade in een maatregelendossier | neemt gegevens uit de feiten over | feiten mogen uit meerdere handhavingsdossiers komen | — |
