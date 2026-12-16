@@ -43,7 +43,7 @@ De toets bracht deze aanvullingen, die de business best ook bekijkt:
 | UC18 | Bij een beveiligingsbeslissing vraagt het VHP ook of er verzegeld werd en of de beslissing mondeling genomen werd; bij een beslissing op een handhavingsverzoek of het verzoek ontvankelijk is | API van het VHP; Kaderdecreet, art. 63, §4 en 67, §1 |
 | UC21 | Ook de bekrachtigingsbeslissing (TH1, dan HHM) en de uitvoerbaar gewaarmerkte beslissing (wie de beslissing nam) staan in de tabel van ondertekenaars | beslisdocument A8; Kaderdecreet, art. 70 |
 | UC24 | Een termijn loopt vanaf de dag na de kennisgeving; bij een aangetekende zending vanaf de dag na de derde werkdag na de afgifte | Kaderdecreet, art. 7 |
-| UC17 | De aanname dat elke inspecteur herstelinstantie is, staat ter bevestiging | beslisdocument A14 |
+| UC17, UC18, UC29 | De dienst is herstelinstantie; DBS houdt niet bij wie persoonlijk bevoegd is. Bij een beveiligingsbeslissing stelt DBS een bekrachtiging voor; wie beslist, wijst ze toe aan de collega die bekrachtigt (binnen 14 dagen) | Kaderdecreet, art. 67, §2; beslisdocument A14 |
 
 Daarnaast zijn de begin- en eindtoestanden van de use cases en het overzicht in
 [use cases](use-cases.md) gelijkgetrokken.
@@ -92,8 +92,8 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 | UC14 Schriftelijke raadgeving opmaken | richt een raadgeving bij een dreigende schending | — | een dreigende schending gaat niet naar het VHP | A1 |
 | UC15 Waarschuwing opmaken | richt een waarschuwing met actiepunten en termijnen | geeft een waarschuwingsnummer; de waarschuwing opent een handhavingsdossier | wordt de termijn genegeerd, dan volgt het pv in hetzelfde dossier | A1, B9 |
 | UC16 Pv of verslag van vaststelling opmaken | selecteert vaststellingen en stukken | geeft het pv-nummer, kiest pv of verslag van vaststelling, controleert de VHP-velden | een navolgend stuk bevat nooit nieuwe feiten | A1, A2, A10, B10 |
-| UC17 Publieke schade vaststellen | beschrijft de publieke schade in een maatregelendossier | neemt gegevens uit de feiten over | feiten mogen uit meerdere handhavingsdossiers komen | A14 |
-| UC18 Beslissing over publieke schade opmaken | kiest de soort beslissing en het instrument, formuleert de maatregelen | vult de standaardwaarden van het instrument in | maatregelen staan altijd in een eigen beslissing | A12, A14, B11 |
+| UC17 Publieke schade vaststellen | beschrijft de publieke schade in een maatregelendossier | neemt gegevens uit de feiten over | feiten mogen uit meerdere handhavingsdossiers komen | — |
+| UC18 Beslissing over publieke schade opmaken | kiest de soort beslissing en het instrument, formuleert de maatregelen | vult de standaardwaarden van het instrument in | maatregelen staan altijd in een eigen beslissing; bij een beveiligingsbeslissing de vraag *bekrachtiging nodig?* | — |
 | UC19 Herstelbeslissing nemen | registreert verweer en hoorzitting, neemt de herstelbeslissing | maakt een hersteldossier per adressant | — | — |
 
 ## 4. Documentketen
@@ -109,13 +109,13 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 
 | Use case | Wat de gebruiker doet | Wat de applicatie doet | Afwijking van de userflow | Beslispunten |
 |---|---|---|---|---|
-| UC24 Termijnen bewaken | — | bepaalt de datum van kennisgeving, berekent einddatums, toont naderende termijnen, maakt opvolgtaken, bewaakt verval en verjaring | — | A3, A11, A14, B12, B15, B17, C11 |
+| UC24 Termijnen bewaken | — | bepaalt de datum van kennisgeving, berekent einddatums, toont naderende termijnen, maakt opvolgtaken, bewaakt verval en verjaring | — | A3, A11, B12, B15, B17, C11 |
 | UC25 Melding van uitvoering registreren | registreert de melding en de bewijsstukken | maakt een opvolgtaak | — | B13 |
 | UC26 Vervolgstap registreren | registreert attest, verlenging, beroep of opheffing; bezorgt een niet uitgevoerde beslissing aan de gerechtsdeurwaarder | geeft de vervolgstap door aan het VHP | — | A15, C8 |
 | UC27 VHP-notificatie verwerken | — | leest beslissingen, kennisgevingen en overdrachten van anderen in | — | A13 |
 | UC28 Handhavingsdossier afsluiten | de HHM bevestigt of sluit manueel, met een reden | stelt de afsluiting voor als alle feiten afgehandeld zijn | — | A3 |
-| UC29 Overdracht evalueren en bekrachtigen | aanvaardt of weigert een overdracht, maakt de bekrachtiging op | toont de termijn van veertien dagen | — | A14 |
-| UC32 Handhavingsverzoek behandelen | toetst de ontvankelijkheid, laat een controle plannen, kiest de feiten; maakt als herstelinstantie de beslissing op handhavingsverzoek op, als inspectiedienst draagt hij over of geeft hij door | toont de uiterste beslisdatum (60 dagen); maakt het maatregelendossier met het verzoek als stuk | nieuw: niet in de userflows; uit de e-learning van het VHP (15/12/2026) | A6, A14, C7 |
+| UC29 Overdracht evalueren en bekrachtigen | aanvaardt of weigert een overdracht; bekrachtigt een overgedragen of een eigen beveiligingsbeslissing die hem werd toegewezen | toont de termijn van veertien dagen, signaleert op dag 10, toont *mogelijk vervallen* na dag 14 | — | — |
+| UC32 Handhavingsverzoek behandelen | toetst de ontvankelijkheid, laat een controle plannen, kiest de feiten; maakt de beslissing op handhavingsverzoek op, of wijst ze toe aan een bevoegde collega; draagt over als een andere herstelinstantie bevoegd is | toont de uiterste beslisdatum (60 dagen); maakt het maatregelendossier met het verzoek als stuk | nieuw: niet in de userflows; uit de e-learning van het VHP (15/12/2026) | C7 |
 | UC30 Externe beslissing registreren | registreert een dagvaarding, vonnis, beroep of akte van een ander | kijkt eerst na of het al in het VHP staat | — | — |
 | UC31 Handhavingsdossiers uit het VHP inlezen (voorstel) | — | leest vanaf release 0 alle dossiers van onze entiteit in en houdt ze bij, ook na de uitrol; leidt de provincie af uit de locatie van de feiten; maakt geen taken | nieuw (11/12/2026) | A16, A17, C9, A10 |
 

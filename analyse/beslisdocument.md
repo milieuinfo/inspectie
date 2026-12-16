@@ -21,6 +21,7 @@ heeft.
 | *deels beslist* | een deel is bevestigd; de statusregel zegt welk deel |
 | *uitgesteld* | besproken, de keuze volgt later |
 | *beantwoord* | een vraag aan het VHP, beantwoord uit zijn documentatie (bron en datum bij het punt) |
+| *ingetrokken* | geen beslissing nodig; de reden staat bij het punt |
 
 Na een beslissing: het punt gaat met datum naar deel E, de thesaurus, de werkdocumenten en de use
 cases worden aangepast, en de afgewezen alternatieven blijven hier staan.
@@ -41,21 +42,21 @@ hieronder > userflows.
 | A3 | Afsluiten van een handhavingsdossier | deels beslist | business |
 | A4 | Stamdossier: waaraan hangt het? | uitgesteld | business |
 | A5 | Hoedanigheid en de klager | deels beslist | business |
-| A6 | Handhavingsverzoek als aanleiding | beslist (15/12/2026), beslistermijn onder voorbehoud van A14; eigen use case UC32 | business |
+| A6 | Handhavingsverzoek als aanleiding | beslist (15/12/2026); het voorbehoud van A14 is opgeheven op 16/12/2026; eigen use case UC32 | business |
 | A7 | Controleverslag: opmaken, opladen, GPBV-verslag | beslist | business |
 | A8 | Ondertekening per soort bestuursdocument | beslist | business |
 | A9 | Kennisgeving aan externe entiteiten via het VHP | beslist | business |
 | A10 | Ontvangers en privacy | deels beslist: de regel voor ontvangers | business |
 | A11 | Planning en wettelijke termijnen | beslist (15/12/2026), behalve de waardelijst van de risicoklasse | business |
-| A12 | Beveiliging door de toezichthouder | voorstel (rechtgezet op 10/12/2026) | business |
+| A12 | Beveiliging door de toezichthouder | ingetrokken (16/12/2026): volgt uit de regelgeving | business |
 | A13 | Beslissing van het parket | voorstel | business |
-| A14 | Rol in het VHP: toezichthouder of herstelinstantie | voorstel | business |
+| A14 | Rol in het VHP: toezichthouder of herstelinstantie | beslist (16/12/2026) | business |
 | A15 | Opvolging van de betaling van een dwangsom (Orafin) | uitgesteld | business en IT |
 | A16 | Releaseplan bevestigen | voorstel | business |
 | A17 | Inzage in dossiers en logging | voorstel | business, functionaris voor gegevensbescherming |
 | A18 | Migratie bij de uitfasering | voorstel | business |
 | A19 | Van themaspecifiek gegeven naar vastgesteld feit | beslist | business |
-| B1–B23 | Praktische vragen uit de use cases | 7 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 2 beslist (B19, B20), 1 deels beslist (B22), 1 uitgesteld (B23) | business |
+| B1–B23 | Praktische vragen uit de use cases | 6 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 3 beslist (B11, B19, B20), 1 deels beslist (B22), 1 uitgesteld (B23) | business |
 | C1–C11 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9 en C11 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | E | Beslist | — | — |
@@ -263,9 +264,14 @@ hieronder > userflows.
   hierboven ("anders alleen een aanleiding") is daarmee te eng. De behandeling van registratie tot
   beslissing wordt een eigen use case, **UC32 Handhavingsverzoek behandelen**; UC01 registreert het
   verzoek als soort aanleiding.
+- **Na A14 (16/12/2026).** Onze dienst is herstelinstantie: de beslistermijn van 60 dagen, de
+  beslissing over de ontvankelijkheid en de doorgifte van de beslissing gelden voor de dienst. Is de
+  toezichthouder zelf niet bevoegd, dan wijst hij de beslissing toe aan een bevoegde collega (UC32, 7b);
+  is een andere herstelinstantie bevoegd, dan stuurt hij het verzoek door (UC32, 2a) of draagt hij het
+  maatregelendossier over (UC32, 7a).
 - **Bron.** Review 07/12/2026, B4; VHP, e-learning *Handhavingsverzoeken* (dia's 4–19).
-- **Status:** beslist (15/12/2026), het deel over de beslistermijn onder voorbehoud van A14; bijgestuurd
-  dezelfde dag (UC32).
+- **Status:** beslist (15/12/2026); bijgestuurd dezelfde dag (UC32); het voorbehoud van A14 is
+  opgeheven op 16/12/2026.
 
 ### A7. Controleverslag: opmaken, opladen, GPBV-verslag
 
@@ -389,17 +395,21 @@ hieronder > userflows.
     het VHP wordt dat een hoorzitting bij de beveiligingsbeslissing, ook als het horen ter plaatse
     gebeurde.
   - Het *stakingsbevel* (VCRO, oude dossiers) heeft als opvolger het bestuurlijk beveiligingsbevel.
-- **Open.** DABM art. 16.1.4 laat een beveiligingsmaatregel toe bij een aanzienlijk risico "ongeacht
-  of er een misdrijf, inbreuk of een normschending bestaat of dreigt". Dat past niet in de keten
-  *vastgesteld feit → maatregelendossier* van het VHP. Voorstel: voorlopig buiten scope, tot het VHP
-  zegt hoe zo'n beslissing geregistreerd wordt (C4).
+- **Maatregel zonder schending.** DABM art. 16.1.4 laat een beveiligingsmaatregel toe bij een
+  aanzienlijk risico "ongeacht of er een misdrijf, inbreuk of een normschending bestaat of dreigt". Dat
+  past niet in de keten *vastgesteld feit → maatregelendossier* van het VHP. Buiten scope tot het VHP
+  zegt hoe zo'n beslissing geregistreerd wordt; de vraag staat volledig in C4.
 - **Afgewezen lezing.** *Alleen een mondelinge beslissing vervalt zonder bekrachtiging* (eerste
   versie van dit punt): art. 67, §2 gaat over elke beveiligingsbeslissing van een toezichthouder.
 - **Gevolg.** Begrippen *beveiligingsbevel* en *bekrachtiging* in de thesaurus (opgenomen op
   10/12/2026); UC18 aangevuld; een ontvangen beslissing bekrachtigen: UC29.
-- **Bron.** Review 07/12/2026, B1; Kaderdecreet, art. 67; VHP-training *invoeren van maatregelen*
-  (dia's 53, 61, 71, 74).
-- **Status:** voorstel; rechtgezet op 10/12/2026.
+- **Bron.** Review van de thesaurus van 07/12/2026, B1 (een opmerking over de volledigheid van de
+  thesaurus, geen vraag van de business); Kaderdecreet, art. 67; VHP-training *invoeren van
+  maatregelen* (dia's 53, 61, 71, 74).
+- **Status:** ingetrokken op 16/12/2026. Er valt niets te kiezen: de regels hierboven volgen uit het
+  Kaderdecreet en zijn verwerkt in de thesaurus, UC18, UC24 en UC29. DBS ondersteunt elke soort
+  beslissing die het VHP kent (use cases, *Afspraken* A3). Wie bekrachtigt en hoe: A14. De maatregel
+  zonder schending: C4.
 
 ### A13. Beslissing van het parket
 
@@ -430,32 +440,47 @@ hieronder > userflows.
   **inspectiedienst**? En is elke toezichthouder van het departement ook herstelinstantie?
 - **Achtergrond.** Het VHP laat een inspectiedienst alleen beveiligingsbeslissingen ingeven; een
   herstelinstantie kan elke beslissing over publieke schade ingeven (VHP-training *invoeren van
-  maatregelen*, dia 49). De lijst van instrumenten van de business wijst de beveiliging toe aan
-  toezichthouder en herstelinstantie (*th & hi*), het herstel (aanmaning, herstelprocedure,
-  herstelbevel, herstelschikking, …) alleen aan de herstelinstantie (*hi*). DABM, art. 16.1.3 bepaalt
-  wie herstelinstantie is; de use cases gingen ervan uit dat elke inspecteur van het departement dat is
-  (use cases, *Afspraken* A7), maar dat is niet zeker.
-- **Voorstel.**
-  - De applicatie registreert als **herstelinstantie** wanneer de ingelogde toezichthouder die
-    bevoegdheid heeft, en anders als **inspectiedienst**. De bevoegdheid is een gegeven per gebruiker.
-  - Als herstelinstantie: geen bekrachtiging en geen overdracht voor eigen beslissingen; dezelfde
-    persoon kan van beveiliging naar herstel gaan (UC18, UC19).
-  - Als inspectiedienst: alleen een beveiligingsbeslissing (UC18); daarna een **overdracht** van het
-    maatregelendossier aan een bevoegde herstelinstantie, die binnen 14 dagen bekrachtigt (art. 67,
-    §2; UC29, variant *zelf overdragen*). Na de aanvaarding kan de inspectiedienst het dossier niet
-    meer wijzigen (dia 71).
-- **Waarom.** Zonder dit onderscheid gaat een herstelbeslissing van iemand die geen herstelinstantie
-  is naar het VHP, of vervalt een beveiligingsbeslissing omdat niemand ze bekrachtigt.
-- **Afgewezen alternatief.** *Altijd als herstelinstantie* (use cases, A7): alleen juist als elke
-  toezichthouder die bevoegdheid heeft.
-- **Gevolg.** Bevestigt de business dat elke toezichthouder herstelinstantie is, dan vervalt de
-  variant *zelf overdragen* in UC29 grotendeels en geldt de termijn van 14 dagen niet voor eigen
-  beslissingen. B11 hangt hiervan af, en ook het verloop van een handhavingsverzoek (UC32, 7a en 7b):
-  binnen het departement zitten inspectiedienst en herstelinstantie wellicht in dezelfde organisatie,
-  zodat het VHP geen overdracht of notificatie geeft.
+  maatregelen*, dia 49). De rollen kent het VHP per entiteit (een feit heeft `inspectiediensten` en
+  `herstelinstanties`); een overdracht gaat naar een andere `herstelinstantie`. De lijst van
+  instrumenten van de business wijst de beveiliging toe aan toezichthouder en herstelinstantie
+  (*th & hi*), het herstel alleen aan de herstelinstantie (*hi*). DABM, art. 16.1.3 bepaalt wie
+  herstelinstantie is.
+- **Beslissing.**
+  - **De dienst is toezichthouder en herstelinstantie.** Sommige personen hebben alleen de bevoegdheid
+    van toezichthouder, anderen beide. DBS registreert in het VHP altijd als onze eigen entiteit, met
+    beide rollen; er is geen keuze per gebruiker. Een overdracht gaat alleen naar een **andere**
+    herstelinstantie, bv. een gemeente (UC29, *zelf overdragen*).
+  - **Geen bevoegdheid per gebruiker.** DBS houdt niet bij wie herstelinstantie is, niet in de
+    applicatie en niet erbuiten (gebruikersbeheer of toegangsbeheer), en dwingt niets af. Iedereen weet
+    zelf voor welke beveiligings- en herstelbeslissingen hij bevoegd is: bij het kiezen van de soort
+    (UC18, UC19), het opmaken en het ondertekenen (A8).
+  - **Bekrachtiging** (art. 67, §2) **binnen de dienst, zonder overdracht.** Bij elke
+    beveiligingsbeslissing vraagt DBS *bekrachtiging nodig?*, met *ja* als voorstel; de gebruiker
+    beslist. De keuze wordt bewaard bij de beslissing, zonder verplichte reden. Bij *ja* duidt de
+    beslisser in dezelfde stap de persoon aan die bekrachtigt; zonder persoon rondt hij de stap niet
+    af. Die persoon krijgt een taak *bekrachtigen* (UC29) en kan ze doorgeven aan een collega. De
+    bekrachtiging gaat naar het VHP als vervolgstap `BEKRACHTIGINGSBESLISSING` bij de
+    beveiligingsbeslissing.
+  - **Termijn.** UC24 signaleert vóór de termijn (op dag 10) aan de toegewezen persoon en de
+    beslisser, met de HHM in kopie. Na dag 14 toont DBS de beslissing als *mogelijk vervallen*; de
+    gebruiker registreert wat er gebeurt. DBS zet niets automatisch op vervallen: misschien was de
+    bekrachtiging niet nodig, of gebeurde ze buiten DBS.
+- **Afgewezen alternatieven.**
+  - *Registreren als herstelinstantie of als inspectiedienst, naargelang de bevoegdheid van de
+    gebruiker* (eerste voorstel): vraagt een gegeven per gebruiker dat de business niet wil bijhouden.
+  - *De bevoegdheid als gegeven in het gebruikersbeheer of als rol uit het toegangsbeheer*: idem.
+  - *Een overdracht binnen de eigen dienst*: het VHP kent geen overdracht aan de eigen entiteit, en ze
+    is niet nodig.
+  - *De taak* bekrachtigen *voor de hele groep*: de beslisser weet wie bekrachtigt en wijst zelf toe.
+  - *Automatisch* vervallen *na 14 dagen*: zou afdwingen wat de gebruiker zelf beoordeelt.
+  - *Altijd als herstelinstantie, met elke inspecteur herstelinstantie* (use cases, A7, 09/12/2026):
+    niet elke persoon heeft die bevoegdheid.
+- **Gevolg.** Use cases, *Afspraken* A7; UC01 (1a), UC17, UC18, UC24, UC29 en UC32 (7, 7a, 7b). B11
+  volgt hieruit. Nog na te gaan bij het VHP: of onze dienst er als één entiteit met beide rollen
+  geregistreerd is (C4).
 - **Bron.** Bespreking van het schema *Maatregelendossier* en de VHP-training, 10/12/2026; lijst van
-  instrumenten van de business.
-- **Status:** voorstel.
+  instrumenten van de business; bespreking van 16/12/2026.
+- **Status:** beslist op 16/12/2026.
 
 ### A15. Opvolging van de betaling van een dwangsom (Orafin)
 
@@ -716,7 +741,7 @@ hieronder > userflows.
 | B8 | UC11 | Gebeurt de toetsing aan de norm in TOBE of in DBS? | — | open |
 | B9 | UC15 | Hoe is het waarschuwingsnummer opgebouwd ("waarschuwings-nr. na datum (controle)")? | — | open |
 | B10 | UC16 | Genereert de applicatie het pv-nummer zelf volgens de opbouw van het parket, of vraagt ze het aan? | — | open |
-| B11 | UC18 | Welke beslissingen over publieke schade neemt de inspectie zelf, en welke (dagvaarding, publieke herstelvordering) gaan via een andere dienst? | Volgt uit A14: een herstelinstantie kan ze allemaal ingeven, ook de herstelvordering, de dagvaarding en een ontvangen gerechtelijke beslissing (UC30). | voorstel |
+| B11 | UC18 | Welke beslissingen over publieke schade neemt de inspectie zelf, en welke (dagvaarding, publieke herstelvordering) gaan via een andere dienst? | Volgt uit A14: een herstelinstantie kan ze allemaal ingeven, ook de herstelvordering, de dagvaarding en een ontvangen gerechtelijke beslissing (UC30). Onze dienst is herstelinstantie; DBS beperkt de soorten niet, de gebruiker kent zijn bevoegdheid. | beslist (16/12/2026) |
 | B12 | UC24 | Hoeveel dagen vooraf verschijnt een naderende termijn in de werkvoorraad? | Instelbaar; de standaardwaarde geeft de business. | voorstel / open |
 | B13 | UC25 | Langs welk kanaal komen meldingen van uitvoering binnen (mail, e-loket)? | — | open |
 | B14 | UC94 | Welke indicatoren wil de HHM op teamniveau zien (aantal open dossiers, gemiddelde doorlooptijd, …)? | — | open |
@@ -748,7 +773,7 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 | C1 | Mag `vastgesteldFeitIds` van een maatregelendossier feiten uit meerdere handhavingsdossiers, of van een andere entiteit, bevatten? | Ja, technisch wel. Bij *post Maatregelendossier* controleert het VHP alleen dat elk feit bestaat en dat onze entiteit toegang heeft tot alle feiten. Het hoeven geen feiten uit hetzelfde handhavingsdossier te zijn. Een feit van een andere entiteit kan erin als we er toegang toe hebben (zie C5). Verder moeten de belanghebbenden in de beslissingen ook op die feiten staan (*Proces – Toevoegen maatregelendossier*). De FAQ over maatregelen raadt bij één feit met meerdere pv's en overtreders één handhavingsdossier en één maatregelendossier aan. **Gevolg:** onze beperking tot feiten uit hetzelfde dossier (E, 08/12/2026) is een eigen keuze, geen regel van het VHP. Beslist op 10/12/2026: we houden die beperking. **Herzien op 10/12/2026:** we volgen het VHP; een maatregelendossier heeft één publieke schade, met feiten uit een of meer handhavingsdossiers, ook van een andere entiteit waartoe we toegang hebben (VHP-training *invoeren van maatregelen*, dia's 19–20; UC17). | beantwoord, beslist |
 | C2 | Welk basisregister hoort bij `perceel.objectId` in `PostLocatieDto`? | Bij een perceel is `objectId` de **capakey**, in de vorm `00000A0000-00A000` of `00000A0000/00A000`. Het VHP controleert dat het perceel bestaat en niet gehistoreerd is (via de Capakey-dienst en het Gebouwen- en Adressenregister). Adres, gebouw en gebouweenheid gebruiken de object-id's van het **Gebouwen- en Adressenregister**. Een locatie in Brussel kan alleen als niet-gespecificeerde locatie (*post VastgesteldFeitLocaties*; Release 27; *Geïntegreerde Vlaamse Bouwstenen*). | beantwoord |
 | C3 | In welk coördinatenstelsel staan de coördinaten van een `PointDto`? | **Lambert 72** (EPSG:31370). Bij `center` moeten x en y tussen 20000 en 300000 liggen, met een punt of een komma voor de decimalen. Een `boundingBox` heeft minstens vier punten, en het eerste punt is gelijk aan het laatste (*post VastgesteldFeitLocaties*). De GET-dto's geven ook `boundingBoxWkt` terug als `SRID=31370;POLYGON(…)`. **Gevolg:** in de data een `geo:wktLiteral` met de CRS-IRI van EPSG:31370 (R11). | beantwoord |
-| C4 | Hoe wordt een beveiligingsmaatregel zonder vastgesteld feit (DABM, art. 16.1.4) geregistreerd? Is *controle geen schending* bedoeld als drager van zo'n beslissing? | Gedeeltelijk beantwoord. Een *bestuurlijke beveiligingsbeslissing* is een beslissing over publieke schade, en een inspectiedienst mag ze toevoegen (*post PubliekeSchadeBeslissingen v2*). Daarvoor is een publieke schade nodig in een maatregelendossier, en dat dossier ontstaat "steeds op basis van reeds vastgestelde feiten" (*Proces – Toevoegen maatregelendossier*). Een beveiliging zonder plaats kan wel, met *rechtstreekse impact op onroerende goederen* = nee; de FAQ over maatregelen geeft een stakingsbevel aan een persoon als voorbeeld. Over *Controle – geen schending* zegt het VHP alleen dat zo'n feit nooit in een handhavingsbeslissing komt (Release 21), niet dat het een beveiliging kan dragen. **Rest van de vraag:** mag een maatregelendossier steunen op een feit van het type *Controle – geen schending*? `vastgesteldFeitIds` is verplicht, maar de specificatie geeft geen minimum. Zie A12. | open |
+| C4 | Hoe wordt een beveiligingsmaatregel zonder vastgesteld feit (DABM, art. 16.1.4) geregistreerd? Is *controle geen schending* bedoeld als drager van zo'n beslissing? | Gedeeltelijk beantwoord. Een *bestuurlijke beveiligingsbeslissing* is een beslissing over publieke schade, en een inspectiedienst mag ze toevoegen (*post PubliekeSchadeBeslissingen v2*). Daarvoor is een publieke schade nodig in een maatregelendossier, en dat dossier ontstaat "steeds op basis van reeds vastgestelde feiten" (*Proces – Toevoegen maatregelendossier*). Een beveiliging zonder plaats kan wel, met *rechtstreekse impact op onroerende goederen* = nee; de FAQ over maatregelen geeft een stakingsbevel aan een persoon als voorbeeld. Over *Controle – geen schending* zegt het VHP alleen dat zo'n feit nooit in een handhavingsbeslissing komt (Release 21), niet dat het een beveiliging kan dragen. **Rest van de vraag:** mag een maatregelendossier steunen op een feit van het type *Controle – geen schending*? `vastgesteldFeitIds` is verplicht, maar de specificatie geeft geen minimum. Tot het antwoord valt een beveiligingsmaatregel zonder schending buiten scope (A12, ingetrokken op 16/12/2026). **Ook na te gaan:** is onze dienst in het VHP één entiteit met de rollen inspectiedienst en herstelinstantie (A14)? | open |
 | C5 | Mogen wij een stuk koppelen aan een feit dat een andere entiteit (bv. de politie) aanmaakte? Geven de zoekfuncties ook dossiers van andere entiteiten terug? | Alleen als we toegang hebben. In de aansluitertoepassing ziet een entiteit de dossiers die ze zelf aanmaakte, en de dossiers waaraan ze werd toegevoegd als beboetings- of herstelinstantie of als `dossierverantwoordelijke` (*Structuur van het VHP*). Een stuk koppelen aan een feit vraagt toegang tot het feit en tot het stuk (*post VastgesteldFeitStuk*). Toegang tot een stuk krijgen we via het eigen dossier of via een kennisgeving (*get Stukken v3*). Dossiers van andere entiteiten raadpleeg je in de handhavingsbibliotheek: een venster in de gebruikersinterface, per besluit van de Vlaamse Regering en op basis van *need to know*. Afgeleid: de zoekfuncties van de aansluiter-API (`…/zoeken`) geven alleen dossiers terug waartoe we toegang hebben. Confluence zegt dat niet letterlijk. **Gevolg:** de stap *bestaand dossier zoeken* (A2, UC22 stap 1) vindt een dossier van de politie alleen als de politie ons eraan toevoegde. Beslist op 10/12/2026: die stap zoekt in onze eigen dossiers. Wordt een dossier van een andere entiteit buiten de applicatie gevonden, dan vraagt de toezichthouder toegang aan of maakt hij een eigen dossier (A2). | beantwoord, beslist |
 | C6 | Is `referentieVlaamseCodexArtikel` het artikel-id van de Codex? | Ja. `artikelId` en `documentId` moeten bestaan in de Vlaamse Codex: het VHP controleert ze sinds v2 bij de Codex-API (`codex.opendata.api.vlaanderen.be/api/WetgevingArtikel/<id>`). Het VHP verwacht een artikel met de strafbepaling én het inhoudelijke artikel, waarvan minstens één uit een basisdecreet (DABM = 1002838, VCRO = 1018245). Lokale regelgeving: verwijs naar het artikel van het decreet dat erover gaat, en zet de lokale bepaling als tekst in `omschrijving` (*post VastgesteldFeitRechtsbrononderdeel V2*; *FAQ – gebruik van het VHP*). **Gevolg voor D5:** voor een bijzondere vergunningsvoorwaarde of een RUP-voorschrift volgen we dezelfde werkwijze. Beslist op 10/12/2026: we verwijzen naar het artikel van het decreet dat de voorwaarde of het voorschrift afdwingbaar maakt, en de voorwaarde komt als tekst in `omschrijving` (D5). | beantwoord, beslist |
 | C7 | Hoe registreren we een beslissing op een onontvankelijk handhavingsverzoek als er geen vastgesteld feit is? | Gedeeltelijk beantwoord. *Beslissing op handhavingsverzoek* is een beslissing over publieke schade. Daarvoor gelden deze voorwaarden: het stuk heeft het type *Beslissing op handhavingsverzoek*, er is minstens één adressant (als vermoedelijke overtreder of andere belanghebbende gekoppeld aan de publieke schade), elke publieke schade heeft een stuk van het type *Handhavingsverzoek* en minstens één rechtsbrononderdeel, en alleen een entiteit met het recht *Herstelinstantie* mag de beslissing toevoegen (*post PubliekeSchadeBeslissingen v2*; *Mogelijke stuktypes per concept*). Een beslissing zonder vastgesteld feit en zonder publieke schade is niet beschreven. **Rest van de vraag:** hoe registreren we een onontvankelijk verzoek als er geen feit is? En registreert de toezichthouder de beslissing, of de herstelinstantie (de FAQ meldt dat het departement die twee bevoegdheden opsplitst)? Zie A6. **Aanvulling 15/12/2026** (e-learning *Handhavingsverzoeken*): de inspectiedienst mag het verzoek ingeven, alleen de herstelinstantie de beslissing; een niet-inwilliging zonder verdere maatregelen is een van de mogelijkheden, maar ook dan via een maatregelendossier met publieke schade, en `PostMaatregelendossierDto` vraagt `vastgesteldFeitIds`. Blijft open: aanvaardt het VHP een maatregelendossier zonder vastgesteld feit, voor een verzoek dat onontvankelijk is zonder controle (UC32, 3b en 5a)? | open |
@@ -995,6 +1020,8 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | Datum | Beslissing |
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
+| 16/12/2026 | DBS ondersteunt elke soort maatregel en beslissing die het VHP kent voor een toezichthouder of herstelinstantie, behalve het VHP-domein (sanctie, kennisgeving, recidive). A12 ingetrokken: de regels over de beveiliging door de toezichthouder volgen uit het Kaderdecreet; een beveiligingsmaatregel zonder schending (DABM, art. 16.1.4) blijft buiten scope tot C4 beantwoord is. |
+| 16/12/2026 | Onze dienst is toezichthouder en herstelinstantie; DBS registreert altijd als onze eigen entiteit. DBS houdt geen bevoegdheid per gebruiker bij en dwingt niets af: iedereen kent zijn eigen bevoegdheid. Bij elke beveiligingsbeslissing stelt DBS een bekrachtiging voor (*ja*); bij *ja* wijst de beslisser de bekrachtiging toe aan een persoon, zonder overdracht; signaal op dag 10, *mogelijk vervallen* na dag 14 (A14, B11). |
 | 15/12/2026 | *Handhavingsverzoek* is een soort aanleiding, naast volgens planning, klacht, melding en incident. Bij het registreren legt de applicatie de uiterste beslisdatum vast (60 dagen na de kennisgeving van het verzoek, Omgevingshandhavingsbesluit, art. 13, §3), en UC24 bewaakt ze; dat deel, met de beslissing en de doorgifte aan het VHP, geldt alleen als de toezichthouder herstelinstantie is (UC01, UC24; A6, A14). |
 | 15/12/2026 | Een handhavingsverzoek krijgt een eigen use case, **UC32 Handhavingsverzoek behandelen**: ontvankelijkheid, controle, maatregelendossier met het verzoek als stuk, en de beslissing op handhavingsverzoek (herstelinstantie) of de overdracht of doorgifte aan de herstelinstantie (inspectiedienst). Reden: anders dan de andere aanleidingen gaat het rechtstreeks naar het VHP (e-learning *Handhavingsverzoeken*; A6). |
 | 15/12/2026 | Planning en wettelijke termijnen: *controleplan*, *inspectieplan* en *programma voor routinematige controles* zijn begrippen; nu buiten de applicatie, later in de applicatie (UC84, releaseplan *Later*). Risicoklasse met geldigheidsperiode. *Ernstige schending* is een kenmerk van een vastgesteld feit dat een bezoek binnen zes maanden vraagt. Een wettelijke termijn is een regel met startgebeurtenis, duur en rechtsgrond; UC24 kreeg er drie bij (UC09, UC24, UC84; A11). |

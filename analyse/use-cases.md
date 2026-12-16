@@ -22,11 +22,11 @@ controle, controle registreren, pv opmaken), de regelgeving in
 |---|---|
 | A1 | Eén use case is één **gebruikersdoel**: één actor, één zitting, één resultaat dat de volgende use case overneemt. De stappen uit de userflows vormen het hoofdscenario. |
 | A2 | De use cases sluiten aan via **benoemde toestanden** (zie hieronder). |
-| A3 | Scope: van de **aanleiding** tot het **afsluiten van het handhavingsdossier**, met bestuursdocumenten, maatregelen en de opvolging van actiepunten. Buiten scope: onmiddellijke inning, oude VCRO-dossiers van vóór 1/4/2026, het nabouwen van VHP-domein (handhavingsbeslissing, sanctiedossier, recidive), het gemeentelijk vergunningenregister. |
+| A3 | Scope: van de **aanleiding** tot het **afsluiten van het handhavingsdossier**, met bestuursdocumenten, maatregelen en de opvolging van actiepunten. DBS ondersteunt **elke soort maatregel en beslissing die het VHP kent** voor een toezichthouder of herstelinstantie (beslisdocument, deel E, 16/12/2026). Buiten scope: onmiddellijke inning, oude VCRO-dossiers van vóór 1/4/2026, het nabouwen van VHP-domein (handhavingsbeslissing, sanctiedossier, recidive), het gemeentelijk vergunningenregister. |
 | A4 | Voorrang bij tegenstrijdigheid: **regelgeving > API van het VHP > beslissingen in het beslisdocument > userflows**. Een afwijking van een userflow staat in de use case. |
 | A5 | **Context** per use case: *terrein* (gebeurt op het terrein, bv. een bedrijfsbezoek), *kantoor*, *beide* of *systeem*. **Mobiel gebruik is nooit verplicht**: wat op het terrein gebeurt, kan altijd achteraf op een pc geregistreerd worden (afspraak 11/12/2026); alleen de standaardwaarden verschillen (tijd en locatie van het toestel, of ingegeven). |
 | A6 | **Systemen:** DBS is de nieuwe applicatie; **TOBE** is het externe systeem voor monstername en analyse (emissiepunten, analyseopdracht, resultaten, nu per mail); het **VHP** is het Vlaams Handhavingsplatform. |
-| A7 | **Actoren:** toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), **handhavingsmanager (HHM)**, belanghebbende. Een toezichthouder kan ook **herstelinstantie** zijn (DABM, art. 16.1.3); of dat voor elke inspecteur van het departement geldt, en in welke rol de applicatie in het VHP registreert, is beslisdocument A14. |
+| A7 | **Actoren:** toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), **handhavingsmanager (HHM)**, belanghebbende. Onze dienst is toezichthouder en **herstelinstantie** (DABM, art. 16.1.3); DBS registreert in het VHP altijd als onze eigen entiteit. Sommige personen hebben alleen de bevoegdheid van toezichthouder, anderen beide: DBS houdt dat niet bij en dwingt het niet af, iedereen kent zijn eigen bevoegdheid (beslisdocument A14). |
 
 ## Actoren
 
@@ -216,7 +216,7 @@ flowchart TD
 | verslag van vaststelling (aanvankelijk / navolgend) | UC16 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja | idem |
 | aanmaning, herstelschikking, bestuurlijke beveiligingsbeslissing, start herstelprocedure, … | UC18 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja | maatregelendossier |
 | bestuurlijke herstelbeslissing | UC19 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja | hersteldossier |
-| bekrachtigingsbeslissing | UC29 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja (vervolgstap) | maatregelendossier van een andere inspectiedienst |
+| bekrachtigingsbeslissing | UC29 | ja | TH1 (of TH2), dan een HHM uit de ondertekengroep | ja (vervolgstap) | eigen maatregelendossier, of een overgedragen maatregelendossier van een andere inspectiedienst |
 | uitvoerbaar gewaarmerkte beslissing | UC22, meteen na het opladen van een schriftelijke beveiligings- of herstelbeslissing | nee: de inhoud is al nagelezen | wie de beslissing nam of bekrachtigde (Kaderdecreet, art. 70, §1) | ja, met de waarmerking; de kennisgeving is de betekening (art. 70, §2) | bestaande beslissing |
 
 Maatregelen staan altijd in een eigen beslissing en bestuursdocument, nooit alleen in een waarschuwing,

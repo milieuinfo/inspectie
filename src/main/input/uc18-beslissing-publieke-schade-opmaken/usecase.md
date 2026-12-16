@@ -8,8 +8,8 @@ eind: [T14]
 | | |
 |---|---|
 | Context | kantoor |
-| Primaire actor | toezichthouder als herstelinstantie (TH1) |
-| Andere actoren | HHM (nalezen, ondertekenen) |
+| Primaire actor | toezichthouder (TH1), die zelf weet voor welke beslissingen hij bevoegd is (beslisdocument A14) |
+| Andere actoren | HHM (nalezen, ondertekenen), de collega die een beveiligingsbeslissing bekrachtigt (UC29) |
 | Trigger | er is publieke schade vastgesteld en de herstelinstantie kiest een maatregel |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
@@ -35,8 +35,8 @@ als bijlage bij het pv (VHP-training *invoeren van maatregelen*, dia 79; beslisd
 
 1. De toezichthouder kiest de **soort beslissing** (zie tabel) en, waar de soort dat toelaat, het
    **instrument** van de business (het template: bv. *beveiligingsbevel met dwangsom*; beslisdocument,
-   D9). Welke soorten hij mag kiezen, hangt af van zijn rol in het VHP: als inspectiedienst alleen een
-   beveiligingsbeslissing (beslisdocument, A14).
+   D9). DBS beperkt de soorten niet: onze dienst is herstelinstantie, en de toezichthouder weet zelf
+   of hij persoonlijk bevoegd is (beslisdocument, A14).
 2. Hij kiest de **publieke schade** waarop de beslissing slaat.
 3. Hij kiest de **adressanten**: de belanghebbenden tot wie de beslissing gericht is (alleen
    belanghebbenden van de betrokken feiten). Bij een bestuurlijke beveiligingsbeslissing zijn ze in het
@@ -50,7 +50,12 @@ als bijlage bij het pv (VHP-training *invoeren van maatregelen*, dia 79; beslisd
    omschrijving; art. 63, §4) en of het een **mondelinge beslissing** was (art. 67, §1). Bij een
    beslissing op een handhavingsverzoek: **ontvankelijk** (ja/nee). Het instrument bepaalt de standaardwaarden: *herstelbevel met dwangsom en
    bestuursdwang* zet dwangsom en bestuursdwang op ja.
-6. Hij bewerkt de tekst; het systeem genereert het bestuursdocument.
+6. Bij een bestuurlijke beveiligingsbeslissing vraagt het systeem **bekrachtiging nodig?**, met *ja* als
+   voorstel (Kaderdecreet, art. 67, §2; beslisdocument, A14). De toezichthouder beslist zelf: wie
+   herstelinstantie is, kiest *nee*. Bij *ja* duidt hij de **persoon aan die bekrachtigt**; zonder
+   persoon rondt hij de stap niet af. Na de registratie in het VHP (UC22) krijgt die persoon een taak
+   *bekrachtigen* (UC29).
+7. Hij bewerkt de tekst; het systeem genereert het bestuursdocument.
 
 | Soort (VHP) | Wanneer | Kaderdecreet |
 |---|---|---|
@@ -72,9 +77,11 @@ neemt een ander (rechter, beroepsinstantie, notaris): de herstelinstantie regist
 - **Horen vóór een beveiligingsbeslissing** (art. 67, §1): de adressanten worden vooraf gehoord, tenzij
   de spoed dat verhindert; dan vermeldt de beslissing waarom. Werd ter plaatse gehoord, dan registreert
   de toezichthouder een **hoorzitting** bij de beveiligingsbeslissing.
-- **Beveiligingsbeslissing als inspectiedienst** (beslisdocument, A14): na registratie in het VHP volgt
-  een overdracht aan een bevoegde herstelinstantie, die binnen veertien dagen bekrachtigt (art. 67, §2;
-  UC29, variant *zelf overdragen*). UC24 bewaakt die termijn.
+- **6a. Geen bekrachtiging nodig**: de toezichthouder kiest *nee*, zonder verplichte reden. De keuze
+  wordt bewaard bij de beslissing; er komt geen taak.
+- **6b. Een andere herstelinstantie is bevoegd** (bv. een gemeente): na de registratie in het VHP
+  draagt de toezichthouder het maatregelendossier over; die herstelinstantie bekrachtigt binnen
+  veertien dagen (UC29, variant *zelf overdragen*). UC24 bewaakt die termijn.
 - **Tweede herstelprocedure**: voor dezelfde publieke schade en dezelfde adressant start geen tweede
   herstelprocedure zolang de eerste herstelbeslissing geldt en niet herroepen is. Het systeem
   waarschuwt; het VHP houdt het niet tegen (VHP-training, dia 109).
@@ -93,7 +100,7 @@ neemt een ander (rechter, beroepsinstantie, notaris): de herstelinstantie regist
 
 Beslissing over publieke schade (soort, instrument, datum, adressanten, maatregelen, termijn,
 bestuursdwang, dwangsom, kosten, waarborg, maatregelen aanwezig, verzegeling, mondelinge beslissing,
-ontvankelijk), hoorzitting bij een
+ontvankelijk; bij een beveiligingsbeslissing: bekrachtiging nodig, wie bekrachtigt), hoorzitting bij een
 beveiligingsbeslissing, actiepunten, bestuursdocument.
 
 ## Regelgeving
@@ -125,4 +132,4 @@ instrumenten van de business; schema *Maatregelendossier* van de business (niet 
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A12, A14, B11.
+Geen.

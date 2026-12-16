@@ -42,11 +42,11 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 
 - **1a. Handhavingsverzoek** (Kaderdecreet, art. 96): het komt met een beveiligde zending binnen
   (Omgevingshandhavingsbesluit, art. 13, §1). De toezichthouder registreert ook de datum van
-  kennisgeving van het verzoek en de verzoeker. Is hij herstelinstantie (beslisdocument, A14), dan
-  legt het systeem de uiterste beslisdatum vast, 60 dagen na de kennisgeving (Omgevingshandhavingsbesluit,
-  art. 13, §3), en bewaakt UC24 ze; de beslissing over de ontvankelijkheid en de inwilliging is een
-  beslissing over publieke schade (UC18). Is hij geen herstelinstantie, dan is het verzoek een
-  aanleiding die tot een controle kan leiden; de beslissing ligt bij de bevoegde herstelinstantie.
+  kennisgeving van het verzoek en de verzoeker. Onze dienst is herstelinstantie (beslisdocument, A14):
+  het systeem legt de uiterste beslisdatum vast, 60 dagen na de kennisgeving (Omgevingshandhavingsbesluit,
+  art. 13, §3), en UC24 bewaakt ze; de beslissing over de ontvankelijkheid en de inwilliging is een
+  beslissing over publieke schade (UC18). Is een andere herstelinstantie bevoegd, dan stuurt de
+  toezichthouder het verzoek door (UC32, 2a).
   Het verdere verloop, tot de beslissing, is UC32.
 - **2a. Geen stamdossier**: bv. een lozing zonder vergunning of een natuurlijke persoon. De
   toezichthouder maakt een nieuw stamdossier voor de rechtspersoon, natuurlijke persoon of het perceel.
@@ -89,4 +89,4 @@ een afspraak van 9/12/2026.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, A5 (de klager), A14 (wie beslist over een handhavingsverzoek), B1.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, A5 (de klager), B1.
