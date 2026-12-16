@@ -1328,6 +1328,15 @@ begrip:terreincontrole a skos:Concept ;
     dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
+begrip:ketentoezichtactie a skos:Concept ;
+    skos:prefLabel "ketentoezichtactie"@nl ;
+    skos:definition "geplande actie op het terrein waarbij toezichthouders op één dag en locatie de transporten van een keten controleren, elk als een eigen terreincontrole, en die de gemeenschappelijke gegevens van die controles draagt."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Werknaam uit de analyse, door de business overgenomen op 16/12/2026 (beslisdocument B22). Bij ketentoezicht wordt een keten gecontroleerd, typisch van afvalstoffen (producent, vervoerder, ontvanger of verwerker), vaak langs de weg of bij een verwerker. De ketentoezichtactie is zelf geen controle: ze heeft geen eigen vaststellingen of verslag en draagt alleen de dag, de locatie, de toezichthouders en de inspectietypes; elk transport is een eigen terreincontrole met de vervoerder als stamdossier (15/12/2026). Alleen voor ketentoezicht, geen algemeen begrip voor andere groepen van controles (16/12/2026). Niet te verwarren met de gezamenlijke controles van het Seveso-samenwerkingsakkoord (art. 33, §3), door meerdere inspectiediensten samen."@nl ;
+    skos:related begrip:terreincontrole , begrip:controle ;
+    dc:source "Business-analyse, userflow PV opmaken (To Be), ketentoezicht; bespreking van 16/12/2026 (beslisdocument B22)"@nl ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
 begrip:actiepunt a skos:Concept ;
     skos:prefLabel "actiepunt"@nl ;
     skos:altLabel "opvolging"@nl ;

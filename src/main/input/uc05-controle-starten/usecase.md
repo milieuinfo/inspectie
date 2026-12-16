@@ -66,8 +66,8 @@ Eén van:
 
 Bij **ketentoezicht** controleert de toezichthouder een keten, typisch van afvalstoffen (producent,
 vervoerder, ontvanger of verwerker), vaak met een actie langs de weg of bij een verwerker: in korte
-tijd veel transporten, elk met een andere vervoerder en producent. De **ketentoezichtactie** (werknaam,
-beslisdocument B22) groepeert die transporten: ze is geen controle, heeft geen eigen vaststellingen of
+tijd veel transporten, elk met een andere vervoerder en producent. De **ketentoezichtactie** (beslisdocument
+B22) groepeert die transporten: ze is geen controle, heeft geen eigen vaststellingen of
 verslag, en draagt alleen de planningsgegevens (dag, locatie, toezichthouders, inspectietypes). **Elk
 transport is een eigen terreincontrole**, met één stamdossier, eigen vaststellingen en eigen stukken.
 
@@ -150,4 +150,4 @@ UC09) en *bewoonde ruimte*: afspraak 15/12/2026.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): B21, B22.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B21.

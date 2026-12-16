@@ -50,7 +50,7 @@ Een controle inplannen: wanneer, waar, door wie, bij welk stamdossier en voor we
   actiepunten voor uit controles in DBS; oudere staan in de huidige systemen, of als feit in het VHP
   (UC96).
 - **3a. Ketentoezichtactie plannen**: de toezichthouder plant geen controle maar een
-  **ketentoezichtactie** (werknaam, beslisdocument B22): dag, locatie, toezichthouders en
+  **ketentoezichtactie** (beslisdocument B22): dag, locatie, toezichthouders en
   inspectietypes, zonder stamdossier. De transporten zijn nog niet gekend; ter plaatse wordt elk
   transport een eigen terreincontrole die deze gegevens overneemt (UC05, hoofdscenario B).
 - **5a. Erkenningen**: bij een controle van een erkenning kunnen meerdere belanghebbenden op dezelfde
@@ -88,4 +88,4 @@ toezichthouder en 2de toezichthouder (evt. externe TH), korte omschrijving".
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): B2, B18, B22.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): B2, B18.
