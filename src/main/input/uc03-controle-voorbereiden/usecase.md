@@ -41,7 +41,8 @@ volledig kan verlopen. Deze use case is optioneel: een controle kan ook zonder v
 
 ## Alternatieve en uitzonderingsscenario's
 
-- **Controles van vóór DBS**: er wordt niets gemigreerd (beslisdocument, A18). DBS toont controles
+- **Controles van vóór DBS**: er wordt bij de start niets gemigreerd; een eventuele migratie komt
+  helemaal op het einde van het project (beslisdocument, A18). DBS toont controles
   uit DBS en de dossiers uit het VHP (UC96); oudere controles staan in de huidige systemen, tot die
   uitgefaseerd worden.
 - **5a. Geen inspectieformulier of voorbereiding voor het inspectietype**: overslaan.

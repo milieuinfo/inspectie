@@ -54,7 +54,7 @@ hieronder > userflows.
 | A15 | Opvolging van de betaling van een dwangsom (Orafin) | uitgesteld | business en IT |
 | A16 | Releaseplan bevestigen | voorstel | business |
 | A17 | Inzage in dossiers en logging | deels beslist (16/12/2026): de inzage; de logging is een voorstel aan de functionaris voor gegevensbescherming | business, functionaris voor gegevensbescherming |
-| A18 | Migratie bij de uitfasering | voorstel | business |
+| A18 | Migratie bij de uitfasering | beslist (16/12/2026), behalve wat gemigreerd of gearchiveerd wordt: uitgesteld tot de uitfasering | business |
 | A19 | Van themaspecifiek gegeven naar vastgesteld feit | beslist | business |
 | B1–B23 | Praktische vragen uit de use cases | 6 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 3 beslist (B11, B19, B20), 1 deels beslist (B22), 1 uitgesteld (B23) | business |
 | C1–C12 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9, C11 en C12 open; C10 ingetrokken | VHP |
@@ -648,23 +648,32 @@ hieronder > userflows.
 ### A18. Migratie bij de uitfasering
 
 - **Vraag.** Migreren we gegevens uit de huidige systemen naar DBS, en zo ja, wanneer?
-- **Voorstel** (afspraak in de analyse, 11/12/2026):
+- **Beslissing** (16/12/2026; afspraak in de analyse van 11/12/2026):
   - **Niets migreren bij de start.** Stamdossiers ontstaan bij gebruik (UC01, UC05), aangevuld
     uit de KBO en de basisregisters (V15); eerst zoeken op ondernemingsnummer en capakey voorkomt
     dubbele stamdossiers. Ingelezen dossiers uit het VHP worden gekoppeld zodra er een passend
     stamdossier is (UC31).
-  - Wat vóór DBS gebeurde, staat in het VHP (registratie verplicht sinds 1/4/2026; raadpleegbaar in
-    UC96) en, voor het oudere werk, in de huidige systemen, die raadpleegbaar blijven. UC02 en UC03
-    tonen tot dan geen actiepunten of controles van vóór DBS.
-  - **Bij de uitfasering** van de huidige systemen (V21, release 6) beslissen we wat nog gemigreerd of
-    gearchiveerd wordt, en tot wanneer de oude gegevens raadpleegbaar blijven.
+  - **Een migratie is optioneel en komt, als ze er komt, helemaal op het einde van het project**
+    (V27, in het releaseplan onder *Later*).
+  - **Historiek.** Wat vóór DBS gebeurde, staat in het VHP (registratie verplicht sinds 1/4/2026;
+    raadpleegbaar in UC96) en, voor het oudere werk, in de huidige systemen, die raadpleegbaar blijven.
+    UC02 en UC03 tonen geen actiepunten of controles van vóór DBS. Een verwijzing naar het dossier in het
+    huidige systeem bij een stamdossier is een mogelijke uitbreiding, als de pilot ze mist.
+- **Uitgesteld tot de uitfasering** van de huidige systemen (V21): welke gegevens (stamdossiers,
+  controles, actiepunten, verslagen) gemigreerd of gearchiveerd worden, tot wanneer de oude gegevens
+  raadpleegbaar blijven, en de bewaartermijnen (V24; Kaderdecreet, art. 6). De keuze hangt af van wat
+  de pilot in DBS opbouwt en van de beheersregels. Wat met de *lopende* dossiers van een groep gebeurt
+  bij de overschakeling, is een eigen vraag.
 - **Waarom.** Een migratie uit twee oude systemen is veel werk en vraagt keuzes die nog niet
   gemaakt zijn (waaraan een stamdossier hangt, A4). Zonder migratie kan release 1 starten, en de
   keuze valt pas wanneer ze echt nodig is.
-- **Te beslissen bij de uitfasering:** welke gegevens (stamdossiers, controles, actiepunten,
-  verslagen) gemigreerd of gearchiveerd worden, en de bewaartermijnen (V24).
-- **Bron.** Afspraak in de analyse van 11/12/2026; Gliffy (*migratie uit de huidige systemen*).
-- **Status:** voorstel.
+- **Afgewezen alternatieven.** *Stamdossiers overnemen vóór release 1*: vraagt eerst A4. *Een beperkte
+  migratie van de historiek vóór de uitrol*: veel werk voor wat in het VHP en de huidige systemen
+  raadpleegbaar blijft.
+- **Bron.** Afspraak in de analyse van 11/12/2026; Gliffy (*migratie uit de huidige systemen*);
+  bespreking van 16/12/2026.
+- **Status:** beslist op 16/12/2026, behalve wat gemigreerd of gearchiveerd wordt: uitgesteld tot de
+  uitfasering (V21).
 
 ### A19. Van themaspecifiek gegeven naar vastgesteld feit
 
@@ -1074,6 +1083,7 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
 | 16/12/2026 | DBS ondersteunt elke soort maatregel en beslissing die het VHP kent voor een toezichthouder of herstelinstantie, behalve het VHP-domein (sanctie, kennisgeving, recidive). A12 ingetrokken: de regels over de beveiliging door de toezichthouder volgen uit het Kaderdecreet; een beveiligingsmaatregel zonder schending (DABM, art. 16.1.4) blijft buiten scope tot C4 beantwoord is. |
+| 16/12/2026 | Geen migratie bij de start; een migratie is optioneel en komt, als ze er komt, helemaal op het einde van het project (V27); UC02 en UC03 tonen geen historiek van vóór DBS. Wat gemigreerd of gearchiveerd wordt, volgt bij de uitfasering (A18). |
 | 16/12/2026 | Iedereen van onze entiteit ziet alle handhavingsdossiers in DBS, ook van andere provincies en entiteiten en die buiten DBS geregistreerd werden; de logging (wat, wie de log inkijkt, bewaartermijn) gaat als voorstel naar de functionaris voor gegevensbescherming (A17). |
 | 16/12/2026 | Beslissing van het parket: automatisch via een *beslissingsfiche parket* in het VHP (UC27), of manueel als extern stuk bij het feit (UC30); automatisch gekoppeld als er geen twijfel is; een taak voor de behandelaar van het dossier alleen bij een nieuwe beslissing via het VHP; het spoor sanctie sluit nooit vanzelf; geen lijst van soorten; een eigen begrip in de thesaurus (A13). |
 | 16/12/2026 | Onze dienst is toezichthouder en herstelinstantie; DBS registreert altijd als onze eigen entiteit. DBS houdt geen bevoegdheid per gebruiker bij en dwingt niets af: iedereen kent zijn eigen bevoegdheid. Bij elke beveiligingsbeslissing stelt DBS een bekrachtiging voor (*ja*); bij *ja* wijst de beslisser de bekrachtiging toe aan een persoon, zonder overdracht; signaal op dag 10, *mogelijk vervallen* na dag 14 (A14, B11). |

@@ -45,7 +45,8 @@ Een controle inplannen: wanneer, waar, door wie, bij welk stamdossier en voor we
 
 - **1a. Zonder taak**: de toezichthouder kiest *nieuwe controle*. Er is niets voorgevuld: hij kiest
   het stamdossier zelf (stap 2) en selecteert de inspectietypes zonder standaard (stap 5).
-- **Actiepunten van vóór DBS**: er wordt niets gemigreerd (beslisdocument, A18). DBS stelt alleen
+- **Actiepunten van vóór DBS**: er wordt bij de start niets gemigreerd; een eventuele migratie komt
+  helemaal op het einde van het project (beslisdocument, A18). DBS stelt alleen
   actiepunten voor uit controles in DBS; oudere staan in de huidige systemen, of als feit in het VHP
   (UC96).
 - **3a. Ketentoezichtactie plannen**: de toezichthouder plant geen controle maar een

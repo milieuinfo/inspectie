@@ -68,12 +68,13 @@ voorzieningen:
   - {id: V18, soort: operationeel, naam: "Opleiding, handleiding en ondersteuning", bron: "voorstel van de analyse"}
   - {id: V19, soort: technisch, naam: "Koppeling met TOBE", bron: "UC04, UC08, UC11", nodig_voor: [UC04, UC08, UC11]}
   - {id: V20, soort: technisch, naam: "Aanlevering aan het datalake", bron: "Gliffy, Rapportage-basis", nodig_voor: [UC71]}
-  - {id: V21, soort: operationeel, naam: "Uitfaseren van de huidige systemen, met migratie of archivering", bron: "Gliffy (migratie uit de huidige systemen); beslisdocument A18"}
+  - {id: V21, soort: operationeel, naam: "Uitfaseren van de huidige systemen, met archivering; welke gegevens gemigreerd of gearchiveerd worden, wordt dan beslist", bron: "Gliffy (migratie uit de huidige systemen); beslisdocument A18"}
   - {id: V22, soort: technisch, naam: "E-mail bij nieuwe taken en wijzigingen (nice to have)", bron: "Gliffy (notificaties bij wijzigingen); afspraak 11/12/2026"}
   - {id: V23, soort: technisch, naam: "Offline raadplegen", bron: "Gliffy"}
   - {id: V24, soort: operationeel, naam: "Bewaartermijnen en archivering, in de beheersregels (Kaderdecreet, art. 6), ook voor de log van raadplegingen", bron: "voorstel van de analyse; beslisdocument A17"}
   - {id: V25, soort: technisch, naam: "Kalender van werkdagen, met de wettelijke feestdagen, voor termijnen in werkdagen", bron: "UC24; beslisdocument B17; toets van 14/12/2026", nodig_voor: [UC20, UC24]}
   - {id: V26, soort: technisch, naam: "Transportdocument inlezen bij ketentoezicht om producent en ontvanger voor te vullen (nice to have)", bron: "UC05, hoofdscenario B; afspraak 15/12/2026"}
+  - {id: V27, soort: operationeel, naam: "Migratie uit de huidige systemen (optioneel), helemaal op het einde van het project", bron: "beslisdocument A18 (16/12/2026)"}
 
 releases:
   - release: R0
@@ -258,6 +259,7 @@ releases:
       - {v: V23}
       - {v: V24}
       - {v: V26}
+      - {v: V27}
     use_cases:
       - {uc: UC83, uitrol: iedereen}
       - {uc: UC84, uitrol: iedereen, deel: "doel voor later (beslisdocument A11): controleplan, inspectieplan en programma's voor routinematige controles in de applicatie; tot dan buiten de applicatie"}
