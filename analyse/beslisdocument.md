@@ -33,6 +33,11 @@ thesaurus van 07/12/2026.
 **Voorrang bij tegenstrijdigheid** (use cases, *Afspraken*): regelgeving > API van het VHP > beslissingen
 hieronder > userflows.
 
+**Bestaande databronnen eerst** (beslist op 16/12/2026): DBS dupliceert zo weinig mogelijk gegevens. Wat
+al elders beheerd wordt (in het departement, het VHP, de KBO, de basisregisters, CSOR, …), wordt
+opgehaald en geïntegreerd, met die bron als referentie; een eigen registratie in DBS komt er alleen als
+er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er geen is.
+
 ## 1. Overzicht
 
 | Punt | Onderwerp | Status | Voor wie |
@@ -47,7 +52,7 @@ hieronder > userflows.
 | A8 | Ondertekening per soort bestuursdocument | beslist | business |
 | A9 | Kennisgeving aan externe entiteiten via het VHP | beslist | business |
 | A10 | Ontvangers en privacy | deels beslist (14/12/2026 en 16/12/2026): ontvangers en koppelen; de grondslag voor het INSZ is een voorstel aan de functionaris voor gegevensbescherming | business, functionaris voor gegevensbescherming |
-| A11 | Planning en wettelijke termijnen | beslist (15/12/2026), behalve de waardelijst van de risicoklasse | business |
+| A11 | Planning en wettelijke termijnen | beslist (15/12/2026 en 16/12/2026); het ophalen van de risicoklassen uitgesteld tot UC84 | business |
 | A12 | Beveiliging door de toezichthouder | ingetrokken (16/12/2026): volgt uit de regelgeving | business |
 | A13 | Beslissing van het parket | beslist (16/12/2026) | business |
 | A14 | Rol in het VHP: toezichthouder of herstelinstantie | beslist (16/12/2026) | business |
@@ -421,10 +426,16 @@ hieronder > userflows.
     (art. 33, §7), de aanvullende Seveso-controle binnen zes maanden (art. 33, §8); de controle binnen
     vier jaar na nieuwe BBT-conclusies (bijlage 5, art. 4) komt met UC84. De 60 dagen voor een
     handhavingsverzoek staan in art. 13, §3 (nagekeken).
-  - **Blijft open:** de waardelijst van de risicoklasse; die geeft de business.
+  - **Risicoklasse (16/12/2026):** DBS houdt geen eigen waardelijst bij. De risicoklassen worden al in
+    het departement beheerd, in **twee lijsten**: één voor GPBV (systematische evaluatie van de
+    milieurisico's, Omgevingshandhavingsbesluit, bijlage 5, art. 4) en één voor Seveso (systematische
+    beoordeling van de gevaren, samenwerkingsakkoord, art. 33). Bij UC84 worden ze opgehaald en
+    samengevoegd (V28); het team gaat na of en hoe dat kan. Tot dan staan ze in de plannen buiten DBS.
+    *Afgewezen:* een eigen lijst in DBS (duplicatie); één lijst voor beide (twee methodes).
 - **Bron.** Review 07/12/2026, B7; Omgevingshandhavingsbesluit, bijlage 5, art. 3 en 4, art. 13 en 14
   (Codex, versie 03/12/2026); Seveso-samenwerkingsakkoord, art. 33 (Justel, opgehaald 03/12/2026).
-- **Status:** beslist (15/12/2026), behalve de waardelijst van de risicoklasse.
+- **Status:** beslist (15/12/2026); de risicoklasse beslist op 16/12/2026; welke bron en hoe ophalen,
+  uitgesteld tot UC84.
 
 ### A12. Beveiliging door de toezichthouder
 
@@ -1132,6 +1143,8 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | Datum | Beslissing |
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
+| 16/12/2026 | Bestaande databronnen eerst: DBS dupliceert zo weinig mogelijk gegevens en haalt op en integreert wat elders beheerd wordt (§0). |
+| 16/12/2026 | Risicoklassen: geen eigen lijst in DBS; twee lijsten (GPBV en Seveso) uit het departement, op te halen bij UC84 (V28) (A11). |
 | 16/12/2026 | Ingelezen dossiers worden gekoppeld op INSZ (zodra de grondslag bevestigd is), anders op het `belanghebbendeId` van het VHP, anders één keer manueel; nooit op naam. Het INSZ staat niet op het scherm (A10). |
 | 16/12/2026 | De klager blijft in DBS bij de aanleiding en gaat niet naar het VHP, tenzij hij zelf bij een feit betrokken is (dan met die rol en hoedanigheid); iedereen van de entiteit ziet hem, gelogd; in de thesaurus is *klager* geen hoedanigheid meer (A5). |
 | 16/12/2026 | De behandelaar van het dossier bevestigt het voorstel tot afsluiten of sluit manueel af, met een reden; de HHM krijgt een melding. De HHM kan een gesloten dossier heropenen, met een reden. Een beslissing op een gesloten dossier geeft een taak aan de behandelaar; het dossier blijft gesloten (A3). |

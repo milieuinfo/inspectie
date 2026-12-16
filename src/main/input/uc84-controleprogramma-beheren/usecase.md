@@ -5,7 +5,7 @@
 | Context | kantoor |
 | Primaire actor | toezichthouders die het plan en de programma's opstellen (GPBV, Seveso) |
 | Andere actoren | HHM, toezichthouder (TH1) die de routinematige controles uitvoert |
-| Trigger | een nieuw of herzien controleplan, inspectieplan of programma; een nieuwe risicoklasse voor een exploitatie |
+| Trigger | een nieuw of herzien controleplan, inspectieplan of programma; een gewijzigde risicoklasse van een exploitatie in de bron van het departement |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
 
@@ -30,8 +30,10 @@ Geen.
    of veiligheidskwesties, het geografische gebied, het register of de lijst van de installaties of
    inrichtingen, en de procedures voor routinematige en niet-routinematige controles; voor Seveso ook de
    groepen met mogelijke domino-effecten en de inrichtingen met specifieke externe risico's.
-2. Hij kent per exploitatie een **risicoklasse** toe, met een geldigheidsperiode, op basis van de
-   systematische evaluatie van de milieurisico's of de gevaren.
+2. Het systeem haalt per exploitatie de **risicoklasse** op uit het departement, met een
+   geldigheidsperiode, in twee lijsten: GPBV (systematische evaluatie van de milieurisico's) en Seveso
+   (systematische beoordeling van de gevaren). DBS houdt er geen eigen lijst van bij (beslisdocument,
+   A11; V28).
 3. Hij stelt een **programma voor routinematige controles** op: per type installatie of risicoklasse de
    frequentie van de bezoeken ter plaatse (voor GPBV ten hoogste een jaar bij de grootste en drie jaar
    bij de kleinste risico's), en voor Seveso ook de aard van de controles, de methodiek en de belaste
@@ -71,9 +73,10 @@ Geen.
 ## Bron
 
 Beslisdocument A11 (15/12/2026): de begrippen komen uit de regelgeving; het doel is het plan en de
-programma's later in de applicatie te beheren.
+programma's later in de applicatie te beheren. Risicoklassen uit het departement, in twee lijsten
+(16/12/2026).
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A11 (de waardelijst van de
-risicoklasse), A16.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A11 (welke bron in het departement
+en hoe ophalen, uitgesteld tot deze use case), A16.

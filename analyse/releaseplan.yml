@@ -75,6 +75,7 @@ voorzieningen:
   - {id: V25, soort: technisch, naam: "Kalender van werkdagen, met de wettelijke feestdagen, voor termijnen in werkdagen", bron: "UC24; beslisdocument B17; toets van 14/12/2026", nodig_voor: [UC20, UC24]}
   - {id: V26, soort: technisch, naam: "Transportdocument inlezen bij ketentoezicht om producent en ontvanger voor te vullen (nice to have)", bron: "UC05, hoofdscenario B; afspraak 15/12/2026"}
   - {id: V27, soort: operationeel, naam: "Migratie uit de huidige systemen (optioneel), helemaal op het einde van het project", bron: "beslisdocument A18 (16/12/2026)"}
+  - {id: V28, soort: technisch, naam: "Risicoklassen ophalen uit het departement, in twee lijsten (GPBV en Seveso), zonder eigen lijst in DBS", bron: "beslisdocument A11 (16/12/2026)", nodig_voor: [UC84]}
 
 releases:
   - release: R0
@@ -260,6 +261,7 @@ releases:
       - {v: V24}
       - {v: V26}
       - {v: V27}
+      - {v: V28}
     use_cases:
       - {uc: UC83, uitrol: iedereen}
       - {uc: UC84, uitrol: iedereen, deel: "doel voor later (beslisdocument A11): controleplan, inspectieplan en programma's voor routinematige controles in de applicatie; tot dan buiten de applicatie"}
