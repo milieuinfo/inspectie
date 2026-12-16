@@ -73,7 +73,7 @@ hieronder in de kolommen *Bereikt door* en *Begin van*.
 | **T23 publieke schade vastgesteld** | Publieke schade in een maatregelendossier (één per dossier) |  |
 | **T24 vervolgstap geregistreerd** | Vervolgstap bij een beslissing in het VHP |  |
 | **T25 feit afgehandeld** | De sporen sanctie en herstel zijn allebei gesloten (beslisdocument A3) |  |
-| **T26 handhavingsdossier gesloten** | Einde van de keten | ja |
+| **T26 handhavingsdossier gesloten** | Einde van de keten; de HHM kan het dossier heropenen, met een reden (UC28, beslisdocument A3) | ja |
 | **T27 overdracht ontvangen** | Een inspectiedienst draagt een maatregelendossier met een beveiligingsbeslissing aan ons over; de bekrachtiging moet binnen veertien dagen |  |
 | **T28 overdracht aanvaard** | Het maatregelendossier is van ons |  |
 

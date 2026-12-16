@@ -72,7 +72,8 @@ beroep (**T24**, beroep aangetekend) de beroepsbeslissing:
      zet het niet in het VHP, tot het VHP zegt of wij een beslissingsfiche mogen toevoegen (C12).
   3. Hij **beoordeelt** de beslissing meteen: is het spoor **sanctie** van het feit gesloten? Zo ja, dan
      stelt het systeem het afsluiten voor (beslisdocument, A3); het sluit niets vanzelf. Volgt er voor
-     ons nog een stap, dan maakt hij een taak (UC92).
+     ons nog een stap, dan maakt hij een taak (UC92). Is het dossier al gesloten, dan blijft het
+     gesloten; volgt er nog een stap, dan heropent de HHM het (UC28).
   4. Komt de beslissingsfiche later via het VHP binnen, dan koppelt UC27 ze aan deze registratie.
 - **Stuk zonder dossier bij ons**: de toezichthouder vraagt toegang aan in het VHP of meldt het aan de
   bevoegde herstelinstantie (beslisdocument, A2 en C5).

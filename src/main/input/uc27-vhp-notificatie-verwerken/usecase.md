@@ -43,7 +43,8 @@ Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk 
      zonder koppeling, of de fiche bij een ander feit van het dossier) kiest de gebruiker. Anders maakt
      het systeem een taak **beslissing van het parket beoordelen** voor de behandelaar van het dossier:
      de beslissing lezen, beoordelen of het spoor **sanctie** gesloten is (het systeem stelt het
-     afsluiten voor, A3; het sluit niets vanzelf) en of er voor ons een stap volgt;
+     afsluiten voor, A3; het sluit niets vanzelf) en of er voor ons een stap volgt. Is het dossier al
+     gesloten, dan blijft het gesloten; volgt er nog een stap, dan heropent de HHM het (UC28);
    - **stuk toegevoegd** door een andere instantie: verwijzing bewaren en de toezichthouder melden;
      gaat het om een beslissing of beroep bij een van onze maatregelen- of hersteldossiers, dan hoeft
      UC30 die niet meer te registreren;
@@ -61,7 +62,7 @@ Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk 
 
 - **Beslissingen van het parket** worden nu nog niet in het VHP geregistreerd: dan komt er geen
   notificatie. Komt de beslissing per mail of post, dan registreert de toezichthouder ze in UC30;
-  anders sluit de HHM het dossier manueel af (UC28).
+  anders sluit de behandelaar het dossier manueel af (UC28).
 
 ## Eindtoestanden
 

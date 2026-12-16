@@ -39,7 +39,7 @@ hieronder > userflows.
 |---|---|---|---|
 | A1 | Begin van een handhavingsdossier; dreigende schending en raadgeving | beslist (08/12/2026 en 16/12/2026) | business |
 | A2 | Voortdurende inbreuk en correcties | beslist | business |
-| A3 | Afsluiten van een handhavingsdossier | deels beslist | business |
+| A3 | Afsluiten van een handhavingsdossier | beslist (08/12/2026, 09/12/2026 en 16/12/2026) | business |
 | A4 | Stamdossier: waaraan hangt het? | uitgesteld | business |
 | A5 | Hoedanigheid en de klager | deels beslist | business |
 | A6 | Handhavingsverzoek als aanleiding | beslist (15/12/2026); het voorbehoud van A14 is opgeheven op 16/12/2026; eigen use case UC32 | business |
@@ -152,8 +152,8 @@ hieronder > userflows.
 
 ### A3. Afsluiten van een handhavingsdossier
 
-- **Vraag.** Wanneer is een vastgesteld feit afgehandeld, en wie sluit het dossier?
-- **Voorstel.**
+- **Vraag.** Wanneer is een vastgesteld feit afgehandeld, wie sluit het dossier, en kan het weer open?
+- **Beslissing.**
   - Per vastgesteld feit **twee sporen**, elk met een eigen afsluiting:
     - *sanctie*: een definitieve beslissing over het feit; verval van de mogelijkheid tot een
       bestuurlijke sanctie na 5 jaar (misdrijf) of 3 jaar (inbreuk), te rekenen vanaf de afsluiting van
@@ -164,24 +164,36 @@ hieronder > userflows.
       verjaring (art. 50).
   - Een feit is afgehandeld als beide sporen afgesloten zijn. Een sepot sluit niets: het bestuurlijk
     sepot is voorlopig en herroepbaar (Kaderdecreet, art. 2, 8°).
-  - Als alle feiten afgehandeld zijn, **stelt de applicatie voor** het dossier te sluiten en bevestigt
-    de gebruiker; voorstel: de HHM, in de werkvoorraad (UC94). De HHM kan ook manueel sluiten, met een verplichte reden,
-    omdat beslissingen van het parket nog niet in het VHP staan.
-  - Een gesloten dossier gaat niet meer open; nieuwe feiten openen een nieuw dossier.
+  - Als alle feiten afgehandeld zijn, **stelt de applicatie voor** het dossier te sluiten, in de
+    werkvoorraad van de **behandelaar van het dossier** (UC94); die bevestigt. De behandelaar kan het
+    dossier ook **manueel** sluiten, met een verplichte reden, als niet over elk feit een beslissing
+    terug te vinden is (bv. een beslissing van het parket die ons niet bereikte, A13). De HHM krijgt
+    telkens een melding (16/12/2026).
+  - **Heropenen**: de **HHM** kan een gesloten dossier heropenen, met een verplichte reden, bv. als een
+    sepot herroepen wordt of als er na het sluiten nog een stap nodig is. Nieuwe feiten openen een
+    nieuw dossier (16/12/2026).
+  - **Een beslissing op een gesloten dossier** (via het VHP, UC27, of manueel, UC30): het dossier blijft
+    gesloten; de beslissing komt bij het feit en de behandelaar krijgt een taak om ze te beoordelen
+    (zoals bij A13). Alleen als er nog iets moet gebeuren, heropent de HHM het dossier (16/12/2026).
 - **Waarom.** T25 (use cases) noemde "herstel nagegaan, definitieve beslissing of sepot": dat sluit te
   vroeg af, want een sepot is herroepbaar en zegt niets over het herstel, en zonder beslissing van
-  het parket sluit een dossier nooit. Het VHP kent geen status of einddatum voor een dossier: afsluiten bestaat alleen bij ons.
-  Omdat de HHM bevestigt, hoeft een automatische afsluiting nooit teruggedraaid te worden (vraag bij
-  UC28).
+  het parket sluit een dossier nooit. Het VHP kent geen status of einddatum voor een dossier: afsluiten
+  en heropenen bestaan alleen bij ons. De behandelaar kent de feiten het best en beoordeelt al de
+  beslissing van het parket (A13); omdat hij bevestigt, hoeft een automatische afsluiting nooit
+  teruggedraaid te worden (vraag bij UC28). Heropenen is nodig omdat een sepot herroepbaar is en een
+  beslissing na een manuele afsluiting bij hetzelfde feit en hetzelfde `handhavingsdossierId` hoort: een
+  nieuw dossier past daar niet.
 - **Afgewezen alternatieven.** *Volledig automatisch sluiten*: een vergissing van het systeem is dan
-  niet te herstellen, want een gesloten dossier gaat niet meer open. *Een sepot sluit het spoor
-  sanctie* (eerste voorstel): het bestuurlijk sepot is voorlopig en herroepbaar.
-- **Gevolg.** UC28 en T25 aanpassen; UC24 bewaakt de verval- en verjaringstermijnen (A11).
+  niet te zien. *Een sepot sluit het spoor sanctie* (eerste voorstel): het bestuurlijk sepot is
+  voorlopig en herroepbaar. *De HHM bevestigt het afsluiten* (voorstel tot 16/12/2026): de behandelaar
+  kent het dossier beter. *Nooit heropenen* (voorstel tot 16/12/2026). *Automatisch heropenen bij een
+  nieuwe beslissing*: niets gebeurt vanzelf (A13).
+- **Gevolg.** UC28 (actor, heropenen: T26 → T25), UC27, UC30, UC94; UC24 bewaakt de verval- en
+  verjaringstermijnen (A11).
 - **Bron.** Use cases, *Naar het beslisdocument* 3; UC28; review 07/12/2026, A4; bespreeklijst
-  thesaurus 08/12/2026, punt 12.
-- **Status:** beslist op 08/12/2026; het manueel sluiten door de HHM met een verplichte reden is
-  beslist op 09/12/2026 (afspraak met de business, UC28). Wie het voorstel tot afsluiten bevestigt (de
-  HHM) en het niet heropenen van een gesloten dossier blijven een voorstel.
+  thesaurus 08/12/2026, punt 12; bespreking van 16/12/2026.
+- **Status:** beslist op 08/12/2026; het manueel sluiten met een verplichte reden op 09/12/2026; wie
+  bevestigt, het heropenen en een beslissing op een gesloten dossier op 16/12/2026.
 
 ### A4. Stamdossier: waaraan hangt het?
 
@@ -1086,6 +1098,7 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | Datum | Beslissing |
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
+| 16/12/2026 | De behandelaar van het dossier bevestigt het voorstel tot afsluiten of sluit manueel af, met een reden; de HHM krijgt een melding. De HHM kan een gesloten dossier heropenen, met een reden. Een beslissing op een gesloten dossier geeft een taak aan de behandelaar; het dossier blijft gesloten (A3). |
 | 16/12/2026 | Een schriftelijke raadgeving opladen in het VHP is optioneel, als los stuk zonder handhavingsdossier, en staat in DBS standaard aan (A1). Een controleverslag opladen staat standaard uit, behalve voor een verplicht verslag zoals het GPBV-verslag (A7). |
 | 16/12/2026 | DBS ondersteunt elke soort maatregel en beslissing die het VHP kent voor een toezichthouder of herstelinstantie, behalve het VHP-domein (sanctie, kennisgeving, recidive). A12 ingetrokken: de regels over de beveiliging door de toezichthouder volgen uit het Kaderdecreet; een beveiligingsmaatregel zonder schending (DABM, art. 16.1.4) blijft buiten scope tot C4 beantwoord is. |
 | 16/12/2026 | Geen migratie bij de start; een migratie is optioneel en komt, als ze er komt, helemaal op het einde van het project (V27); UC02 en UC03 tonen geen historiek van vóór DBS. Wat gemigreerd of gearchiveerd wordt, volgt bij de uitfasering (A18). |
