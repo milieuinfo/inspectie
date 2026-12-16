@@ -49,7 +49,7 @@ hieronder > userflows.
 | A10 | Ontvangers en privacy | deels beslist: de regel voor ontvangers | business |
 | A11 | Planning en wettelijke termijnen | beslist (15/12/2026), behalve de waardelijst van de risicoklasse | business |
 | A12 | Beveiliging door de toezichthouder | ingetrokken (16/12/2026): volgt uit de regelgeving | business |
-| A13 | Beslissing van het parket | voorstel | business |
+| A13 | Beslissing van het parket | beslist (16/12/2026) | business |
 | A14 | Rol in het VHP: toezichthouder of herstelinstantie | beslist (16/12/2026) | business |
 | A15 | Opvolging van de betaling van een dwangsom (Orafin) | uitgesteld | business en IT |
 | A16 | Releaseplan bevestigen | voorstel | business |
@@ -57,7 +57,7 @@ hieronder > userflows.
 | A18 | Migratie bij de uitfasering | voorstel | business |
 | A19 | Van themaspecifiek gegeven naar vastgesteld feit | beslist | business |
 | B1–B23 | Praktische vragen uit de use cases | 6 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 3 beslist (B11, B19, B20), 1 deels beslist (B22), 1 uitgesteld (B23) | business |
-| C1–C11 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9 en C11 open; C10 ingetrokken | VHP |
+| C1–C12 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9, C11 en C12 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | E | Beslist | — | — |
 
@@ -419,20 +419,42 @@ hieronder > userflows.
   een bestuurlijke vervolging, een (bestuurlijk) sepot of een opsporingsonderzoek kan alleen een
   beboetingsinstantie invoeren, een onmiddellijke inning alleen een inspectiedienst (VHP-documentatie,
   post Handhavingsbeslissing, geraadpleegd op 10/12/2026). Het parket voert er geen in. Het domeinmodel
-  noemt de entiteit wel *beslissing parket*. Het parket zit in de keten vóór de beboetingsinstantie:
-  een misdrijf dat het openbaar ministerie niet strafrechtelijk afhandelt of niet binnen de termijn
-  meldt, gaat naar de beboetingsinstantie (Kaderdecreet, art. 38).
-- **Voorstel.** De toezichthouder volgt het gevolg van een vastgesteld feit via de
-  handhavingsbeslissingen van het VHP (UC27). Een beslissing van het parket om zelf strafrechtelijk
-  te vervolgen komt alleen binnen als stuk in het VHP (een bestuursdocument van het parket, D1), niet
-  als handhavingsbeslissing; de applicatie leest dat stuk zoals elk ander. Geen eigen begrip of
-  registratie voor de beslissing van het parket.
-- **Gevolg.** Bevestigt de business het voorstel, dan blijft UC27 zoals het is. Zolang het parket zijn
-  beslissingen niet in het VHP zet, komt er geen notificatie en sluit de HHM het dossier manueel (A3,
-  UC27, UC28). Wil ze de beslissing
-  van het parket apart zien, dan eerst nagaan of het VHP die doorgeeft (deel C).
-- **Bron.** D6, 10/12/2026.
-- **Status:** voorstel.
+  noemt de entiteit *beslissing parket* (beslissing, datum kennisgeving, commentaar; aan een vastgesteld
+  feit en een taak). Het parket beslist of het een misdrijf strafrechtelijk afhandelt of seponeert
+  (Kaderdecreet, art. 38). Het VHP heeft daarvoor een type bestuursdocument *beslissingsfiche parket*
+  (`BESLISSINGSFICHE_PARKET`) en meldt een stuk bij een van onze feiten met de notificatie
+  `STUK_TOEGEVOEGD_AAN_VASTGESTELD_FEIT` (API release R115). Wie zo'n fiche mag toevoegen, zegt de API
+  niet (C12); het parket zet zijn beslissingen nu nog niet in het VHP.
+- **Beslissing.**
+  - **Via het VHP, automatisch.** Zet het parket een beslissingsfiche bij een vastgesteld feit van ons,
+    dan verwerkt UC27 de notificatie en toont DBS de beslissing bij het feit en het handhavingsdossier.
+  - **Manueel, via een ander kanaal** (mail, post), zolang ze niet in het VHP staat: de toezichthouder
+    registreert ze als extern stuk bij het feit (UC30), met de datum van kennisgeving en een commentaar,
+    en beoordeelt ze meteen. DBS bewaart het stuk intern tot C12 beantwoord is.
+  - **Koppelen zonder overhead.** Komt een beslissingsfiche via het VHP binnen bij een feit met precies
+    één manueel geregistreerde beslissing van het parket zonder koppeling, dan vervangt het VHP-stuk het
+    eigen stuk automatisch, met behoud van het commentaar; hooguit een melding, geen taak. Alleen bij
+    twijfel (meerdere manuele beslissingen zonder koppeling, of de fiche bij een ander feit van het
+    dossier) kiest de gebruiker.
+  - **Taak *beslissing van het parket beoordelen*,** alleen voor een beslissing die nieuw via het VHP
+    binnenkomt, voor de **behandelaar van het dossier** (door te geven, UC92): de beslissing lezen,
+    beoordelen of het spoor *sanctie* gesloten is (DBS stelt het afsluiten voor, A3) en of er voor ons
+    een stap volgt.
+  - **Niets automatisch afgesloten:** de fiche is een document; DBS kan er niet uit afleiden of de
+    beslissing definitief is.
+  - **Geen lijst van soorten** beslissingen van het parket: DBS bewaart het stuk, de datum van
+    kennisgeving en het commentaar. Een lijst komt er pas als de business ze aanlevert.
+  - **Thesaurus:** een eigen begrip *beslissing van het parket* (definitie afgeleid uit art. 38), met
+    een `relatedMatch` naar het VHP-type: het begrip is de beslissing, het VHP-type het document (zoals
+    bij *bekrachtiging*).
+- **Afgewezen alternatieven.** *De beslissing als handhavingsbeslissing* (het parket voert die niet in,
+  D6). *Alleen een stuk zoals elk ander* (eerste voorstel): de beslissing bepaalt of het spoor sanctie
+  sluit, en het VHP heeft er een eigen type voor. *Het spoor sanctie automatisch sluiten*. *Elke
+  koppeling laten bevestigen*: te veel overhead. *Een lijst van soorten*: geen bron.
+- **Gevolg.** UC27, UC28, UC30; begrip in de thesaurus; C12.
+- **Bron.** D6, 10/12/2026; Kaderdecreet, art. 38; VHP-API (`TypeBestuursdocumentEnumV3`,
+  `TypeNotificatieEnum`, release R115); domeinmodel (*beslissing parket*); bespreking van 16/12/2026.
+- **Status:** beslist op 16/12/2026.
 
 ### A14. Rol in het VHP: toezichthouder of herstelinstantie
 
@@ -765,7 +787,7 @@ dossier) en UC28 (een automatisch gesloten dossier terugdraaien) zijn opgenomen 
 Nagekeken op 10/12/2026 in de API-specificatie (release R115, `analyse/bronnen/vhp/`) en op
 [Confluence](https://vo-ajh.atlassian.net/wiki/spaces/VH/overview?homepageId=12550999). Vijf vragen
 zijn daarmee beantwoord; C4 en C7 blijven open, maar kleiner. C8, C9 en C10 kwamen later en zijn nog niet nagekeken. C11 kwam
-op 14/12/2026, na het nakijken van Confluence. De voorstellen die volgden uit C1, C5
+op 14/12/2026, na het nakijken van Confluence; C12 op 16/12/2026 (A13). De voorstellen die volgden uit C1, C5
 en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 
 | Punt | Vraag | Antwoord uit de documentatie | Status |
@@ -781,6 +803,7 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 | C9 | Hoe vaak mogen we alle handhavingsdossiers van onze entiteit opvragen (`…/handhavingsdossiers/zoeken`, daarna per dossier; volume en paginering), en is er een manier om alleen gewijzigde dossiers op te halen? De zoekfilters kennen een datum van het feit, geen datum van wijziging. | — (nodig voor UC31, minstens dagelijks) | open |
 | C10 | ~~Vindt de zoekfunctie met `locatieFilter.gemeenteNiscode` ook de dossiers waarvan een feit een locatie heeft als gebouw, adres of perceel?~~ | Niet meer nodig: DBS leest alle dossiers in en leidt de provincie zelf af; het VHP geeft bij elke locatie een `gemeenteNiscode` terug (alle `GetLocatie…Dto`). Een feit mag in het VHP zonder locatie (*post VastgesteldFeit*, *post VastgesteldFeitLocaties*, Confluence, 11/12/2026). | ingetrokken |
 | C11 | Welke datum geldt als datum van kennisgeving voor een stuk dat via de **eBox** bezorgd wordt, aangetekend of niet? Het Kaderdecreet (art. 7) regelt alleen de aangetekende brief. | Nagekeken op Confluence (14/12/2026). Een kennisgeving via het VHP is een beveiligde zending, via eBox of aangetekend (FAQ *kennisgeving*); een eBox-bericht komt binnen het uur aan. `GetKennisgevingDto` geeft voor de eBox alleen *gelezen* (ja of nee, zonder tijdstip) en `tijdstipKennisgevingVerstuurd`; voor papier `tijdstipAfgeleverd` en de bpost-status met haar geschiedenis; `datumOntvangstbevestiging` vult de aansluiter zelf in (*get KennisgevingById*, *put Kennisgeving*). Welke datum voor de eBox juridisch geldt, zegt de documentatie niet. **Voorstel in afwachting:** de derde werkdag na de verzending, zoals bij een aangetekende brief (UC24). | open |
+| C12 | Mag een inspectiedienst of herstelinstantie een stuk van het type *beslissingsfiche parket* (`BESLISSINGSFICHE_PARKET`) bij een vastgesteld feit zetten, als de beslissing van het parket per mail of post binnenkomt? En wanneer zet het parket zijn beslissingen zelf in het VHP? | Niet nagekeken. De API kent het type en de notificatie `STUK_TOEGEVOEGD_AAN_VASTGESTELD_FEIT`, maar zegt niet wie het type mag gebruiken. Tot het antwoord bewaart DBS een manueel geregistreerde beslissing intern (A13). | open |
 
 ---
 
@@ -1021,6 +1044,7 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
 | 16/12/2026 | DBS ondersteunt elke soort maatregel en beslissing die het VHP kent voor een toezichthouder of herstelinstantie, behalve het VHP-domein (sanctie, kennisgeving, recidive). A12 ingetrokken: de regels over de beveiliging door de toezichthouder volgen uit het Kaderdecreet; een beveiligingsmaatregel zonder schending (DABM, art. 16.1.4) blijft buiten scope tot C4 beantwoord is. |
+| 16/12/2026 | Beslissing van het parket: automatisch via een *beslissingsfiche parket* in het VHP (UC27), of manueel als extern stuk bij het feit (UC30); automatisch gekoppeld als er geen twijfel is; een taak voor de behandelaar van het dossier alleen bij een nieuwe beslissing via het VHP; het spoor sanctie sluit nooit vanzelf; geen lijst van soorten; een eigen begrip in de thesaurus (A13). |
 | 16/12/2026 | Onze dienst is toezichthouder en herstelinstantie; DBS registreert altijd als onze eigen entiteit. DBS houdt geen bevoegdheid per gebruiker bij en dwingt niets af: iedereen kent zijn eigen bevoegdheid. Bij elke beveiligingsbeslissing stelt DBS een bekrachtiging voor (*ja*); bij *ja* wijst de beslisser de bekrachtiging toe aan een persoon, zonder overdracht; signaal op dag 10, *mogelijk vervallen* na dag 14 (A14, B11). |
 | 15/12/2026 | *Handhavingsverzoek* is een soort aanleiding, naast volgens planning, klacht, melding en incident. Bij het registreren legt de applicatie de uiterste beslisdatum vast (60 dagen na de kennisgeving van het verzoek, Omgevingshandhavingsbesluit, art. 13, §3), en UC24 bewaakt ze; dat deel, met de beslissing en de doorgifte aan het VHP, geldt alleen als de toezichthouder herstelinstantie is (UC01, UC24; A6, A14). |
 | 15/12/2026 | Een handhavingsverzoek krijgt een eigen use case, **UC32 Handhavingsverzoek behandelen**: ontvankelijkheid, controle, maatregelendossier met het verzoek als stuk, en de beslissing op handhavingsverzoek (herstelinstantie) of de overdracht of doorgifte aan de herstelinstantie (inspectiedienst). Reden: anders dan de andere aanleidingen gaat het rechtstreeks naar het VHP (e-learning *Handhavingsverzoeken*; A6). |

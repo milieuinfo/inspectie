@@ -112,11 +112,11 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 | UC24 Termijnen bewaken | — | bepaalt de datum van kennisgeving, berekent einddatums, toont naderende termijnen, maakt opvolgtaken, bewaakt verval en verjaring | — | A3, A11, B12, B15, B17, C11 |
 | UC25 Melding van uitvoering registreren | registreert de melding en de bewijsstukken | maakt een opvolgtaak | — | B13 |
 | UC26 Vervolgstap registreren | registreert attest, verlenging, beroep of opheffing; bezorgt een niet uitgevoerde beslissing aan de gerechtsdeurwaarder | geeft de vervolgstap door aan het VHP | — | A15, C8 |
-| UC27 VHP-notificatie verwerken | — | leest beslissingen, kennisgevingen en overdrachten van anderen in | — | A13 |
+| UC27 VHP-notificatie verwerken | — | leest beslissingen, kennisgevingen en overdrachten van anderen in, ook de beslissing van het parket (met een taak voor de behandelaar van het dossier) | — | C12 |
 | UC28 Handhavingsdossier afsluiten | de HHM bevestigt of sluit manueel, met een reden | stelt de afsluiting voor als alle feiten afgehandeld zijn | — | A3 |
 | UC29 Overdracht evalueren en bekrachtigen | aanvaardt of weigert een overdracht; bekrachtigt een overgedragen of een eigen beveiligingsbeslissing die hem werd toegewezen | toont de termijn van veertien dagen, signaleert op dag 10, toont *mogelijk vervallen* na dag 14 | — | — |
 | UC32 Handhavingsverzoek behandelen | toetst de ontvankelijkheid, laat een controle plannen, kiest de feiten; maakt de beslissing op handhavingsverzoek op, of wijst ze toe aan een bevoegde collega; draagt over als een andere herstelinstantie bevoegd is | toont de uiterste beslisdatum (60 dagen); maakt het maatregelendossier met het verzoek als stuk | nieuw: niet in de userflows; uit de e-learning van het VHP (15/12/2026) | C7 |
-| UC30 Externe beslissing registreren | registreert een dagvaarding, vonnis, beroep of akte van een ander | kijkt eerst na of het al in het VHP staat | — | — |
+| UC30 Externe beslissing registreren | registreert een dagvaarding, vonnis, beroep of akte van een ander, of een beslissing van het parket die per mail of post binnenkwam, en beoordeelt die meteen | kijkt eerst na of het al in het VHP staat; koppelt een beslissing van het parket later aan de versie in het VHP | — | C12 |
 | UC31 Handhavingsdossiers uit het VHP inlezen (voorstel) | — | leest vanaf release 0 alle dossiers van onze entiteit in en houdt ze bij, ook na de uitrol; leidt de provincie af uit de locatie van de feiten; maakt geen taken | nieuw (11/12/2026) | A16, A17, C9, A10 |
 
 ## 6. Ondersteunend

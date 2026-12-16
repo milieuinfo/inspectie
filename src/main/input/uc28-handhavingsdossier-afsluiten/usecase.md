@@ -46,7 +46,8 @@ Een sepot sluit niets.
   sluit het daar af. Wie in DBS een stap zette op het dossier, krijgt het voorstel wel (afspraak
   11/12/2026).
 - **Manueel afsluiten**: niet over elk feit is een beslissing terug te vinden (beslissingen van het
-  parket staan nu nog niet in het VHP). De HHM sluit het dossier manueel af, met een **verplichte
+  parket staan nu nog niet in het VHP, en komen niet altijd per mail of post binnen om ze in UC30 te
+  registreren; beslisdocument, A13). De HHM sluit het dossier manueel af, met een **verplichte
   reden**. De werkvoorraad (UC94) toont dossiers die daarvoor in aanmerking komen.
 - **Nog open actiepunten**: bij manueel afsluiten toont het systeem ze; de HHM bevestigt dat ze
   vervallen.

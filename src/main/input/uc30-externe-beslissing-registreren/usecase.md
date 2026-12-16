@@ -1,6 +1,6 @@
 ---
-begin: [T23, T24]
-eind: [T17, T24]
+begin: [T17, T23, T24]
+eind: [T17, T24, T25]
 ---
 
 # UC30 — Externe beslissing of extern stuk registreren
@@ -8,9 +8,9 @@ eind: [T17, T24]
 | | |
 |---|---|
 | Context | kantoor |
-| Primaire actor | toezichthouder als herstelinstantie (TH1) |
+| Primaire actor | toezichthouder (TH1); als herstelinstantie voor een maatregelen- of hersteldossier |
 | Andere actoren | VHP; de opsteller van het stuk (parket, rechter, beroepsinstantie, notaris, derde) |
-| Trigger | de herstelinstantie ontvangt een stuk over een van haar maatregelen- of hersteldossiers dat een ander opstelde |
+| Trigger | de herstelinstantie ontvangt een stuk over een van haar maatregelen- of hersteldossiers dat een ander opstelde, of de toezichthouder ontvangt per mail of post een beslissing van het parket over een van onze vastgestelde feiten |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
 
@@ -20,7 +20,8 @@ Beslissingen en stukken van anderen in het maatregelenregister krijgen, zodat he
 voor notarissen, vastgoedmakelaars en de betrokkenen, en zodat de applicatie de opvolging (termijnen,
 actiepunten, afsluiten) erop kan baseren. Inspectiediensten en herstelinstanties die zo'n stuk
 ontvangen, moeten nakijken of het al in het VHP staat, en het anders zelf ingeven (VHP-training,
-dia 23).
+dia 23). Ook een beslissing van het parket over een van onze vastgestelde feiten wordt hier
+geregistreerd, als ze buiten het VHP binnenkomt (beslisdocument, A13).
 
 ## Begintoestand
 
@@ -62,6 +63,17 @@ beroep (**T24**, beroep aangetekend) de beroepsbeslissing:
   uitgevoerde definitieve herstelmaatregelen rusten, als er geen attest van doorhaling is. Ze geeft de
   herstelinstantie het recht de maatregelen uit te voeren op kosten van de nieuwe eigenaar. Na een
   attest van uitvoering of doorhaling komt er geen akte meer.
+- **Beslissing van het parket** (beslisdocument, A13), per mail of post ontvangen, over een vastgesteld
+  feit van ons (**T17**: het pv staat in het VHP):
+  1. De toezichthouder zoekt het vastgesteld feit. Staat er al een *beslissingsfiche parket* bij het feit
+     in het VHP, dan bewaart het systeem de VHP-id en stopt de variant.
+  2. Hij laadt de beslissing op als extern stuk bij het feit, met de **datum van kennisgeving** en een
+     **commentaar**. Er is geen lijst van soorten beslissingen. Het systeem bewaart het stuk intern en
+     zet het niet in het VHP, tot het VHP zegt of wij een beslissingsfiche mogen toevoegen (C12).
+  3. Hij **beoordeelt** de beslissing meteen: is het spoor **sanctie** van het feit gesloten? Zo ja, dan
+     stelt het systeem het afsluiten voor (beslisdocument, A3); het sluit niets vanzelf. Volgt er voor
+     ons nog een stap, dan maakt hij een taak (UC92).
+  4. Komt de beslissingsfiche later via het VHP binnen, dan koppelt UC27 ze aan deze registratie.
 - **Stuk zonder dossier bij ons**: de toezichthouder vraagt toegang aan in het VHP of meldt het aan de
   bevoegde herstelinstantie (beslisdocument, A2 en C5).
 
@@ -71,15 +83,18 @@ beroep (**T24**, beroep aangetekend) de beroepsbeslissing:
 |---|---|
 | **T17 geregistreerd in het VHP** (beslissing met actiepunten) | UC23 (kennisgeving, waar nodig), UC24, UC26 |
 | **T24 vervolgstap geregistreerd** (beroep aangetekend) | UC30 (beroepsbeslissing, later) |
+| **T25 feit afgehandeld** (beslissing van het parket, spoor sanctie gesloten en spoor herstel al gesloten) | UC28 handhavingsdossier afsluiten |
+| beslissing van het parket geregistreerd, het feit blijft open | — |
 
 ## Gegevens
 
 Extern stuk (soort, stuktype, opsteller, referentie, datum), beslissing (soort, datum, instantie,
-bevestiging of aanpassing, maatregelen aanwezig, adressanten), actiepunten.
+bevestiging of aanpassing, maatregelen aanwezig, adressanten), actiepunten; beslissing van het parket
+(vastgesteld feit, stuk, datum van kennisgeving, commentaar, VHP-id zodra gekoppeld).
 
 ## Regelgeving
 
-Kaderdecreet, art. 56 (publieke herstelvordering), art. 68 en 102/2 (beroep tegen een
+Kaderdecreet, art. 38 (het openbaar ministerie handelt een misdrijf strafrechtelijk af of seponeert), art. 56 (publieke herstelvordering), art. 68 en 102/2 (beroep tegen een
 beveiligingsbeslissing), art. 69 (gerechtelijke beveiligingsprocedure), art. 85 (onroerende goederen:
 overschrijving, attest van doorhaling, akte), art. 98 (beroep tegen een bestuurlijke herstelbeslissing).
 
@@ -91,7 +106,8 @@ met `beslissingsinstantie` (`HersteldossierBeslissingsinstantieEnum`) en `bevest
 `PostVervolgstapDto` voor het aangetekende beroep. Stuktypes o.a. `STRAFRECHTELIJKE_DAGVAARDING`,
 `GERECHTELIJKE_HERSTELBESLISSING`, `GERECHTELIJKE_BEVEILIGINGSBESLISSING`,
 `ADMINISTRATIEVE_BEROEPSBESLISSING`, `GERECHTELIJKE_BEROEPSBESLISSING`, `ADMINISTRATIEF_BEROEP`,
-`GERECHTELIJK_BEROEP`, `AFZONDERLIJKE_NOTARIELE_AKTE`.
+`GERECHTELIJK_BEROEP`, `AFZONDERLIJKE_NOTARIELE_AKTE`; voor de beslissing van het parket het type
+`BESLISSINGSFICHE_PARKET`, voorlopig niet zelf ingegeven (C12).
 
 ## Bron
 
@@ -101,4 +117,4 @@ VHP-training *invoeren van maatregelen* (dia's 22–23, 37, 96–98, 111–133; 
 
 ## Open vragen
 
-Geen.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): C12.

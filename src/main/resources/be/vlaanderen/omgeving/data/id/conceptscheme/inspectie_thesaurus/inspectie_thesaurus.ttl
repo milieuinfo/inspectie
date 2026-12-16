@@ -1088,6 +1088,17 @@ begrip:belanghebbende a skos:Concept ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
+begrip:beslissing_van_het_parket a skos:Concept ;
+    skos:prefLabel "beslissing van het parket"@nl ;
+    skos:definition "beslissing van het openbaar ministerie over een misdrijf waarover een proces-verbaal bericht, om het strafrechtelijk af te handelen of te seponeren."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 38, §1 en §3, van het Kaderdecreet, dat de term niet definieert; het domeinmodel noemde de entiteit beslissing parket. Geen handhavingsbeslissing: die voert het parket niet in (beslisdocument, D6). In het VHP een stuk van het type beslissingsfiche parket bij een vastgesteld feit; komt de beslissing per mail of post, dan registreert de toezichthouder ze zelf, met de datum van kennisgeving en een commentaar. Ze sluit het spoor sanctie van het feit niet vanzelf: de behandelaar van het dossier beoordeelt dat (beslisdocument, A3 en A13)."@nl ;
+    skos:related begrip:parket , begrip:vastgesteld_feit , begrip:proces-verbaal , begrip:misdrijf , begrip:beboetingsinstantie ;
+    skos:relatedMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_type_bestuursdocument/BESLISSINGSFICHE_PARKET> ;
+    dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 38 (Codex, versie 30/11/2026); VHP-API (dossier-module), TypeBestuursdocumentEnumV3, release R115"@nl ;
+    dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
 begrip:handhavingsbeslissing a skos:Concept ;
     skos:prefLabel "handhavingsbeslissing"@nl ;
     skos:definition "beslissing van de beboetingsinstantie over het gevolg dat aan een vastgesteld feit wordt gegeven: bestuurlijke vervolging, bestuurlijk sepot of opsporingsonderzoek, of van een toezichthouder bij een onmiddellijke inning."@nl ;
@@ -1936,7 +1947,7 @@ begrip:parket a skos:Concept ;
     skos:prefLabel "parket"@nl ;
     skos:definition "openbaar ministerie bij een rechtbank, als belanghebbende bij een vastgesteld feit of een publieke schade."@nl ;
     skos:scopeNote "Definitie afgeleid; het Kaderdecreet spreekt van het openbaar ministerie, het VHP van parket. Rol van het VHP bij een vastgesteld feit en bij een publieke schade (pad parketten). Het VHP heeft een vaste kieslijst van parketten (release 54); kennisgevingen naar een parket gaan altijd op papier. Het parket neemt een handhavingsbeslissing over een vastgesteld feit (03/12/2026)."@nl ;
-    skos:related begrip:belanghebbende , begrip:handhavingsbeslissing ;
+    skos:related begrip:belanghebbende , begrip:handhavingsbeslissing , begrip:beslissing_van_het_parket ;
     skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_vastgesteld_feit_betrokkene/parketten> ;
     dc:source "VHP-API (dossier-module), /vastgestelde-feiten/{vastgesteldFeitId}/parketten en /publieke-schades/{publiekeSchadeId}/parketten; VHP-documentatie op Confluence, Nieuwe functionaliteiten (release 54), geraadpleegd 03/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
