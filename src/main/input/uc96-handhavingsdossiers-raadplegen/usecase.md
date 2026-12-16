@@ -39,7 +39,9 @@ Elke toestand.
 ## Alternatieve en uitzonderingsscenario's
 
 - **Ingelezen dossier zonder stamdossier**: de gebruiker koppelt het aan een stamdossier of maakt er
-  een aan.
+  een aan. DBS bewaart daarbij de VHP-id van de belanghebbende, zodat het volgende dossier over dezelfde
+  belanghebbende automatisch gekoppeld wordt (UC31; beslisdocument, A10). Het INSZ staat niet op het
+  scherm.
 - **Verder werken**: vanuit het dossier start de gebruiker een stap in DBS (bv. een herstelbeslissing,
   UC19); vanaf dan maakt DBS taken voor die stap (UC31). Wie dat doet, volgt de werkafspraken van het
   releaseplan; de applicatie dwingt het niet af.

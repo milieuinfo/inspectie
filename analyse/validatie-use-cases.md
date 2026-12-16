@@ -117,7 +117,7 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 | UC29 Overdracht evalueren en bekrachtigen | aanvaardt of weigert een overdracht; bekrachtigt een overgedragen of een eigen beveiligingsbeslissing die hem werd toegewezen | toont de termijn van veertien dagen, signaleert op dag 10, toont *mogelijk vervallen* na dag 14 | — | — |
 | UC32 Handhavingsverzoek behandelen | toetst de ontvankelijkheid, laat een controle plannen, kiest de feiten; maakt de beslissing op handhavingsverzoek op, of wijst ze toe aan een bevoegde collega; draagt over als een andere herstelinstantie bevoegd is | toont de uiterste beslisdatum (60 dagen); maakt het maatregelendossier met het verzoek als stuk | nieuw: niet in de userflows; uit de e-learning van het VHP (15/12/2026) | C7 |
 | UC30 Externe beslissing registreren | registreert een dagvaarding, vonnis, beroep of akte van een ander, of een beslissing van het parket die per mail of post binnenkwam, en beoordeelt die meteen | kijkt eerst na of het al in het VHP staat; koppelt een beslissing van het parket later aan de versie in het VHP | — | C12 |
-| UC31 Handhavingsdossiers uit het VHP inlezen (voorstel) | — | leest vanaf release 0 alle dossiers van onze entiteit in en houdt ze bij, ook na de uitrol; leidt de provincie af uit de locatie van de feiten; maakt geen taken | nieuw (11/12/2026) | A16, A17, C9, A10 |
+| UC31 Handhavingsdossiers uit het VHP inlezen (voorstel) | — | leest vanaf release 0 alle dossiers van onze entiteit in en houdt ze bij, ook na de uitrol; leidt de provincie af uit de locatie van de feiten; koppelt op INSZ (zodra toegelaten) of op de VHP-id van de belanghebbende, nooit op naam; maakt geen taken | nieuw (11/12/2026) | A16, A17, C9, A10 |
 
 ## 6. Ondersteunend
 

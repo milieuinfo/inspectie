@@ -46,7 +46,7 @@ hieronder > userflows.
 | A7 | Controleverslag: opmaken, opladen, GPBV-verslag | beslist | business |
 | A8 | Ondertekening per soort bestuursdocument | beslist | business |
 | A9 | Kennisgeving aan externe entiteiten via het VHP | beslist | business |
-| A10 | Ontvangers en privacy | deels beslist: de regel voor ontvangers | business |
+| A10 | Ontvangers en privacy | deels beslist (14/12/2026 en 16/12/2026): ontvangers en koppelen; de grondslag voor het INSZ is een voorstel aan de functionaris voor gegevensbescherming | business, functionaris voor gegevensbescherming |
 | A11 | Planning en wettelijke termijnen | beslist (15/12/2026), behalve de waardelijst van de risicoklasse | business |
 | A12 | Beveiliging door de toezichthouder | ingetrokken (16/12/2026): volgt uit de regelgeving | business |
 | A13 | Beslissing van het parket | beslist (16/12/2026) | business |
@@ -353,11 +353,34 @@ hieronder > userflows.
   (art. 9, §5), de adressanten van een waarschuwing of beslissing, de exploitant bij een GPBV-verslag.
   De andere, ook het afschrift van een pv of verslag van vaststelling aan de overtreder (art. 9, §4),
   kan de toezichthouder uitvinken; zijn ze allemaal uitgevinkt, dan gaat er geen kennisgeving uit.
-- **Koppelen op INSZ** (UC31). Een dossier uit het VHP over een natuurlijke persoon koppelen we
-  automatisch aan een stamdossier op het INSZ, als we dat mogen gebruiken: open.
-- **Bron.** Use cases, *Naar het beslisdocument* 6; UC16, UC23, UC31; toets van UC20–UC24, 14/12/2026.
+- **Koppelen van ingelezen dossiers** (UC31), beslist op 16/12/2026. Behalve op ondernemingsnummer en
+  capakey koppelt DBS een belanghebbende, in deze volgorde:
+  1. **op INSZ**, zodra de functionaris voor gegevensbescherming bevestigt dat we het rijksregister- of
+     BIS-nummer mogen gebruiken;
+  2. **op het `belanghebbendeId` van het VHP**: DBS bewaart bij elke belanghebbende de VHP-id (als
+     identificator). Kent DBS de VHP-id van een belanghebbende in een ingelezen dossier al (doorgegeven
+     of eerder ingelezen), dan koppelt het automatisch. Dat werkt ook zolang het INSZ niet gebruikt mag
+     worden, en voor buitenlandse belanghebbenden zonder INSZ;
+  3. anders koppelt de gebruiker **één keer manueel** (UC96); daarna kent DBS de VHP-id.
+  
+  **Nooit op naam.** Het INSZ staat niet op het scherm: DBS gebruikt het alleen om te koppelen en om
+  door te geven aan het VHP; op het scherm staan naam, geboortedatum en adres (AVG, art. 5, lid 1, c;
+  ook het Kaderdecreet laat het rijksregisternummer weg uit de afgeleide van een bestuursdocument,
+  art. 4).
+- **Voorstel aan de functionaris voor gegevensbescherming** (16/12/2026): de grondslag om het rijksregister-
+  of BIS-nummer te gebruiken. Het gebruik ervan is geregeld in de Rijksregisterwet (8 augustus 1983) en
+  vraagt een machtiging of wettelijke grondslag; of onze entiteit die heeft (bv. via een toegang tot
+  het Rijksregister of MAGDA), is niet nagegaan. Op te nemen in de DPIA en het verwerkingsregister
+  (V16), samen met A17. Het VHP zelf identificeert een natuurlijke persoon met het INSZ
+  (`natuurlijkPersoon.insz`), en het bestuurlijk sanctieregister bevat het (Kaderdecreet, art. 78).
+- **Afgewezen alternatieven (koppelen).** *Koppelen op naam en adres*: waardeloos (homoniemen,
+  schrijfwijzen). *Nooit op INSZ*. *Het INSZ bewaren zonder erop te koppelen*. *Het INSZ tonen aan
+  iedereen van de entiteit*.
+- **Bron.** Use cases, *Naar het beslisdocument* 6; UC16, UC23, UC31; toets van UC20–UC24, 14/12/2026;
+  bespreking van 16/12/2026 (koppelen).
 - **Status:** de regel voor ontvangers en de verplichte en voorgestelde ontvangers beslist op 14/12/2026
-  (deel E); het koppelen op INSZ open.
+  (deel E); het koppelen beslist op 16/12/2026; de grondslag voor het INSZ is een voorstel aan de
+  functionaris voor gegevensbescherming.
 
 ### A11. Planning en wettelijke termijnen
 
@@ -1109,6 +1132,7 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 | Datum | Beslissing |
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
+| 16/12/2026 | Ingelezen dossiers worden gekoppeld op INSZ (zodra de grondslag bevestigd is), anders op het `belanghebbendeId` van het VHP, anders één keer manueel; nooit op naam. Het INSZ staat niet op het scherm (A10). |
 | 16/12/2026 | De klager blijft in DBS bij de aanleiding en gaat niet naar het VHP, tenzij hij zelf bij een feit betrokken is (dan met die rol en hoedanigheid); iedereen van de entiteit ziet hem, gelogd; in de thesaurus is *klager* geen hoedanigheid meer (A5). |
 | 16/12/2026 | De behandelaar van het dossier bevestigt het voorstel tot afsluiten of sluit manueel af, met een reden; de HHM krijgt een melding. De HHM kan een gesloten dossier heropenen, met een reden. Een beslissing op een gesloten dossier geeft een taak aan de behandelaar; het dossier blijft gesloten (A3). |
 | 16/12/2026 | Een schriftelijke raadgeving opladen in het VHP is optioneel, als los stuk zonder handhavingsdossier, en staat in DBS standaard aan (A1). Een controleverslag opladen staat standaard uit, behalve voor een verplicht verslag zoals het GPBV-verslag (A7). |

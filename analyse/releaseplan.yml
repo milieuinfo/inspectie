@@ -63,7 +63,7 @@ voorzieningen:
   - {id: V13, soort: technisch, naam: "Stukken en foto's bewaren", bron: "voorstel van de analyse", nodig_voor: [UC95]}
   - {id: V14, soort: technisch, naam: "Mobiel gebruik op het terrein (locatie van het toestel, foto's); nooit verplicht", bron: "UC05; afspraak 11/12/2026"}
   - {id: V15, soort: technisch, naam: "Opzoeken in de KBO, het Adressen- en Gebouwenregister en de percelen (capakey)", bron: "UC01, UC05, UC09; beslisdocument C2", nodig_voor: [UC01, UC05, UC09]}
-  - {id: V16, soort: operationeel, naam: "Gegevensbeschermingseffectbeoordeling (DPIA) en verwerkingsregister", bron: "beslisdocument A17", nodig_voor: [UC96]}
+  - {id: V16, soort: operationeel, naam: "Gegevensbeschermingseffectbeoordeling (DPIA) en verwerkingsregister, met de logging en de grondslag voor het INSZ", bron: "beslisdocument A17, A10", nodig_voor: [UC96]}
   - {id: V17, soort: operationeel, naam: "Beveiligingstest vóór de productie", bron: "voorstel van de analyse"}
   - {id: V18, soort: operationeel, naam: "Opleiding, handleiding en ondersteuning", bron: "voorstel van de analyse"}
   - {id: V19, soort: technisch, naam: "Koppeling met TOBE", bron: "UC04, UC08, UC11", nodig_voor: [UC04, UC08, UC11]}
