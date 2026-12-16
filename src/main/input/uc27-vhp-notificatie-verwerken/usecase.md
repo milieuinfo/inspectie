@@ -35,6 +35,16 @@ Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk 
      sepot is voorlopig en herroepbaar (Kaderdecreet, art. 2, 8°). Het feit is afgehandeld als ook het
      spoor herstel gesloten is (UC28);
    - **kennisgeving gefaald**: status per ontvanger bijwerken (UC23) en een taak maken;
+   - **stuk toegevoegd aan een vastgesteld feit** van het type *beslissingsfiche parket*
+     (`STUK_TOEGEVOEGD_AAN_VASTGESTELD_FEIT`; beslisdocument, A13): het systeem toont de beslissing van
+     het parket bij het feit en het handhavingsdossier. Heeft het feit precies één manueel
+     geregistreerde beslissing van het parket zonder koppeling (UC30), dan vervangt het VHP-stuk het
+     eigen stuk, met behoud van het commentaar, en volgt hooguit een melding. Bij twijfel (meerdere
+     zonder koppeling, of de fiche bij een ander feit van het dossier) kiest de gebruiker. Anders maakt
+     het systeem een taak **beslissing van het parket beoordelen** voor de behandelaar van het dossier:
+     de beslissing lezen, beoordelen of het spoor **sanctie** gesloten is (het systeem stelt het
+     afsluiten voor, A3; het sluit niets vanzelf) en of er voor ons een stap volgt. Is het dossier al
+     gesloten, dan blijft het gesloten; volgt er nog een stap, dan heropent de HHM het (UC28);
    - **stuk toegevoegd** door een andere instantie: verwijzing bewaren en de toezichthouder melden;
      gaat het om een beslissing of beroep bij een van onze maatregelen- of hersteldossiers, dan hoeft
      UC30 die niet meer te registreren;
@@ -51,7 +61,8 @@ Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk 
 ## Alternatieve en uitzonderingsscenario's
 
 - **Beslissingen van het parket** worden nu nog niet in het VHP geregistreerd: dan komt er geen
-  notificatie, en sluit de HHM het dossier manueel af (UC28).
+  notificatie. Komt de beslissing per mail of post, dan registreert de toezichthouder ze in UC30;
+  anders sluit de behandelaar het dossier manueel af (UC28).
 
 ## Eindtoestanden
 
@@ -65,7 +76,8 @@ Een notificatie van het VHP over een handhavingsdossier, vastgesteld feit, stuk 
 ## Gegevens
 
 Notificatie (soort, tijdstip), VHP-id van de handhavingsbeslissing (VHP-domein: alleen de identificator
-bewaren), status van de feiten.
+bewaren), beslissing van het parket (VHP-id van de beslissingsfiche, koppeling met een manuele
+registratie), status van de feiten.
 
 ## Regelgeving
 
@@ -75,7 +87,8 @@ het openbaar ministerie bij seponering.
 
 ## VHP
 
-Notificatie-module; handhavingsbeslissing en sanctiedossier zijn **VHP-domein**: alleen de identificator
+Notificatie-module (`TypeNotificatieEnum`); de beslissing van het parket is een stuk van het type
+`BESLISSINGSFICHE_PARKET` (`TypeBestuursdocumentEnumV3`). Handhavingsbeslissing en sanctiedossier zijn **VHP-domein**: alleen de identificator
 bewaren en opzoeken, niet nabouwen (`vhp-afstemming.md`, zone 3).
 
 ## Bron
@@ -84,4 +97,4 @@ bewaren en opzoeken, niet nabouwen (`vhp-afstemming.md`, zone 3).
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A13 (de beslissing van het parket).
+In het [beslisdocument](../../../../analyse/beslisdocument.md): C12 (wie een beslissingsfiche van het parket mag toevoegen).

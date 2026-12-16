@@ -31,7 +31,8 @@ A7).
 2. De toezichthouder omschrijft het controleverslag kort.
 3. Hij selecteert (optioneel) **vaststellingen**, **actiepunten**, **themagegevens** en **stukken**.
 4. Hij bewerkt de tekst (optioneel).
-5. Het systeem genereert het controleverslag.
+5. Het systeem genereert het controleverslag. *Opladen in het VHP* staat standaard uit, behalve bij een
+   verplicht verslag (GPBV); de toezichthouder kan het aanpassen (beslisdocument, A7).
 
 ## Alternatieve en uitzonderingsscenario's
 
@@ -68,7 +69,9 @@ aan de controle en het stamdossier.
 
 ## VHP
 
-Opladen is **optioneel** (afspraak 9/12/2026; zie het beslisdocument, A7). Wordt het
+Opladen is **optioneel** (afspraak 9/12/2026; zie het beslisdocument, A7). In DBS staat het **standaard
+uit**, behalve voor een verplicht verslag, zoals na een bezoek aan een GPBV-installatie: daar staat het
+standaard aan (16/12/2026). Wordt het
 opgeladen, dan als **los stuk** (`PostStukDtoV4`, `typeBestuursdocument` = `CONTROLEVERSLAG`), zonder
 handhavingsdossier of vastgesteld feit.
 
@@ -81,4 +84,4 @@ niet op VHP opgeladen".
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A7.
+Geen.

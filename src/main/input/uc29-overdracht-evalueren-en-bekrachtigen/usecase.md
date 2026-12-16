@@ -1,5 +1,5 @@
 ---
-begin: [T27]
+begin: [T27, T17]
 eind: [T14, T28]
 ---
 
@@ -10,7 +10,7 @@ eind: [T14, T28]
 | Context | kantoor |
 | Primaire actor | toezichthouder als herstelinstantie (TH1) |
 | Andere actoren | HHM (nalezen, ondertekenen), inspectiedienst die overdraagt, VHP |
-| Trigger | een inspectiedienst draagt een maatregelendossier met een beveiligingsbeslissing aan ons over (notificatie *overdracht toegevoegd*, UC27) |
+| Trigger | een inspectiedienst draagt een maatregelendossier met een beveiligingsbeslissing aan ons over (notificatie *overdracht toegevoegd*, UC27), of een collega wijst ons de bekrachtiging van zijn beveiligingsbeslissing toe (UC18, stap 6) |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
 
@@ -22,10 +22,18 @@ toezichthouder vervalt als een bevoegde herstelinstantie ze niet binnen veertien
 (Kaderdecreet, art. 67, §2). Demo 1 van de VHP-training toont dit geval: een gemeentelijke verbalisant
 (VCRO) draagt over aan een stedenbouwkundig inspecteur van het departement.
 
+Ook een beveiligingsbeslissing van een collega uit de eigen dienst die zelf geen herstelinstantie is,
+wordt hier bekrachtigd: zonder overdracht, want de dienst is in het VHP zowel inspectiedienst als
+herstelinstantie (beslisdocument, A14). DBS houdt niet bij wie bevoegd is: wie de beslissing nam,
+vond de bekrachtiging nodig en wees ze toe; wie ze krijgt, weet zelf of hij bevoegd is.
+
 ## Begintoestand
 
-**T27 overdracht ontvangen**: een maatregelendossier met een beveiligingsbeslissing, overgedragen aan
-onze herstelinstantie (UC27).
+- **T27 overdracht ontvangen**: een maatregelendossier met een beveiligingsbeslissing, overgedragen aan
+  onze herstelinstantie (UC27), of
+- **T17 geregistreerd in het VHP**: een eigen beveiligingsbeslissing met *bekrachtiging nodig: ja*, met
+  een taak *bekrachtigen* voor de aangeduide persoon (UC18, stap 6; variant *Bekrachtiging binnen de
+  dienst*).
 
 ## Hoofdscenario
 
@@ -51,12 +59,21 @@ onze herstelinstantie (UC27).
   inspectiedienst kan het dossier dan niet meer wijzigen (VHP-training, dia 71).
 - **3b. Overdracht geannuleerd** door de inspectiedienst (notificatie *overdracht geannuleerd*, UC27):
   het systeem haalt ze uit de werkvoorraad.
-- **4a. Termijn verstreken**: de beveiligingsbeslissing is vervallen. Het systeem meldt het; de
-  toezichthouder kan zelf een nieuwe beveiligingsbeslissing nemen in hetzelfde maatregelendossier
-  (UC18).
+- **4a. Termijn verstreken**: na veertien dagen zonder bekrachtiging toont het systeem de
+  beveiligingsbeslissing als *mogelijk vervallen*; het zet niets automatisch op vervallen. De
+  toezichthouder registreert wat er gebeurt; hij kan zelf een nieuwe beveiligingsbeslissing nemen in
+  hetzelfde maatregelendossier (UC18).
+- **Bekrachtiging binnen de dienst** (variant; beslisdocument, A14):
+  1. De aangeduide persoon krijgt de taak *bekrachtigen* in zijn werkvoorraad (UC94), met de
+     beveiligingsbeslissing, de beslisser en de einddatum (veertien dagen na de datum van de
+     beslissing). Er is geen overdracht: het maatregelendossier is al van ons.
+  2. Hij kan de taak doorgeven aan een collega, zoals elke taak (UC92).
+  3. Hij maakt de **bekrachtigingsbeslissing** op, zoals in stap 4 en 5 van het hoofdscenario.
+  4. Op dag 10 zonder bekrachtiging signaleert UC24 het aan de toegewezen persoon en de beslisser, met
+     de HHM in kopie; na dag 14 geldt *4a*.
 - **Na de bekrachtiging**: het maatregelendossier is van ons; verdere beslissingen volgen UC17 en UC18.
-- **Zelf overdragen** (variant, ook voor een maatregelendossier met een handhavingsverzoek, UC32, 7a; alleen als de toezichthouder in het VHP als inspectiedienst werkt of
-  een andere herstelinstantie bevoegd is, beslisdocument A14):
+- **Zelf overdragen** (variant, ook voor een maatregelendossier met een handhavingsverzoek, UC32, 7a; alleen als een
+  andere herstelinstantie bevoegd is, bv. een gemeente, beslisdocument A14):
   1. Na de registratie van onze beveiligingsbeslissing (UC22) kiest de toezichthouder de bevoegde
      herstelinstantie en draagt het maatregelendossier over.
   2. Het systeem stuurt een kennisgeving aan die herstelinstantie als we niet zeker zijn dat ze
@@ -79,7 +96,8 @@ onze herstelinstantie (UC27).
 ## Gegevens
 
 Overdracht (maatregelendossier, herstelinstantie, status: aangeboden, aanvaard, geweigerd,
-geannuleerd), beveiligingsbeslissing (datum, einddatum bekrachtiging), bekrachtigingsbeslissing
+geannuleerd), beveiligingsbeslissing (datum, einddatum bekrachtiging, bekrachtiging nodig, wie
+bekrachtigt), taak *bekrachtigen*, bekrachtigingsbeslissing
 (datum, stuk), kennisgeving aan de adressanten.
 
 ## Regelgeving
@@ -104,8 +122,8 @@ Notificaties: *overdracht toegevoegd*, *geannuleerd*, *geaccepteerd*, *geweigerd
 
 VHP-training *invoeren van maatregelen* (dia's 60–74, demo 1); schema *Maatregelendossier* van de
 business (niet gevalideerd: *Evalueer overdracht*, *Accepteer* en *Weiger overdracht*, *Overdracht
-verwijderen*); beslisdocument, A12 en A14.
+verwijderen*); beslisdocument, A14 (16/12/2026).
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A14.
+Geen.

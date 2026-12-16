@@ -8,7 +8,7 @@ eind: [T23]
 | | |
 |---|---|
 | Context | kantoor |
-| Primaire actor | toezichthouder (TH1), als herstelinstantie of als inspectiedienst (beslisdocument, A14) |
+| Primaire actor | toezichthouder (TH1); onze dienst is herstelinstantie, en hij weet zelf of hij persoonlijk bevoegd is (beslisdocument, A14) |
 | Andere actoren | HHM (nalezen, ondertekenen), verzoeker, bevoegde herstelinstantie, VHP |
 | Trigger | een handhavingsverzoek is geregistreerd als aanleiding (UC01, 1a), of de controle die erop volgde is afgesloten (UC12) |
 
@@ -65,13 +65,12 @@ overdracht (UC29, variant *zelf overdragen*), de kennisgeving (UC23) en de termi
    verzoek als stuk van het type *Handhavingsverzoek* en de verzoeker als andere belanghebbende. De
    gemelde schade staat in de omschrijving van de publieke schade; ze valt vaak samen met het feit,
    maar niet altijd.
-7. Verder volgens de rol van de toezichthouder in het VHP (beslisdocument, A14):
-   - **als herstelinstantie**: hij maakt de **beslissing op handhavingsverzoek** op (UC18), met de
-     verzoeker als adressant en het oordeel *ontvankelijk*. Ze volgt de documentketen (UC20–UC22); de
-     kennisgeving aan de verzoeker volgt UC23. Wordt het verzoek ingewilligd, dan volgt in hetzelfde
-     maatregelendossier een herstelprocedure, een herstelvordering of een andere beslissing (UC18,
-     UC19);
-   - **als inspectiedienst**: zie *7a* en *7b*.
+7. Hij maakt de **beslissing op handhavingsverzoek** op (UC18), met de verzoeker als adressant en het
+   oordeel *ontvankelijk*. Ze volgt de documentketen (UC20–UC22); de kennisgeving aan de verzoeker
+   volgt UC23. Wordt het verzoek ingewilligd, dan volgt in hetzelfde maatregelendossier een
+   herstelprocedure, een herstelvordering of een andere beslissing (UC18, UC19). DBS registreert als
+   onze eigen entiteit, die herstelinstantie is (beslisdocument, A14); is de toezichthouder zelf niet
+   bevoegd, zie *7b*.
 8. Het systeem sluit de aanleiding af zodra de beslissing op handhavingsverzoek in het VHP staat (T17)
    of het verzoek aan de herstelinstantie doorgegeven is.
 
@@ -103,14 +102,15 @@ overdracht (UC29, variant *zelf overdragen*), de kennisgeving (UC23) en de termi
 - **5b. Feit van een andere entiteit**: het verzoek slaat op een feit dat een andere inspectiedienst
   vaststelde. Het maatregelendossier mag naar feiten uit meerdere handhavingsdossiers verwijzen, als we
   er in het VHP toegang toe hebben (UC17, stap 1; beslisdocument C1).
-- **7a. Inspectiedienst, herstelinstantie in een andere organisatie** (andere OVO-code of
-  ondernemingsnummer): de toezichthouder draagt het maatregelendossier met het verzoek over aan de
+- **7a. Een andere herstelinstantie is bevoegd** (andere organisatie: andere OVO-code of
+  ondernemingsnummer, bv. een gemeente): de toezichthouder draagt het maatregelendossier met het verzoek over aan de
   bevoegde herstelinstantie (UC29, variant *zelf overdragen*). De herstelinstantie krijgt een
   notificatie; de beslissing op handhavingsverzoek verschijnt later als stuk bij de publieke schade
   (UC27).
-- **7b. Inspectiedienst, herstelinstantie in dezelfde organisatie**: het VHP kent dan geen overdracht en
-  geen notificatie. Het systeem maakt een taak voor de bevoegde herstelinstantie (UC92), met het
-  maatregelendossier en de uiterste beslisdatum.
+- **7b. De toezichthouder is zelf niet bevoegd**: hij wijst de beslissing toe aan een bevoegde collega
+  van de dienst; DBS controleert die bevoegdheid niet (beslisdocument, A14). Het VHP kent binnen de
+  eigen entiteit geen overdracht en geen notificatie: het systeem maakt een taak voor die collega
+  (UC92), met het maatregelendossier en de uiterste beslisdatum.
 - **Termijn nadert of verstreken** zonder beslissing: UC24 toont het verzoek in de werkvoorraad en maakt
   een opvolgtaak.
 
@@ -121,7 +121,7 @@ overdracht (UC29, variant *zelf overdragen*), de kennisgeving (UC23) en de termi
 | **T23 publieke schade vastgesteld** (met het verzoek als stuk) | UC18 beslissing op handhavingsverzoek (herstelinstantie) |
 | taak voor de controle | UC02 controle plannen |
 | overdracht aangeboden (7a) | UC27, UC29 |
-| taak voor de herstelinstantie (7b) | UC93 |
+| taak voor een bevoegde collega (7b) | UC93 |
 
 ## Gegevens
 
@@ -167,4 +167,4 @@ dan de andere aanleidingen, rechtstreeks naar het VHP gaat.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A6, A14, C7.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): C7.

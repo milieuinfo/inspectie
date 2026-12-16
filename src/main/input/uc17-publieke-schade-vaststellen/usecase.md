@@ -18,9 +18,9 @@ Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.m
 
 De publieke schade die uit vastgestelde feiten voortvloeit beschrijven in een **maatregelendossier**,
 als basis voor een beslissing over maatregelen (aanmaning, herstelschikking, beveiliging,
-herstelprocedure). Op 9/12/2026 werd ervan uitgegaan dat elke inspecteur van het departement Omgeving
-ook herstelinstantie is (DABM, art. 16.1.3); of dat voor elke toezichthouder geldt, en in welke rol de
-applicatie in het VHP registreert, is beslisdocument A14.
+herstelprocedure). Onze dienst is toezichthouder en herstelinstantie (DABM, art. 16.1.3); DBS
+registreert in het VHP als onze eigen entiteit en houdt niet bij wie persoonlijk bevoegd is
+(beslisdocument A14).
 
 ## Begintoestand
 
@@ -107,4 +107,4 @@ opstellen: aanmaningen, herstelschikking, herstelbeslissing". VHP-training *invo
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A14.
+Geen.

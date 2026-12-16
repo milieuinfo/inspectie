@@ -33,7 +33,9 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 2. Hij zoekt het **stamdossier** op rechtspersoon (ondernemingsnummer), natuurlijke persoon of
    perceel. Bestaat het niet, dan maakt hij het aan (zie *alternatieven*).
 3. Hij registreert de gegevens van de aanleiding: datum van ontvangst, omschrijving, melder of klager
-   (persoon of organisatie; of en hoe die bij een feit belanghebbende wordt: beslisdocument, A5), locatie, eventuele stukken (mail, foto).
+   (persoon of organisatie), locatie, eventuele stukken (mail, foto). De klager blijft bij de aanleiding
+   en gaat niet naar het VHP; is hij zelf bij een feit betrokken, dan wordt hij daar belanghebbende met
+   die rol en hoedanigheid (beslisdocument, A5).
 4. Hij duidt de inspectietypes aan die vermoedelijk nodig zijn (optioneel).
 5. Het systeem maakt een **taak** (UC92) aan de aanleiding en, als dat er is, het stamdossier, met deadline en
    prioriteit, toegewezen aan een toezichthouder.
@@ -42,11 +44,11 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 
 - **1a. Handhavingsverzoek** (Kaderdecreet, art. 96): het komt met een beveiligde zending binnen
   (Omgevingshandhavingsbesluit, art. 13, §1). De toezichthouder registreert ook de datum van
-  kennisgeving van het verzoek en de verzoeker. Is hij herstelinstantie (beslisdocument, A14), dan
-  legt het systeem de uiterste beslisdatum vast, 60 dagen na de kennisgeving (Omgevingshandhavingsbesluit,
-  art. 13, §3), en bewaakt UC24 ze; de beslissing over de ontvankelijkheid en de inwilliging is een
-  beslissing over publieke schade (UC18). Is hij geen herstelinstantie, dan is het verzoek een
-  aanleiding die tot een controle kan leiden; de beslissing ligt bij de bevoegde herstelinstantie.
+  kennisgeving van het verzoek en de verzoeker. Onze dienst is herstelinstantie (beslisdocument, A14):
+  het systeem legt de uiterste beslisdatum vast, 60 dagen na de kennisgeving (Omgevingshandhavingsbesluit,
+  art. 13, §3), en UC24 bewaakt ze; de beslissing over de ontvankelijkheid en de inwilliging is een
+  beslissing over publieke schade (UC18). Is een andere herstelinstantie bevoegd, dan stuurt de
+  toezichthouder het verzoek door (UC32, 2a).
   Het verdere verloop, tot de beslissing, is UC32.
 - **2a. Geen stamdossier**: bv. een lozing zonder vergunning of een natuurlijke persoon. De
   toezichthouder maakt een nieuw stamdossier voor de rechtspersoon, natuurlijke persoon of het perceel.
@@ -66,7 +68,7 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 
 ## Gegevens
 
-Aanleiding (soort, datum, omschrijving; bij een handhavingsverzoek de datum van kennisgeving en de uiterste beslisdatum), stamdossier, belanghebbende (klager), locatie, stuk, taak.
+Aanleiding (soort, datum, omschrijving; bij een handhavingsverzoek de datum van kennisgeving en de uiterste beslisdatum), stamdossier, klager of melder (persoon of organisatie; niet naar het VHP), locatie, stuk, taak.
 
 ## Regelgeving
 
@@ -89,4 +91,4 @@ een afspraak van 9/12/2026.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, A5 (de klager), A14 (wie beslist over een handhavingsverzoek), B1.
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A4, B1.

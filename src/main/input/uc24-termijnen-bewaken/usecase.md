@@ -29,8 +29,8 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
 - **T24 vervolgstap geregistreerd**: een termijn verlengd in een schriftelijke overeenkomst (UC26);
 - een gevraagde informatie met termijn (UC06), een herstelprocedure (beslissing binnen 180 dagen, art. 54);
 - een handhavingsverzoek (UC01, 1a; UC32): de beslissing bereikt de verzoeker uiterlijk 60 dagen na de
-  kennisgeving van het verzoek (Omgevingshandhavingsbesluit, art. 13, §3), alleen als de toezichthouder
-  herstelinstantie is (beslisdocument, A6 en A14); een verzoek tot regularisatie van een handhavingsverzoek:
+  kennisgeving van het verzoek (Omgevingshandhavingsbesluit, art. 13, §3), tenzij het verzoek naar een
+  andere herstelinstantie gaat (UC32, 2a en 7a; beslisdocument, A6 en A14); een verzoek tot regularisatie van een handhavingsverzoek:
   de verzoeker regulariseert binnen 7 dagen na de kennisgeving (Omgevingshandhavingsbesluit, art. 13, §2;
   UC32, 3a);
 - een vastgesteld feit met het kenmerk *ernstige schending* (UC09): een bijkomend bezoek ter plaatse
@@ -40,7 +40,9 @@ melding van uitvoering, een **opvolgtaak** maken zodat de opvolging niet vergete
   vier maanden aan de exploitant (Seveso-samenwerkingsakkoord, art. 33, §7);
 - een beveiligingsbeslissing van een toezichthouder die een herstelinstantie moet bekrachtigen (binnen
   veertien dagen, art. 67, §2), een ontvangen of eigen overdracht (UC29), een bekrachtigingsbeslissing
-  (afschrift aan de adressanten binnen twee werkdagen);
+  (afschrift aan de adressanten binnen twee werkdagen). Bij een bekrachtiging binnen de dienst (UC18,
+  stap 6): op dag 10 een signaal aan de toegewezen persoon en de beslisser, met de HHM in kopie; na
+  dag 14 *mogelijk vervallen*, zonder automatische status (beslisdocument, A14);
 - een mondelinge beveiligingsbeslissing (UC18): binnen vijf werkdagen schriftelijk bevestigd (art. 67,
   §1); de termijnen erin lopen vanaf het moment dat ze werd uitgesproken (art. 70, §3, tweede lid).
 
@@ -140,5 +142,5 @@ analyseverslag monsternamenummer over X dagen". Datum van kennisgeving en beteke
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A3, A11, A14, B12, B15 (de
+In het [beslisdocument](../../../../analyse/beslisdocument.md): A3, A11, B12, B15 (de
 *herinnering* als mogelijke volgende stap), B17, C11.

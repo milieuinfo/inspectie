@@ -29,8 +29,11 @@ Elke toestand.
    - **mislukte kennisgevingen** en **mislukte opladingen** (UC22, UC23);
    - controles die nog **open** staan of op **analyseresultaten** wachten;
    - bestuursdocumenten om **na te lezen** of te **ondertekenen** (HHM, TH1);
-   - **voorstellen tot afsluiten** van een handhavingsdossier, te bevestigen door de HHM (UC28);
-   - **dossiers waarvan alle feiten afgehandeld lijken** (kandidaat voor manueel afsluiten, UC28).
+   - **voorstellen tot afsluiten** van een handhavingsdossier, te bevestigen door de behandelaar van het
+     dossier (UC28);
+   - **dossiers waarvan alle feiten afgehandeld lijken** (kandidaat voor manueel afsluiten door de
+     behandelaar, UC28);
+   - voor de HHM: **meldingen** van gesloten dossiers (UC28).
 2. De gebruiker filtert (eigen of team, provincie, inspectietype, termijn) en kiest een item.
 3. Het systeem opent de use case die bij het item hoort.
 4. Per **stamdossier** kan de gebruiker de historiek bekijken: aanleidingen, controles, controleverslagen,

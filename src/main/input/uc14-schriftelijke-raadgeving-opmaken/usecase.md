@@ -30,7 +30,8 @@ misdrijf te voorkomen.
    met *dreigende schending* waarop die belanghebbende(n) staan (beslisdocument, A19).
 3. Hij formuleert de raadgeving, optioneel met **actiepunten** (omschrijving, termijn), die intern
    opgevolgd worden.
-4. Het systeem genereert de schriftelijke raadgeving.
+4. Het systeem genereert de schriftelijke raadgeving. *Opladen in het VHP* staat standaard aan; de
+   toezichthouder kan het uitzetten (beslisdocument, A1).
 
 ## Alternatieve en uitzonderingsscenario's
 
@@ -55,9 +56,10 @@ Raadgeving (inhoud, ontvangers), vaststellingen, actiepunten.
 
 ## VHP
 
-Een stuk met `typeBestuursdocument` = `SCHRIFTELIJKE_RAADGEVING`. Een dreigende schending is geen
-vastgesteld feit en gaat niet naar het VHP; de raadgeving opent geen handhavingsdossier. Of ze als los
-stuk naar het VHP gaat, staat in het beslisdocument (A1). Actiepunten uit een raadgeving
+Opladen is **optioneel** en staat in DBS **standaard aan**; de toezichthouder kan het uitzetten
+(beslisdocument, A1, 16/12/2026). Wordt de raadgeving opgeladen, dan als **los stuk**
+(`PostStukDtoV4`, `typeBestuursdocument` = `SCHRIFTELIJKE_RAADGEVING`), zonder handhavingsdossier of
+vastgesteld feit. Een dreigende schending is geen vastgesteld feit en gaat niet naar het VHP. Actiepunten uit een raadgeving
 blijven intern: er is geen VHP-beslissing om een vervolgstap aan te hangen (`analyse/beslisdocument.md`, deel E).
 
 ## Bron
@@ -66,4 +68,4 @@ Kaderdecreet, art. 10; niet in de userflows.
 
 ## Open vragen
 
-In het [beslisdocument](../../../../analyse/beslisdocument.md): A1.
+Geen.

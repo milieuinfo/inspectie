@@ -57,23 +57,25 @@ voorzieningen:
   - {id: V07, soort: technisch, naam: "Inlezing uit het VHP: alle dossiers van onze entiteit, minstens dagelijks, blijvend", bron: "Gliffy (bestaande dossiers uit het VHP synchroniseren); afspraak 11/12/2026", nodig_voor: [UC31]}
   - {id: V08, soort: technisch, naam: "Zoekindex voor dossiers", bron: "Gliffy, Fundamenten (opzet Elastic)", nodig_voor: [UC96]}
   - {id: V09, soort: technisch, naam: "Codelijsten en rechtsbrononderdelen van het VHP ophalen en bijhouden", bron: "voorstel van de analyse", nodig_voor: [UC09]}
-  - {id: V10, soort: technisch, naam: "Logging van raadplegingen (wie, welk dossier, wanneer), raadpleegbaar door functioneel beheer en, op vraag, de functionaris voor gegevensbescherming", bron: "afspraak 11/12/2026; beslisdocument A17", nodig_voor: [UC96]}
+  - {id: V10, soort: technisch, naam: "Logging van raadplegingen (wie, welk dossier of stuk, wanneer; geen zoekopdrachten), raadpleegbaar door functioneel beheer en, op vraag, de functionaris voor gegevensbescherming", bron: "afspraak 11/12/2026; beslisdocument A17 (voorstel aan de functionaris voor gegevensbescherming, 16/12/2026)", nodig_voor: [UC96]}
   - {id: V11, soort: technisch, naam: "Documenten maken uit sjablonen", bron: "Gliffy, Fundamenten (Carbone POC)", nodig_voor: [UC13, UC14, UC15, UC16]}
   - {id: V12, soort: technisch, naam: "Ondertekenen via Digitaal Ondertekenen van Digitaal Vlaanderen (gekwalificeerde elektronische handtekening), met een ondertekengroep per dienst voor de HHM's en een noodprocedure (downloaden, zelf ondertekenen, opladen met controle op handtekening en inhoud); na te kijken: een groep via de API als ondertekenaar", bron: "UC21; afspraak 11/12/2026; toets van 14/12/2026", nodig_voor: [UC21]}
   - {id: V13, soort: technisch, naam: "Stukken en foto's bewaren", bron: "voorstel van de analyse", nodig_voor: [UC95]}
   - {id: V14, soort: technisch, naam: "Mobiel gebruik op het terrein (locatie van het toestel, foto's); nooit verplicht", bron: "UC05; afspraak 11/12/2026"}
   - {id: V15, soort: technisch, naam: "Opzoeken in de KBO, het Adressen- en Gebouwenregister en de percelen (capakey)", bron: "UC01, UC05, UC09; beslisdocument C2", nodig_voor: [UC01, UC05, UC09]}
-  - {id: V16, soort: operationeel, naam: "Gegevensbeschermingseffectbeoordeling (DPIA) en verwerkingsregister", bron: "beslisdocument A17", nodig_voor: [UC96]}
+  - {id: V16, soort: operationeel, naam: "Gegevensbeschermingseffectbeoordeling (DPIA) en verwerkingsregister, met de logging en de grondslag voor het INSZ", bron: "beslisdocument A17, A10", nodig_voor: [UC96]}
   - {id: V17, soort: operationeel, naam: "Beveiligingstest vóór de productie", bron: "voorstel van de analyse"}
   - {id: V18, soort: operationeel, naam: "Opleiding, handleiding en ondersteuning", bron: "voorstel van de analyse"}
   - {id: V19, soort: technisch, naam: "Koppeling met TOBE", bron: "UC04, UC08, UC11", nodig_voor: [UC04, UC08, UC11]}
   - {id: V20, soort: technisch, naam: "Aanlevering aan het datalake", bron: "Gliffy, Rapportage-basis", nodig_voor: [UC71]}
-  - {id: V21, soort: operationeel, naam: "Uitfaseren van de huidige systemen, met migratie of archivering", bron: "Gliffy (migratie uit de huidige systemen); beslisdocument A18"}
+  - {id: V21, soort: operationeel, naam: "Uitfaseren van de huidige systemen, met archivering; welke gegevens gemigreerd of gearchiveerd worden, wordt dan beslist", bron: "Gliffy (migratie uit de huidige systemen); beslisdocument A18"}
   - {id: V22, soort: technisch, naam: "E-mail bij nieuwe taken en wijzigingen (nice to have)", bron: "Gliffy (notificaties bij wijzigingen); afspraak 11/12/2026"}
   - {id: V23, soort: technisch, naam: "Offline raadplegen", bron: "Gliffy"}
-  - {id: V24, soort: operationeel, naam: "Bewaartermijnen en archivering", bron: "voorstel van de analyse"}
+  - {id: V24, soort: operationeel, naam: "Bewaartermijnen en archivering, in de beheersregels (Kaderdecreet, art. 6), ook voor de log van raadplegingen", bron: "voorstel van de analyse; beslisdocument A17"}
   - {id: V25, soort: technisch, naam: "Kalender van werkdagen, met de wettelijke feestdagen, voor termijnen in werkdagen", bron: "UC24; beslisdocument B17; toets van 14/12/2026", nodig_voor: [UC20, UC24]}
   - {id: V26, soort: technisch, naam: "Transportdocument inlezen bij ketentoezicht om producent en ontvanger voor te vullen (nice to have)", bron: "UC05, hoofdscenario B; afspraak 15/12/2026"}
+  - {id: V27, soort: operationeel, naam: "Migratie uit de huidige systemen (optioneel), helemaal op het einde van het project", bron: "beslisdocument A18 (16/12/2026)"}
+  - {id: V28, soort: technisch, naam: "Risicoklassen ophalen uit het departement, in twee lijsten (GPBV en Seveso), zonder eigen lijst in DBS", bron: "beslisdocument A11 (16/12/2026)", nodig_voor: [UC84]}
 
 releases:
   - release: R0
@@ -258,6 +260,8 @@ releases:
       - {v: V23}
       - {v: V24}
       - {v: V26}
+      - {v: V27}
+      - {v: V28}
     use_cases:
       - {uc: UC83, uitrol: iedereen}
       - {uc: UC84, uitrol: iedereen, deel: "doel voor later (beslisdocument A11): controleplan, inspectieplan en programma's voor routinematige controles in de applicatie; tot dan buiten de applicatie"}

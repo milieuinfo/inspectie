@@ -42,8 +42,11 @@ gewijzigd is.
    bij elke locatie een `gemeenteNiscode`). Een dossier met feiten in twee provincies hoort bij beide;
    een dossier zonder locatie krijgt *provincie onbekend* (een feit in het VHP mag zonder locatie).
 4. Het koppelt het dossier aan een **stamdossier** als precies één stamdossier past op
-   ondernemingsnummer of capakey. Anders blijft het ongekoppeld en kan een gebruiker het koppelen
-   (UC96); er komt geen taak.
+   ondernemingsnummer of capakey, of op een belanghebbende, in deze volgorde: op **INSZ** (zodra de
+   grondslag bevestigd is), anders op het **`belanghebbendeId` van het VHP** als DBS die al kent
+   (doorgegeven of eerder ingelezen; ook voor buitenlandse belanghebbenden zonder INSZ). Nooit op naam.
+   Anders blijft het ongekoppeld en koppelt een gebruiker het één keer (UC96); daarna kent DBS de
+   VHP-id. Er komt geen taak (beslisdocument, A10).
 5. Het bepaalt per feit de toestand uit wat het VHP bevat: geregistreerd (T17), ter kennis gegeven met
    een lopende termijn (T19), met een vervolgstap (T24), of afgehandeld (T25).
 
@@ -66,8 +69,9 @@ T17, T19, T24 of T25, per feit; zonder taken.
 
 ## Gegevens
 
-Wat het VHP over het dossier bijhoudt, met de VHP-id's; de afgeleide provincie; de koppeling aan het
-stamdossier; het tijdstip van de laatste inlezing.
+Wat het VHP over het dossier bijhoudt, met de VHP-id's (ook het `belanghebbendeId` van elke
+belanghebbende); het INSZ van een natuurlijke persoon, alleen om te koppelen en niet op het scherm; de
+afgeleide provincie; de koppeling aan het stamdossier; het tijdstip van de laatste inlezing.
 
 ## Regelgeving
 
@@ -92,5 +96,6 @@ VHP synchroniseren* ([`analyse/bronnen/storymap/`](../../../../analyse/bronnen/s
 
 ## Open vragen
 
-Beslisdocument A16 (releaseplan), A17 (inzage en logging), C9 (frequentie en volume van de inlezing),
-A10 (koppelen op INSZ).
+Beslisdocument A16 (releaseplan), A17 (logging, voorstel aan de functionaris voor
+gegevensbescherming), C9 (frequentie en volume van de inlezing), A10 (grondslag voor het INSZ, voorstel
+aan de functionaris voor gegevensbescherming).
