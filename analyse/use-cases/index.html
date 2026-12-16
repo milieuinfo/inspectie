@@ -1343,7 +1343,7 @@ controle, controle registreren, pv opmaken), de regelgeving in
 </tr>
 <tr>
 <td>A3</td>
-<td>Scope: van de <strong>aanleiding</strong> tot het <strong>afsluiten van het handhavingsdossier</strong>, met bestuursdocumenten, maatregelen en de opvolging van actiepunten. Buiten scope: onmiddellijke inning, oude VCRO-dossiers van vóór 1/4/2026, het nabouwen van VHP-domein (handhavingsbeslissing, sanctiedossier, recidive), het gemeentelijk vergunningenregister.</td>
+<td>Scope: van de <strong>aanleiding</strong> tot het <strong>afsluiten van het handhavingsdossier</strong>, met bestuursdocumenten, maatregelen en de opvolging van actiepunten. DBS ondersteunt <strong>elke soort maatregel en beslissing die het VHP kent</strong> voor een toezichthouder of herstelinstantie (beslisdocument, deel E, 16/12/2026). Buiten scope: onmiddellijke inning, oude VCRO-dossiers van vóór 1/4/2026, het nabouwen van VHP-domein (handhavingsbeslissing, sanctiedossier, recidive), het gemeentelijk vergunningenregister.</td>
 </tr>
 <tr>
 <td>A4</td>
@@ -1359,7 +1359,7 @@ controle, controle registreren, pv opmaken), de regelgeving in
 </tr>
 <tr>
 <td>A7</td>
-<td><strong>Actoren:</strong> toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), <strong>handhavingsmanager (HHM)</strong>, belanghebbende. Een toezichthouder kan ook <strong>herstelinstantie</strong> zijn (DABM, art. 16.1.3); of dat voor elke inspecteur van het departement geldt, en in welke rol de applicatie in het VHP registreert, is beslisdocument A14.</td>
+<td><strong>Actoren:</strong> toezichthouder 1 (TH1, de ingelogde inspecteur), toezichthouder 2 (TH2, eventueel extern), <strong>handhavingsmanager (HHM)</strong>, belanghebbende. Onze dienst is toezichthouder en <strong>herstelinstantie</strong> (DABM, art. 16.1.3); DBS registreert in het VHP altijd als onze eigen entiteit. Sommige personen hebben alleen de bevoegdheid van toezichthouder, anderen beide: DBS houdt dat niet bij en dwingt het niet af, iedereen kent zijn eigen bevoegdheid (beslisdocument A14).</td>
 </tr>
 </tbody>
 </table>
@@ -1531,7 +1531,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>Stuk (en waar nodig dossier, feiten, beslissing) in het VHP; VHP-id's bewaard</td>
 <td></td>
 <td>UC22, UC23, UC30, UC31</td>
-<td>UC17, UC19, UC23, UC26</td>
+<td>UC17, UC19, UC23, UC26, UC29, UC30</td>
 </tr>
 <tr>
 <td><strong>T18 opladen mislukt</strong></td>
@@ -1586,15 +1586,15 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td><strong>T25 feit afgehandeld</strong></td>
 <td>De sporen sanctie en herstel zijn allebei gesloten (beslisdocument A3)</td>
 <td></td>
-<td>UC09, UC24, UC26, UC27, UC31</td>
+<td>UC09, UC24, UC26, UC27, UC28, UC30, UC31</td>
 <td>UC28</td>
 </tr>
 <tr>
 <td><strong>T26 handhavingsdossier gesloten</strong></td>
-<td>Einde van de keten</td>
+<td>Einde van de keten; de HHM kan het dossier heropenen, met een reden (UC28, beslisdocument A3)</td>
 <td>ja</td>
 <td>UC28</td>
-<td>einde</td>
+<td>UC28, einde</td>
 </tr>
 <tr>
 <td><strong>T27 overdracht ontvangen</strong></td>
@@ -1854,21 +1854,21 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc28-handhavingsdossier-afsluiten/usecase.md">UC28</a></td>
 <td>Handhavingsdossier afsluiten</td>
 <td>systeem + kantoor</td>
-<td>T25 → T26</td>
+<td>T25, T26 → T25, T26</td>
 <td>R1 (pilot), R6</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc29-overdracht-evalueren-en-bekrachtigen/usecase.md">UC29</a></td>
 <td>Overdracht evalueren en beslissing bekrachtigen</td>
 <td>kantoor</td>
-<td>T27 → T14, T28</td>
+<td>T17, T27 → T14, T28</td>
 <td>R2 (pilot), R6</td>
 </tr>
 <tr>
 <td><a href="https://github.com/milieuinfo/inspectie/blob/main/src/main/input/uc30-externe-beslissing-registreren/usecase.md">UC30</a></td>
 <td>Externe beslissing of extern stuk registreren</td>
 <td>kantoor</td>
-<td>T23, T24 → T17, T24</td>
+<td>T17, T23, T24 → T17, T24, T25</td>
 <td>R2 (pilot), R6</td>
 </tr>
 <tr>
@@ -2125,7 +2125,7 @@ hieronder in de kolommen <em>Bereikt door</em> en <em>Begin van</em>.</p>
 <td>ja</td>
 <td>TH1 (of TH2), dan een HHM uit de ondertekengroep</td>
 <td>ja (vervolgstap)</td>
-<td>maatregelendossier van een andere inspectiedienst</td>
+<td>eigen maatregelendossier, of een overgedragen maatregelendossier van een andere inspectiedienst</td>
 </tr>
 <tr>
 <td>uitvoerbaar gewaarmerkte beslissing</td>

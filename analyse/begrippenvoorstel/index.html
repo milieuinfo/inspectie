@@ -1443,6 +1443,14 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td></td>
 </tr>
 <tr>
+<td>ketentoezichtactie</td>
+<td>— (werknaam uit de analyse)</td>
+<td>groepeert de transportcontroles van een actie</td>
+<td></td>
+<td>in de thesaurus (definitie afgeleid, 16/12/2026, beslisdocument B22): geplande actie op het terrein waarbij toezichthouders op één dag en locatie de transporten van een keten controleren, elk als een eigen terreincontrole; alleen voor ketentoezicht</td>
+<td></td>
+</tr>
+<tr>
 <td>zelfcontrole</td>
 <td>type <em>zelfcontrole</em></td>
 <td>waarde van <em>type</em> van controle</td>
@@ -1584,14 +1592,14 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td>rol</td>
 <td>AgentInRol</td>
 <td>in de thesaurus (business-analyse, 02/12/2026): rol van een andere belanghebbende bij een vastgesteld feit of publieke schade (architect, bedrijfsleider, opdrachtgever, …); scherper dan de vrije <code>hoedanigheid</code> van het VHP</td>
-<td>~~Welke hoedanigheden horen in de lijst, en met welke omschrijving?~~ Beslist (03/12/2026): twee lagen. De VHP-rollen (vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie, herstelinstantie, andere belanghebbende) volgen we; <em>parket</em> en <em>andere belanghebbende</em> zijn nieuwe begrippen. <em>Andere belanghebbende</em> wordt verfijnd met eigenaar, houder van een recht op het goed, opdrachtgever, ~~aannemer~~ (geschrapt 08/12/2026), architect, bedrijfsleider, burgerrechtelijk aansprakelijke onderneming, klager, exploitant, vergunninghouder en <em>andere</em> (vrije tekst); die waarde gaat als tekst naar het VHP-veld <code>hoedanigheid</code> (max. 100 tekens). <strong>Herzien (08/12/2026, <a href="../beslisdocument/">beslisdocument</a> A5):</strong> de VHP-rol is per feit precies één waarde uit de VHP-lijst, zonder eigen lijst; de hoedanigheid is een eigen lijst met 0..n waarden per betrokkenheid, ook bij een vermoedelijke overtreder, en hangt niet onder <em>andere belanghebbende</em>.</td>
+<td>~~Welke hoedanigheden horen in de lijst, en met welke omschrijving?~~ Beslist (03/12/2026): twee lagen. De VHP-rollen (vermoedelijke overtreder, inspectiedienst, parket, beboetingsinstantie, herstelinstantie, andere belanghebbende) volgen we; <em>parket</em> en <em>andere belanghebbende</em> zijn nieuwe begrippen. <em>Andere belanghebbende</em> wordt verfijnd met eigenaar, houder van een recht op het goed, opdrachtgever, ~~aannemer~~ (geschrapt 08/12/2026), architect, bedrijfsleider, burgerrechtelijk aansprakelijke onderneming, exploitant, vergunninghouder en <em>andere</em> (vrije tekst; <em>klager</em> niet meer, 16/12/2026, beslisdocument A5); die waarde gaat als tekst naar het VHP-veld <code>hoedanigheid</code> (max. 100 tekens). <strong>Herzien (08/12/2026, <a href="../beslisdocument/">beslisdocument</a> A5):</strong> de VHP-rol is per feit precies één waarde uit de VHP-lijst, zonder eigen lijst; de hoedanigheid is een eigen lijst met 0..n waarden per betrokkenheid, ook bij een vermoedelijke overtreder, en hangt niet onder <em>andere belanghebbende</em>.</td>
 </tr>
 <tr>
-<td>handhavingsbeslissing</td>
-<td><code>beslissing parket</code>; <em>beslissing van het parket</em> als synoniem</td>
+<td>beslissing van het parket</td>
+<td><code>beslissing parket</code></td>
 <td>beslissing, datum kennisgeving, commentaar; hangt aan een vastgesteld feit en aan een taak</td>
 <td></td>
-<td>in de thesaurus (VHP, 02/12/2026; herzien 10/12/2026, <a href="../beslisdocument/">beslisdocument</a> D6): beslissing van de beboetingsinstantie (bestuurlijke vervolging, bestuurlijk sepot of opsporingsonderzoek) of van de toezichthouder bij een onmiddellijke inning, zoals in het VHP; <em>beslissing van het parket</em> is geen label meer (A13)</td>
+<td>in de thesaurus (16/12/2026, <a href="../beslisdocument/">beslisdocument</a> A13; definitie afgeleid uit het Kaderdecreet, art. 38): beslissing van het openbaar ministerie om een misdrijf strafrechtelijk af te handelen of te seponeren; in het VHP een <em>beslissingsfiche parket</em>. Geen lijst van soorten: DBS bewaart het stuk, de datum van kennisgeving en het commentaar. Tot 10/12/2026 een label van <em>handhavingsbeslissing</em>, de beslissing van de beboetingsinstantie of van de toezichthouder bij een onmiddellijke inning, zoals in het VHP (D6)</td>
 <td>~~Zijn alleen de beslissingen van het parket van belang, of ook die van de beboetingsinstantie?~~ Beslist (03/12/2026): beide; voor de toezichthouder telt het gevolg van het vastgesteld feit, wie er ook over beslist. <em>Beslissing van het parket</em> wordt een verborgen label (enger). Aanvulling (03/12/2026): in de meeste gevallen beslist de beboetingsinstantie (Kaderdecreet, art. 38). De onmiddellijke inning beslist een gemachtigde toezichthouder ter plaatse (art. 87); dat valt voorlopig buiten scope, omdat het in de praktijk niet gebeurt.</td>
 </tr>
 <tr>
@@ -1631,7 +1639,7 @@ Een term die in geen enkele bron staat, nemen we niet op als begrip.</p>
 <td><code>Belanghebbende (Rol)</code></td>
 <td>geen attributen; een natuurlijke persoon of rechtspersoon in een rol; hangt aan een vergunning</td>
 <td>Rol</td>
-<td>in de thesaurus (VHP, 02/12/2026): elke betrokkene bij een vastgesteld feit of publieke schade, met een VHP-rol; de rollen bij een vergunning (exploitant, vergunninghouder, eigenaar, klager) worden hoedanigheden</td>
+<td>in de thesaurus (VHP, 02/12/2026): elke betrokkene bij een vastgesteld feit of publieke schade, met een VHP-rol; de rollen bij een vergunning (exploitant, vergunninghouder, eigenaar) worden hoedanigheden; de klager niet, die hangt aan de aanleiding (16/12/2026, beslisdocument A5)</td>
 <td>~~Welke rollen?~~ Beantwoord (02/12/2026)</td>
 </tr>
 <tr>
