@@ -10,7 +10,8 @@
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
 
 **Ondersteunende use case:** verandert de toestand van de keten niet. **Voorstel van de analyse
-(11/12/2026)**, af te stemmen met de business (beslisdocument, A16 en A17).
+(11/12/2026)**, af te stemmen met de business (beslisdocument, A16). De ruime inzage is beslist op
+16/12/2026; de logging is een voorstel aan de functionaris voor gegevensbescherming (A17).
 
 ## Doel
 
@@ -31,7 +32,9 @@ Elke toestand.
    tijdstip van de laatste inlezing.
 3. De gebruiker opent een dossier: feiten, locaties, belanghebbenden, stukken, beslissingen,
    termijnen, het stamdossier, en een verschil met het VHP als dat er is.
-4. Het systeem **logt de raadpleging**: wie, welk dossier, wanneer (beslisdocument, A17).
+4. Het systeem **logt de raadpleging**: wie, welk dossier, wanneer; en ook elk stuk dat de gebruiker
+   opent of downloadt, hier of elders in DBS. Zoekopdrachten en lijsten worden niet gelogd
+   (beslisdocument, A17).
 
 ## Alternatieve en uitzonderingsscenario's
 
@@ -48,12 +51,15 @@ Ongewijzigd.
 ## Gegevens
 
 Leest: handhavingsdossiers, feiten, locaties en provincie, belanghebbenden, stukken, beslissingen,
-stamdossier. Bewaart: de log van raadplegingen.
+stamdossier. Bewaart: de log van raadplegingen (wie, welk dossier of stuk, wanneer), in te kijken door
+functioneel beheer en, op vraag, de functionaris voor gegevensbescherming; bewaard zolang het
+dossier, volgens de beheersregels (voorstel, A17).
 
 ## Regelgeving
 
 AVG, art. 10 (gegevens over strafbare feiten, zoals in een pv of verslag van vaststelling): wie ze mag
-inkijken en de log daarvan (beslisdocument, A17).
+inkijken en de log daarvan (beslisdocument, A17); AVG, art. 5 (opslagbeperking); Kaderdecreet, art. 6
+(bewaartermijnen in de beheersregels).
 
 ## VHP
 
@@ -61,7 +67,7 @@ Geen rechtstreekse oproep: leest wat UC31 inlas.
 
 ## Bron
 
-Afspraken over de inlezing en het raadplegen (11/12/2026).
+Afspraken over de inlezing en het raadplegen (11/12/2026); bespreking van 16/12/2026 (A17).
 
 ## Open vragen
 

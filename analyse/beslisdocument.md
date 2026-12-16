@@ -53,7 +53,7 @@ hieronder > userflows.
 | A14 | Rol in het VHP: toezichthouder of herstelinstantie | beslist (16/12/2026) | business |
 | A15 | Opvolging van de betaling van een dwangsom (Orafin) | uitgesteld | business en IT |
 | A16 | Releaseplan bevestigen | voorstel | business |
-| A17 | Inzage in dossiers en logging | voorstel | business, functionaris voor gegevensbescherming |
+| A17 | Inzage in dossiers en logging | deels beslist (16/12/2026): de inzage; de logging is een voorstel aan de functionaris voor gegevensbescherming | business, functionaris voor gegevensbescherming |
 | A18 | Migratie bij de uitfasering | voorstel | business |
 | A19 | Van themaspecifiek gegeven naar vastgesteld feit | beslist | business |
 | B1–B23 | Praktische vragen uit de use cases | 6 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 3 beslist (B11, B19, B20), 1 deels beslist (B22), 1 uitgesteld (B23) | business |
@@ -600,20 +600,50 @@ hieronder > userflows.
 ### A17. Inzage in dossiers en logging
 
 - **Vraag.** Wie mag welke dossiers inkijken, en houden we bij wie dat doet?
-- **Voorstel** (afspraak in de analyse, 11/12/2026):
-  - Iedereen van onze entiteit ziet alle handhavingsdossiers in DBS, ook die waartoe een andere
-    entiteit ons toegang gaf (C5), en ook die buiten DBS geregistreerd werden (UC31, UC96).
-  - DBS logt elke raadpleging van een dossier: wie, welk dossier, wanneer.
-  - De log is raadpleegbaar door functioneel beheer, en door de functionaris voor gegevensbescherming
-    op vraag. Beschikbaar vanaf release 1, samen met het raadplegen (releaseplan, *voorzieningen*).
+- **Beslist door de business (16/12/2026).** Iedereen van onze entiteit ziet alle handhavingsdossiers in
+  DBS, ook die van andere provincies, die waartoe een andere entiteit ons toegang gaf (C5), en die
+  buiten DBS geregistreerd werden (UC31, UC96).
+- **Voorstel aan de functionaris voor gegevensbescherming** (de business volgt het, 16/12/2026):
+  - **Wat DBS logt:** het openen van een dossier en het openen of downloaden van een stuk, waar dat ook
+    gebeurt in DBS: wie, wat, wanneer. Geen zoekopdrachten of lijsten met resultaten: die leveren veel
+    gegevens op en zeggen weinig over wie wat las. Wijzigingen (wie zette welke stap) worden sowieso
+    bijgehouden.
+  - **Wie de log inkijkt:** functioneel beheer, en de functionaris voor gegevensbescherming op vraag;
+    niet de HHM. De log is een controle-instrument, geen instrument om het werk op te volgen.
+  - **Bewaartermijn van de log**, getoetst op 16/12/2026:
+    - De AVG legt geen termijn vast: niet langer dan nodig voor het doel (art. 5, lid 1, e), te
+      verantwoorden (art. 5, lid 2) en vermeld in het verwerkingsregister (art. 30). De log bevat zelf
+      persoonsgegevens. Zijn doel is na te gaan wie een dossier inkeek, bij een klacht, een vraag van
+      een betrokkene of een onderzoek naar misbruik.
+    - Het Kaderdecreet, art. 6, §1, legt de maximale bewaartermijnen voor persoonsgegevens die op
+      grond van het decreet verwerkt worden vast in de **beheersregels** (Bestuursdecreet, art. III.81,
+      §2), vastgesteld door de Vlaamse Regering, met als criteria onder meer of de feiten nog een
+      sanctie, herstel of beroep kunnen gronden.
+    - Praktijk: de KSZ-wet (art. 3ter, 5°) vraagt minstens tien jaar voor de logs van het KSZ-netwerk;
+      MAGDA bewaart zijn auditlog tien jaar, waarvan zes maanden online. Dat geldt niet rechtstreeks
+      voor DBS.
+    - **Voorstel (a): de log volgt het dossier.** Een raadpleging wordt bewaard zolang het
+      geraadpleegde dossier bewaard wordt, en verdwijnt met het dossier, volgens de beheersregels
+      (V24). **Alternatief (b):** een vaste termijn van tien jaar, zoals bij KSZ en MAGDA; dan kan de
+      log langer bestaan dan het dossier, of net te vroeg verdwijnen.
+    - Niet nagegaan: de bestaande beheersregels van de entiteit, en of daar al een termijn voor logs
+      in staat.
+  - De log is er vanaf release 1, samen met het raadplegen (V10); de DPIA en het verwerkingsregister
+    zijn V16.
 - **Waarom.** Handhaving is per provincie georganiseerd, maar dossiers lopen over provincies en teams
-  heen; wie een dossier opvolgt of een controle voorbereidt, moet ook dossiers van anderen kunnen
+  heen; wie een dossier opvolgt of een controle voorbereidt (UC03), moet ook dossiers van anderen kunnen
   lezen. Pv's en verslagen van vaststelling bevatten gegevens over strafbare feiten (AVG, art. 10):
   een ruime inzage binnen de entiteit is te verdedigen als ze gelogd en controleerbaar is.
-- **Te bevestigen door:** de business (de inzage), de functionaris voor gegevensbescherming (de
-  grondslag, de log en wie die raadpleegt), en hoe lang de log bewaard wordt.
-- **Bron.** Afspraak in de analyse van 11/12/2026; UC96.
-- **Status:** voorstel.
+- **Afgewezen alternatieven.** *Inzage per provincie of team, de rest op aanvraag*: dossiers lopen over
+  provincies heen. *Een markering* vertrouwelijk: alleen zinvol als de business zulke gevallen kent.
+  *Zoekopdrachten loggen*. *De HHM als lezer van de log*.
+- **Te bevestigen door:** de functionaris voor gegevensbescherming: de grondslag, wat gelogd wordt, wie
+  de log inkijkt en de bewaartermijn (a of b).
+- **Bron.** Afspraak in de analyse van 11/12/2026; UC96; bespreking van 16/12/2026; AVG, art. 5, 10 en
+  30; Kaderdecreet, art. 6; [MAGDA, *Logging diensten*](https://vlaamseoverheid.atlassian.net/wiki/spaces/MG/pages/494437287/Logging+diensten);
+  [KSZ, *Beleidslijn logbeheer*](https://bcss.fgov.be/sites/default/files/assets/gegevensbescherming/bld_log_logbeheer.pdf).
+- **Status:** deels beslist: de inzage is beslist op 16/12/2026; de logging is een voorstel aan de
+  functionaris voor gegevensbescherming.
 
 ### A18. Migratie bij de uitfasering
 
@@ -1044,6 +1074,7 @@ Uitkomst van een actiepunt en de vervolgstap (03/12/2026):
 |---|---|
 | 09/12/2026 | Controleverslag: opmaken en opladen optioneel, de toezichthouder beslist; na elk bezoek aan een GPBV-installatie verplicht (A7). |
 | 16/12/2026 | DBS ondersteunt elke soort maatregel en beslissing die het VHP kent voor een toezichthouder of herstelinstantie, behalve het VHP-domein (sanctie, kennisgeving, recidive). A12 ingetrokken: de regels over de beveiliging door de toezichthouder volgen uit het Kaderdecreet; een beveiligingsmaatregel zonder schending (DABM, art. 16.1.4) blijft buiten scope tot C4 beantwoord is. |
+| 16/12/2026 | Iedereen van onze entiteit ziet alle handhavingsdossiers in DBS, ook van andere provincies en entiteiten en die buiten DBS geregistreerd werden; de logging (wat, wie de log inkijkt, bewaartermijn) gaat als voorstel naar de functionaris voor gegevensbescherming (A17). |
 | 16/12/2026 | Beslissing van het parket: automatisch via een *beslissingsfiche parket* in het VHP (UC27), of manueel als extern stuk bij het feit (UC30); automatisch gekoppeld als er geen twijfel is; een taak voor de behandelaar van het dossier alleen bij een nieuwe beslissing via het VHP; het spoor sanctie sluit nooit vanzelf; geen lijst van soorten; een eigen begrip in de thesaurus (A13). |
 | 16/12/2026 | Onze dienst is toezichthouder en herstelinstantie; DBS registreert altijd als onze eigen entiteit. DBS houdt geen bevoegdheid per gebruiker bij en dwingt niets af: iedereen kent zijn eigen bevoegdheid. Bij elke beveiligingsbeslissing stelt DBS een bekrachtiging voor (*ja*); bij *ja* wijst de beslisser de bekrachtiging toe aan een persoon, zonder overdracht; signaal op dag 10, *mogelijk vervallen* na dag 14 (A14, B11). |
 | 15/12/2026 | *Handhavingsverzoek* is een soort aanleiding, naast volgens planning, klacht, melding en incident. Bij het registreren legt de applicatie de uiterste beslisdatum vast (60 dagen na de kennisgeving van het verzoek, Omgevingshandhavingsbesluit, art. 13, §3), en UC24 bewaakt ze; dat deel, met de beslissing en de doorgifte aan het VHP, geldt alleen als de toezichthouder herstelinstantie is (UC01, UC24; A6, A14). |

@@ -128,7 +128,7 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 | UC93 Taak afhandelen | voert een taak uit of sluit ze af | — |
 | UC94 Werkvoorraad opvolgen | ziet wat moet gebeuren, voor zichzelf of het team | A3, B14 |
 | UC95 Stuk opladen en beheren (voorstel) | laadt stukken en foto's op, ordent ze en koppelt ze aan waar ze over gaan | A16 |
-| UC96 Handhavingsdossiers raadplegen (voorstel) | zoekt en filtert alle dossiers, ook per provincie, en leest ze; de raadpleging wordt gelogd | A16, A17 |
+| UC96 Handhavingsdossiers raadplegen (voorstel) | zoekt en filtert alle dossiers, ook per provincie, en leest ze; de raadpleging van een dossier of stuk wordt gelogd (voorstel aan de functionaris voor gegevensbescherming) | A16, A17 |
 
 ## 7. Beheer en rapportering (voorstel)
 
