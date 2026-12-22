@@ -64,6 +64,7 @@ er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er 
 | B1–B23 | Praktische vragen uit de use cases | 6 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 4 beslist (B11, B19, B20, B22), 1 uitgesteld (B23) | business |
 | C1–C12 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9, C11 en C12 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
+| D11 | Schrappingen *functie* en *gedraging*; inbreuk, misdrijf en normschending onder vastgesteld feit | voorstel (22/12/2026) | analyse, ter bevestiging door de business |
 | E | Beslist | — | — |
 
 ---
@@ -909,8 +910,9 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 
 ## 5. Deel D: thesaurus en model (analyse)
 
-Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. Alle punten zijn beslist en
-in de thesaurus verwerkt (08/12 en 10/12/2026). Nog te doen bij de datavoorbeelden: de tabel van ELI
+Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. D1–D10 zijn beslist en
+in de thesaurus verwerkt (08/12 en 10/12/2026); D11 is een voorstel dat de business nog bevestigt,
+omdat het begrippen schrapt. Nog te doen bij de datavoorbeelden: de tabel van ELI
 naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D9; R18).
 
 - **D1. Beslissing en document.** Beslist op 08/12/2026: vier lagen — **feit** (vastgesteld feit,
@@ -1061,6 +1063,23 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
   gegeven bij het beroep, geen soort. De VHP-indeling (*administratief* of *gerechtelijk beroep
   aangetekend*, `SoortVervolgstapEnum`) komt als mapping; *beroepsbeslissing* is een eigen begrip.
   Afgewezen: de indeling van de business naar wie in beroep gaat (exploitant of derden) als soort.
+- **D11. Functie en gedraging schrappen.** Uit de review van de thesaurus van 22/12/2026.
+  **Voorstel:**
+  - ***Functie*** (VCRO, art. 1.1.2, 5°: het feitelijk gebruik van een onroerend goed) schrappen.
+    Geen use case, werkdocument of ander begrip gebruikt het, en het woord botst met de functie van
+    een persoon (bv. een contactpersoon in RIEPR). Zoals de VCRO-begrippen van 08/12/2026 komt het
+    terug zodra een use case of datavoorbeeld het nodig heeft, bv. een functiewijziging zonder
+    vergunning als vastgesteld feit.
+  - ***Gedraging*** (Kaderdecreet, art. 2, 12°) schrappen. *Inbreuk*, *misdrijf* en *normschending*
+    komen onder *vastgesteld feit* (`skos:broader`), zoals in de VHP-codelijst
+    `VastgesteldFeitSoortEnum`, waar ze de soorten van een vastgesteld feit zijn; hun `skos:related`
+    met *vastgesteld feit* vervalt. Hun wettelijke definitie blijft letterlijk ("de gedragingen
+    die …"); een scopeNote zegt dat ze in de thesaurus als soort van vastgesteld feit staan, terwijl
+    het Kaderdecreet ze als gedraging definieert, ook vóór iemand ze vaststelt.
+  - Afgewezen: *gedraging* behouden als bovenliggend begrip: de business gebruikt het woord niet, en
+    voor de applicatie bestaan de drie begrippen alleen als soort van een vastgesteld feit.
+  - Gevolg: tot de bevestiging blijven *functie* en *gedraging* in de thesaurus staan, met de
+    huidige hiërarchie.
 
 Verwerkt uit de review van 07/12/2026 (08/12/2026): Seveso-indeling als breder begrip van hoge- en
 lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en *aannemer* (deel E).
@@ -1105,6 +1124,8 @@ Kort, met de datum. De volledige afweging staat in de git-geschiedenis van het
 | 10/12/2026 | Begrippen uit het domeinmodel en de use cases toegevoegd, met een definitie uit de regelgeving of een model (letterlijk of afgeleid): *maatregel* (breder dan *beveiligingsmaatregel* en *publieke herstelmaatregel*), *vestigingseenheid*, *vergunde toestand*, *rubriek*, *advies* (voorstel: het advies in de vergunningsprocedure), *autorisatie* en *aanwezigheid van een stof* (REACH), *emissiegrenswaarde*, *lozingsnorm*, *monsterneming*, *monster* (synoniem *staal*), *recipiënt*, *verslag van monsterneming* (synoniem *monsternameverslag*) en *analyseverslag*. Niet opgenomen: *natuurlijke persoon*, *rechtspersoon* (gegevens uit MAGDA en de VKBO) en *stukonderdeel* (modelterm). |
 | 10/12/2026 | Instrumenten van de business: hun term is de voorkeursterm, met de wettelijke en de VHP-term als synoniem; een begrip per combinatie met een eigen template (D9). Beroep: een begrip per soort beslissing waartegen het loopt (D10). |
 | 10/12/2026 | D3, D4, D6 en D7 beslist en verwerkt: nieuwe definities van *vastgesteld feit*, *overtreder* en *handhavingsbeslissing* (VHP-betekenis, zonder het verborgen label *beslissing van het parket*); hoedanigheden als hoedanigheid, *vermoedelijke overtreder* en *andere belanghebbende* als rol; *zelfcontrole* topconcept; *stedenbouwkundige handeling* voorkeursterm; *inspecteur* verborgen label (vervangt het synoniem van 02/12/2026); vormregel voor definities. |
+| 22/12/2026 | *Programma voor routinematige controles* heet *programma voor risicogebaseerd handhaven* (businessterm; de wettelijke term blijft synoniem) en geldt voor elke exploitatie met een risicoklasse, niet alleen GPBV en Seveso (A11). Nieuwe soort aanleiding *hercontrole* (businessterm): nagaan of een eerder vastgestelde schending verholpen is, op initiatief van de inspectie; meldt de overtreder de uitvoering, dan is het een melding. *Melding* verruimd (ook dreigende hinder en de uitvoering van een actiepunt; *melding van uitvoering* is een enger begrip); *klacht* alleen over ondervonden hinder of schade. |
+| 22/12/2026 | Review van de thesaurus: de *gewestelijke* en *gemeentelijke stedenbouwkundige inspecteur* zijn geen enger begrip van *herstelinstantie* meer, maar verwant met *herstelinstantie* en *toezichthouder* (ze treden volgens de business ook als toezichthouder op); definities zonder "herstelinstantie die …". *Eigenaar* is een enger begrip van *houder van een recht op het goed* (zoals A5 al zei); beide definities los van een vastgesteld feit of een maatregel. *Stedenbouwkundige handeling* houdt het synoniem *handeling*. Schrappingen van *functie* en *gedraging*: voorstel D11. |
 
 ### Afstemming met het VHP
 
