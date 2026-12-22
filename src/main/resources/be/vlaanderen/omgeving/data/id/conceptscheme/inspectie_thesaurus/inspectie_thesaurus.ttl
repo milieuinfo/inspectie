@@ -228,6 +228,7 @@ begrip:hersteldossier a skos:Concept ;
 begrip:herstelinstantie a skos:Concept ;
     skos:prefLabel "herstelinstantie"@nl ;
     skos:definition "de bestuurlijke instantie of personen die voor Vlaamse regelgeving zijn aangewezen om toe te zien op herstel en beveiliging conform dit decreet."@nl ;
+    skos:related begrip:gewestelijke_stedenbouwkundige_inspecteur , begrip:gemeentelijke_stedenbouwkundige_inspecteur ;
     skos:relatedMatch vhp-betrokkene:herstelinstanties ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 15° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
@@ -247,7 +248,7 @@ begrip:herstelschikking a skos:Concept ;
 begrip:inbreuk a skos:Concept ;
     skos:prefLabel "inbreuk"@nl ;
     skos:hiddenLabel "milieu-inbreuk"@nl ;
-    skos:scopeNote "Vóór het Kaderdecreet heette een inbreuk op de milieuregelgeving een milieu-inbreuk (titel XVI DABM). Het geldende recht kent die term niet meer."@nl ;
+    skos:scopeNote "Vóór het Kaderdecreet heette een inbreuk op de milieuregelgeving een milieu-inbreuk (titel XVI DABM). Het geldende recht kent die term niet meer. Verschil met een misdrijf: zie misdrijf (22/12/2026)."@nl ;
     skos:definition "de gedragingen die op grond van de geschonden Vlaamse regelgeving uitsluitend met bestuurlijke sancties gesanctioneerd kunnen worden."@nl ;
     skos:broader begrip:gedraging ;
     skos:related begrip:bestuurlijke_sanctie ;
@@ -269,7 +270,7 @@ begrip:inperkende_maatregel a skos:Concept ;
 begrip:misdrijf a skos:Concept ;
     skos:prefLabel "misdrijf"@nl ;
     skos:hiddenLabel "milieumisdrijf"@nl ;
-    skos:scopeNote "Vóór het Kaderdecreet heette een misdrijf op de milieuregelgeving een milieumisdrijf (titel XVI DABM). Het geldende recht kent die term niet meer."@nl ;
+    skos:scopeNote "Vóór het Kaderdecreet heette een misdrijf op de milieuregelgeving een milieumisdrijf (titel XVI DABM). Het geldende recht kent die term niet meer. Verschil met een inbreuk: een misdrijf kan met een straf gesanctioneerd worden, die alleen een rechtbank oplegt; een inbreuk uitsluitend met een bestuurlijke sanctie. Welke van de twee, bepaalt de geschonden regelgeving. Een misdrijf leidt tot een proces-verbaal aan het parket, met een afschrift aan de beboetingsinstantie; een inbreuk tot een verslag van vaststelling aan de beboetingsinstantie (Kaderdecreet, art. 9, §2). Een misdrijf kan ook bestuurlijk vervolgd worden, met een alternatieve bestuurlijke geldboete (art. 28); een inbreuk krijgt een exclusieve bestuurlijke geldboete (22/12/2026)."@nl ;
     skos:definition "de gedragingen die op grond van Vlaamse regelgeving met straffen kunnen worden gesanctioneerd."@nl ;
     skos:broader begrip:gedraging ;
     skos:related begrip:straf ;
@@ -328,6 +329,8 @@ begrip:publieke_schade a skos:Concept ;
 begrip:publiek_verlies a skos:Concept ;
     skos:prefLabel "publiek verlies"@nl ;
     skos:definition "een reële krenking van het algemeen belang dat beschermd wordt door de Vlaamse regelgeving die is geschonden."@nl ;
+    skos:scopeNote "Onderdeel van een publieke schade, naast de onregelmatigheden zelf (art. 2, 24°); bv. bij een illegale lozing de vissterfte in de waterloop. Bepaalt mee welke maatregel nodig is: een inperkende maatregel moet publieke verliezen voorkomen of beperken (art. 2, 18°), en feitelijk herstel mag niet kennelijk onevenredig zijn met de vastgestelde publieke verliezen. Het Kaderdecreet gebruikt het meervoud, publieke verliezen. Het VHP kent geen veld voor publiek verlies (22/12/2026)."@nl ;
+    skos:related begrip:publieke_schade , begrip:inperkende_maatregel ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 25° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -370,8 +373,8 @@ begrip:toezichthouder a skos:Concept ;
     skos:prefLabel "toezichthouder"@nl ;
     skos:hiddenLabel "inspecteur"@nl ;
     skos:definition "een persoon die bevoegd is om toezicht en opsporing uit te oefenen."@nl ;
-    skos:scopeNote "In de business-analyse ook inspecteur genoemd (02/12/2026); dat staat als verborgen label, zodat het begrip vindbaar blijft zonder verwarring met de stedenbouwkundige inspecteur (10/12/2026, beslisdocument D7). Niet te verwarren met de gewestelijke en gemeentelijke stedenbouwkundige inspecteur, die volgens de VCRO (art. 1.4.9) herstelinstantie is."@nl ;
-    skos:related begrip:toezicht , begrip:opsporing ;
+    skos:scopeNote "In de business-analyse ook inspecteur genoemd (02/12/2026); dat staat als verborgen label, zodat het begrip vindbaar blijft zonder verwarring met de stedenbouwkundige inspecteur (10/12/2026, beslisdocument D7). De gewestelijke en gemeentelijke stedenbouwkundige inspecteur zijn volgens de VCRO (art. 1.4.9) herstelinstantie en treden volgens de business ook op als toezichthouder (22/12/2026)."@nl ;
+    skos:related begrip:toezicht , begrip:opsporing , begrip:gewestelijke_stedenbouwkundige_inspecteur , begrip:gemeentelijke_stedenbouwkundige_inspecteur ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 2, 30° (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -791,21 +794,26 @@ begrip:stedenbouwkundige_inbreuk a skos:Concept ;
 
 begrip:gewestelijke_stedenbouwkundige_inspecteur a skos:Concept ;
     skos:prefLabel "gewestelijke stedenbouwkundige inspecteur"@nl ;
-    skos:definition "herstelinstantie die de Vlaamse Regering of haar gemachtigde aanwijst onder de personeelsleden van de departementen en de agentschappen, vermeld in artikel I.3, 2°, a) tot en met d), van het Bestuursdecreet van 7 december 2018."@nl ;
-    skos:scopeNote "Art. 1.4.9 maakt de gewestelijke en gemeentelijke stedenbouwkundige inspecteur en de burgemeester of zijn plaatsvervanger herstelinstanties in de zin van het Kaderdecreet (art. 2, 15°)."@nl ;
+    skos:definition "personeelslid van de departementen en de agentschappen, vermeld in artikel I.3, 2°, a) tot en met d), van het Bestuursdecreet van 7 december 2018, dat de Vlaamse Regering of haar gemachtigde als gewestelijke stedenbouwkundige inspecteur aanwijst."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 1.4.9, § 1, tweede lid. Art. 1.4.9 maakt de gewestelijke en gemeentelijke stedenbouwkundige inspecteur en de burgemeester of zijn plaatsvervanger herstelinstanties in de zin van het Kaderdecreet (art. 2, 15°). Volgens de business treedt de stedenbouwkundige inspecteur ook op als toezichthouder; de VCRO zegt dat niet, en niet elke aangewezen inspecteur hoeft het te zijn. Daarom geen enger begrip van herstelinstantie of toezichthouder, maar verwant met beide (22/12/2026)."@nl ;
+    skos:related begrip:herstelinstantie , begrip:toezichthouder , begrip:gemeentelijke_stedenbouwkundige_inspecteur ;
     skos:historyNote "Tot 31/3/2026 (oud art. 6.1.1, 3°): het gewestelijke personeelslid dat belast is met de uitvoering van de handhaving van de ruimtelijke ordening, vermeld in deze titel, bevoegd voor het geheel of voor onderdelen van het grondgebied van het Vlaamse Gewest, die de Vlaamse Regering als zodanig heeft aangesteld als gewestelijk stedenbouwkundig inspecteur. Hij legde toen zelf bestuursdwang en lasten onder dwangsom op, vorderde herstel en sloot minnelijke schikkingen."@nl ;
-    skos:broader begrip:herstelinstantie ;
     dc:source "VCRO, art. 1.4.9, § 1, eerste en tweede lid (Codex, versie 02/12/2026)"@nl ;
+    dc:source "Business, review van de thesaurus, 22/12/2026"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:gemeentelijke_stedenbouwkundige_inspecteur a skos:Concept ;
     skos:prefLabel "gemeentelijke stedenbouwkundige inspecteur"@nl ;
-    skos:definition "herstelinstantie die wordt aangewezen onder: 1° de personeelsleden van de gemeente die voor de misdrijven en de inbreuken, vermeld in titel VI, belast zijn met de uitvoering van de handhaving voor het grondgebied van hun gemeente of verschillende gemeenten, die het college van burgemeester en schepenen daarvoor aanwijst; 2° de personeelsleden van een intergemeentelijk samenwerkingsverband die voor de misdrijven en de inbreuken, vermeld in titel VI, belast zijn met de uitvoering van de handhaving voor het grondgebied van een of meer gemeenten, die het intergemeentelijk samenwerkingsverband daarvoor aanwijst."@nl ;
+    skos:definition "personeelslid van een gemeente of van een intergemeentelijk samenwerkingsverband dat voor de misdrijven en de inbreuken, vermeld in titel VI, belast is met de uitvoering van de handhaving voor het grondgebied van een of meer gemeenten, en dat het college van burgemeester en schepenen of het intergemeentelijk samenwerkingsverband als gemeentelijke stedenbouwkundige inspecteur aanwijst."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 1.4.9, § 1, derde lid. Herstelinstantie volgens art. 1.4.9; treedt volgens de business ook op als toezichthouder (zie gewestelijke stedenbouwkundige inspecteur, 22/12/2026)."@nl ;
+    skos:related begrip:herstelinstantie , begrip:toezichthouder , begrip:gewestelijke_stedenbouwkundige_inspecteur ;
     skos:historyNote "Tot 31/3/2026 (oud art. 6.1.1, 1°): het personeelslid dat belast is met de uitvoering van de handhaving van de ruimtelijke ordening, vermeld in deze titel, bevoegd voor het grondgebied van een of meer gemeenten die het college of de colleges van burgemeester en schepenen van de gemeente of de gemeenten in kwestie daarvoor als zodanig hebben aangesteld."@nl ;
-    skos:broader begrip:herstelinstantie ;
     dc:source "VCRO, art. 1.4.9, § 1, eerste en derde lid (Codex, versie 02/12/2026)"@nl ;
+    dc:source "Business, review van de thesaurus, 22/12/2026"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2009/05/15/2009A35738/justel> ;
+    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 
@@ -1033,8 +1041,8 @@ begrip:zelfcontrole a skos:Concept ;
 
 begrip:aanleiding a skos:Concept ;
     skos:prefLabel "aanleiding"@nl ;
-    skos:definition "reden waarom toezicht wordt opgestart: volgens planning, of na een klacht, een melding of een incident; een aanleiding kan leiden tot een taak."@nl ;
-    skos:scopeNote "Het type van een aanleiding is volgens planning, klacht, melding of incident (08/12/2026), of handhavingsverzoek (15/12/2026, beslisdocument A6). Of een controle routinematig (proactief) of niet-routinematig (reactief) is, volgt uit haar aanleidingen: het is een kenmerk van de controle, niet van de aanleiding (zie controle, 08/12/2026). Stukken worden bijgehouden met de aanleiding als activiteitcontext, bv. de e-mail waarmee een klacht binnenkomt (08/12/2026). Meerdere aanleidingen kunnen tot één controle leiden: bv. meerdere klachten over geurhinder bij hetzelfde bedrijf worden alle verbonden met één controle (08/12/2026). Een aanleiding wordt op drie manieren afgehandeld: er volgt een controle, waarna de aanleiding als afgehandeld geldt; ze wordt doorgestuurd naar een andere bevoegde instantie; of ze wordt afgesloten zonder er gevolg aan te geven. Het domeinmodel kent de status open, afgehandeld en doorgestuurd; afgesloten zonder gevolg komt erbij (08/12/2026). Een controle na een klacht, melding of incident is wat het Omgevingshandhavingsbesluit voor GPBV-installaties een niet-routinematige controle noemt: om ernstige milieuklachten, ernstige milieuongevallen, incidenten en gevallen van niet-naleving zo snel mogelijk te onderzoeken (bijlage 5, art. 6); geen afzonderlijk begrip. Het Seveso-samenwerkingsakkoord noemt daarbij ook bijna-ongevallen (art. 33, §6) (03/12/2026)."@nl ;
+    skos:definition "reden waarom toezicht wordt opgestart: volgens planning, als hercontrole, of na een klacht, een melding of een incident; een aanleiding kan leiden tot een taak."@nl ;
+    skos:scopeNote "Het type van een aanleiding is volgens planning, klacht, melding of incident (08/12/2026), handhavingsverzoek (15/12/2026, beslisdocument A6) of hercontrole (22/12/2026). Of een controle routinematig (proactief) of niet-routinematig (reactief) is, volgt uit haar aanleidingen: het is een kenmerk van de controle, niet van de aanleiding (zie controle, 08/12/2026). Stukken worden bijgehouden met de aanleiding als activiteitcontext, bv. de e-mail waarmee een klacht binnenkomt (08/12/2026). Meerdere aanleidingen kunnen tot één controle leiden: bv. meerdere klachten over geurhinder bij hetzelfde bedrijf worden alle verbonden met één controle (08/12/2026). Een aanleiding wordt op drie manieren afgehandeld: er volgt een controle, waarna de aanleiding als afgehandeld geldt; ze wordt doorgestuurd naar een andere bevoegde instantie; of ze wordt afgesloten zonder er gevolg aan te geven. Het domeinmodel kent de status open, afgehandeld en doorgestuurd; afgesloten zonder gevolg komt erbij (08/12/2026). Een controle na een klacht, melding of incident is wat het Omgevingshandhavingsbesluit voor GPBV-installaties een niet-routinematige controle noemt: om ernstige milieuklachten, ernstige milieuongevallen, incidenten en gevallen van niet-naleving zo snel mogelijk te onderzoeken (bijlage 5, art. 6); geen afzonderlijk begrip. Het Seveso-samenwerkingsakkoord noemt daarbij ook bijna-ongevallen (art. 33, §6) (03/12/2026)."@nl ;
     skos:related begrip:toezicht , begrip:controle ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -1232,8 +1240,8 @@ begrip:rechtsbrononderdeel a skos:Concept ;
 
 begrip:klacht a skos:Concept ;
     skos:prefLabel "klacht"@nl ;
-    skos:definition "aanleiding waarbij iemand die hinder of schade ondervindt of verwacht, de inspectiedienst daarover inlicht."@nl ;
-    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een reden van een aanleiding; wie een klacht indient, is de klager. Het onderscheid met een melding (wie inlicht: iemand die zelf hinder ondervindt, of een derde) is een voorstel; het domeinmodel noemt beide zonder het verschil te geven. Het Omgevingshandhavingsbesluit spreekt van ernstige milieuklachten, die een niet-routinematige controle van een GPBV-installatie vragen (bijlage 5, art. 6). Niet te verwarren met klachten over een erkend opleidingscentrum of over een ontwerplijst van zwemwateren (03/12/2026)."@nl ;
+    skos:definition "aanleiding waarbij iemand die hinder of schade ondervindt, de inspectiedienst daarover inlicht."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een reden van een aanleiding; wie een klacht indient, is de klager. Het onderscheid met een melding (waarover ingelicht wordt: ondervonden hinder of schade, of iets anders) is een voorstel; het domeinmodel noemt beide zonder het verschil te geven. Het Omgevingshandhavingsbesluit spreekt van ernstige milieuklachten, die een niet-routinematige controle van een GPBV-installatie vragen (bijlage 5, art. 6). Niet te verwarren met klachten over een erkend opleidingscentrum of over een ontwerplijst van zwemwateren (03/12/2026). Tot 22/12/2026 ook hinder of schade die iemand verwacht; geschrapt omdat je niet kunt klagen over iets dat niet heeft plaatsgevonden. Wie de inspectiedienst inlicht over dreigende hinder of schade, doet een melding."@nl ;
     skos:broader begrip:aanleiding ;
     skos:related begrip:klager , begrip:melding ;
     dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding; Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 6 (Codex, versie 03/12/2026)"@nl ;
@@ -1242,8 +1250,8 @@ begrip:klacht a skos:Concept ;
 
 begrip:melding a skos:Concept ;
     skos:prefLabel "melding"@nl ;
-    skos:definition "aanleiding waarbij een overheid, een andere dienst of de exploitant zelf de inspectiedienst inlicht over een mogelijke schending, zonder dat de melder zelf hinder ondervindt."@nl ;
-    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een reden van een aanleiding (\"klachten, meldingen, opvragen info externen\"); de informatie komt onder meer van de gemeente, het ANB, de politie en intercommunales. Het onderscheid met een klacht is een voorstel (zie klacht). Niet te verwarren met de melding van uitgevoerde herstel- of beveiligingsmaatregelen (Kaderdecreet, art. 72; in het VHP de vervolgstap melding van uitvoering) en met de melding van een ingedeelde inrichting of activiteit van de derde klasse (03/12/2026). Opvragen info externen is geen reden van een aanleiding, maar een stap binnen een controle (zie controle; 04/12/2026)."@nl ;
+    skos:definition "aanleiding waarbij de inspectiedienst wordt ingelicht over een mogelijke schending, over dreigende hinder of schade, of over de uitvoering van een actiepunt."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. In het domeinmodel een reden van een aanleiding (\"klachten, meldingen, opvragen info externen\"); de informatie komt onder meer van de gemeente, het ANB, de politie en intercommunales. Het onderscheid met een klacht is een voorstel (zie klacht). Niet te verwarren met de melding van een ingedeelde inrichting of activiteit van de derde klasse (03/12/2026). Opvragen info externen is geen reden van een aanleiding, maar een stap binnen een controle (zie controle; 04/12/2026). Tot 22/12/2026 beperkt tot een overheid, een andere dienst of de exploitant zelf, en zonder de uitvoering van een actiepunt (bv. een hek verwijderd, een waterzuiveringsinstallatie opnieuw in werking). De wettelijke melding van uitgevoerde herstel- of beveiligingsmaatregelen is een melding van uitvoering."@nl ;
     skos:broader begrip:aanleiding ;
     skos:related begrip:klacht ;
     dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding"@nl ;
@@ -1261,19 +1269,28 @@ begrip:incident a skos:Concept ;
 
 begrip:volgens_planning a skos:Concept ;
     skos:prefLabel "volgens planning"@nl ;
-    skos:definition "aanleiding waarbij toezicht wordt opgestart volgens een inspectieprogramma of planning, en niet na een klacht, een melding of een incident."@nl ;
-    skos:scopeNote "Definitie afgeleid. Vervangt geplande controle, in het domeinmodel een reden van een aanleiding; geplande controle is geen begrip meer, en voorbereid is een status van een controle (zie controle) (08/12/2026). Vergelijk de routine-inspectie volgens een inspectieprogramma in de richtlijn industriële emissies (2010/75/EU, art. 23), tegenover de niet-routinematige inspectie na klachten, ongevallen en incidenten. In Vlaanderen omgezet in het Omgevingshandhavingsbesluit, bijlage 5: programma's voor routinematige controles van GPBV-installaties, met een frequentie die steunt op de systematische evaluatie van de milieurisico's (art. 4 en 5, zie risicoklasse), tegenover niet-routinematige controles (art. 6). Het Seveso-samenwerkingsakkoord kent dezelfde tweedeling (art. 33, §3 en §6). De wet spreekt van routinematige controles alleen voor GPBV- en Seveso-inrichtingen (03/12/2026)."@nl ;
+    skos:definition "aanleiding waarbij toezicht wordt opgestart volgens een planning, en niet als hercontrole of na een klacht, een melding of een incident."@nl ;
+    skos:scopeNote "Definitie afgeleid. Vervangt geplande controle, in het domeinmodel een reden van een aanleiding; geplande controle is geen begrip meer, en voorbereid is een status van een controle (zie controle) (08/12/2026). Vergelijk de routine-inspectie volgens een inspectieprogramma in de richtlijn industriële emissies (2010/75/EU, art. 23), tegenover de niet-routinematige inspectie na klachten, ongevallen en incidenten. In Vlaanderen omgezet in het Omgevingshandhavingsbesluit, bijlage 5: programma's voor routinematige controles van GPBV-installaties, met een frequentie die steunt op de systematische evaluatie van de milieurisico's (art. 4 en 5, zie risicoklasse), tegenover niet-routinematige controles (art. 6). Het Seveso-samenwerkingsakkoord kent dezelfde tweedeling (art. 33, §3 en §6). De wet spreekt van routinematige controles alleen voor GPBV- en Seveso-inrichtingen (03/12/2026). Voorbeelden van een planning: een programma voor risicogebaseerd handhaven, de jaarplanning, een thematische controleactie, een gewestelijke handhavingsprioriteit. Een controle na het verstrijken van de termijn van een actiepunt of een bijkomend bezoek na een ernstige schending is geen planning maar een hercontrole. Tot 22/12/2026 luidde de definitie \"volgens een inspectieprogramma of planning\"; inspectieprogramma is geen begrip van de thesaurus (22/12/2026)."@nl ;
     skos:broader begrip:aanleiding ;
-    skos:related begrip:risicoklasse ;
+    skos:related begrip:risicoklasse , begrip:programma_voor_risicogebaseerd_handhaven , begrip:hercontrole ;
     dc:source "Business-analyse, domeinmodel (versie 5), reden van een aanleiding (geplande controle); bespreking 08/12/2026; Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 4 (Codex, versie 03/12/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
+    skos:inScheme conceptscheme:inspectie_thesaurus .
+
+begrip:hercontrole a skos:Concept ;
+    skos:prefLabel "hercontrole"@nl ;
+    skos:definition "aanleiding waarbij toezicht wordt opgestart om na te gaan of een eerder vastgestelde schending verholpen is."@nl ;
+    skos:scopeNote "Businessterm (22/12/2026). Bijvoorbeeld na het verstrijken van de termijn van een actiepunt, of een bijkomend bezoek binnen zes maanden na een ernstige schending (beslisdocument A11). De inspectie neemt zelf het initiatief: meldt de overtreder dat een actiepunt uitgevoerd is, dan is de aanleiding een melding (melding van uitvoering). Niet te verwarren met een actiepunt, in het domeinmodel ook opvolging genoemd."@nl ;
+    skos:broader begrip:aanleiding ;
+    skos:related begrip:actiepunt , begrip:ernstige_schending , begrip:melding_van_uitvoering , begrip:volgens_planning ;
+    dc:source "Business-analyse, bespreking van 22/12/2026"@nl ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:controleplan a skos:Concept ;
     skos:prefLabel "controleplan"@nl ;
     skos:definition "plan van de toezichthouders voor alle GPBV-installaties, met een algemene beoordeling van de relevante en significante milieuaspecten, het geografische gebied, een register van de GPBV-installaties waarop het betrekking heeft, en de procedures voor routinematige en niet-routinematige controles."@nl ;
     skos:scopeNote "Definitie afgeleid uit bijlage 5, art. 3 van het Omgevingshandhavingsbesluit, dat de elementen van het plan opsomt zonder de term te definiëren. Het plan wordt regelmatig getoetst en waar nodig bijgewerkt. De tegenhanger voor Seveso-inrichtingen is het inspectieplan. Nu een document dat buiten de applicatie opgemaakt wordt; het doel is het later in de applicatie te beheren (15/12/2026, beslisdocument A11; UC84)."@nl ;
-    skos:related begrip:programma_voor_routinematige_controles , begrip:inspectieplan , begrip:gpbv_installatie ;
+    skos:related begrip:programma_voor_risicogebaseerd_handhaven , begrip:inspectieplan , begrip:gpbv_installatie ;
     dc:source "Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 3 (Codex, versie 03/12/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
@@ -1283,18 +1300,19 @@ begrip:inspectieplan a skos:Concept ;
     skos:prefLabel "inspectieplan"@nl ;
     skos:definition "plan van de inspectieteams dat alle Seveso-inrichtingen bestrijkt, met een algemene beoordeling van de relevante veiligheidskwesties, het geografische gebied, de lijst van de inrichtingen, de groepen van inrichtingen met mogelijke domino-effecten, de inrichtingen met specifieke externe risico's, de programma's en procedures voor routinematige en niet-routinematige controles, en de samenwerking tussen de inspectiediensten."@nl ;
     skos:scopeNote "Definitie afgeleid uit art. 33, §2 van het Seveso-samenwerkingsakkoord, dat de elementen van het plan opsomt zonder de term te definiëren. De inspectieteams herzien het plan geregeld. De tegenhanger voor GPBV-installaties is het controleplan. Nu een document dat buiten de applicatie opgemaakt wordt; het doel is het later in de applicatie te beheren (15/12/2026, beslisdocument A11; UC84)."@nl ;
-    skos:related begrip:programma_voor_routinematige_controles , begrip:controleplan , begrip:hogedrempelinrichting , begrip:lagedrempelinrichting ;
+    skos:related begrip:programma_voor_risicogebaseerd_handhaven , begrip:controleplan , begrip:hogedrempelinrichting , begrip:lagedrempelinrichting ;
     dc:source "Samenwerkingsakkoord van 16 februari 2016 (Seveso), art. 33, §2 (Justel, opgehaald 03/12/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/samenwerkingsakkoord/2016/02/16/2016A12077/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
-begrip:programma_voor_routinematige_controles a skos:Concept ;
-    skos:prefLabel "programma voor routinematige controles"@nl ;
-    skos:definition "programma dat op basis van een controleplan of een inspectieplan de routinematige controles vastlegt, met minstens de frequentie van de bezoeken ter plaatse."@nl ;
-    skos:scopeNote "Definitie afgeleid uit bijlage 5, art. 4 van het Omgevingshandhavingsbesluit (GPBV) en art. 33, §3 van het Seveso-samenwerkingsakkoord, die de term gebruiken zonder hem te definiëren. Voor GPBV-installaties steunt de periode tussen twee bezoeken op een systematische evaluatie van de milieurisico's (zie risicoklasse) en bedraagt ze ten hoogste een jaar voor de grootste en drie jaar voor de kleinste risico's; binnen vier jaar na de bekendmaking van BBT-conclusies over de hoofdactiviteit wordt gecontroleerd of de installatie eraan voldoet. Een Seveso-programma vermeldt ook de aard van de controles, de methodiek en de belaste inspectiediensten. Een controle uit een programma heeft als aanleiding volgens planning. Nu een document buiten de applicatie; het doel is het later in de applicatie te beheren (15/12/2026, beslisdocument A11; UC84)."@nl ;
+begrip:programma_voor_risicogebaseerd_handhaven a skos:Concept ;
+    skos:prefLabel "programma voor risicogebaseerd handhaven"@nl ;
+    skos:altLabel "programma voor routinematige controles"@nl ;
+    skos:definition "programma dat per risicoklasse vastlegt hoe vaak en wanneer een exploitatie met die risicoklasse ter plaatse gecontroleerd wordt."@nl ;
+    skos:scopeNote "Businessterm (22/12/2026). Een exploitatie zonder risicoklasse valt niet onder het programma. De regelgeving spreekt van een programma voor routinematige controles, alleen voor GPBV-installaties (Omgevingshandhavingsbesluit, bijlage 5, art. 4) en Seveso-inrichtingen (samenwerkingsakkoord, art. 33, §3), op basis van het controleplan of het inspectieplan. Voor GPBV-installaties steunt de periode tussen twee bezoeken op een systematische evaluatie van de milieurisico's (zie risicoklasse) en bedraagt ze ten hoogste een jaar voor de grootste en drie jaar voor de kleinste risico's; binnen vier jaar na de bekendmaking van BBT-conclusies over de hoofdactiviteit wordt gecontroleerd of de installatie eraan voldoet. Een Seveso-programma vermeldt ook de aard van de controles, de methodiek en de belaste inspectiediensten. Een controle uit een programma heeft als aanleiding volgens planning. Nu een document buiten de applicatie; het doel is het later in de applicatie te beheren (15/12/2026, beslisdocument A11; UC84). Tot 22/12/2026 heette het begrip programma voor routinematige controles en gold het alleen voor GPBV en Seveso."@nl ;
     skos:related begrip:controleplan , begrip:inspectieplan , begrip:volgens_planning , begrip:risicoklasse ;
-    dc:source "Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 4 (Codex, versie 03/12/2026); samenwerkingsakkoord van 16 februari 2016 (Seveso), art. 33, §3 en §4 (Justel, opgehaald 03/12/2026)"@nl ;
+    dc:source "Business-analyse, bespreking van 22/12/2026; Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 5, art. 4 (Codex, versie 03/12/2026); samenwerkingsakkoord van 16 februari 2016 (Seveso), art. 33, §3 en §4 (Justel, opgehaald 03/12/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> , <https://www.ejustice.just.fgov.be/eli/samenwerkingsakkoord/2016/02/16/2016A12077/justel> ;
     skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
@@ -1506,8 +1524,8 @@ begrip:monsterneming a skos:Concept ;
 begrip:monster a skos:Concept ;
     skos:prefLabel "monster"@nl ;
     skos:altLabel "staal"@nl ;
-    skos:definition "hoeveelheid van een stof die een toezichthouder neemt of laat nemen om ze te laten analyseren."@nl ;
-    skos:scopeNote "Definitie afgeleid uit het Omgevingshandhavingsbesluit, bijlage 2, art. 10 tot 13. Een monster bestaat in de regel uit twee identieke delen: één voor de analyse en één voor een eventuele tegenanalyse (art. 12, §1). De buitenverpakking van elk deel vermeldt een identificatiekenmerk (art. 13, §2), in de business-analyse het staalnummer of monsternamenummer."@nl ;
+    skos:definition "deel van een materiaal of medium dat een toezichthouder neemt of laat nemen om het te laten analyseren, en dat representatief is voor het geheel waaruit het genomen is."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Omgevingshandhavingsbesluit, bijlage 2, art. 10 tot 13. Een monster bestaat in de regel uit twee identieke delen: één voor de analyse en één voor een eventuele tegenanalyse (art. 12, §1). De buitenverpakking van elk deel vermeldt een identificatiekenmerk (art. 13, §2), in de business-analyse het staalnummer of monsternamenummer. Tot 22/12/2026: hoeveelheid van een stof die een toezichthouder neemt of laat nemen om ze te laten analyseren; herschreven omdat hoeveelheid een vaste hoeveelheid suggereert en stof te eng is (water, bodem, lucht, afval, een product)."@nl ;
     skos:related begrip:monsterneming , begrip:analyseopdracht , begrip:recipient ;
     dc:source "Omgevingshandhavingsbesluit van 23 mei 2025, bijlage 2, art. 10 tot 13 (Codex, versie 03/12/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/besluit/2025/05/23/2025004140/justel> ;
@@ -1893,13 +1911,13 @@ begrip:maatregelenregister a skos:Concept ;
 begrip:melding_van_uitvoering a skos:Concept ;
     skos:prefLabel "melding van uitvoering"@nl ;
     skos:definition "melding aan de toezichthouder of herstelinstantie door wie de opgelegde publieke herstel- en beveiligingsmaatregelen heeft uitgevoerd, dat ze uitgevoerd zijn."@nl ;
-    skos:scopeNote "Definitie afgeleid uit art. 72 van het Kaderdecreet; voor een aanmaning ook art. 49 (melden en bewijzen leveren). De toezichthouder of herstelinstantie controleert de melding en deelt het resultaat mee. In het VHP een vervolgstap bij een beslissing, optioneel door te geven (UC25, UC26). Niet te verwarren met de melding als aanleiding."@nl ;
+    skos:scopeNote "Definitie afgeleid uit art. 72 van het Kaderdecreet; voor een aanmaning ook art. 49 (melden en bewijzen leveren). De toezichthouder of herstelinstantie controleert de melding en deelt het resultaat mee. In het VHP een vervolgstap bij een beslissing, optioneel door te geven (UC25, UC26). Sinds 22/12/2026 een soort melding: een aanleiding voor de controle van de uitvoering."@nl ;
+    skos:broader begrip:melding ;
     skos:related begrip:attest_van_uitvoering , begrip:actiepunt , begrip:aanmaning ;
     skos:exactMatch <https://data.omgeving.vlaanderen.be/id/concept/vhp_soort_vervolgstap/MELDING_VAN_UITVOERING> ;
     skos:relatedMatch vhp-bestuursdocument:MELDING_VAN_UITVOERING ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 49 en 72 (Codex, versie 30/11/2026)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
-    skos:topConceptOf conceptscheme:inspectie_thesaurus ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:attest_van_niet-uitvoering a skos:Concept ;
@@ -1975,16 +1993,16 @@ begrip:andere_belanghebbende a skos:Concept ;
 
 begrip:eigenaar a skos:Concept ;
     skos:prefLabel "eigenaar"@nl ;
-    skos:definition "hoedanigheid van een belanghebbende die eigenaar is van het goed waarop een vastgesteld feit of een publieke schade betrekking heeft."@nl ;
-    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse (rollen bij een vergunning, AgentMetZakelijkRecht). Een bijzonder geval van een houder van een recht op het goed, apart genoemd omdat de business die hoedanigheid het vaakst gebruikt (03/12/2026)."@nl ;
-    skos:broader begrip:hoedanigheid ;
+    skos:definition "hoedanigheid van een belanghebbende die eigenaar is van een goed."@nl ;
+    skos:scopeNote "Definitie afgeleid; de bronnen definiëren de term niet. Hoedanigheid uit de business-analyse (rollen bij een vergunning, AgentMetZakelijkRecht). Een bijzonder geval van een houder van een recht op het goed, apart genoemd omdat de business die hoedanigheid het vaakst gebruikt (03/12/2026). Eigenaar is men los van een vastgesteld feit of een maatregel op het goed; tot 22/12/2026 verwees de definitie naar het goed waarop een vastgesteld feit of een publieke schade betrekking heeft, en hing het begrip rechtstreeks onder hoedanigheid (beslisdocument A5)."@nl ;
+    skos:broader begrip:houder_van_een_recht_op_het_goed ;
     dc:source "Business-analyse, toelichting bij het domeinmodel (versie 5), 02/12/2026"@nl ;
     skos:inScheme conceptscheme:inspectie_thesaurus .
 
 begrip:houder_van_een_recht_op_het_goed a skos:Concept ;
     skos:prefLabel "houder van een recht op het goed"@nl ;
-    skos:definition "hoedanigheid van een belanghebbende met een recht op het goed waarop publieke herstel- of beveiligingsmaatregelen betrekking hebben, zoals een erfpachter, opstalhouder of vruchtgebruiker."@nl ;
-    skos:scopeNote "Definitie afgeleid uit het Kaderdecreet, art. 71, §2: de kosten van de uitvoering van publieke herstel- en beveiligingsmaatregelen kunnen ook worden verhaald op de houders van rechten op het goed, ten belope van de verrijking die de uitvoering hen rechtstreeks opleverde. De voorbeelden zijn van ons. In het domeinmodel AgentMetZakelijkRecht (03/12/2026)."@nl ;
+    skos:definition "hoedanigheid van een belanghebbende die een recht heeft op een goed, zoals eigendom, erfpacht, opstal of vruchtgebruik."@nl ;
+    skos:scopeNote "Definitie afgeleid uit het Kaderdecreet, art. 71, §2: de kosten van de uitvoering van publieke herstel- en beveiligingsmaatregelen kunnen ook worden verhaald op de houders van rechten op het goed, ten belope van de verrijking die de uitvoering hen rechtstreeks opleverde. De voorbeelden zijn van ons. In het domeinmodel AgentMetZakelijkRecht (03/12/2026). Houder is men los van een vastgesteld feit of een maatregel op het goed; tot 22/12/2026 verwees de definitie naar het goed waarop publieke herstel- of beveiligingsmaatregelen betrekking hebben. De eigenaar is een enger begrip."@nl ;
     skos:broader begrip:hoedanigheid ;
     dc:source "Kaderdecreet Vlaamse Handhaving van 14 juli 2023, art. 71, §2 (Codex, versie 30/11/2026); business-analyse, domeinmodel (versie 5)"@nl ;
     dct:source <https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel> ;
