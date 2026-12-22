@@ -2022,6 +2022,12 @@ er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er 
 <td>analyse (wijzelf)</td>
 </tr>
 <tr>
+<td>D11</td>
+<td>Schrappingen <em>functie</em> en <em>gedraging</em>; inbreuk, misdrijf en normschending onder vastgesteld feit</td>
+<td>voorstel (22/12/2026)</td>
+<td>analyse, ter bevestiging door de business</td>
+</tr>
+<tr>
 <td>E</td>
 <td>Beslist</td>
 <td>—</td>
@@ -3184,8 +3190,9 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).</p>
 </table>
 <hr />
 <h2 id="5-deel-d-thesaurus-en-model-analyse">5. Deel D: thesaurus en model (analyse)<a class="headerlink" href="#5-deel-d-thesaurus-en-model-analyse" title="Permanent link">&para;</a></h2>
-<p>Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. Alle punten zijn beslist en
-in de thesaurus verwerkt (08/12 en 10/12/2026). Nog te doen bij de datavoorbeelden: de tabel van ELI
+<p>Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. D1–D10 zijn beslist en
+in de thesaurus verwerkt (08/12 en 10/12/2026); D11 is een voorstel dat de business nog bevestigt,
+omdat het begrippen schrapt. Nog te doen bij de datavoorbeelden: de tabel van ELI
 naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D9; R18).</p>
 <ul>
 <li><strong>D1. Beslissing en document.</strong> Beslist op 08/12/2026: vier lagen — <strong>feit</strong> (vastgesteld feit,
@@ -3336,6 +3343,23 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
   gegeven bij het beroep, geen soort. De VHP-indeling (<em>administratief</em> of <em>gerechtelijk beroep
   aangetekend</em>, <code>SoortVervolgstapEnum</code>) komt als mapping; <em>beroepsbeslissing</em> is een eigen begrip.
   Afgewezen: de indeling van de business naar wie in beroep gaat (exploitant of derden) als soort.</li>
+<li><strong>D11. Functie en gedraging schrappen.</strong> Uit de review van de thesaurus van 22/12/2026.
+  <strong>Voorstel:</strong></li>
+<li><strong><em>Functie</em></strong> (VCRO, art. 1.1.2, 5°: het feitelijk gebruik van een onroerend goed) schrappen.
+    Geen use case, werkdocument of ander begrip gebruikt het, en het woord botst met de functie van
+    een persoon (bv. een contactpersoon in RIEPR). Zoals de VCRO-begrippen van 08/12/2026 komt het
+    terug zodra een use case of datavoorbeeld het nodig heeft, bv. een functiewijziging zonder
+    vergunning als vastgesteld feit.</li>
+<li><strong><em>Gedraging</em></strong> (Kaderdecreet, art. 2, 12°) schrappen. <em>Inbreuk</em>, <em>misdrijf</em> en <em>normschending</em>
+    komen onder <em>vastgesteld feit</em> (<code>skos:broader</code>), zoals in de VHP-codelijst
+    <code>VastgesteldFeitSoortEnum</code>, waar ze de soorten van een vastgesteld feit zijn; hun <code>skos:related</code>
+    met <em>vastgesteld feit</em> vervalt. Hun wettelijke definitie blijft letterlijk ("de gedragingen
+    die …"); een scopeNote zegt dat ze in de thesaurus als soort van vastgesteld feit staan, terwijl
+    het Kaderdecreet ze als gedraging definieert, ook vóór iemand ze vaststelt.</li>
+<li>Afgewezen: <em>gedraging</em> behouden als bovenliggend begrip: de business gebruikt het woord niet, en
+    voor de applicatie bestaan de drie begrippen alleen als soort van een vastgesteld feit.</li>
+<li>Gevolg: tot de bevestiging blijven <em>functie</em> en <em>gedraging</em> in de thesaurus staan, met de
+    huidige hiërarchie.</li>
 </ul>
 <p>Verwerkt uit de review van 07/12/2026 (08/12/2026): Seveso-indeling als breder begrip van hoge- en
 lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en <em>aannemer</em> (deel E).</p>
@@ -3467,6 +3491,14 @@ lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en <em>aannemer</em>
 <tr>
 <td>10/12/2026</td>
 <td>D3, D4, D6 en D7 beslist en verwerkt: nieuwe definities van <em>vastgesteld feit</em>, <em>overtreder</em> en <em>handhavingsbeslissing</em> (VHP-betekenis, zonder het verborgen label <em>beslissing van het parket</em>); hoedanigheden als hoedanigheid, <em>vermoedelijke overtreder</em> en <em>andere belanghebbende</em> als rol; <em>zelfcontrole</em> topconcept; <em>stedenbouwkundige handeling</em> voorkeursterm; <em>inspecteur</em> verborgen label (vervangt het synoniem van 02/12/2026); vormregel voor definities.</td>
+</tr>
+<tr>
+<td>22/12/2026</td>
+<td><em>Programma voor routinematige controles</em> heet <em>programma voor risicogebaseerd handhaven</em> (businessterm; de wettelijke term blijft synoniem) en geldt voor elke exploitatie met een risicoklasse, niet alleen GPBV en Seveso (A11). Nieuwe soort aanleiding <em>hercontrole</em> (businessterm): nagaan of een eerder vastgestelde schending verholpen is, op initiatief van de inspectie; meldt de overtreder de uitvoering, dan is het een melding. <em>Melding</em> verruimd (ook dreigende hinder en de uitvoering van een actiepunt; <em>melding van uitvoering</em> is een enger begrip); <em>klacht</em> alleen over ondervonden hinder of schade.</td>
+</tr>
+<tr>
+<td>22/12/2026</td>
+<td>Review van de thesaurus: de <em>gewestelijke</em> en <em>gemeentelijke stedenbouwkundige inspecteur</em> zijn geen enger begrip van <em>herstelinstantie</em> meer, maar verwant met <em>herstelinstantie</em> en <em>toezichthouder</em> (ze treden volgens de business ook als toezichthouder op); definities zonder "herstelinstantie die …". <em>Eigenaar</em> is een enger begrip van <em>houder van een recht op het goed</em> (zoals A5 al zei); beide definities los van een vastgesteld feit of een maatregel. <em>Stedenbouwkundige handeling</em> houdt het synoniem <em>handeling</em>. Schrappingen van <em>functie</em> en <em>gedraging</em>: voorstel D11.</td>
 </tr>
 </tbody>
 </table>
