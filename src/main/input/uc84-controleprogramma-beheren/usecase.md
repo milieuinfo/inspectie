@@ -1,4 +1,4 @@
-# UC84 — Controleplan en programma's voor routinematige controles beheren
+# UC84 — Controleplan en programma voor risicogebaseerd handhaven beheren
 
 | | |
 |---|---|
@@ -15,9 +15,9 @@ buiten de applicatie opgemaakt, en verwijst een aanleiding *volgens planning* er
 
 ## Doel
 
-Het controleplan voor GPBV-installaties, het inspectieplan voor Seveso-inrichtingen en de programma's
-voor routinematige controles die eruit volgen, in de applicatie bijhouden, zodat de applicatie de
-routinematige controles kan voorstellen en nagaan of de wettelijke bezoekfrequentie gehaald wordt.
+Het controleplan voor GPBV-installaties, het inspectieplan voor Seveso-inrichtingen en het programma
+voor risicogebaseerd handhaven, in de applicatie bijhouden, zodat de applicatie de
+controles volgens het programma kan voorstellen en nagaan of de wettelijke bezoekfrequentie gehaald wordt.
 
 ## Begintoestand
 
@@ -34,8 +34,8 @@ Geen.
    geldigheidsperiode, in twee lijsten: GPBV (systematische evaluatie van de milieurisico's) en Seveso
    (systematische beoordeling van de gevaren). DBS houdt er geen eigen lijst van bij (beslisdocument,
    A11; V28).
-3. Hij stelt een **programma voor routinematige controles** op: per type installatie of risicoklasse de
-   frequentie van de bezoeken ter plaatse (voor GPBV ten hoogste een jaar bij de grootste en drie jaar
+3. Hij stelt een **programma voor risicogebaseerd handhaven** op: per risicoklasse hoe vaak en wanneer de
+   bezoeken ter plaatse gebeuren (voor GPBV ten hoogste een jaar bij de grootste en drie jaar
    bij de kleinste risico's), en voor Seveso ook de aard van de controles, de methodiek en de belaste
    inspectiediensten.
 4. Hij activeert de versie, met een ingangsdatum; de vorige versie blijft bewaard.
@@ -56,7 +56,7 @@ Ongewijzigd.
 ## Gegevens
 
 Controleplan, inspectieplan (versie, geldigheid, gebied, installaties of inrichtingen), programma voor
-routinematige controles (frequentie per type of risicoklasse), risicoklasse per exploitatie
+risicogebaseerd handhaven (frequentie per risicoklasse), risicoklasse per exploitatie
 (waarde, geldigheidsperiode), datum van de laatste en de volgende routinematige controle.
 
 ## Regelgeving

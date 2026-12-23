@@ -137,7 +137,7 @@ het VHP en de documentatie van Digitaal Ondertekenen, bracht deze aanvullingen (
 | UC81 Sjabloon beheren | laadt sjablonen op, test ze en activeert een versie met een ingangsdatum | B7, A16 |
 | UC82 Inspectieformulier per inspectietype beheren | legt per inspectietype het formulier van UC07 vast | B7, A16 |
 | UC83 Keuzelijsten beheren | houdt de eigen keuzelijsten van de applicatie bij | B7, A16 |
-| UC84 Controleplan en programma's beheren (later) | houdt het controleplan (GPBV), het inspectieplan (Seveso) en de programma's bij; haalt de risicoklasse per exploitatie op uit het departement (twee lijsten: GPBV en Seveso); de applicatie stelt de routinematige controles voor | A11, A16 |
+| UC84 Controleplan en programma beheren (later) | houdt het controleplan (GPBV), het inspectieplan (Seveso) en het programma voor risicogebaseerd handhaven bij; haalt de risicoklasse per exploitatie op uit het departement (twee lijsten: GPBV en Seveso); de applicatie stelt de controles volgens het programma voor | A11, A16 |
 | UC71 Kerncijfers raadplegen | de HHM bekijkt kerncijfers over het toezicht in het datalake | B14, A16 |
 
 ## Niet na te gaan

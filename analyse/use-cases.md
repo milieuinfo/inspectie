@@ -132,7 +132,7 @@ Op de site staan hier ook de begin- en eindtoestanden (uit elke `usecase.md`) en
 | [UC81](../src/main/input/uc81-sjabloon-beheren/usecase.md) | Sjabloon beheren | kantoor |
 | [UC82](../src/main/input/uc82-inspectieformulier-beheren/usecase.md) | Inspectieformulier per inspectietype beheren | kantoor |
 | [UC83](../src/main/input/uc83-keuzelijsten-beheren/usecase.md) | Keuzelijsten beheren | kantoor |
-| [UC84](../src/main/input/uc84-controleprogramma-beheren/usecase.md) | Controleplan en programma's voor routinematige controles beheren (later) | kantoor |
+| [UC84](../src/main/input/uc84-controleprogramma-beheren/usecase.md) | Controleplan en programma voor risicogebaseerd handhaven beheren (later) | kantoor |
 | | **Rapportering** (buiten de keten; voorstel) | |
 | [UC71](../src/main/input/uc71-kerncijfers-raadplegen/usecase.md) | Kerncijfers raadplegen | kantoor |
 
