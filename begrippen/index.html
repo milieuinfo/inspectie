@@ -5442,7 +5442,7 @@ die nog een definitie nodig hebben onder <a href="../analyse/begrippenvoorstel/"
 </tr>
 <tr>
 <td>Verwant</td>
-<td><a href="#aanwezigheid_van_een_stof">aanwezigheid van een stof</a> · <a href="#controle">controle</a> · <a href="#exploitant">exploitant</a> · <a href="#exploitatielocatie">exploitatielocatie</a> · <a href="#incident">incident</a> · <a href="#ingedeelde_inrichting_of_activiteit">ingedeelde inrichting of activiteit</a> · <a href="#risicoklasse">risicoklasse</a> · <a href="#vergunde_toestand">vergunde toestand</a> · <a href="#vergunning">vergunning</a></td>
+<td><a href="#aanwezigheid_van_een_stof">aanwezigheid van een stof</a> · <a href="#controle">controle</a> · <a href="#exploitant">exploitant</a> · <a href="#exploitatielocatie">exploitatielocatie</a> · <a href="#incident">incident</a> · <a href="#ingedeelde_inrichting_of_activiteit">ingedeelde inrichting of activiteit</a> · <a href="#risicoklasse">risicoklasse</a> · <a href="#handeling">stedenbouwkundige handeling</a> · <a href="#vergunde_toestand">vergunde toestand</a> · <a href="#vergunning">vergunning</a></td>
 </tr>
 <tr>
 <td>Bron</td>
@@ -8327,7 +8327,7 @@ die nog een definitie nodig hebben onder <a href="../analyse/begrippenvoorstel/"
 </tr>
 <tr>
 <td>Verwant</td>
-<td><a href="#controle">controle</a></td>
+<td><a href="#controle">controle</a> · <a href="#exploitatie">exploitatie</a></td>
 </tr>
 <tr>
 <td>Bron</td>
@@ -8493,7 +8493,7 @@ die nog een definitie nodig hebben onder <a href="../analyse/begrippenvoorstel/"
 </tbody>
 </table>
 <h4 id="terreinobject">terreinobject<a class="headerlink" href="#terreinobject" title="Permanent link">&para;</a></h4>
-<p>fysiek object op het terrein van een exploitatie dat voor de inspectie van belang is, zoals een installatie, een emissiepunt, een meetpunt of een gebouw.</p>
+<p>fysiek object op het terrein dat voor de inspectie van belang is, zoals een installatie, een emissiepunt, een meetpunt of een gebouw.</p>
 <table>
 <thead>
 <tr>
@@ -8504,7 +8504,7 @@ die nog een definitie nodig hebben onder <a href="../analyse/begrippenvoorstel/"
 <tbody>
 <tr>
 <td>Afbakening</td>
-<td>In RIEPR zijn dit de systemen op een exploitatielocatie: installatie, emissiepunt, onttrekkingspunt, uitwisselpunt, meetpunt en filter (elk een sosa:System), met hun soorten in de RIEPR-codelijst Systeem types (o.a. stookinstallatie, opslag en overslag, schoorsteen, lozingspunt, gebouw, peilput).</td>
+<td>Niet beperkt tot RIEPR: ook een object waarvoor alleen een gewone (bv. stedenbouwkundige) vergunning geldt, of dat geen vergunning heeft, is een terreinobject als het voor de inspectie van belang is. RIEPR is één bron van terreinobjecten; daar zijn het de systemen op een exploitatielocatie: installatie, emissiepunt, onttrekkingspunt, uitwisselpunt, meetpunt en filter (elk een sosa:System), met hun soorten in de RIEPR-codelijst Systeem types (o.a. stookinstallatie, opslag en overslag, schoorsteen, lozingspunt, gebouw, peilput).</td>
 </tr>
 <tr>
 <td>Enger</td>
@@ -8634,7 +8634,7 @@ die nog een definitie nodig hebben onder <a href="../analyse/begrippenvoorstel/"
 <tbody>
 <tr>
 <td>Afbakening</td>
-<td>Definitie afgeleid (10/12/2026, beslisdocument D3): de toezichthouder stelt vast en kwalificeert, maar oordeelt niet over schuld; de bewijskracht van een proces-verbaal geldt voor de feitelijke vaststellingen (Kaderdecreet, art. 9, §4). Volgens de wet is het feit een gedraging; de toezichthouder ziet vaak de toestand die eruit volgt. Zelfde betekenis als in het VHP (VastgesteldFeitDto): een vastgesteld feit wordt aan het VHP doorgegeven. Soorten: inbreuk, misdrijf en normschending: drie van de vier waarden van de VHP-codelijst VastgesteldFeitSoortEnum; CONTROLE_GEEN_SCHENDING is het oordeel controle geen schending van een vaststelling en wordt niet als feit doorgegeven (15/12/2026, beslisdocument A19). De soort is de VHP-waarde, zonder eigen codelijst (10/12/2026). Een dreigende schending is geen vastgesteld feit en gaat niet naar het VHP (08/12/2026). Naleving is geen vastgesteld feit: een controle zonder schending blijft in het controleverslag (Kaderdecreet, art. 9, §2) en gaat niet naar het VHP (02/12/2026). Een vastgesteld feit staat in een waarschuwing, een proces-verbaal of een verslag van vaststelling dat aanvankelijk of navolgend is, zoals de VHP-codelijst TypePvEnum (bewijsVaststelling.type van een stuk). Nieuwe feiten komen in een waarschuwing of in een aanvankelijk pv of verslag van vaststelling (Kaderdecreet, art. 10, §2; 08/12/2026). Een navolgend pv of verslag van vaststelling bevat alleen aanvullende inlichtingen over eerder vastgestelde feiten, nooit nieuwe feiten (03/12/2026). Zolang een feit niet ophoudt, is het één vastgesteld feit, met navolgende stukken in hetzelfde dossier; meerdere vaststellingen, op verschillende tijdstippen, kunnen bij hetzelfde vastgesteld feit horen. Een nieuw feit ontstaat pas als het feit stopte en opnieuw begint, als er een andere vermoedelijke overtreder is (bv. na een overname) of als er al een beslissing is over het vorige feit (08/12/2026). Een feit ligt vast vanaf het opmaken van het proces-verbaal of verslag van vaststelling; een ander oordeel in een latere vaststelling wijzigt de soort niet en gaat als aanvullende inlichting in een navolgend stuk (15/12/2026). Correcties: alleen voor echte vergissingen, niet voor een ander oordeel, worden soort, omschrijving, datum en periode van een feit met een wijziging verbeterd; staat een feit in het verkeerde dossier, dan wordt het verwijderd en opnieuw aangemaakt, alleen zolang er geen maatregelendossier aan hangt en het pv niet verstuurd is; anders volgt een navolgend pv. Het VHP kan dossiers niet samenvoegen, splitsen of verwijderen (08/12/2026).</td>
+<td>Apart begrip naast vaststelling, om te onderscheiden wat in de eigen applicatie blijft en wat naar het VHP wordt doorgestuurd: de vaststelling blijft in de eigen applicatie, het vastgesteld feit gaat naar het VHP. Zelfde betekenis als in het VHP (VastgesteldFeitDto). De definitie is afgeleid: de toezichthouder stelt vast en kwalificeert, maar oordeelt niet over schuld; de bewijskracht van een proces-verbaal geldt voor de feitelijke vaststellingen (Kaderdecreet, art. 9, §4; 10/12/2026, beslisdocument D3). Volgens de wet is het feit een gedraging; de toezichthouder ziet vaak de toestand die eruit volgt. Een vastgesteld feit steunt op een of meer vaststellingen, ook op verschillende tijdstippen, en staat in een waarschuwing, een proces-verbaal of een verslag van vaststelling. Soorten: inbreuk, misdrijf en normschending, met de waarde van de VHP-codelijst VastgesteldFeitSoortEnum, zonder eigen codelijst. Een dreigende schending en een controle zonder schending zijn geen vastgesteld feit en gaan niet naar het VHP (beslisdocument A1 en A19). Zolang een feit niet ophoudt, is het één vastgesteld feit; wanneer een nieuw feit ontstaat en hoe een feit gecorrigeerd wordt, staat in het beslisdocument (A2).</td>
 </tr>
 <tr>
 <td>Verwant</td>
@@ -8736,7 +8736,7 @@ die nog een definitie nodig hebben onder <a href="../analyse/begrippenvoorstel/"
 </tbody>
 </table>
 <h4 id="vergunning">vergunning<a class="headerlink" href="#vergunning" title="Permanent link">&para;</a></h4>
-<p>de rechtshandeling, zijnde een beslissing, die toelating inhoudt voor een activiteit.</p>
+<p>de rechtshandeling, zijnde een beslissing, die toelating inhoudt voor een activiteit of een inrichting.</p>
 <table>
 <thead>
 <tr>
@@ -8751,7 +8751,7 @@ die nog een definitie nodig hebben onder <a href="../analyse/begrippenvoorstel/"
 </tr>
 <tr>
 <td>Afbakening</td>
-<td>Definitie uit het AP Omgevingsvergunning. Voor ingedeelde inrichtingen of activiteiten van de eerste of tweede klasse is de activiteit de exploitatie (DABM, art. 5.2.1; derde klasse: een meldingsakte). Een installatie is niet zelf vergund, maar valt onder een vergunde exploitatie als ze bij de vergunde rubrieken hoort. De toezichthouder toetst aan de vergunde toestand zowel wat er staat (installaties, capaciteiten) als wat er gebeurt (naleving van de voorwaarden).</td>
+<td>Definitie uit het AP Omgevingsvergunning, dat alleen de activiteit noemt; aangevuld met de inrichting (23/12/2026), omdat het DABM ook ingedeelde inrichtingen vergunningsplichtig maakt (art. 5.2.1). Voor ingedeelde inrichtingen of activiteiten van de eerste of tweede klasse is de activiteit de exploitatie (DABM, art. 5.2.1; derde klasse: een meldingsakte). Een installatie is niet zelf vergund, maar valt onder een vergunde exploitatie als ze bij de vergunde rubrieken hoort. De toezichthouder toetst aan de vergunde toestand zowel wat er staat (installaties, capaciteiten) als wat er gebeurt (naleving van de voorwaarden).</td>
 </tr>
 <tr>
 <td>Verwant</td>
