@@ -61,10 +61,15 @@ er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er 
 | A17 | Inzage in dossiers en logging | deels beslist (16/12/2026): de inzage; de logging is een voorstel aan de functionaris voor gegevensbescherming | business, functionaris voor gegevensbescherming |
 | A18 | Migratie bij de uitfasering | beslist (16/12/2026), behalve wat gemigreerd of gearchiveerd wordt: uitgesteld tot de uitfasering | business |
 | A19 | Van themaspecifiek gegeven naar vastgesteld feit | beslist | business |
-| B1–B23 | Praktische vragen uit de use cases | 6 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 4 beslist (B11, B19, B20, B22), 1 uitgesteld (B23) | business |
+| B1–B23 | Praktische vragen uit de use cases | 7 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 8 open, 4 beslist (B11, B19, B20, B22), 1 uitgesteld (B23) | business |
 | C1–C12 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9, C11 en C12 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
-| D11 | Schrappingen *functie* en *gedraging*; inbreuk, misdrijf en normschending onder vastgesteld feit | voorstel (22/12/2026) | analyse, ter bevestiging door de business |
+| D11 | Schrappingen: *gedraging* en acht VCRO-begrippen; inbreuk, misdrijf en normschending onder vastgesteld feit | voorstel (22/12/2026 en 23/12/2026); beslist (23/12/2026): *stedenbouwkundige handeling* blijft, naast en verwant met *exploitatie* | analyse, ter bevestiging door de business |
+| D12 | *Stuk* ruimer definiëren: ook mails, foto's, audio en video, niet alleen bewijs bij een feit | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
+| D13 | *Terreinobject* ruimer afbakenen: niet beperkt tot RIEPR of tot een exploitatie | deels beslist (23/12/2026): de afbakening, de definitie, de relaties en het beheer; open: of ook activiteiten eronder vallen | analyse (wijzelf) |
+| D14 | *Actiepunt* aanscherpen: volgt uit vaststellingen, hangt aan het stamdossier, sluit altijd met een uitkomst | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
+| D15 | *Inspectietype* aanscherpen: onderwerp van een controle, met werkvormen; *thema* als nieuw begrip | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
+| D16 | *Analyseopdracht* aanscherpen: één monster, een of meer parameters; geen toetsing in DBS | voorstel (23/12/2026); uitgesteld: of een emissiepunt verplicht is | analyse, ter bevestiging door de business |
 | E | Beslist | — | — |
 
 ---
@@ -861,7 +866,7 @@ er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er 
 | B5 | UC04 | Na hoeveel dagen volgt de applicatie een ontbrekend analyseverslag op, en hangt dat af van het inspectietype? | Een instelbare termijn per inspectietype; de waarde geeft de business. | voorstel / open |
 | B6 | UC06 | Hoe komen zelfcontroledata binnen (upload, koppeling met een ander systeem)? | — | open |
 | B7 | UC07, UC81–UC83 | Wie beheert de inspectieformulieren en de codes van het Omgevingshandhavingsplan (OHP), de sjablonen en de keuzelijsten? | — | open |
-| B8 | UC11 | Gebeurt de toetsing aan de norm in TOBE of in DBS? | — | open |
+| B8 | UC11 | Gebeurt de toetsing aan de norm in TOBE of in DBS? | In RIGHA en TOBE, niet in DBS. DBS neemt de resultaten en de toetsing over als alleen-lezen gegevens; de toezichthouder maakt de vaststelling (D16). | voorstel (23/12/2026) |
 | B9 | UC15 | Hoe is het waarschuwingsnummer opgebouwd ("waarschuwings-nr. na datum (controle)")? | — | open |
 | B10 | UC16 | Genereert de applicatie het pv-nummer zelf volgens de opbouw van het parket, of vraagt ze het aan? | — | open |
 | B11 | UC18 | Welke beslissingen over publieke schade neemt de inspectie zelf, en welke (dagvaarding, publieke herstelvordering) gaan via een andere dienst? | Volgt uit A14: een herstelinstantie kan ze allemaal ingeven, ook de herstelvordering, de dagvaarding en een ontvangen gerechtelijke beslissing (UC30). Onze dienst is herstelinstantie; DBS beperkt de soorten niet, de gebruiker kent zijn bevoegdheid. | beslist (16/12/2026) |
@@ -911,8 +916,8 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 ## 5. Deel D: thesaurus en model (analyse)
 
 Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. D1–D10 zijn beslist en
-in de thesaurus verwerkt (08/12 en 10/12/2026); D11 is een voorstel dat de business nog bevestigt,
-omdat het begrippen schrapt. Nog te doen bij de datavoorbeelden: de tabel van ELI
+in de thesaurus verwerkt (08/12 en 10/12/2026); D11 en D12 zijn voorstellen die de business nog bevestigt,
+omdat ze begrippen schrappen of verruimen, net als D14, D15 en D16, die begrippen aanscherpen; van D13 is de afbakening beslist (23/12/2026). Nog te doen bij de datavoorbeelden: de tabel van ELI
 naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D9; R18).
 
 - **D1. Beslissing en document.** Beslist op 08/12/2026: vier lagen — **feit** (vastgesteld feit,
@@ -1063,7 +1068,8 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
   gegeven bij het beroep, geen soort. De VHP-indeling (*administratief* of *gerechtelijk beroep
   aangetekend*, `SoortVervolgstapEnum`) komt als mapping; *beroepsbeslissing* is een eigen begrip.
   Afgewezen: de indeling van de business naar wie in beroep gaat (exploitant of derden) als soort.
-- **D11. Functie en gedraging schrappen.** Uit de review van de thesaurus van 22/12/2026.
+- **D11. VCRO-begrippen en gedraging schrappen.** Uit de review van de thesaurus van 22/12 en
+  23/12/2026.
   **Voorstel:**
   - ***Functie*** (VCRO, art. 1.1.2, 5°: het feitelijk gebruik van een onroerend goed) schrappen.
     Geen use case, werkdocument of ander begrip gebruikt het, en het woord botst met de functie van
@@ -1078,8 +1084,178 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
     het Kaderdecreet ze als gedraging definieert, ook vóór iemand ze vaststelt.
   - Afgewezen: *gedraging* behouden als bovenliggend begrip: de business gebruikt het woord niet, en
     voor de applicatie bestaan de drie begrippen alleen als soort van een vastgesteld feit.
-  - Gevolg: tot de bevestiging blijven *functie* en *gedraging* in de thesaurus staan, met de
-    huidige hiërarchie.
+  - ***Ruimtelijk kwetsbaar gebied***, ***stedenbouwkundig voorschrift***,
+    ***bestemmingsvoorschrift***, ***stedenbouwkundige ambtenaar*** en ***constructie*** (VCRO, art.
+    1.1.2 en 4.1.1) schrappen (23/12/2026). Ze zijn eigen aan de VCRO en geen use case gebruikt ze;
+    ook zij komen terug zodra een use case of datavoorbeeld ze nodig heeft. De stedenbouwkundige
+    ambtenaar is geen breder begrip van de stedenbouwkundige inspecteur, maar een andere functie.
+  - ***Stedenbouwkundig misdrijf*** en ***stedenbouwkundige inbreuk*** schrappen (23/12/2026):
+    *misdrijf* en *inbreuk* volstaan. Hun scopeNote krijgt één zin met de verwijzing naar de lijst in
+    de VCRO (art. 6.2.1 voor de misdrijven, art. 6.2.2 voor de inbreuken); de boetebedragen vervallen.
+    De `skos:related` van *stakingsbevel* met *stedenbouwkundig misdrijf* vervalt.
+  - De zes opgeheven VCRO-begrippen (*stakingsbevel*, *last onder dwangsom*, *minnelijke schikking*,
+    *verbalisant ruimtelijke ordening*, *gewestelijke entiteit*, *Hoge Raad voor de
+    Handhavingsuitvoering*) blijven, ook al vallen dossiers van vóór 1/4/2026 buiten de scope: ze
+    verwijzen wie de oude term gebruikt naar de nieuwe.
+  - **Beslist op 23/12/2026 (analyse):** *exploitatie* en ***stedenbouwkundige handeling*** zijn **twee
+    verschillende, maar samenhangende begrippen**. Ze zijn verwant (`skos:related`), geen synoniemen,
+    en geen van beide is een enger begrip van het andere. *Stedenbouwkundige handeling* blijft dus in
+    de thesaurus, met het synoniem *handeling*.
+    - **Verschil.** Een exploitatie (RIEPR) vraagt een exploitant en een milieueffect. Een
+      stedenbouwkundige handeling (VCRO, art. 1.1.2, 7°) heeft ruimtelijke implicaties en vraagt geen
+      exploitant. Een stal bouwen is een stedenbouwkundige handeling, de stal uitbaten een exploitatie.
+    - **Samenhang.** Voor beide kan een omgevingsvergunning nodig zijn, en ze kunnen samen in één
+      project zitten: het Omgevingsvergunningsdecreet (art. 2, 8°) noemt ze naast elkaar als
+      onderdelen van een project. Een controle kan over beide gaan.
+    - **Afgewezen.** *Exploitatie* ook voor stedenbouwkundige handelingen gebruiken, omdat beide
+      vergund kunnen zijn: wie zonder vergunning bouwt, is daarom nog geen exploitant.
+      *Stedenbouwkundige handeling* schrappen zonder vervanging (de scopeNote van *controle* zegt al
+      dat een controle erover kan gaan), of vervangen door een ruimer begrip zoals het *voorwerp van
+      toezicht*: dan verdwijnt het onderscheid met *exploitatie*. Waaraan het stamdossier hangt, blijft
+      een aparte vraag (A4).
+    - **Gevolg.** In de thesaurus krijgen beide begrippen een `skos:related` naar elkaar; de
+      definities veranderen niet.
+  - Gevolg van de voorgestelde schrappingen: tot de bevestiging door de business blijven die begrippen
+    in de thesaurus staan, met de huidige hiërarchie.
+- **D12. Stuk ruimer definiëren.** Uit de review van de thesaurus van 23/12/2026.
+  - **Vraag.** Is een stuk alleen bewijs bij een feit, of elk bestand met niet-gestructureerde
+    informatie: mails, documenten, foto's, audio, video, ook instrumenten en bewijzen?
+  - **Voorstel.** De ruime betekenis, met deze definitie: *"document, bericht of opname met
+    niet-gestructureerde informatie, dat als één geheel bewaard wordt bij een dossier, een aanleiding,
+    een controle of een vaststelling, zoals een brief, een mail, een verslag, een foto, een
+    geluidsopname of een video."* Daarbij:
+    - **Niet gestructureerd** gaat over de inhoud: de applicatie bewaart het stuk als geheel. De
+      gegevens over het stuk (soort, datum, omschrijving) zijn wel gestructureerd. Een
+      analyseverslag is een stuk; de meetwaarden die eruit geregistreerd worden, zijn dat niet.
+    - **Stuk is niet hetzelfde als bestand**: een stuk kan uit meer dan één bestand bestaan.
+    - **Bewijs** is geen soort stuk, maar een gebruik ervan: dezelfde foto kan bij een controle zonder
+      schending horen of een vastgesteld feit ondersteunen. *Bewijsstuk* wordt geen begrip.
+    - **Instrumenten**: niet de beslissing zelf, maar het document waarin ze staat, is een stuk (D1).
+      *Bestuursdocument* wordt daarom een enger begrip van *stuk* (nu alleen verwant), net als
+      *analyseverslag* en *verslag van monsterneming*.
+  - **Waarom.** De huidige definitie (VHP-glossarium en OSLO Dossier: "een eenheid van bewijs ter
+    ondersteuning van een feit") dekt niet wat de use cases een stuk noemen: een mail of foto bij een
+    aanleiding (UC01), een document van de exploitant of een toestemming tot betreding (UC95). Daar is
+    er vaak geen feit, of nog geen.
+  - **Gevolg.** We wijken af van de definitie van het VHP en van OSLO Dossier. Aan de doorgifte
+    verandert niets: alleen een stuk dat als bestuursdocument, bijlage of bewijsstuk dient, gaat naar
+    het VHP, met de verplichte soort en het type bestuursdocument (UC22, UC95). Een stuk bij een
+    aanleiding dat de klager vermeldt, blijft in DBS (A5). In fase 2 kiezen we of `dossier:Stuk` voor
+    alle stukken bruikbaar is, of alleen voor stukken die een feit ondersteunen.
+  - **Afgewezen.** *De VHP-definitie behouden*, met een tweede begrip (bv. *bijlage* of *bestand*) voor
+    de rest: de gebruiker moet dan bij het opladen al weten of iets bewijs wordt. *"Alle bestanden"*
+    als definitie: ze zegt niet waar het stuk bij hoort, en valt samen met het technische bestand.
+  - **Status:** voorstel. Tot de beslissing blijft de definitie in de thesaurus zoals ze is.
+- **D13. Terreinobject ruimer afbakenen.** Uit de review van de thesaurus van 23/12/2026.
+  - **Vraag.** Is een terreinobject alleen een systeem uit RIEPR op een exploitatielocatie, of elk
+    fysiek object dat voor de inspectie van belang is?
+  - **Beslist op 23/12/2026 (analyse):** de ruime betekenis.
+    - **Ook buiten een exploitatie.** Ook een object waarvoor alleen een stedenbouwkundige vergunning
+      geldt, is een terreinobject, bv. een zonevreemde woning of een verharding zonder exploitant.
+      "Van een exploitatie" is dus geschrapt in de definitie.
+    - **Ongeacht vergunning of register.** Een object hoeft niet vergund te zijn en niet in RIEPR voor
+      te komen, bv. een stal die zonder vergunning gebouwd is. Het criterium is het belang voor de
+      inspectie.
+    - **Ook verplaatsbare en tijdelijke objecten**, bv. een mobiele breker of een afvalhoop, als de
+      inspectie ze bij een volgende controle wil terugvinden. Iets eenmaligs wordt in de vaststelling
+      beschreven.
+    - **RIEPR blijft als voorbeeld van één bron** in de scopeNote staan (installatie, emissiepunt,
+      onttrekkingspunt, uitwisselpunt, meetpunt en filter), en bakent het begrip niet meer af.
+    - **Relaties.** *Terreinobject* wordt ook verwant (`skos:related`) met *stedenbouwkundige
+      handeling* en *locatie*. De bestaande relaties blijven: verwant met *ingedeelde inrichting of
+      activiteit*, breder dan *installatie* en *emissiepunt*.
+    - ***Constructie*** wordt geen enger begrip van *terreinobject*; het voorstel om het te schrappen
+      (D11) blijft.
+    - **Beheer.** De inspectie beheert de terreinobjecten buiten RIEPR zelf. Emissiepunten komen nog
+      altijd alleen uit RIEPR of TOBE (A19).
+  - **Waarom.** Een controle kan ook over een stedenbouwkundige handeling gaan, en die is geen
+    exploitatie (D11). Met de vorige definitie viel een object bij zo'n controle buiten het begrip.
+  - **Afgewezen.** *Alleen ingedeelde inrichtingen of activiteiten, ook buiten RIEPR*: dan vallen
+    objecten met alleen een stedenbouwkundige vergunning er nog altijd buiten. *De verwijzing naar
+    RIEPR schrappen*: de afstemming met RIEPR blijft nuttig. *Constructie behouden als enger begrip*:
+    geen use case gebruikt het. *Definitie "fysiek object op een locatie dat voor de inspectie van
+    belang is, …"*: te eng.
+  - **Open.** Vallen ook activiteiten onder het begrip, en hoe verhoudt het zich dan tot *exploitatie*?
+    Dat wordt nagevraagd.
+  - **In de thesaurus.** De definitie en de scopeNote zijn aangepast (23/12/2026). De nieuwe relaties
+    met *stedenbouwkundige handeling* en *locatie* zijn beslist, maar nog niet toegevoegd.
+- **D14. Actiepunt aanscherpen.** Uit de bespreking van de analysetekst (1.3.5) op 23/12/2026.
+  - **Vraag.** Waaruit ontstaat een actiepunt, waaraan hangt het, en wanneer is het afgesloten?
+  - **Voorstel.** Deze definitie: *"actie die een toezichthouder op basis van een of meer
+    vaststellingen van een belanghebbende vraagt, uit te voeren binnen een termijn, en waarvan de
+    uitvoering wordt opgevolgd"*. In de scopeNote:
+    - **Plaats.** Een actiepunt hangt aan het stamdossier en heeft één belanghebbende als
+      verantwoordelijke. *Inspectiedossier* is geen begrip.
+    - **Meedelen.** Een actiepunt kan in nul of meer bestuursdocumenten worden meegedeeld, bv. als
+      bijlage bij een waarschuwing of aanmaning.
+    - **Uitvoeringstermijn**, niet *streefdatum*: een duur of een vaste datum. Een duur loopt vanaf de
+      kennisgeving.
+    - **Afsluiten met een uitkomst**: *nageleefd*, *niet nageleefd* of *vervallen*. De eerste twee
+      vragen een vaststelling in een controle, op het terrein of administratief; dat hoeft geen
+      hercontrole te zijn. *Vervallen* vraagt een reden. Een verstreken termijn sluit het actiepunt
+      niet, maar geeft een signaal.
+    - **Tijdig of te laat** volgt uit de datum van uitvoering, als die gekend is; anders is het onbekend.
+    - **Nieuwe termijn.** Na niet-naleving komt er een nieuw actiepunt dat naar het vorige verwijst.
+      Bij een schriftelijk overeengekomen verlenging schuift de termijn van hetzelfde actiepunt mee
+      (deel E, 03/12/2026).
+    - Een actiepunt is geen maatregel (die staat in een eigen beslissing), geen taak (die is intern)
+      en geen vervolgstap.
+  - **Waarom.** De huidige definitie ("opdracht … die volgt uit een bestuursdocument") past niet bij
+    actiepunten uit een controleverslag of een interne opvolging (deel E, 03/12/2026), en *opdracht* is
+    te sterk voor een raadgeving, die een advies is.
+  - **Gevolg.** De scopeNote van *taak* noemt een actiepunt nog een opdracht die uit een
+    bestuursdocument volgt: aan te passen. In UC09 (stap 9) kan een niet-uitgevoerd actiepunt nu ook
+    open blijven: die weg vervalt.
+  - **Afgewezen.** *Aan het handhavingsdossier hangen*: een raadgeving opent er geen. *Het actiepunt
+    open laten bij niet-naleving*: dan is niet zichtbaar of de oorspronkelijke termijn gehaald is.
+    *Een aparte uitkomst "te laat nageleefd"*: die volgt al uit de datums.
+  - **Status:** voorstel. Tot de beslissing blijft de definitie in de thesaurus zoals ze is.
+- **D15. Inspectietype aanscherpen; thema als begrip.** Uit de bespreking van de analysetekst (1.3.6)
+  op 23/12/2026.
+  - **Vraag.** Is een inspectietype de werkvorm zelf, hoe verhoudt het zich tot thema en project, en
+    wanneer is een exploitatie volgens een inspectietype gecontroleerd?
+  - **Voorstel.** Deze definitie: *"afgebakend onderwerp van een controle, binnen een thema, dat
+    bepaalt wat de toezichthouder nagaat en met welke werkvormen"*. In de scopeNote:
+    - Heette vroeger *actiecode*. Een controle kan meerdere inspectietypes hebben.
+    - **Werkvormen.** Een inspectietype heeft nul of meer werkvormen: leidraad, formulier of
+      monsterneming. Wetgeving is het toetsingskader, geen werkvorm. *Werkvorm* wordt geen begrip.
+    - **Thema.** Een inspectietype hoort bij precies één subthema, en dat bij één thema, zodat
+      rapporten niet dubbel tellen. *Thema* wordt een nieuw begrip: *"inhoudelijk domein waarin
+      inspectietypes worden ingedeeld, onderverdeeld in subthema's"*, met een beheerde codelijst.
+    - **Project** blijft geen begrip, maar een inspectietype met een einddatum (03/12/2026).
+    - **Gecontroleerd volgens.** Een exploitatie is volgens een inspectietype gecontroleerd als het
+      inspectietype afgehandeld is binnen een afgesloten controle. De datum van de afhandeling telt,
+      niet die van de afsluiting.
+    - De tekst over actief en niet-actief en over de handhavingsprioriteiten blijft staan.
+  - **Waarom.** De huidige definitie ("vaste werkwijze voor een soort controle") botst met een controle
+    die meerdere inspectietypes heeft. Het inspectietype zegt *wat* nagegaan wordt, de werkvorm *hoe*.
+    De datum van afsluiting kan weken later vallen, bv. door het wachten op analyseresultaten.
+  - **Gevolg.** UC02 en UC07 gebruiken *thema* als synoniem van inspectietype: aan te passen.
+  - **Afgewezen.** *Project als eigen begrip*: de einddatum volstaat. *Meerdere subthema's per
+    inspectietype*: rapporten tellen dan dubbel. *Geplande inspectietypes meetellen*: een gepland
+    inspectietype kan op het terrein overgeslagen worden.
+  - **Status:** voorstel. Tot de beslissing blijft de definitie in de thesaurus zoals ze is.
+- **D16. Analyseopdracht aanscherpen.** Uit de bespreking van de analysetekst (1.3.7) op 23/12/2026.
+  - **Vraag.** Wat omvat één analyseopdracht, wanneer ontstaat ze, en wat bewaart DBS ervan?
+  - **Voorstel.** Deze definitie: *"opdracht aan een laboratorium om één monster te analyseren op een of
+    meer parameters"*. In de scopeNote:
+    - Hoort bij een terreincontrole en wordt vooraf (UC04) of ter plaatse (UC08) aangemaakt.
+    - Een monster kan meerdere analyseopdrachten hebben, bv. bij een tweede laboratorium of een
+      tegenanalyse. Het monsternamenummer identificeert het monster, niet de opdracht.
+    - TOBE is de bron; DBS bewaart de verwijzing.
+    - **Toetsing.** RIGHA en TOBE toetsen de resultaten aan de lozingsnormen, DBS niet (B8). DBS neemt
+      de resultaten en de toetsing over als alleen-lezen gegevens, met het analyseverslag als stuk. De
+      toezichthouder maakt daarop de vaststelling, ook bij naleving.
+    - **Metingen** bij de monsterneming, bv. het debiet, staan in TOBE. Andere metingen, bv.
+      EMS-metingen, staan in DBS als themaspecifieke gegevens.
+  - **Waarom.** De huidige definitie zegt niet hoeveel monsters een opdracht omvat. De verdeling volgt
+    het principe *bestaande databronnen eerst* (§0).
+  - **Gevolg.** UC11 (stap 3) en het releaseplan gaan uit van een toetsing in DBS: aan te passen.
+  - **Afgewezen.** *Toetsing in DBS*: RIGHA en TOBE doen dat zelf. *"Volgt uit een terreincontrole"*: de
+    opdracht kan al vóór het bezoek klaarstaan.
+  - **Open (uitgesteld op 23/12/2026).** Is een emissiepunt verplicht, of volstaat de plaats van de
+    monsterneming? UC04 (1a) maakt nu altijd een emissiepunt aan in TOBE.
+  - **Status:** voorstel. Tot de beslissing blijft de definitie in de thesaurus zoals ze is.
 
 Verwerkt uit de review van 07/12/2026 (08/12/2026): Seveso-indeling als breder begrip van hoge- en
 lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en *aannemer* (deel E).
@@ -1126,6 +1302,8 @@ Kort, met de datum. De volledige afweging staat in de git-geschiedenis van het
 | 10/12/2026 | D3, D4, D6 en D7 beslist en verwerkt: nieuwe definities van *vastgesteld feit*, *overtreder* en *handhavingsbeslissing* (VHP-betekenis, zonder het verborgen label *beslissing van het parket*); hoedanigheden als hoedanigheid, *vermoedelijke overtreder* en *andere belanghebbende* als rol; *zelfcontrole* topconcept; *stedenbouwkundige handeling* voorkeursterm; *inspecteur* verborgen label (vervangt het synoniem van 02/12/2026); vormregel voor definities. |
 | 22/12/2026 | *Programma voor routinematige controles* heet *programma voor risicogebaseerd handhaven* (businessterm; de wettelijke term blijft synoniem) en geldt voor elke exploitatie met een risicoklasse, niet alleen GPBV en Seveso (A11). Nieuwe soort aanleiding *hercontrole* (businessterm): nagaan of een eerder vastgestelde schending verholpen is, op initiatief van de inspectie; meldt de overtreder de uitvoering, dan is het een melding. *Melding* verruimd (ook dreigende hinder en de uitvoering van een actiepunt; *melding van uitvoering* is een enger begrip); *klacht* alleen over ondervonden hinder of schade. |
 | 22/12/2026 | Review van de thesaurus: de *gewestelijke* en *gemeentelijke stedenbouwkundige inspecteur* zijn geen enger begrip van *herstelinstantie* meer, maar verwant met *herstelinstantie* en *toezichthouder* (ze treden volgens de business ook als toezichthouder op); definities zonder "herstelinstantie die …". *Eigenaar* is een enger begrip van *houder van een recht op het goed* (zoals A5 al zei); beide definities los van een vastgesteld feit of een maatregel. *Stedenbouwkundige handeling* houdt het synoniem *handeling*. Schrappingen van *functie* en *gedraging*: voorstel D11. |
+| 23/12/2026 | *Exploitatie* en *stedenbouwkundige handeling* zijn twee verschillende, maar samenhangende begrippen (`skos:related`): voor beide kan een omgevingsvergunning nodig zijn, maar dat maakt een stedenbouwkundige handeling geen exploitatie. *Stedenbouwkundige handeling* blijft in de thesaurus (D11). |
+| 23/12/2026 | Een *terreinobject* is niet beperkt tot RIEPR of tot een exploitatie: ook objecten met alleen een stedenbouwkundige vergunning, objecten zonder vergunning, en verplaatsbare objecten die de inspectie wil terugvinden, vallen eronder. RIEPR blijft als voorbeeld van één bron (D13). |
 
 ### Afstemming met het VHP
 
