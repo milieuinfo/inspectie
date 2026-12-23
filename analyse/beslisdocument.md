@@ -61,12 +61,15 @@ er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er 
 | A17 | Inzage in dossiers en logging | deels beslist (16/12/2026): de inzage; de logging is een voorstel aan de functionaris voor gegevensbescherming | business, functionaris voor gegevensbescherming |
 | A18 | Migratie bij de uitfasering | beslist (16/12/2026), behalve wat gemigreerd of gearchiveerd wordt: uitgesteld tot de uitfasering | business |
 | A19 | Van themaspecifiek gegeven naar vastgesteld feit | beslist | business |
-| B1–B23 | Praktische vragen uit de use cases | 6 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 4 beslist (B11, B19, B20, B22), 1 uitgesteld (B23) | business |
+| B1–B23 | Praktische vragen uit de use cases | 7 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 8 open, 4 beslist (B11, B19, B20, B22), 1 uitgesteld (B23) | business |
 | C1–C12 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9, C11 en C12 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
 | D11 | Schrappingen: *gedraging* en acht VCRO-begrippen; inbreuk, misdrijf en normschending onder vastgesteld feit | voorstel (22/12/2026 en 23/12/2026); beslist (23/12/2026): *stedenbouwkundige handeling* blijft, naast en verwant met *exploitatie* | analyse, ter bevestiging door de business |
 | D12 | *Stuk* ruimer definiëren: ook mails, foto's, audio en video, niet alleen bewijs bij een feit | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
 | D13 | *Terreinobject* ruimer afbakenen: niet beperkt tot RIEPR of tot een exploitatie | deels beslist (23/12/2026): de afbakening, de definitie, de relaties en het beheer; open: of ook activiteiten eronder vallen | analyse (wijzelf) |
+| D14 | *Actiepunt* aanscherpen: volgt uit vaststellingen, hangt aan het stamdossier, sluit altijd met een uitkomst | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
+| D15 | *Inspectietype* aanscherpen: onderwerp van een controle, met werkvormen; *thema* als nieuw begrip | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
+| D16 | *Analyseopdracht* aanscherpen: één monster, een of meer parameters; geen toetsing in DBS | voorstel (23/12/2026); uitgesteld: of een emissiepunt verplicht is | analyse, ter bevestiging door de business |
 | E | Beslist | — | — |
 
 ---
@@ -863,7 +866,7 @@ er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er 
 | B5 | UC04 | Na hoeveel dagen volgt de applicatie een ontbrekend analyseverslag op, en hangt dat af van het inspectietype? | Een instelbare termijn per inspectietype; de waarde geeft de business. | voorstel / open |
 | B6 | UC06 | Hoe komen zelfcontroledata binnen (upload, koppeling met een ander systeem)? | — | open |
 | B7 | UC07, UC81–UC83 | Wie beheert de inspectieformulieren en de codes van het Omgevingshandhavingsplan (OHP), de sjablonen en de keuzelijsten? | — | open |
-| B8 | UC11 | Gebeurt de toetsing aan de norm in TOBE of in DBS? | — | open |
+| B8 | UC11 | Gebeurt de toetsing aan de norm in TOBE of in DBS? | In RIGHA en TOBE, niet in DBS. DBS neemt de resultaten en de toetsing over als alleen-lezen gegevens; de toezichthouder maakt de vaststelling (D16). | voorstel (23/12/2026) |
 | B9 | UC15 | Hoe is het waarschuwingsnummer opgebouwd ("waarschuwings-nr. na datum (controle)")? | — | open |
 | B10 | UC16 | Genereert de applicatie het pv-nummer zelf volgens de opbouw van het parket, of vraagt ze het aan? | — | open |
 | B11 | UC18 | Welke beslissingen over publieke schade neemt de inspectie zelf, en welke (dagvaarding, publieke herstelvordering) gaan via een andere dienst? | Volgt uit A14: een herstelinstantie kan ze allemaal ingeven, ook de herstelvordering, de dagvaarding en een ontvangen gerechtelijke beslissing (UC30). Onze dienst is herstelinstantie; DBS beperkt de soorten niet, de gebruiker kent zijn bevoegdheid. | beslist (16/12/2026) |
@@ -914,7 +917,7 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 
 Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. D1–D10 zijn beslist en
 in de thesaurus verwerkt (08/12 en 10/12/2026); D11 en D12 zijn voorstellen die de business nog bevestigt,
-omdat ze begrippen schrappen of verruimen; van D13 is de afbakening beslist (23/12/2026). Nog te doen bij de datavoorbeelden: de tabel van ELI
+omdat ze begrippen schrappen of verruimen, net als D14, D15 en D16, die begrippen aanscherpen; van D13 is de afbakening beslist (23/12/2026). Nog te doen bij de datavoorbeelden: de tabel van ELI
 naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D9; R18).
 
 - **D1. Beslissing en document.** Beslist op 08/12/2026: vier lagen — **feit** (vastgesteld feit,
@@ -1176,6 +1179,83 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
     Dat wordt nagevraagd.
   - **In de thesaurus.** De definitie en de scopeNote zijn aangepast (23/12/2026). De nieuwe relaties
     met *stedenbouwkundige handeling* en *locatie* zijn beslist, maar nog niet toegevoegd.
+- **D14. Actiepunt aanscherpen.** Uit de bespreking van de analysetekst (1.3.5) op 23/12/2026.
+  - **Vraag.** Waaruit ontstaat een actiepunt, waaraan hangt het, en wanneer is het afgesloten?
+  - **Voorstel.** Deze definitie: *"actie die een toezichthouder op basis van een of meer
+    vaststellingen van een belanghebbende vraagt, uit te voeren binnen een termijn, en waarvan de
+    uitvoering wordt opgevolgd"*. In de scopeNote:
+    - **Plaats.** Een actiepunt hangt aan het stamdossier en heeft één belanghebbende als
+      verantwoordelijke. *Inspectiedossier* is geen begrip.
+    - **Meedelen.** Een actiepunt kan in nul of meer bestuursdocumenten worden meegedeeld, bv. als
+      bijlage bij een waarschuwing of aanmaning.
+    - **Uitvoeringstermijn**, niet *streefdatum*: een duur of een vaste datum. Een duur loopt vanaf de
+      kennisgeving.
+    - **Afsluiten met een uitkomst**: *nageleefd*, *niet nageleefd* of *vervallen*. De eerste twee
+      vragen een vaststelling in een controle, op het terrein of administratief; dat hoeft geen
+      hercontrole te zijn. *Vervallen* vraagt een reden. Een verstreken termijn sluit het actiepunt
+      niet, maar geeft een signaal.
+    - **Tijdig of te laat** volgt uit de datum van uitvoering, als die gekend is; anders is het onbekend.
+    - **Nieuwe termijn.** Na niet-naleving komt er een nieuw actiepunt dat naar het vorige verwijst.
+      Bij een schriftelijk overeengekomen verlenging schuift de termijn van hetzelfde actiepunt mee
+      (deel E, 03/12/2026).
+    - Een actiepunt is geen maatregel (die staat in een eigen beslissing), geen taak (die is intern)
+      en geen vervolgstap.
+  - **Waarom.** De huidige definitie ("opdracht … die volgt uit een bestuursdocument") past niet bij
+    actiepunten uit een controleverslag of een interne opvolging (deel E, 03/12/2026), en *opdracht* is
+    te sterk voor een raadgeving, die een advies is.
+  - **Gevolg.** De scopeNote van *taak* noemt een actiepunt nog een opdracht die uit een
+    bestuursdocument volgt: aan te passen. In UC09 (stap 9) kan een niet-uitgevoerd actiepunt nu ook
+    open blijven: die weg vervalt.
+  - **Afgewezen.** *Aan het handhavingsdossier hangen*: een raadgeving opent er geen. *Het actiepunt
+    open laten bij niet-naleving*: dan is niet zichtbaar of de oorspronkelijke termijn gehaald is.
+    *Een aparte uitkomst "te laat nageleefd"*: die volgt al uit de datums.
+  - **Status:** voorstel. Tot de beslissing blijft de definitie in de thesaurus zoals ze is.
+- **D15. Inspectietype aanscherpen; thema als begrip.** Uit de bespreking van de analysetekst (1.3.6)
+  op 23/12/2026.
+  - **Vraag.** Is een inspectietype de werkvorm zelf, hoe verhoudt het zich tot thema en project, en
+    wanneer is een exploitatie volgens een inspectietype gecontroleerd?
+  - **Voorstel.** Deze definitie: *"afgebakend onderwerp van een controle, binnen een thema, dat
+    bepaalt wat de toezichthouder nagaat en met welke werkvormen"*. In de scopeNote:
+    - Heette vroeger *actiecode*. Een controle kan meerdere inspectietypes hebben.
+    - **Werkvormen.** Een inspectietype heeft nul of meer werkvormen: leidraad, formulier of
+      monsterneming. Wetgeving is het toetsingskader, geen werkvorm. *Werkvorm* wordt geen begrip.
+    - **Thema.** Een inspectietype hoort bij precies één subthema, en dat bij één thema, zodat
+      rapporten niet dubbel tellen. *Thema* wordt een nieuw begrip: *"inhoudelijk domein waarin
+      inspectietypes worden ingedeeld, onderverdeeld in subthema's"*, met een beheerde codelijst.
+    - **Project** blijft geen begrip, maar een inspectietype met een einddatum (03/12/2026).
+    - **Gecontroleerd volgens.** Een exploitatie is volgens een inspectietype gecontroleerd als het
+      inspectietype afgehandeld is binnen een afgesloten controle. De datum van de afhandeling telt,
+      niet die van de afsluiting.
+    - De tekst over actief en niet-actief en over de handhavingsprioriteiten blijft staan.
+  - **Waarom.** De huidige definitie ("vaste werkwijze voor een soort controle") botst met een controle
+    die meerdere inspectietypes heeft. Het inspectietype zegt *wat* nagegaan wordt, de werkvorm *hoe*.
+    De datum van afsluiting kan weken later vallen, bv. door het wachten op analyseresultaten.
+  - **Gevolg.** UC02 en UC07 gebruiken *thema* als synoniem van inspectietype: aan te passen.
+  - **Afgewezen.** *Project als eigen begrip*: de einddatum volstaat. *Meerdere subthema's per
+    inspectietype*: rapporten tellen dan dubbel. *Geplande inspectietypes meetellen*: een gepland
+    inspectietype kan op het terrein overgeslagen worden.
+  - **Status:** voorstel. Tot de beslissing blijft de definitie in de thesaurus zoals ze is.
+- **D16. Analyseopdracht aanscherpen.** Uit de bespreking van de analysetekst (1.3.7) op 23/12/2026.
+  - **Vraag.** Wat omvat één analyseopdracht, wanneer ontstaat ze, en wat bewaart DBS ervan?
+  - **Voorstel.** Deze definitie: *"opdracht aan een laboratorium om één monster te analyseren op een of
+    meer parameters"*. In de scopeNote:
+    - Hoort bij een terreincontrole en wordt vooraf (UC04) of ter plaatse (UC08) aangemaakt.
+    - Een monster kan meerdere analyseopdrachten hebben, bv. bij een tweede laboratorium of een
+      tegenanalyse. Het monsternamenummer identificeert het monster, niet de opdracht.
+    - TOBE is de bron; DBS bewaart de verwijzing.
+    - **Toetsing.** RIGHA en TOBE toetsen de resultaten aan de lozingsnormen, DBS niet (B8). DBS neemt
+      de resultaten en de toetsing over als alleen-lezen gegevens, met het analyseverslag als stuk. De
+      toezichthouder maakt daarop de vaststelling, ook bij naleving.
+    - **Metingen** bij de monsterneming, bv. het debiet, staan in TOBE. Andere metingen, bv.
+      EMS-metingen, staan in DBS als themaspecifieke gegevens.
+  - **Waarom.** De huidige definitie zegt niet hoeveel monsters een opdracht omvat. De verdeling volgt
+    het principe *bestaande databronnen eerst* (§0).
+  - **Gevolg.** UC11 (stap 3) en het releaseplan gaan uit van een toetsing in DBS: aan te passen.
+  - **Afgewezen.** *Toetsing in DBS*: RIGHA en TOBE doen dat zelf. *"Volgt uit een terreincontrole"*: de
+    opdracht kan al vóór het bezoek klaarstaan.
+  - **Open (uitgesteld op 23/12/2026).** Is een emissiepunt verplicht, of volstaat de plaats van de
+    monsterneming? UC04 (1a) maakt nu altijd een emissiepunt aan in TOBE.
+  - **Status:** voorstel. Tot de beslissing blijft de definitie in de thesaurus zoals ze is.
 
 Verwerkt uit de review van 07/12/2026 (08/12/2026): Seveso-indeling als breder begrip van hoge- en
 lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en *aannemer* (deel E).
