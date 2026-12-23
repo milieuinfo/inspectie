@@ -9,7 +9,7 @@ eind: [T07]
 |---|---|
 | Context | **terrein** |
 | Primaire actor | toezichthouder (TH1) |
-| Andere actoren | belanghebbende (aanwezig), TH2 of getuige, TOBE |
+| Andere actoren | aanwezige op de exploitatie, TH2 of getuige, TOBE |
 | Trigger | een inspectietype van de gestarte controle vraagt een monster |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
@@ -32,8 +32,10 @@ Een monster nemen, het monsternameverslag laten ondertekenen en de analyseopdrac
 3. Hij registreert de **meetgegevens ter plaatse** (in TOBE).
 4. Hij neemt een **foto van de monsternamelocatie**.
 5. Het systeem registreert de **tijdstempel**.
-6. Is de belanghebbende aanwezig, dan selecteert de toezichthouder de belanghebbende en tekenen
-   toezichthouder(s) en belanghebbende het **monsternameverslag**.
+6. Is er een aanwezige op de exploitatie (bv. de exploitant of een werknemer), dan selecteert de
+   toezichthouder die persoon en tekenen toezichthouder(s) en aanwezige het **monsternameverslag**. Bij
+   elke handtekening registreert het systeem de naam en *getekend als*: toezichthouder, getuige of
+   aanwezige op de exploitatie (de standaardwaarde voor wie geen toezichthouder is).
 7. Het systeem verstuurt het **monsternameverslag en de analyseopdracht** naar TOBE.
 
 ## Alternatieve en uitzonderingsscenario's
@@ -44,10 +46,13 @@ Een monster nemen, het monsternameverslag laten ondertekenen en de analyseopdrac
   controle hoort. Het systeem maakt de opvolgtaak "analyseverslag" (UC24).
 - **1a. Niet voorbereid (ad hoc)**: de toezichthouder maakt het emissiepunt en de analyseopdracht ter
   plaatse, zoals in UC04 stappen 1–6.
-- **6a. Belanghebbende niet aanwezig**: het verslag wordt getekend door de toezichthouder(s) (en een
-  tweede getuige); het systeem maakt een taak om de belanghebbende te informeren (wijze van informeren
+- **6a. Niemand aanwezig op de exploitatie**: het verslag wordt getekend door de toezichthouder(s) (en
+  eventueel een getuige); het systeem maakt een taak om de belanghebbende te informeren (wijze van informeren
   staat in het verslag).
-- **6b. Tegenanalyse**: een monster bestaat uit twee identieke delen, één voor de analyse en één voor
+- **6b. Aanwezige weigert te tekenen**: het verslag vermeldt de weigering en blijft bruikbaar; het
+  besluit vereist alleen de handtekening van de toezichthouders en van een opgeroepen getuige of andere
+  toezichthouder (Omgevingshandhavingsbesluit, bijlage 2, art. 14).
+- **6c. Tegenanalyse**: een monster bestaat uit twee identieke delen, één voor de analyse en één voor
   een eventuele tegenanalyse (behalve bij luchtverontreiniging). Het tweede deel wordt ter plaatse,
   tegen ontvangstbewijs, overhandigd aan wie het resultaat tegengeworpen kan worden, de exploitant of
   een vertegenwoordiger; het verslag vermeldt dat (Omgevingshandhavingsbesluit, bijlage 2, art. 12 en
@@ -62,14 +67,15 @@ Een monster nemen, het monsternameverslag laten ondertekenen en de analyseopdrac
 ## Gegevens
 
 Monstername (tijdstip, plaats, wijze, herkomst, foto), monsternamenummer, ondertekend
-monsternameverslag (stuk), analyseopdracht (verwijzing naar TOBE). In SSN/SOSA: een `sosa:Sampling`
+monsternameverslag (stuk), per handtekening de naam en *getekend als* (toezichthouder, getuige of
+aanwezige op de exploitatie), analyseopdracht (verwijzing naar TOBE). In SSN/SOSA: een `sosa:Sampling`
 met het monster als resultaat (later datavoorbeeld).
 
 ## Regelgeving
 
 - Kaderdecreet, art. 15, §1, 2°: monsters nemen of laten nemen.
 - Omgevingshandhavingsbesluit, bijlage 2 (modaliteiten voor de technische controles), o.a. art. 12
-  (monster in twee delen) en art. 16 (deel voor de tegenanalyse, tegen ontvangstbewijs).
+  (monster in twee delen), art. 14 (opstellen en ondertekenen van het verslag) en art. 16 (deel voor de tegenanalyse, tegen ontvangstbewijs).
 
 ## VHP
 

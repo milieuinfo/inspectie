@@ -264,4 +264,4 @@ releases:
       - {v: V28}
     use_cases:
       - {uc: UC83, uitrol: iedereen}
-      - {uc: UC84, uitrol: iedereen, deel: "doel voor later (beslisdocument A11): controleplan, inspectieplan en programma's voor routinematige controles in de applicatie; tot dan buiten de applicatie"}
+      - {uc: UC84, uitrol: iedereen, deel: "doel voor later (beslisdocument A11): controleplan, inspectieplan en programma voor risicogebaseerd handhaven in de applicatie; tot dan buiten de applicatie"}

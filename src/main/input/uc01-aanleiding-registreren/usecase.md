@@ -11,7 +11,7 @@ start: true
 | Context | kantoor |
 | Primaire actor | toezichthouder (TH1) |
 | Andere actoren | HHM (wijst toe) |
-| Trigger | een klacht, melding, incident of handhavingsverzoek komt binnen, of een controle staat op de jaarplanning |
+| Trigger | een klacht, melding, incident of handhavingsverzoek komt binnen, een controle staat op de jaarplanning, of een eerder vastgestelde schending moet opgevolgd worden |
 
 Overzicht van de keten: [`analyse/use-cases.md`](../../../../analyse/use-cases.md).
 
@@ -27,8 +27,9 @@ Geen: dit is het begin van de keten. Het stamdossier van de exploitant kan al be
 ## Hoofdscenario
 
 1. De toezichthouder kiest het soort aanleiding: **volgens planning** (op basis van voorgeschiedenis,
-   of van een programma voor routinematige controles, dat later in de applicatie komt: UC84),
-   **klacht**, **melding**, **incident** of **handhavingsverzoek** (zie *1a*). Of de controle die eruit volgt routinematig (proactief) of
+   of van een programma voor risicogebaseerd handhaven, dat later in de applicatie komt: UC84),
+   **hercontrole** (nagaan of een eerder vastgestelde schending verholpen is), **klacht**, **melding**,
+   **incident** of **handhavingsverzoek** (zie *1a*). Of de controle die eruit volgt routinematig (proactief) of
    niet-routinematig (reactief) is, leidt het systeem later af uit de aanleidingen van de controle.
 2. Hij zoekt het **stamdossier** op rechtspersoon (ondernemingsnummer), natuurlijke persoon of
    perceel. Bestaat het niet, dan maakt hij het aan (zie *alternatieven*).
