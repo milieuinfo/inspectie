@@ -64,7 +64,8 @@ er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er 
 | B1–B23 | Praktische vragen uit de use cases | 6 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 9 open, 4 beslist (B11, B19, B20, B22), 1 uitgesteld (B23) | business |
 | C1–C12 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9, C11 en C12 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
-| D11 | Schrappingen *functie* en *gedraging*; inbreuk, misdrijf en normschending onder vastgesteld feit | voorstel (22/12/2026) | analyse, ter bevestiging door de business |
+| D11 | Schrappingen: *gedraging* en acht VCRO-begrippen; inbreuk, misdrijf en normschending onder vastgesteld feit | voorstel (22/12/2026 en 23/12/2026); *stedenbouwkundige handeling* uitgesteld | analyse, ter bevestiging door de business |
+| D12 | *Stuk* ruimer definiëren: ook mails, foto's, audio en video, niet alleen bewijs bij een feit | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
 | E | Beslist | — | — |
 
 ---
@@ -911,8 +912,8 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 ## 5. Deel D: thesaurus en model (analyse)
 
 Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. D1–D10 zijn beslist en
-in de thesaurus verwerkt (08/12 en 10/12/2026); D11 is een voorstel dat de business nog bevestigt,
-omdat het begrippen schrapt. Nog te doen bij de datavoorbeelden: de tabel van ELI
+in de thesaurus verwerkt (08/12 en 10/12/2026); D11 en D12 zijn voorstellen die de business nog bevestigt,
+omdat ze begrippen schrappen of verruimen. Nog te doen bij de datavoorbeelden: de tabel van ELI
 naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D9; R18).
 
 - **D1. Beslissing en document.** Beslist op 08/12/2026: vier lagen — **feit** (vastgesteld feit,
@@ -1063,7 +1064,8 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
   gegeven bij het beroep, geen soort. De VHP-indeling (*administratief* of *gerechtelijk beroep
   aangetekend*, `SoortVervolgstapEnum`) komt als mapping; *beroepsbeslissing* is een eigen begrip.
   Afgewezen: de indeling van de business naar wie in beroep gaat (exploitant of derden) als soort.
-- **D11. Functie en gedraging schrappen.** Uit de review van de thesaurus van 22/12/2026.
+- **D11. VCRO-begrippen en gedraging schrappen.** Uit de review van de thesaurus van 22/12 en
+  23/12/2026.
   **Voorstel:**
   - ***Functie*** (VCRO, art. 1.1.2, 5°: het feitelijk gebruik van een onroerend goed) schrappen.
     Geen use case, werkdocument of ander begrip gebruikt het, en het woord botst met de functie van
@@ -1078,8 +1080,57 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
     het Kaderdecreet ze als gedraging definieert, ook vóór iemand ze vaststelt.
   - Afgewezen: *gedraging* behouden als bovenliggend begrip: de business gebruikt het woord niet, en
     voor de applicatie bestaan de drie begrippen alleen als soort van een vastgesteld feit.
-  - Gevolg: tot de bevestiging blijven *functie* en *gedraging* in de thesaurus staan, met de
-    huidige hiërarchie.
+  - ***Ruimtelijk kwetsbaar gebied***, ***stedenbouwkundig voorschrift***,
+    ***bestemmingsvoorschrift***, ***stedenbouwkundige ambtenaar*** en ***constructie*** (VCRO, art.
+    1.1.2 en 4.1.1) schrappen (23/12/2026). Ze zijn eigen aan de VCRO en geen use case gebruikt ze;
+    ook zij komen terug zodra een use case of datavoorbeeld ze nodig heeft. De stedenbouwkundige
+    ambtenaar is geen breder begrip van de stedenbouwkundige inspecteur, maar een andere functie.
+  - ***Stedenbouwkundig misdrijf*** en ***stedenbouwkundige inbreuk*** schrappen (23/12/2026):
+    *misdrijf* en *inbreuk* volstaan. Hun scopeNote krijgt één zin met de verwijzing naar de lijst in
+    de VCRO (art. 6.2.1 voor de misdrijven, art. 6.2.2 voor de inbreuken); de boetebedragen vervallen.
+    De `skos:related` van *stakingsbevel* met *stedenbouwkundig misdrijf* vervalt.
+  - De zes opgeheven VCRO-begrippen (*stakingsbevel*, *last onder dwangsom*, *minnelijke schikking*,
+    *verbalisant ruimtelijke ordening*, *gewestelijke entiteit*, *Hoge Raad voor de
+    Handhavingsuitvoering*) blijven, ook al vallen dossiers van vóór 1/4/2026 buiten de scope: ze
+    verwijzen wie de oude term gebruikt naar de nieuwe.
+  - **Uitgesteld (23/12/2026):** ***stedenbouwkundige handeling***. Tot de keuze blijft het begrip
+    staan, met het synoniem *handeling*. De mogelijkheden: behouden; schrappen zonder vervanging (de
+    scopeNote van *controle* zegt al dat een controle ook over stedenbouwkundige handelingen kan gaan);
+    of vervangen door een ruimer begrip voor alles wat gecontroleerd kan worden, zoals het *voorwerp
+    van toezicht* uit A4. Afgewezen: *exploitatie* ook voor stedenbouwkundige handelingen gebruiken;
+    de definitie (RIEPR) vraagt een exploitant en een milieueffect, en wie zonder vergunning bouwt, is
+    daarom nog geen exploitant.
+  - Gevolg: tot de bevestiging door de business blijven al deze begrippen in de thesaurus staan, met
+    de huidige hiërarchie.
+- **D12. Stuk ruimer definiëren.** Uit de review van de thesaurus van 23/12/2026.
+  - **Vraag.** Is een stuk alleen bewijs bij een feit, of elk bestand met niet-gestructureerde
+    informatie: mails, documenten, foto's, audio, video, ook instrumenten en bewijzen?
+  - **Voorstel.** De ruime betekenis, met deze definitie: *"document, bericht of opname met
+    niet-gestructureerde informatie, dat als één geheel bewaard wordt bij een dossier, een aanleiding,
+    een controle of een vaststelling, zoals een brief, een mail, een verslag, een foto, een
+    geluidsopname of een video."* Daarbij:
+    - **Niet gestructureerd** gaat over de inhoud: de applicatie bewaart het stuk als geheel. De
+      gegevens over het stuk (soort, datum, omschrijving) zijn wel gestructureerd. Een
+      analyseverslag is een stuk; de meetwaarden die eruit geregistreerd worden, zijn dat niet.
+    - **Stuk is niet hetzelfde als bestand**: een stuk kan uit meer dan één bestand bestaan.
+    - **Bewijs** is geen soort stuk, maar een gebruik ervan: dezelfde foto kan bij een controle zonder
+      schending horen of een vastgesteld feit ondersteunen. *Bewijsstuk* wordt geen begrip.
+    - **Instrumenten**: niet de beslissing zelf, maar het document waarin ze staat, is een stuk (D1).
+      *Bestuursdocument* wordt daarom een enger begrip van *stuk* (nu alleen verwant), net als
+      *analyseverslag* en *verslag van monsterneming*.
+  - **Waarom.** De huidige definitie (VHP-glossarium en OSLO Dossier: "een eenheid van bewijs ter
+    ondersteuning van een feit") dekt niet wat de use cases een stuk noemen: een mail of foto bij een
+    aanleiding (UC01), een document van de exploitant of een toestemming tot betreding (UC95). Daar is
+    er vaak geen feit, of nog geen.
+  - **Gevolg.** We wijken af van de definitie van het VHP en van OSLO Dossier. Aan de doorgifte
+    verandert niets: alleen een stuk dat als bestuursdocument, bijlage of bewijsstuk dient, gaat naar
+    het VHP, met de verplichte soort en het type bestuursdocument (UC22, UC95). Een stuk bij een
+    aanleiding dat de klager vermeldt, blijft in DBS (A5). In fase 2 kiezen we of `dossier:Stuk` voor
+    alle stukken bruikbaar is, of alleen voor stukken die een feit ondersteunen.
+  - **Afgewezen.** *De VHP-definitie behouden*, met een tweede begrip (bv. *bijlage* of *bestand*) voor
+    de rest: de gebruiker moet dan bij het opladen al weten of iets bewijs wordt. *"Alle bestanden"*
+    als definitie: ze zegt niet waar het stuk bij hoort, en valt samen met het technische bestand.
+  - **Status:** voorstel. Tot de beslissing blijft de definitie in de thesaurus zoals ze is.
 
 Verwerkt uit de review van 07/12/2026 (08/12/2026): Seveso-indeling als breder begrip van hoge- en
 lagedrempelinrichting; voorlopig geschrapte VCRO-bouwtermen en *aannemer* (deel E).

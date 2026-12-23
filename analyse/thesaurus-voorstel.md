@@ -230,7 +230,10 @@ Bredere en verwante begrippen volgen alleen uit de tekst van de definities: *inb
 
 Review van 22/12/2026: voorstel om *functie* en *gedraging* te schrappen en *inbreuk*, *misdrijf* en
 *normschending* onder *vastgesteld feit* te hangen, zoals de VHP-codelijst `VastgesteldFeitSoortEnum`
-([beslisdocument](beslisdocument.md), D11). Tot de business dat bevestigt, blijft de thesaurus zoals
+([beslisdocument](beslisdocument.md), D11). Op 23/12/2026 aangevuld met *ruimtelijk kwetsbaar gebied*,
+*stedenbouwkundig voorschrift*, *bestemmingsvoorschrift*, *stedenbouwkundige ambtenaar*,
+*constructie*, *stedenbouwkundig misdrijf* en *stedenbouwkundige inbreuk*; de keuze over
+*stedenbouwkundige handeling* is uitgesteld. Tot de business dat bevestigt, blijft de thesaurus zoals
 hierboven.
 
 Vragen over deze begrippen en de beslissingen erover: zie het [beslisdocument](beslisdocument.md).
