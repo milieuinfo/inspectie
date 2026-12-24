@@ -27,7 +27,7 @@ volledig kan verlopen. Deze use case is optioneel: een controle kan ook zonder v
 
 1. De toezichthouder opent de geplande controle en start de voorbereiding.
 2. Hij **selecteert informatie uit het stamdossier**: contactpersonen, activiteiten, vergunningen,
-   rubrieken, bijzondere voorwaarden, RIE-installaties, terreinobjecten.
+   vergunde rubrieken, bijzondere voorwaarden, RIE-installaties, terreinobjecten.
 3. Hij **selecteert informatie uit eerdere controles**: openstaande actiepunten en aanmaningen,
    eerdere vaststellingen, eerdere pv's, eerdere monsternames, openstaande meldingen en klachten.
 4. Hij selecteert andere informatie: relevante wetgeving, notities.

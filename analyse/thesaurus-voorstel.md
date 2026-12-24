@@ -124,7 +124,7 @@ De omkaderde zone bovenaan, met gegevens uit het omgevingsloket.
 | Seveso-indeling | attribuut *seveso: hogedrempel / lagedrempel* | attribuut van de IIOA | | in de thesaurus (definitie afgeleid, 08/12/2026): indeling volgens de hoeveelheid gevaarlijke stoffen (bijlage 1 van het Seveso-samenwerkingsakkoord), met *lagedrempelinrichting* en *hogedrempelinrichting* als engere begrippen | |
 | hogedrempelinrichting | waarde *hogedrempel* | | | in de thesaurus (Seveso-samenwerkingsakkoord van 16 februari 2016, art. 2, 3°; 03/12/2026) | |
 | lagedrempelinrichting | waarde *lagedrempel* | | | in de thesaurus (Seveso-samenwerkingsakkoord van 16 februari 2016, art. 2, 2°; 03/12/2026) | |
-| rubriek | `rubrieken` | rubrieknummer, start, in gebruik (datum) | VLAREM-rubriek | in de thesaurus (DABM, art. 5.1.1, 7°; definitie afgeleid, 10/12/2026): onderdeel van de indelingslijst met een omschrijving van inrichtingen en activiteiten | |
+| vergunde rubriek | `rubrieken`; synoniem *rubriek* | rubrieknummer, start, in gebruik (datum) | VLAREM-rubriek | in de thesaurus (eigen definitie, 24/12/2026; vervangt *rubriek* van 10/12/2026): rubriek van de indelingslijst waarvoor een ingedeelde inrichting of activiteit vergund is, met de vergunde omschrijving en hoeveelheid, en die zo mee specifieert wat de vergunning toelaat; de rubriek zoals vergund, niet de actuele | |
 | installatie | `installaties` | GPBV-installatie J/N, status *actief / slapend / niet-actief*, omschrijving; hoort bij een IIOA | (RIEPR) | in de thesaurus (definitie uit RIEPR, enger dan *terreinobject*, verwant aan *inrichting*). **In het domeinmodel bedoeld als GPBV-installatie** (02/12/2026): de entiteit wordt beter *GPBV-installatie* genoemd; het attribuut *GPBV-installatie J/N* is dan overbodig. | |
 | terreinobject | `terreinobjecten` | dezelfde attributen als installatie | | in de thesaurus (business-analyse, 02/12/2026): fysiek object op het terrein dat voor de inspectie van belang is; breder dan installatie; niet beperkt tot RIEPR: ook objecten met alleen een gewone vergunning of zonder vergunning (D13, 23/12/2026). RIEPR is één bron: de systemen op een exploitatielocatie (installatie, emissiepunt, meetpunt, …) | |
 | GPBV-installatie | *GPBV-installatie J/N* | attribuut van installatie; volgens de business is de entiteit *installatie* een GPBV-installatie | | in de thesaurus (DABM, art. 5.1.1, 6°), enger dan *installatie* | (GPBV: geïntegreerde preventie en bestrijding van verontreiniging) |
@@ -233,7 +233,8 @@ Review van 22/12/2026: voorstel om *functie* en *gedraging* te schrappen en *inb
 ([beslisdocument](beslisdocument.md), D11). Op 23/12/2026 aangevuld met *ruimtelijk kwetsbaar gebied*,
 *stedenbouwkundig voorschrift*, *bestemmingsvoorschrift*, *stedenbouwkundige ambtenaar*,
 *constructie*, *stedenbouwkundig misdrijf* en *stedenbouwkundige inbreuk*. Tot de business dat
-bevestigt, blijft de thesaurus zoals hierboven. *Stedenbouwkundige handeling* blijft (beslist op
-23/12/2026): een ander begrip dan *exploitatie*, maar ermee verwant.
+bevestigt, blijft de thesaurus zoals hierboven. Open sinds 24/12/2026 (D11): blijft
+*stedenbouwkundige handeling* naast *exploitatie* bestaan, of gaat ze erin op? Tot die keuze blijven
+beide begrippen staan, verwant met elkaar.
 
 Vragen over deze begrippen en de beslissingen erover: zie het [beslisdocument](beslisdocument.md).

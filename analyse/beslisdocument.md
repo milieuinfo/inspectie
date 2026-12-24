@@ -64,7 +64,7 @@ er geen bron is. Elk voorstel hieronder zegt welke bron het gebruikt, of dat er 
 | B1–B23 | Praktische vragen uit de use cases | 7 met voorstel, 3 met voorstel en een open deel (B1, B5, B12), 8 open, 4 beslist (B11, B19, B20, B22), 1 uitgesteld (B23) | business |
 | C1–C12 | Vragen aan het VHP | C1, C2, C3, C5 en C6 beantwoord uit de documentatie; C4, C7, C8, C9, C11 en C12 open; C10 ingetrokken | VHP |
 | D1–D10 | Thesaurus en model | beslist (10/12/2026); bij D5 blijft de tabel van ELI naar Codex-artikel aan te leggen, bij D9 de keuze voor een codelijst in fase 2 | analyse (wijzelf) |
-| D11 | Schrappingen: *gedraging* en acht VCRO-begrippen; inbreuk, misdrijf en normschending onder vastgesteld feit | voorstel (22/12/2026 en 23/12/2026); beslist (23/12/2026): *stedenbouwkundige handeling* blijft, naast en verwant met *exploitatie* | analyse, ter bevestiging door de business |
+| D11 | Schrappingen: *gedraging* en acht VCRO-begrippen; inbreuk, misdrijf en normschending onder vastgesteld feit | voorstel (22/12/2026 en 23/12/2026); beslist (24/12/2026): de definitie van *exploitatie* (milieueffect mogelijk, niet vereist); open (24/12/2026): *stedenbouwkundige handeling* naast *exploitatie* laten bestaan of erin laten opgaan | analyse, ter bevestiging door de business |
 | D12 | *Stuk* ruimer definiëren: ook mails, foto's, audio en video, niet alleen bewijs bij een feit | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
 | D13 | *Terreinobject* ruimer afbakenen: niet beperkt tot RIEPR of tot een exploitatie | deels beslist (23/12/2026): de afbakening, de definitie, de relaties en het beheer; open: of ook activiteiten eronder vallen | analyse (wijzelf) |
 | D14 | *Actiepunt* aanscherpen: volgt uit vaststellingen, hangt aan het stamdossier, sluit altijd met een uitkomst | voorstel (23/12/2026) | analyse, ter bevestiging door de business |
@@ -916,7 +916,8 @@ en C6 zijn beslist op 10/12/2026 en verwerkt (deel E).
 ## 5. Deel D: thesaurus en model (analyse)
 
 Deze punten beslissen we zelf; ze staan hier zodat ze niet verloren gaan. D1–D10 zijn beslist en
-in de thesaurus verwerkt (08/12 en 10/12/2026); D11 en D12 zijn voorstellen die de business nog bevestigt,
+in de thesaurus verwerkt (08/12 en 10/12/2026); D11 en D12 zijn voorstellen die de business nog bevestigt
+(in D11 staat ook nog een keuze over *stedenbouwkundige handeling* open),
 omdat ze begrippen schrappen of verruimen, net als D14, D15 en D16, die begrippen aanscherpen; van D13 is de afbakening beslist (23/12/2026). Nog te doen bij de datavoorbeelden: de tabel van ELI
 naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D9; R18).
 
@@ -1097,24 +1098,39 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
     *verbalisant ruimtelijke ordening*, *gewestelijke entiteit*, *Hoge Raad voor de
     Handhavingsuitvoering*) blijven, ook al vallen dossiers van vóór 1/4/2026 buiten de scope: ze
     verwijzen wie de oude term gebruikt naar de nieuwe.
-  - **Beslist op 23/12/2026 (analyse):** *exploitatie* en ***stedenbouwkundige handeling*** zijn **twee
-    verschillende, maar samenhangende begrippen**. Ze zijn verwant (`skos:related`), geen synoniemen,
-    en geen van beide is een enger begrip van het andere. *Stedenbouwkundige handeling* blijft dus in
-    de thesaurus, met het synoniem *handeling*.
-    - **Verschil.** Een exploitatie (RIEPR) vraagt een exploitant en een milieueffect. Een
-      stedenbouwkundige handeling (VCRO, art. 1.1.2, 7°) heeft ruimtelijke implicaties en vraagt geen
-      exploitant. Een stal bouwen is een stedenbouwkundige handeling, de stal uitbaten een exploitatie.
-    - **Samenhang.** Voor beide kan een omgevingsvergunning nodig zijn, en ze kunnen samen in één
-      project zitten: het Omgevingsvergunningsdecreet (art. 2, 8°) noemt ze naast elkaar als
-      onderdelen van een project. Een controle kan over beide gaan.
-    - **Afgewezen.** *Exploitatie* ook voor stedenbouwkundige handelingen gebruiken, omdat beide
-      vergund kunnen zijn: wie zonder vergunning bouwt, is daarom nog geen exploitant.
-      *Stedenbouwkundige handeling* schrappen zonder vervanging (de scopeNote van *controle* zegt al
-      dat een controle erover kan gaan), of vervangen door een ruimer begrip zoals het *voorwerp van
-      toezicht*: dan verdwijnt het onderscheid met *exploitatie*. Waaraan het stamdossier hangt, blijft
-      een aparte vraag (A4).
-    - **Gevolg.** In de thesaurus krijgen beide begrippen een `skos:related` naar elkaar; de
-      definities veranderen niet.
+  - **Open (24/12/2026): blijft *stedenbouwkundige handeling* een eigen begrip naast *exploitatie*, of
+    gaat ze op in de definitie van *exploitatie*?** De beslissing van 23/12/2026 (twee verschillende,
+    maar verwante begrippen) is daarmee weer een van twee opties.
+    - **Vaststaand.** Een stedenbouwkundige handeling (VCRO, art. 1.1.2, 7°) heeft ruimtelijke
+      implicaties en vraagt geen exploitant. Een exploitatie heeft een exploitant en *kan* een
+      milieueffect hebben; dat effect is geen voorwaarde (24/12/2026). Voor beide kan een
+      omgevingsvergunning nodig zijn, en ze kunnen samen in één project zitten: het
+      Omgevingsvergunningsdecreet (art. 2, 8°) noemt ze naast elkaar als onderdelen van een project.
+      Een controle kan over beide gaan.
+    - **Optie 1: ernaast laten bestaan.** Twee begrippen, verwant (`skos:related`), geen synoniemen en
+      geen van beide enger dan het andere. Een stal bouwen is een stedenbouwkundige handeling, de stal
+      uitbaten een exploitatie.
+      - *Voor:* volgt de regelgeving en RIEPR; wie zonder vergunning bouwt, is daarom nog geen
+        exploitant.
+      - *Tegen:* twee begrippen voor wat gecontroleerd wordt; het stamdossier (A4) en de controle
+        moeten naar allebei kunnen verwijzen.
+      - *Gevolg:* de thesaurus blijft zoals ze is.
+    - **Optie 2: laten opgaan in *exploitatie*.** De definitie van *exploitatie* wordt verruimd, zodat
+      ze ook werkzaamheden, wijzigingen of activiteiten met ruimtelijke implicaties omvat.
+      - *Voor:* één begrip voor wat gecontroleerd wordt, waaraan controle en stamdossier kunnen hangen.
+      - *Tegen:* wijkt af van het DABM (art. 5.1.1, 5°) en van RIEPR, waar een exploitatie altijd een
+        exploitatielocatie en een proces heeft; het onderscheid tussen bouwen en uitbaten verdwijnt
+        uit de begrippen.
+      - *Gevolg:* de definitie mag geen exploitant meer eisen; *stedenbouwkundige handeling* vervalt
+        als eigen begrip, en *handeling* als synoniem ervan; de verwijzing naar `riepr:Exploitatie`,
+        de relaties, en de teksten van *controle*, *exploitant* en *terreinobject* (D13) worden
+        herbekeken.
+    - **Tot de keuze gemaakt is**, blijven beide begrippen in de thesaurus staan, met een
+      `skos:related` naar elkaar. Waaraan het stamdossier hangt, blijft een aparte vraag (A4).
+  - **Definitie van *exploitatie* aangepast op 24/12/2026 (analyse):** *"de uitrol van middelen door een
+    exploitant op een exploitatielocatie, die een milieueffect kan hebben."* RIEPR zegt "leidend tot een
+    milieueffect". Dat is te streng: het DABM vraagt geen effect (art. 5.1.1, 5°: ook *in stand houden*
+    is exploiteren), en een controle moet vaak net uitwijzen of er een effect is.
   - Gevolg van de voorgestelde schrappingen: tot de bevestiging door de business blijven die begrippen
     in de thesaurus staan, met de huidige hiërarchie.
 - **D12. Stuk ruimer definiëren.** Uit de review van de thesaurus van 23/12/2026.
@@ -1168,8 +1184,9 @@ naar Codex-artikel (D5), en in fase 2 de keuze tussen klasse en codelijst (D1, D
       (D11) blijft.
     - **Beheer.** De inspectie beheert de terreinobjecten buiten RIEPR zelf. Emissiepunten komen nog
       altijd alleen uit RIEPR of TOBE (A19).
-  - **Waarom.** Een controle kan ook over een stedenbouwkundige handeling gaan, en die is geen
-    exploitatie (D11). Met de vorige definitie viel een object bij zo'n controle buiten het begrip.
+  - **Waarom.** Een controle kan ook over een stedenbouwkundige handeling gaan, en die is in de
+    huidige thesaurus geen exploitatie (keuze open sinds 24/12/2026, D11). Met de vorige definitie viel een
+    object bij zo'n controle buiten het begrip.
   - **Afgewezen.** *Alleen ingedeelde inrichtingen of activiteiten, ook buiten RIEPR*: dan vallen
     objecten met alleen een stedenbouwkundige vergunning er nog altijd buiten. *De verwijzing naar
     RIEPR schrappen*: de afstemming met RIEPR blijft nuttig. *Constructie behouden als enger begrip*:
@@ -1302,8 +1319,11 @@ Kort, met de datum. De volledige afweging staat in de git-geschiedenis van het
 | 10/12/2026 | D3, D4, D6 en D7 beslist en verwerkt: nieuwe definities van *vastgesteld feit*, *overtreder* en *handhavingsbeslissing* (VHP-betekenis, zonder het verborgen label *beslissing van het parket*); hoedanigheden als hoedanigheid, *vermoedelijke overtreder* en *andere belanghebbende* als rol; *zelfcontrole* topconcept; *stedenbouwkundige handeling* voorkeursterm; *inspecteur* verborgen label (vervangt het synoniem van 02/12/2026); vormregel voor definities. |
 | 22/12/2026 | *Programma voor routinematige controles* heet *programma voor risicogebaseerd handhaven* (businessterm; de wettelijke term blijft synoniem) en geldt voor elke exploitatie met een risicoklasse, niet alleen GPBV en Seveso (A11). Nieuwe soort aanleiding *hercontrole* (businessterm): nagaan of een eerder vastgestelde schending verholpen is, op initiatief van de inspectie; meldt de overtreder de uitvoering, dan is het een melding. *Melding* verruimd (ook dreigende hinder en de uitvoering van een actiepunt; *melding van uitvoering* is een enger begrip); *klacht* alleen over ondervonden hinder of schade. |
 | 22/12/2026 | Review van de thesaurus: de *gewestelijke* en *gemeentelijke stedenbouwkundige inspecteur* zijn geen enger begrip van *herstelinstantie* meer, maar verwant met *herstelinstantie* en *toezichthouder* (ze treden volgens de business ook als toezichthouder op); definities zonder "herstelinstantie die …". *Eigenaar* is een enger begrip van *houder van een recht op het goed* (zoals A5 al zei); beide definities los van een vastgesteld feit of een maatregel. *Stedenbouwkundige handeling* houdt het synoniem *handeling*. Schrappingen van *functie* en *gedraging*: voorstel D11. |
-| 23/12/2026 | *Exploitatie* en *stedenbouwkundige handeling* zijn twee verschillende, maar samenhangende begrippen (`skos:related`): voor beide kan een omgevingsvergunning nodig zijn, maar dat maakt een stedenbouwkundige handeling geen exploitatie. *Stedenbouwkundige handeling* blijft in de thesaurus (D11). |
+| 23/12/2026 | *Exploitatie* en *stedenbouwkundige handeling* zijn twee verschillende, maar samenhangende begrippen (`skos:related`): voor beide kan een omgevingsvergunning nodig zijn, maar dat maakt een stedenbouwkundige handeling geen exploitatie. *Stedenbouwkundige handeling* blijft in de thesaurus (D11). (*Weer open sinds 24/12/2026*, zie hieronder.) |
 | 23/12/2026 | Een *terreinobject* is niet beperkt tot RIEPR of tot een exploitatie: ook objecten met alleen een stedenbouwkundige vergunning, objecten zonder vergunning, en verplaatsbare objecten die de inspectie wil terugvinden, vallen eronder. RIEPR blijft als voorbeeld van één bron (D13). |
+| 24/12/2026 | Een *exploitatie* kan een milieueffect hebben, maar dat is geen voorwaarde; de definitie wijkt daarin af van RIEPR (D11). Weer open: of *stedenbouwkundige handeling* naast *exploitatie* blijft bestaan of erin opgaat (D11). |
+| 24/12/2026 | *Publieke schade* is niet beperkt tot de ruimtelijke ordening: ook schade aan het milieu (ruimer dan *milieuschade* in het DABM), hinder en gezondheidsrisico's vallen eronder. Een gemeten gevolg is niet nodig, een misdrijf, inbreuk of normschending wel; private schade valt erbuiten. Vraagt één situatie verschillend herstel, dan zijn het afzonderlijke publieke schades met elk een maatregelendossier (eigen werkregel, UC17). *Schade aan het milieu* wordt geen eigen begrip. |
+| 24/12/2026 | *Vergunde rubriek* vervangt *rubriek* (nu een synoniem, met een nieuwe IRI): ze hoort bij een vergunning en specifieert mee waarvoor de inrichting of activiteit vergund is. Het gaat om de rubriek zoals vergund; na een wijziging van de indelingslijst kan de actuele rubriek verschillen. De rubriek in de lijst zelf (*indelingsrubriek*) is geen eigen begrip. |
 
 ### Afstemming met het VHP
 
