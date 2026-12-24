@@ -1,0 +1,1145 @@
+<mxfile host="Electron" pages="9">
+  <diagram name="0 Overzicht" id="page1">
+    <mxGraphModel dx="1987" dy="1313" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1-title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="Use flow handhavingstraject: van PV tot afsluiten van het dossier (overzicht van de deelstromen)" vertex="1">
+          <mxGeometry height="40" width="1740" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lane0" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Toezichthouder (TH)" vertex="1">
+          <mxGeometry height="170" width="1740" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lane1" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Herstelinstantie (HI)" vertex="1">
+          <mxGeometry height="170" width="1740" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-d6" parent="p1-lane1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="6 Gerechtelijk herstel" vertex="1">
+          <mxGeometry height="50" width="150" x="1370" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-d4" parent="p1-lane1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="4 Bestuurlijk herstel" vertex="1">
+          <mxGeometry height="50" width="150" x="1090" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lane2" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Applicatie / VHP" vertex="1">
+          <mxGeometry height="170" width="1740" x="20" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lane3" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Overtreder / betrokkene" vertex="1">
+          <mxGeometry height="170" width="1740" x="20" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-lane4" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Externe instantie" vertex="1">
+          <mxGeometry height="170" width="1740" x="20" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="PV / VvV ondertekend&lt;br&gt;(einde use flow &#39;PV opmaken&#39;)" vertex="1">
+          <mxGeometry height="60" width="150" x="65" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-d1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="1 PV bezorgen en&lt;br&gt;traject kiezen" vertex="1">
+          <mxGeometry height="50" width="150" x="265" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-g1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Acuut gevaar of&lt;br&gt;aanzienlijk risico?" vertex="1">
+          <mxGeometry height="76" width="130" x="475" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-d2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="2 Beveiliging" vertex="1">
+          <mxGeometry height="50" width="150" x="665" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="10f2BzJHqWFPWd1pDsT3-1" edge="1" parent="1" source="p1-g2" style="edgeStyle=elbowEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.294;entryY=0.009;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;defaultLabelBackgroundColor=page;entryPerimeter=0;elbow=vertical;curved=0;" target="p1-d8">
+          <mxGeometry relative="1" x="-0.0274" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10f2BzJHqWFPWd1pDsT3-2" connectable="0" parent="10f2BzJHqWFPWd1pDsT3-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;" value="nee" vertex="1">
+          <mxGeometry relative="1" x="-0.9426" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-g2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Publieke schade /&lt;br&gt;herstelplicht?" vertex="1">
+          <mxGeometry height="76" width="130" x="675" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="10f2BzJHqWFPWd1pDsT3-3" edge="1" parent="1" source="p1-d3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;defaultLabelBackgroundColor=page;curved=0;" target="p1-d8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="977.5" y="340" />
+              <mxPoint x="1340" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10f2BzJHqWFPWd1pDsT3-4" connectable="0" parent="10f2BzJHqWFPWd1pDsT3-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;nageleefd&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.5919" y="-3" as="geometry">
+            <mxPoint y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-d3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="3 Aanmaning" vertex="1">
+          <mxGeometry height="50" width="150" x="865" y="269" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-d5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="5 Herstelschikking" vertex="1">
+          <mxGeometry height="50" width="150" x="865" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-d7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="7 Bestuurlijke sanctionering&lt;br&gt;(beboetingsinstantie)" vertex="1">
+          <mxGeometry height="50" width="150" x="665" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-d8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="8 Uitvoering opvolgen&lt;br&gt;en dossier afsluiten" vertex="1">
+          <mxGeometry height="50" width="150" x="1265" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" value="Dossier afgesloten:&lt;br&gt;probleem verholpen" vertex="1">
+          <mxGeometry height="60" width="150" x="1465" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e1" edge="1" parent="1" source="p1-s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e2" edge="1" parent="1" source="p1-d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-g1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e3" edge="1" parent="1" source="p1-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d2" value="ja">
+          <mxGeometry relative="1" x="0.5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e4" edge="1" parent="1" source="p1-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-g2" value="ook / nee">
+          <mxGeometry relative="1" x="-0.25" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="640" y="165" />
+              <mxPoint x="640" y="335" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e5" edge="1" parent="1" source="p1-d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d7" value="PV-afschrift / VvV">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e6" edge="1" parent="1" source="p1-g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d3" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e7" edge="1" parent="1" source="p1-g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d5" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e8" edge="1" parent="1" source="p1-d3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d4" value="niet nageleefd">
+          <mxGeometry relative="1" x="-0.0526" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1040" y="300" />
+              <mxPoint x="1040" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e9" edge="1" parent="1" source="p1-d3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d6" value="niet nageleefd">
+          <mxGeometry relative="1" x="-0.0956" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="260" />
+              <mxPoint x="1465" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-e10" edge="1" parent="1" source="p1-d5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e11" edge="1" parent="1" source="p1-d4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e12" edge="1" parent="1" source="p1-d6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-d8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e13" edge="1" parent="1" source="p1-d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p1-d8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e14" edge="1" parent="1" source="p1-d7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p1-d8" value="terugkoppeling">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-e15" edge="1" parent="1" source="p1-d8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p1-e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" value="Lezing: de stappen volgen het Kaderdecreet Vlaamse Handhaving (KVH, in werking voor milieu en RO sinds 1/4/2026), aangevuld met DABM titel XVI, VCRO titel VI en het Omgevingshandhavingsbesluit (OHB). Waar het dossierverloop (tekening &#39;Handhavingstraject - Dossierverloop&#39;) afwijkt, staat een roze kader &#39;Vx&#39;. De nummers verwijzen naar de tabel in de toelichting (md).&lt;br&gt;Rollen: TH = toezichthouder, HI = herstelinstantie. Eén persoon kan beide hoedanigheden hebben; de applicatie legt vast in welke hoedanigheid een stap gebeurt." vertex="1">
+          <mxGeometry height="170" width="580" x="20" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V1 - Volgorde. In het dossierverloop sluiten de keuzes elkaar uit (&#39;Acuut gevaar? nee -&gt; Er is schade?&#39;). Volgens het KVH lopen beveiliging (hfdst. 5), herstel (hfdst. 4) en bestuurlijke sanctionering (hfdst. 3) naast elkaar: een beveiligingsmaatregel kan samen met een herstelspoor en een sanctiespoor bestaan (KVH art. 64, tweede lid; art. 59, §3)." vertex="1">
+          <mxGeometry height="170" width="580" x="620" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" value="Legende: groen = start, rood = einde, grijs gestreept = verwijzing naar een deelstroom (eigen tabblad), handje = actie van een gebruiker, tandwiel = actie van de applicatie/VHP, ruit = beslissing." vertex="1">
+          <mxGeometry height="170" width="380" x="1220" y="960" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="1 PV bezorgen en traject kiezen" id="page2">
+    <mxGraphModel grid="1" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2-title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="1 PV / VvV bezorgen en het traject kiezen" vertex="1">
+          <mxGeometry height="40" width="2140" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lane0" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Toezichthouder (TH)" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-x2" parent="p2-lane0" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="2 Beveiliging" vertex="1">
+          <mxGeometry height="50" width="150" x="1645" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lane1" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Herstelinstantie (HI)" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e1" parent="p2-lane1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" value="Geen herstel nodig:&lt;br&gt;enkel sanctiespoor volgen" vertex="1">
+          <mxGeometry height="60" width="150" x="1980" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-x3" parent="p2-lane1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="3 / 4 / 5 / 6" vertex="1">
+          <mxGeometry height="50" width="150" x="1840" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lane2" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Applicatie / VHP" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-a5" parent="p2-lane2" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Stuur afschrift naar de&lt;br&gt;overheid die oordeelt&lt;br&gt;[KVH 9 §5]" vertex="1">
+          <mxGeometry height="80" width="176" x="1300" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lane3" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Overtreder / betrokkene" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-o1" parent="p2-lane3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Ontvangt afschrift PV / VvV" vertex="1">
+          <mxGeometry height="80" width="176" x="790" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-lane4" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Externe instantie" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-x7" parent="p2-lane4" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="7 Bestuurlijke&lt;br&gt;sanctionering" vertex="1">
+          <mxGeometry height="50" width="150" x="1130" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-p1" parent="p2-lane4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Parket: meldt binnen 3 maanden&lt;br&gt;(verlengbaar tot 1 jaar) of het&lt;br&gt;strafrechtelijk afhandelt [KVH 38 §3]" vertex="1">
+          <mxGeometry height="80" width="176" x="920" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="PV / VvV ondertekend&lt;br&gt;(gekwalificeerde e-handtekening)" vertex="1">
+          <mxGeometry height="60" width="150" x="65" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-a1" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Registreer PV/VvV in het digitaal klassement (VHP)&lt;br&gt;[KVH 4; Aansluitersbesluit 1]" vertex="1">
+          <mxGeometry height="80" width="176" x="252" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-g1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Soort&lt;br&gt;document?" vertex="1">
+          <mxGeometry height="76" width="130" x="475" y="467" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-a2" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Verstuur PV naar parket +&lt;br&gt;afschrift naar beboetingsinstantie&lt;br&gt;[KVH 9 §2]" vertex="1">
+          <mxGeometry height="80" width="176" x="652" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-a3" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Verstuur VvV naar&lt;br&gt;beboetingsinstantie&lt;br&gt;[KVH 9 §2]" vertex="1">
+          <mxGeometry height="80" width="176" x="652" y="506" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-a4" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Bezorg afschrift aan overtreder&lt;br&gt;(optioneel)&lt;br&gt;[KVH 9 §4]" vertex="1">
+          <mxGeometry height="80" width="176" x="852" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-g2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Beslissing van andere&lt;br&gt;overheid nodig?&lt;br&gt;(bv. vergunning)" vertex="1">
+          <mxGeometry height="76" width="130" x="1075" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-v1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Vergunningverlenende overheid:&lt;br&gt;bijstelling voorwaarden, schorsing&lt;br&gt;of opheffing [KVH 59 §3]" vertex="1">
+          <mxGeometry height="80" width="176" x="1452" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-h1" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Neem kennis van PV/VvV in&lt;br&gt;het klassement&lt;br&gt;[Aansluitersbesluit 8]" vertex="1">
+          <mxGeometry height="80" width="176" x="1052" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-g3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Acuut gevaar of&lt;br&gt;aanzienlijk risico?" vertex="1">
+          <mxGeometry height="76" width="130" x="1475" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-g4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Publieke schade /&lt;br&gt;herstelplicht?" vertex="1">
+          <mxGeometry height="76" width="130" x="1475" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-a6" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Kies herstelinstrument:&lt;br&gt;aanmaning, bestuurlijk herstel,&lt;br&gt;herstelschikking of gerechtelijk herstel" vertex="1">
+          <mxGeometry height="80" width="176" x="1652" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="2" edge="1" parent="1" source="p2-s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-a1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e2" edge="1" parent="1" source="p2-a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-g1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e3" edge="1" parent="1" source="p2-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-a2" value="PV (misdrijf)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e4" edge="1" parent="1" source="p2-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-a3" value="VvV (inbreuk)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e5" edge="1" parent="1" source="p2-a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-p1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e6" edge="1" parent="1" source="p2-a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-x7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e7" edge="1" parent="1" source="p2-a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-x7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e8" edge="1" parent="1" source="p2-a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-a4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e9" edge="1" parent="1" source="p2-a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-a4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e10" edge="1" parent="1" source="p2-a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p2-o1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e11" edge="1" parent="1" source="p2-a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-g2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e12" edge="1" parent="1" source="p2-g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-a5" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e13" edge="1" parent="1" source="p2-a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-v1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e14" edge="1" parent="1" source="p2-g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-g3" value="nee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e15" edge="1" parent="1" source="p2-a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p2-h1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e16" edge="1" parent="1" source="p2-g3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-x2" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e17" edge="1" parent="1" source="p2-g3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-g4" value="ook / nee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e18" edge="1" parent="1" source="p2-g4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-a6" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e19" edge="1" parent="1" source="p2-g4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-e1" value="nee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-e20" edge="1" parent="1" source="p2-a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p2-x3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-n1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V2 - Onmiddellijke inning (KVH art. 87). Het dossierverloop vermeldt &#39;eventueel een PV met onmiddellijke inning, doet dOMG nog niet&#39;. Juridisch kan het voor milieu (DABM 16.1.1 §2 verklaart hfdst. 10, afd. 2 van toepassing), maar niet voor ruimtelijke ordening: VCRO 6.1.2 sluit afdeling 2 uit (KVH art. 86). Een praktijkkeuze om het (nog) niet te doen, is toegelaten." vertex="1">
+          <mxGeometry height="170" width="580" x="20" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-n2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V19 - Waarschuwing vóór PV (net vóór deze flow). Volgens het dossierverloop beslist de TH zelf over de inzet van instrumenten op basis van de nota &#39;kordate en empathische handhaving&#39;. KVH art. 10 §2: een waarschuwing gebeurt &#39;in overeenstemming met de algemene beleidslijnen&#39; (bindend, KVH art. 76; OHB art. 19); na een waarschuwing volgt enkel een PV/VvV als de regularisatietermijn of de bewijsvoering genegeerd wordt." vertex="1">
+          <mxGeometry height="170" width="580" x="620" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" value="Verjaring sanctionering: 5 jaar (misdrijf) of 3 jaar (inbreuk) vanaf het afsluiten van het PV/VvV (KVH art. 35, 2°). Verjaring herstel: 5 jaar vanaf kennisname door de HI via PV/VvV, maximaal 20 jaar na de feiten (KVH art. 50). De applicatie toont deze termijnen per dossier." vertex="1">
+          <mxGeometry height="170" width="780" x="1220" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-n4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V20 - Vergunningsaanpassingen (enkel milieu). Het dossierverloop laat de TH dit initiëren. Het KVH regelt enkel het doorsturen van een afschrift naar de overheid die oordeelt (art. 9 §5) en dat herstel/beveiliging een schorsing of opheffing niet uitsluit (art. 59 §3). De procedure zelf staat in de omgevingsvergunningsregelgeving (niet nagekeken in deze analyse)." vertex="1">
+          <mxGeometry height="170" width="580" x="20" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-n5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" value="De keuze tussen PV (misdrijf, naar het parket) en VvV (inbreuk, naar de beboetingsinstantie) volgt uit de lijst van inbreuken: milieu OHB bijlage 1 (DABM 16.6.6), RO VCRO art. 6.2.2. Een PV over beide geldt ook als VvV (KVH art. 9 §2)." vertex="1">
+          <mxGeometry height="170" width="580" x="620" y="1150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2 Beveiliging" id="page3">
+    <mxGraphModel dx="865" dy="469" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3-title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="2 Beveiliging (KVH hoofdstuk 5)" vertex="1">
+          <mxGeometry height="40" width="2940" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lane0" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Toezichthouder (TH)" vertex="1">
+          <mxGeometry height="170" width="2940" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lane1" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Herstelinstantie (HI)" vertex="1">
+          <mxGeometry height="170" width="2940" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lane2" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Applicatie / VHP" vertex="1">
+          <mxGeometry height="170" width="2940" x="20" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lane3" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Overtreder / betrokkene" vertex="1">
+          <mxGeometry height="170" width="2940" x="20" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-lane4" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Externe instantie" vertex="1">
+          <mxGeometry height="170" width="2940" x="20" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Acuut gevaar /&lt;br&gt;aanzienlijk risico" vertex="1">
+          <mxGeometry height="60" width="150" x="65" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-g1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Spoed laat&lt;br&gt;voorafgaand horen toe?" vertex="1">
+          <mxGeometry height="76" width="130" x="275" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a1" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Hoor de adressant&lt;br&gt;(persoonlijk of video)&lt;br&gt;[KVH 67 §1]" vertex="1">
+          <mxGeometry height="80" width="176" x="452" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a2" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Leg maatregel mondeling op;&lt;br&gt;noteer reden van spoed&lt;br&gt;[KVH 67 §1]" vertex="1">
+          <mxGeometry height="80" width="176" x="452" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a3" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Maak beveiligingsbeslissing:&lt;br&gt;bevel (termijn + dwangsom)&lt;br&gt;of bestuursdwang [KVH 63, 65]" vertex="1">
+          <mxGeometry height="80" width="176" x="652" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a4" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Bevestig mondelinge beslissing&lt;br&gt;schriftelijk binnen 5 werkdagen&lt;br&gt;[KVH 67 §1]" vertex="1">
+          <mxGeometry height="80" width="176" x="652" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a5" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Verzegel indien nodig&lt;br&gt;(optioneel)&lt;br&gt;[KVH 63 §4]" vertex="1">
+          <mxGeometry height="80" width="176" x="852" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a6" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Waarmerk uitvoerbaar, onderteken,&lt;br&gt;verstuur met beveiligde zending;&lt;br&gt;samenvatting afficheren (optioneel)&lt;br&gt;[KVH 67 §1, 70]" vertex="1">
+          <mxGeometry height="80" width="176" x="1052" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-o1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Ontvangt beslissing;&lt;br&gt;beroep binnen 45 dagen&lt;br&gt;[KVH 102/2]" vertex="1">
+          <mxGeometry height="80" width="176" x="1052" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-g2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Genomen in hoedanigheid&lt;br&gt;van TH?" vertex="1">
+          <mxGeometry height="76" width="130" x="1275" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-h1" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Bekrachtig binnen 14 dagen,&lt;br&gt;anders vervalt de beslissing&lt;br&gt;[KVH 67 §2]" vertex="1">
+          <mxGeometry height="80" width="176" x="1452" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a7" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Stuur afschrift bekrachtiging&lt;br&gt;binnen 2 werkdagen; registreer&lt;br&gt;in maatregelenregister [KVH 67 §2, 82]" vertex="1">
+          <mxGeometry height="80" width="176" x="1652" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-o2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Voert maatregel uit en&lt;br&gt;meldt de uitvoering&lt;br&gt;[KVH 72]" vertex="1">
+          <mxGeometry height="80" width="176" x="1852" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a8" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Controleer melding /&lt;br&gt;situatie ter plaatse" vertex="1">
+          <mxGeometry height="80" width="176" x="2052" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-g3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Maatregel nog nodig&lt;br&gt;en actueel?" vertex="1">
+          <mxGeometry height="76" width="130" x="2275" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a9" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Wijzig of handhaaf;&lt;br&gt;dwangsom of bestuursdwang&lt;br&gt;[KVH 64, 65]" vertex="1">
+          <mxGeometry height="80" width="176" x="2452" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-a10" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Hef maatregel en&lt;br&gt;verzegeling op&lt;br&gt;[KVH 64, 63 §4]" vertex="1">
+          <mxGeometry height="80" width="176" x="2452" y="336" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-x" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="3 Aanmaning / 4-6 herstel&lt;br&gt;of 8 Afsluiten" vertex="1">
+          <mxGeometry height="50" width="150" x="2665" y="521" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e1" edge="1" parent="1" source="p3-s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-g1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e2" edge="1" parent="1" source="p3-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a1" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e3" edge="1" parent="1" source="p3-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a2" value="nee, spoed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e4" edge="1" parent="1" source="p3-a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e5" edge="1" parent="1" source="p3-a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e6" edge="1" parent="1" source="p3-a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e7" edge="1" parent="1" source="p3-a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e8" edge="1" parent="1" source="p3-a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e9" edge="1" parent="1" source="p3-a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p3-o1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e10" edge="1" parent="1" source="p3-a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-g2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e11" edge="1" parent="1" source="p3-g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-h1" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e12" edge="1" parent="1" source="p3-g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-o2" value="nee (als HI)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e13" edge="1" parent="1" source="p3-h1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e14" edge="1" parent="1" source="p3-a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-o2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e15" edge="1" parent="1" source="p3-o2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e16" edge="1" parent="1" source="p3-a8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-g3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e17" edge="1" parent="1" source="p3-g3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a9" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e18" edge="1" parent="1" source="p3-g3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-a10" value="nee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-e19" edge="1" parent="1" source="p3-a10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p3-x" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-n1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V3 - Beveiliging zonder schending. Het dossierverloop: &#39;risico voor de omgeving, er hoeft niet noodzakelijk een misdrijf/PV te zijn&#39;. Dat klopt enkel voor milieu: DABM 16.1.4 voegt &#39;een aanzienlijk risico voor mens of milieu, ongeacht een misdrijf, inbreuk of normschending&#39; toe aan de doelen van KVH art. 63 §1. Voor RO gelden alleen de KVH-doelen (voorkomen van misdrijven, inbreuken, normschendingen en publieke verliezen)." vertex="1">
+          <mxGeometry height="170" width="580" x="20" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-n2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V4 - Bekrachtiging. Het dossierverloop: &#39;bekrachtiging door herstelinstantie indien het niet is opgelegd door een TH die ook HI is&#39;. KVH art. 67 §2: een beslissing van een toezichthouder vervalt als ze niet binnen 14 dagen door een HI bekrachtigd is (uitzondering alleen voor categorieën TH die de Vlaamse Regering aanwijst). Wie beide hoedanigheden heeft, moet de beslissing dus uitdrukkelijk als HI nemen; de applicatie legt die hoedanigheid vast." vertex="1">
+          <mxGeometry height="170" width="580" x="620" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" value="Ook mogelijk: stakingsbevel bij verhindering van toezicht (KVH art. 102, door de TH; onmiddellijk op te heffen als de verhindering stopt) en gerechtelijke beveiliging via de voorzitter van de rechtbank van eerste aanleg bij imminente ernstige schade (KVH art. 69, door de HI). Een latere herstelbeslissing heft een strijdig beveiligingsbevel op (art. 64). Mondelinge beslissingen zijn meteen uitvoerbaar (art. 70 §2)." vertex="1">
+          <mxGeometry height="170" width="780" x="1220" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-n4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V18 - Beroep. Het dossierverloop toont geen beroep. KVH art. 102/2: beroep bij het Handhavingscollege binnen 45 dagen (anders Raad van State, art. 68). Aandachtspunt: art. 86 KVH vraagt dat de sectorregelgeving hfdst. 10 uitdrukkelijk van toepassing verklaart; DABM 16.1.1 §2 en VCRO 6.1.2 noemen afdeling 13 maar niet afdeling 14 (herstel en beveiliging). Na te gaan met de juristen." vertex="1">
+          <mxGeometry height="170" width="580" x="20" y="1150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3 Aanmaning" id="page4">
+    <mxGraphModel grid="1" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p4-title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="3 Aanmaning (KVH art. 49)" vertex="1">
+          <mxGeometry height="40" width="1940" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-lane0" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Toezichthouder (TH)" vertex="1">
+          <mxGeometry height="170" width="1940" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-lane1" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Herstelinstantie (HI)" vertex="1">
+          <mxGeometry height="170" width="1940" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-a7" parent="p4-lane1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Kies vervolg:&lt;br&gt;bestuurlijk herstel (4),&lt;br&gt;herstelschikking (5) of&lt;br&gt;gerechtelijk herstel (6)" vertex="1">
+          <mxGeometry height="80" width="176" x="1632" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-lane2" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Applicatie / VHP" vertex="1">
+          <mxGeometry height="190" width="1940" x="20" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-x8" parent="p4-lane2" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="8 Afsluiten" vertex="1">
+          <mxGeometry height="50" width="150" x="1760" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-a5" parent="p4-lane2" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Maak attest van uitvoering;&lt;br&gt;bezorg aan melder en andere&lt;br&gt;herstelplichtigen [KVH 72]" vertex="1">
+          <mxGeometry height="80" width="176" x="1350" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e10" edge="1" parent="p4-lane2" source="p4-a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p4-x8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-a6" parent="p4-lane2" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Deel resultaat van de controle&lt;br&gt;mee aan de melder&lt;br&gt;[KVH 72]" vertex="1">
+          <mxGeometry height="80" width="176" x="1510" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-lane3" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Overtreder / betrokkene" vertex="1">
+          <mxGeometry height="150" width="1940" x="20" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-lane4" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Externe instantie" vertex="1">
+          <mxGeometry height="170" width="1940" x="20" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Herstelplicht vastgesteld&lt;br&gt;(PV/VvV in klassement)" vertex="1">
+          <mxGeometry height="60" width="150" x="65" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-a1" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Maak aanmaning: regularisatie,&lt;br&gt;feitelijk herstel, inperkende&lt;br&gt;maatregelen, termijn, formaliteiten&lt;br&gt;[KVH 49]" vertex="1">
+          <mxGeometry height="80" width="176" x="252" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-a2" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Onderteken, verstuur en registreer&lt;br&gt;in maatregelenregister&lt;br&gt;[KVH 4, 82, 4° a]" vertex="1">
+          <mxGeometry height="80" width="176" x="452" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-a3" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Bewaak termijn: geen herstelvordering&lt;br&gt;of -beslissing tijdens de termijn;&lt;br&gt;verjaring geschorst [KVH 49, 50 §1, 4°]" vertex="1">
+          <mxGeometry height="80" width="176" x="652" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-o1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Meldt regularisatie of&lt;br&gt;uitvoering met bewijzen&lt;br&gt;[KVH 49, 72]" vertex="1">
+          <mxGeometry height="80" width="176" x="852" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-a4" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Controleer melding&lt;br&gt;(eventueel ter plaatse, met TH)&lt;br&gt;[KVH 72]" vertex="1">
+          <mxGeometry height="80" width="176" x="1052" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-g1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Volledig uitgevoerd&lt;br&gt;binnen termijn?" vertex="1">
+          <mxGeometry height="76" width="130" x="1275" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e1" edge="1" parent="1" source="p4-s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p4-a1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e2" edge="1" parent="1" source="p4-a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p4-a2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e3" edge="1" parent="1" source="p4-a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p4-a3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e4" edge="1" parent="1" source="p4-a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p4-o1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e5" edge="1" parent="1" source="p4-o1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p4-a4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e6" edge="1" parent="1" source="p4-a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p4-g1" value="termijn verstreken">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e7" edge="1" parent="1" source="p4-a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p4-g1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e8" edge="1" parent="1" source="p4-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="p4-a5" value="ja">
+          <mxGeometry relative="1" x="-0.1074" as="geometry">
+            <Array as="points">
+              <mxPoint x="1458" y="335" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4-e9" edge="1" parent="1" source="p4-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p4-a6" value="nee / geen melding">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-e11" edge="1" parent="1" source="p4-a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="p4-a7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-n1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V5 - Wie maant aan? KVH art. 49 geeft de aanmaning aan de herstelinstantie (zoals in het dossierverloop). OHB bijlage 5 (GPBV-installaties en rubriek 59) spreekt van &#39;toezichthouders of herstelinstanties&#39; die een waarschuwing of aanmaning geven. Voor de applicatie: aanmaning = HI; voor GPBV kan een TH een waarschuwing geven (KVH 10)." vertex="1">
+          <mxGeometry height="170" width="580" x="20" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-n2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V6 - &#39;Attest van NIET uitvoering&#39; (dossierverloop) bestaat niet in het KVH. Art. 72: de HI deelt het resultaat van de controle mee; enkel bij volledige uitvoering volgt een attest van uitvoering. Dat attest geldt als enig bewijs van herstel en van de datum ervan." vertex="1">
+          <mxGeometry height="170" width="580" x="620" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V7 - Verzending van het attest. Dossierverloop: &#39;voor RO wordt het attest verstuurd naar de overtreder(s), de gemeente en naar het parket als het dossier daar nog lopende is; voor MI enkel naar de overtreder&#39;. KVH art. 72 vraagt enkel de melder en eventuele andere herstelplichtigen. Gemeente en parket zijn een praktijkkeuze (toegelaten). Het opsplitsen van een aanmaning in twee aanmaningen om deelattesten te kunnen geven, is eveneens praktijk." vertex="1">
+          <mxGeometry height="170" width="780" x="1220" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-n4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" value="De aanmaning is facultatief (&#39;kan&#39;, art. 49). De HI kan dus meteen naar bestuurlijk of gerechtelijk herstel gaan, zoals in het dossierverloop (&#39;Ja, en de overtreder wil niet herstellen&#39; / &#39;schade is onomkeerbaar&#39;). Is feitelijk herstel niet mogelijk of kennelijk onevenredig, dan volgt herstel bij financieel equivalent (art. 48; RO: forfaits in OHB bijlage 4)." vertex="1">
+          <mxGeometry height="170" width="780" x="20" y="1150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4 Bestuurlijk herstel" id="page5">
+    <mxGraphModel dx="1605" dy="870" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p5-title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="4 Bestuurlijk herstel (KVH art. 52-55, 98; OHB art. 14)" vertex="1">
+          <mxGeometry height="40" width="2140" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-lane0" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Toezichthouder (TH)" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-lane1" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Herstelinstantie (HI)" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-lane2" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Applicatie / VHP" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-lane3" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Overtreder / betrokkene" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-lane4" parent="1" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" value="Externe instantie" vertex="1">
+          <mxGeometry height="170" width="2140" x="20" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Herstel bestuurlijk&lt;br&gt;afdwingen" vertex="1">
+          <mxGeometry height="60" width="150" x="65" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-a1" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Maak kennisgeving van het voornemen&lt;br&gt;(intentiebrief): feiten, grondslag,&lt;br&gt;maatregelen, kosten [KVH 53]" vertex="1">
+          <mxGeometry height="80" width="176" x="252" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-a2" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Stel hersteldossier digitaal ter&lt;br&gt;beschikking; verstuur met&lt;br&gt;beveiligde zending [KVH 53 §2, 7]" vertex="1">
+          <mxGeometry height="80" width="176" x="452" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-a3" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Neem op in maatregelenregister of laat&lt;br&gt;binnen 60 dagen overschrijven&lt;br&gt;(impact op onroerend goed) [KVH 85]" vertex="1">
+          <mxGeometry height="80" width="176" x="652" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-o1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Schriftelijk verweer en/of&lt;br&gt;vraag om hoorzitting&lt;br&gt;(beide binnen 30 dagen) [KVH 53]" vertex="1">
+          <mxGeometry height="80" width="176" x="652" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-g1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" value="Hoorzitting&lt;br&gt;gevraagd?" vertex="1">
+          <mxGeometry height="76" width="130" x="875" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-a4" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Hoor de betrokkene&lt;br&gt;(persoonlijk of video);&lt;br&gt;verslag of opname [KVH 53 §3]" vertex="1">
+          <mxGeometry height="80" width="176" x="1052" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-a5" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" value="Neem herstelbeslissing binnen&lt;br&gt;180 dagen: herstelbevel (termijn +&lt;br&gt;dwangsom of bestuursdwang) of&lt;br&gt;bestuursdwang [KVH 52, 54]" vertex="1">
+          <mxGeometry height="80" width="176" x="1252" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-a6" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" value="Waarmerk uitvoerbaar; beteken via&lt;br&gt;beveiligde zending of deurwaarder;&lt;br&gt;registreer in maatregelenregister&lt;br&gt;[KVH 70, 82]" vertex="1">
+          <mxGeometry height="80" width="176" x="1452" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-o2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Beroep bij de minister&lt;br&gt;binnen 20 dagen&lt;br&gt;[KVH 98; OHB 14]" vertex="1">
+          <mxGeometry height="80" width="176" x="1652" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-m1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Minister beslist binnen 90 dagen&lt;br&gt;(RO: advies Vlaamse herstelraad);&lt;br&gt;daarna Handhavingscollege 45 d.&lt;br&gt;[OHB 14 §5; KVH 102/2]" vertex="1">
+          <mxGeometry height="80" width="176" x="1852" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-x8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" value="8 Uitvoering opvolgen" vertex="1">
+          <mxGeometry height="50" width="150" x="1865" y="521" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e1" edge="1" parent="1" source="p5-s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-a1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e2" edge="1" parent="1" source="p5-a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-a2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e3" edge="1" parent="1" source="p5-a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-a3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e4" edge="1" parent="1" source="p5-a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p5-o1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e5" edge="1" parent="1" source="p5-o1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-g1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e6" edge="1" parent="1" source="p5-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-a4" value="ja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e7" edge="1" parent="1" source="p5-g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-a5" value="nee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e8" edge="1" parent="1" source="p5-a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-a5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e9" edge="1" parent="1" source="p5-a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-a6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e10" edge="1" parent="1" source="p5-a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p5-o2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e11" edge="1" parent="1" source="p5-o2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-m1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e12" edge="1" parent="1" source="p5-a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" target="p5-x8" value="geen beroep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-e13" edge="1" parent="1" source="p5-m1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" target="p5-x8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-n1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V8 - Verweer en hoorzitting. In het dossierverloop volgen &#39;Verweer&#39; en &#39;Hoorzitting&#39; na elkaar als vaste stappen. KVH art. 53: beide zijn rechten van de betrokkene, binnen 30 dagen na de kennisgeving; een hoorzitting gebeurt alleen op vraag (met beveiligde zending). De applicatie moet dus ook &#39;geen verweer&#39; en &#39;geen hoorzitting&#39; toelaten." vertex="1">
+          <mxGeometry height="170" width="580" x="20" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-n2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V9 - &#39;Steeds met dwangsom&#39; (dossierverloop) is een praktijkkeuze. KVH art. 52: de overschrijding van de hersteltermijn leidt tot het verbeuren van een dwangsom óf tot bestuursdwang; daarnaast is bestuursdwang zonder herstelbevel mogelijk bij urgentie (art. 52, tweede lid). De dwangsom kan niet slaan op de betaling van geldsommen." vertex="1">
+          <mxGeometry height="170" width="580" x="620" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V10 - Verzegelen. Het dossierverloop noemt verzegelen als vorm van bestuurlijk herstel (&#39;onmiddellijke bestuursdwang, bv. verzegelen&#39;). In het KVH is verzegeling een middel om een beveiligingsmaatregel te doen naleven (art. 63 §4) of om een ambtshalve uitvoering te verzekeren (art. 71 §1), geen herstelmaatregel." vertex="1">
+          <mxGeometry height="170" width="780" x="1220" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-n4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V11 - Overschrijving. Het dossierverloop vermeldt niet dat de kennisgeving van het voornemen binnen 60 dagen overgeschreven moet worden op het hypotheekkantoor als de maatregelen een rechtstreekse impact hebben op een onroerend goed (KVH art. 85 §1). Opname in het maatregelenregister vervangt die overschrijving (art. 85 §5)." vertex="1">
+          <mxGeometry height="170" width="580" x="20" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-n5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V21 - RO-beperking. Bestuurlijke herstelmaatregelen zijn niet mogelijk als de herstelplicht van de overtreder vóór 1 maart 2018 ontstond (VCRO titel VI, hfdst. III). Dan rest enkel gerechtelijk herstel (6). Het dossierverloop vermeldt dit niet; de applicatie kan erop controleren." vertex="1">
+          <mxGeometry height="170" width="580" x="620" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-n6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" value="V22 - Geïntegreerde procedure. Niet in het dossierverloop: de beboetingsinstantie kan de HI uitnodigen om binnen 30 dagen in te stemmen met één geïntegreerde beslissing over sanctie en herstel volgens de gewone sanctieprocedure (KVH art. 57). Het beroep bij de minister (OHB 14) schorst de herstelbeslissing, behalve inperkende maatregelen en bestuursdwang buiten een herstelbevel." vertex="1">
+          <mxGeometry height="170" width="780" x="1220" y="1150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="5 Herstelschikking" id="page6">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p6-title" value="5 Herstelschikking (KVH art. 60-62; OHB art. 12)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="2340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-lane0" value="Toezichthouder (TH)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-lane1" value="Herstelinstantie (HI)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="250" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-lane2" value="Applicatie / VHP" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-lane3" value="Overtreder / betrokkene" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="590" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-lane4" value="Externe instantie" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="760" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-s" value="Vraag van overtreder of&lt;br&gt;belanghebbende, of&lt;br&gt;initiatief van de HI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="645" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-a1" value="Beoordeel of een herstelschikking&lt;br&gt;opportuun en mogelijk is&lt;br&gt;[KVH 60]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="252" y="295" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-a2" value="Nodig uit voor gesprek;&lt;br&gt;maak afspraken" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="452" y="295" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-a3" value="Stel herstelschikking op: herstel&lt;br&gt;volgens art. 48, gefaseerde herstel-&lt;br&gt;en betalingstermijn, dwangsom,&lt;br&gt;bestuursdwang; voordelen [KVH 60, 61]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="652" y="295" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-o1" value="Ondertekent de&lt;br&gt;herstelschikking" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="852" y="635" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-g1" value="Wie bekrachtigt?&lt;br&gt;[OHB 12]" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="297" width="130" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-b1" value="RO:&lt;br&gt;Vlaamse herstelraad" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="805" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-b2" value="Milieu, Vlaamse HI:&lt;br&gt;leidend ambtenaar&lt;br&gt;(&gt; 500.000 euro: minister)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="805" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-b3" value="Milieu, lokale HI:&lt;br&gt;college van burgemeester&lt;br&gt;en schepenen" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1452" y="805" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-a4" value="Laat opnemen in authentieke akte&lt;br&gt;(instrumenterend ambtenaar)&lt;br&gt;[KVH 62 §1, 2°]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="1652" y="465" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-a5" value="Neem op in maatregelenregister of laat&lt;br&gt;binnen 60 dagen overschrijven&lt;br&gt;[KVH 82, 4° f; 85]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="1852" y="465" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-x8" value="8 Uitvoering opvolgen" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2065" y="480" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-s" target="p6-a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e2" value="ja" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-a1" target="p6-a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-a2" target="p6-a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-a3" target="p6-o1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-o1" target="p6-g1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-g1" target="p6-b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-g1" target="p6-b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-g1" target="p6-b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-b1" target="p6-a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-b2" target="p6-a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-b3" target="p6-a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-a4" target="p6-a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p6-a5" target="p6-x8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-n1" value="V12 - Initiatief. Dossierverloop: &#39;Herstelschikking: kan de overtreder aanvragen (staat in de kennisgeving van de waarschuwing, PV, ...)&#39;. KVH art. 60 kent geen aanvraagprocedure: de HI &#39;kan&#39; een schikking aangaan met overtreders of andere belanghebbenden. Een aanvraag is dus één mogelijke start; de HI kan ook zelf het initiatief nemen." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="20" y="960" width="580" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-n2" value="V13 - Bekrachtiging. Dossierverloop: &#39;goedgekeurd door de leidend ambtenaar, voor milieu&#39; en &#39;goedgekeurd door de herstelraad, voor RO&#39; met de nota &#39;RO: Vlaamse herstelraad geeft advies&#39;. OHB art. 12: voor RO bekrachtigt de Vlaamse herstelraad (geen advies); voor milieu bekrachtigt de leidend ambtenaar bij een Vlaamse HI, het college van burgemeester en schepenen bij een lokale HI, en de minister als het onherstelde deel meer dan 500.000 euro waard is. Daarna is een authentieke akte nodig (KVH art. 62 §1, 2°), die ontbreekt in het dossierverloop." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="960" width="580" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-n3" value="V14 - Herstelinstanties RO. Dossierverloop: &#39;herstelinstantie is stedenbouwkundig inspecteur (gewestelijk = wij, of gemeentelijk, bv. burgemeester)&#39;. VCRO art. 1.4.9: herstelinstanties zijn de gewestelijke en de gemeentelijke stedenbouwkundige inspecteur én, als aparte herstelinstantie, de burgemeester of zijn plaatsvervanger. De burgemeester is dus geen gemeentelijke stedenbouwkundige inspecteur." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="960" width="780" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-n4" value="Een herstelschikking moet voorzien in een dwangsom bij miskenning van de afspraken (art. 60, 5°) en, tenzij niet zinvol, in bestuursdwang (6°). Mogelijke voordelen (art. 61): gelijkwaardige toestand, tot 50% korting op het financieel equivalent, verdeling van de herstelplicht. De schikking heeft pas rechtsgevolgen na bekrachtiging én authentieke akte." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1150" width="580" height="170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="6 Gerechtelijk herstel" id="page7">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p7-title" value="6 Gerechtelijk herstel (KVH art. 56; VCRO 6.3.1; OHB art. 16)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="2340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-lane0" value="Toezichthouder (TH)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-lane1" value="Herstelinstantie (HI)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="250" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-lane2" value="Applicatie / VHP" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-lane3" value="Overtreder / betrokkene" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="590" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-lane4" value="Externe instantie" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="760" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-s" value="Herstel via de rechter" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="305" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-g1" value="Schade aan door de&lt;br&gt;VCRO beschermde&lt;br&gt;belangen?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="275" y="297" width="130" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-a1" value="Vraag bindend advies aan de&lt;br&gt;Vlaamse herstelraad (via&lt;br&gt;maatregelenregister) [OHB 16 §1]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="452" y="254" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-r1" value="Vlaamse herstelraad adviseert&lt;br&gt;binnen 60 dagen; positief&lt;br&gt;advies 2 jaar geldig" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="652" y="764" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-g2" value="Positief advies of&lt;br&gt;termijn verstreken?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="875" y="256" width="130" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e1" value="Geen vordering&lt;br&gt;(advies bindend)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="94" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-g3" value="Strafrechter of&lt;br&gt;burgerlijke rechter?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="297" width="130" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-a2" value="Leid herstelvordering in bij het&lt;br&gt;parket met gewone brief&lt;br&gt;[KVH 56]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="254" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-a3" value="Dagvaard voor de burgerlijke&lt;br&gt;rechter (eventueel via advocaat)&lt;br&gt;[KVH 56]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="336" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-a4" value="Laat dagvaarding overschrijven op het&lt;br&gt;hypotheekkantoor (op straffe van&lt;br&gt;onontvankelijkheid) [KVH 85 §1]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="1452" y="506" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-r2" value="Rechter legt herstel- en inperkende&lt;br&gt;maatregelen, hersteltermijn en evt.&lt;br&gt;dwangsom op; machtigt HI tot&lt;br&gt;ambtshalve uitvoering [KVH 56]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1652" y="805" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-a5" value="Registreer vonnis/arrest in het&lt;br&gt;maatregelenregister; kantmelding&lt;br&gt;[KVH 82, 4° g; 85 §2]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="1852" y="465" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-x8" value="8 Uitvoering opvolgen" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2065" y="439" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-s" target="p7-g1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e2" value="ja (RO)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-g1" target="p7-a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e3" value="nee (milieu)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-g1" target="p7-g3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-a1" target="p7-r1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-r1" target="p7-g2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e6" value="nee" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-g2" target="p7-e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e7" value="ja" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-g2" target="p7-g3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e8" value="strafrechter" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-g3" target="p7-a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e9" value="burgerlijk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-g3" target="p7-a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-a3" target="p7-a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-a2" target="p7-r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-a4" target="p7-r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-r2" target="p7-a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p7-a5" target="p7-x8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-n1" value="V15 - Begrippen. Het dossierverloop vraagt: &#39;Herstelvordering via het gerecht, incl. dagvaarding en dossier = herstelbevel? Is dit hetzelfde als een stopzettingsbevel?&#39; Volgens het KVH: nee. Een herstelvordering is gerechtelijk (art. 56); een herstelbevel is een bestuurlijke herstelbeslissing van de HI (art. 52); het vroegere stakingsbevel (VCRO) is vervangen door een bestuurlijke beveiligingsbeslissing (art. 63-65) of het stakingsbevel bij verhindering van toezicht (art. 102)." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="20" y="960" width="580" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-n2" value="V16 - Vlaamse herstelraad. Het dossierverloop noemt de herstelraad alleen bij de herstelschikking. Voor RO winnen de gewestelijke en gemeentelijke stedenbouwkundige inspecteur en de burgemeester ook een bindend advies in vóór elke herstelvordering bij parket of burgerlijke rechter en vóór de start van een ambtshalve uitvoering (VCRO 6.3.1; OHB art. 16 §1). Een positief advies is een ontvankelijkheidsvoorwaarde." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="960" width="580" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p7-n3" value="Gerechtelijke sanctionering (straf) loopt via het parket en valt buiten het KVH; het dossierverloop plaatst ze terecht in het MRD. Ernstige, imminente schade: de HI kan de voorzitter van de rechtbank van eerste aanleg vragen beveiligingsmaatregelen te bevelen (KVH art. 69)." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="960" width="780" height="170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="7 Bestuurlijke sanctionering" id="page8">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p8-title" value="7 Bestuurlijke sanctionering, gezien vanuit de inspectie (KVH hoofdstuk 3)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1940" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-lane0" value="Toezichthouder (TH)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="1940" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-lane1" value="Herstelinstantie (HI)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="250" width="1940" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-lane2" value="Applicatie / VHP" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="1940" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-lane3" value="Overtreder / betrokkene" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="590" width="1940" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-lane4" value="Externe instantie" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="760" width="1940" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-s" value="PV-afschrift of VvV bij&lt;br&gt;de beboetingsinstantie" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="475" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-p1" value="Parket (enkel PV): seponering of&lt;br&gt;strafrechtelijke afhandeling&lt;br&gt;binnen 3 maanden - 1 jaar [KVH 38]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="252" y="764" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-b1" value="Beboetingsinstantie beslist:&lt;br&gt;vervolledigen, bestuurlijk sepot&lt;br&gt;of vervolging [KVH 36-38]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="452" y="805" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-g1" value="Bijkomende&lt;br&gt;opsporing nodig?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="675" y="807" width="130" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-t1" value="Voer gevorderde opsporings-&lt;br&gt;handelingen uit; voeg aanvullend&lt;br&gt;PV/VvV toe [KVH 37, 40 §4]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="652" y="125" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-g2" value="Geïntegreerd met&lt;br&gt;herstel?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="875" y="848" width="130" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-h1" value="Neem binnen 30 dagen kennis van&lt;br&gt;het sanctiedossier en geef&lt;br&gt;standpunt / akkoord [KVH 57 §2]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="295" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-b2" value="Kennisgeving vervolging, verweer,&lt;br&gt;hoorzitting; of vereenvoudigde&lt;br&gt;procedure (max. 1.000 euro)&lt;br&gt;[KVH 39-44]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="805" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-b3" value="Sanctiebeslissing binnen 180 dagen&lt;br&gt;(beroep: Handhavingscollege 45 d.)&lt;br&gt;[KVH 41, 102/1]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="805" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-a1" value="Ontvang terugkoppeling (sanctieregister);&lt;br&gt;koppel aan het dossier;&lt;br&gt;notificeer de dossierbehandelaar" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="1452" y="465" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-x8" value="8 Dossier afsluiten" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1665" y="480" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" edge="1" parent="1" source="p8-s" target="p8-p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-s" target="p8-b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" edge="1" parent="1" source="p8-p1" target="p8-b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-b1" target="p8-g1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e5" value="ja" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-g1" target="p8-t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" edge="1" parent="1" source="p8-t1" target="p8-b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e7" value="nee" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-g1" target="p8-g2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e8" value="ja" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-g2" target="p8-h1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e9" value="nee" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-g2" target="p8-b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-h1" target="p8-b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-b2" target="p8-b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-b3" target="p8-a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p8-a1" target="p8-x8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-n1" value="Het sanctiedossier zelf is VHP-domein (VHP-SD in het dossierverloop). Voor de inspectie zijn drie stappen relevant: gevorderde opsporingshandelingen uitvoeren (art. 37, 40 §4), het akkoord van de HI voor een geïntegreerde beslissing (art. 57) en de terugkoppeling van de beslissing." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="960" width="580" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p8-n2" value="V23 - Terugkoppeling. Het dossierverloop: &#39;Info uit het VHP vloeit terug naar DOS/Klassie&#39; en &#39;VHP geeft notificaties aan centrale dOMG-mailbox, terwijl de DOS decentraal is&#39;. Het KVH regelt die terugkoppeling niet; het voorziet het bestuurlijk sanctieregister (art. 77-79) en de toegang ertoe. Een notificatie per dossierbehandelaar is een ontwerpkeuze voor de applicatie, in lijn met &#39;zo weinig mogelijk klikken&#39;." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="960" width="780" height="170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="8 Uitvoering en afsluiten" id="page9">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p9-title" value="8 Uitvoering opvolgen en dossier afsluiten (KVH art. 70-72, 85, 99-101)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="2340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-lane0" value="Toezichthouder (TH)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-lane1" value="Herstelinstantie (HI)" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="250" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-lane2" value="Applicatie / VHP" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-lane3" value="Overtreder / betrokkene" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="590" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-lane4" value="Externe instantie" style="swimlane;startSize=30;horizontal=0;html=1;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="760" width="2340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-s" value="Titel uitvoerbaar en betekend&lt;br&gt;(bevel, schikking, vonnis)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="475" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-a1" value="Bewaak hersteltermijn&lt;br&gt;(start dag na betekening)&lt;br&gt;[KVH 70 §3]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="252" y="465" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-o1" value="Meldt uitvoering&lt;br&gt;met bewijsstukken&lt;br&gt;[KVH 72]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="452" y="635" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-a2" value="(Her)controle van de melding&lt;br&gt;of ter plaatse (eventueel&lt;br&gt;door TH)" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="652" y="295" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-g1" value="Volledig&lt;br&gt;uitgevoerd?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="875" y="297" width="130" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-a3" value="Maak attest van uitvoering&lt;br&gt;(= attest van doorhaling);&lt;br&gt;bezorg aan herstelplichtigen&lt;br&gt;[KVH 72, 85 §3]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="424" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-a4" value="Registreer in maatregelenregister;&lt;br&gt;laat attest inschrijven&lt;br&gt;(kantmelding) [KVH 82, 85]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="424" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-a5" value="Kies: verlenging bij overeenkomst&lt;br&gt;[100], wijziging [51], ambtshalve&lt;br&gt;uitvoering [71] (RO: advies&lt;br&gt;herstelraad), waarborgsom [101]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="336" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-a6" value="Vorder verbeurde dwangsom in&lt;br&gt;(verjaart na 6 maanden) of beslis&lt;br&gt;tot niet-invordering [KVH 70 §4, 99]&lt;br&gt;(RO: advies herstelraad)" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="336" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-g2" value="Alle sporen&lt;br&gt;afgerond?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1475" y="297" width="130" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-a7" value="Sluit dossier af" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=manual;" vertex="1" parent="1">
+          <mxGeometry x="1652" y="295" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-a8" value="Archiveer met bewaartermijn&lt;br&gt;(beheersregels) [KVH 6]" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;fontSize=10;taskMarker=service;" vertex="1" parent="1">
+          <mxGeometry x="1852" y="465" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e" value="Einde: probleem verholpen,&lt;br&gt;overtreder volgt de regelgeving" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="2065" y="475" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-s" target="p9-a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" edge="1" parent="1" source="p9-a1" target="p9-o1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-o1" target="p9-a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e4" value="termijn verstreken" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" edge="1" parent="1" source="p9-a1" target="p9-g1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-a2" target="p9-g1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e6" value="ja" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-g1" target="p9-a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e7" value="nee" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-g1" target="p9-a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-a5" target="p9-a6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e9" value="nieuwe termijn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;dashed=1;" edge="1" parent="1" source="p9-a6" target="p9-a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-a3" target="p9-a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-a4" target="p9-g2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e12" value="ja" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-g2" target="p9-a7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-a7" target="p9-a8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;labelBackgroundColor=default;" edge="1" parent="1" source="p9-a8" target="p9-e">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-n1" value="V17 - Uitvoerbaar waarmerken. Dossierverloop: &#39;Inning dwangsom door het uitvoerbaar waarmerken bij de deurwaarder&#39;. KVH art. 70: de toezichthouder, beboetingsinstantie of HI die de beslissing nam of bekrachtigde, waarmerkt ze zelf als uitvoerbaar; de titel wordt betekend bij deurwaardersexploot of beveiligde zending. Dwangsommen verbeuren pas na die betekening, en de vordering tot betaling verjaart 6 maanden na het verbeuren." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="20" y="960" width="580" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-n2" value="Afsluitcriteria (voorstel, afgeleid uit het KVH): herstel uitgevoerd (attest van uitvoering) of financieel equivalent betaald; beveiligingsmaatregelen opgeheven; sanctiebeslissing gekend; verbeurde dwangsommen geïnd of beslissing tot niet-invordering; geen beroep hangende; maatregelenregister en kantmelding bijgewerkt; of verjaring (uitvoering: 10 jaar na de termijn, art. 71 §4)." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="620" y="960" width="580" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p9-n3" value="RO: vanaf het attest van uitvoering mogen onderhoudswerken aan het voorwerp van de herstelmaatregel uitgevoerd en stabiliteitswerken vergund worden (VCRO titel VI, hfdst. III). Kosten van ambtshalve uitvoering zijn gewaarborgd door een wettelijke hypotheek (KVH art. 71 §3)." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="960" width="780" height="170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
