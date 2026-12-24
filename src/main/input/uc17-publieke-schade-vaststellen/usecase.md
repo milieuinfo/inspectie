@@ -36,7 +36,10 @@ maatregelendossier al en vult de herstelinstantie het verder aan.
    hebben (de interne referentie van het feit; beslisdocument, C1).
 2. Het systeem maakt een **maatregelendossier** of kiest een bestaand dossier bij dezelfde publieke
    schade. Een maatregelendossier heeft **precies één publieke schade**; nul, één of meer
-   maatregelendossiers per handhavingsdossier. Het wordt pas aangemaakt als de feiten voor die publieke
+   maatregelendossiers per handhavingsdossier. Vraagt één situatie verschillend herstel, dan zijn het
+   afzonderlijke publieke schades, elk met een eigen maatregelendossier (eigen werkregel, 24/12/2026;
+   bv. een loods zonder vergunning en bodemverontreiniging op hetzelfde terrein). Het wordt pas
+   aangemaakt als de feiten voor die publieke
    schade vastliggen: in het VHP liggen ze vast bij het aanmaken. Het systeem vult ons dossiernummer als
    herstelinstantie in; het VHP neemt het niet over uit het handhavingsdossier.
 3. Hij beschrijft de **publieke schade**: omschrijving (nieuw, of een kopie van de omschrijving van de
