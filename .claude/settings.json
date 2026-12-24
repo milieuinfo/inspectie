@@ -7,6 +7,10 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/controle_gevoelige_gegevens.py\" --claude-hook"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/architectuur/scripts/raakvlakken.py\" --claude-hook"
           }
         ]
       }

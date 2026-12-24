@@ -1,4 +1,10 @@
 #!/bin/sh
-# Houdt echte bedrijven, personen en dossiers uit de commit (CLAUDE.md, §2 Fictieve gegevens).
 # Activeren, eenmalig per clone: git config core.hooksPath .githooks
-exec python3 "$(git rev-parse --show-toplevel)/scripts/controle_gevoelige_gegevens.py" --staged
+ROOT="$(git rev-parse --show-toplevel)"
+
+# Meldt raakvlakken tussen de analyse en de architectuurbeslissingen (ADR's); waarschuwt alleen
+# (architectuur/README.md, Wisselwerking met de analyse).
+python3 "$ROOT/architectuur/scripts/raakvlakken.py" --staged
+
+# Houdt echte bedrijven, personen en dossiers uit de commit (CLAUDE.md, §2 Fictieve gegevens).
+exec python3 "$ROOT/scripts/controle_gevoelige_gegevens.py" --staged
